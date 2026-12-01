@@ -47,6 +47,43 @@
 
 ## [Unreleased]
 
+### 新增
+
+- feat: 设置页补齐三个空 Tab 的字段（共 19 项，声明与模块实际读取的键一一对齐）：清理（清理工具栏 / 清理仪表盘 / 隐藏 WP 徽标 / 前台隐藏工具栏）、性能（表情符号 / oEmbed / Heartbeat / 缓存开关与有效期）、安全（版本号隐藏 / XML-RPC / REST / 两步验证 / 用户资料页启用入口 / 登录验证码 / 尝试限制与锁定参数）、权限（后台访问限制）
+- feat: `general.remove_wp_logo` 独立开关（此前 WP 徽标只能随「清理工具栏」一并移除）；`security.hide_wp_version`、`security.disable_xmlrpc` 首次落地为运行期实现（新增 `Security_Hardening`）
+- feat: 两步验证个人资料页入口——展示密钥与 `otpauth://` 串，启用与停用均需录入当前 6 位验证码，避免“有密钥但用户从未录入验证器”或被劫持会话直接关闭 2FA
+- test: 新增 `SettingsValidationTest`、`LoginProtectionTest`（分组保留、数值裁剪、下拉回退、三处登录防护门控、TOTP RFC 6238 向量与密钥换行容错）
+
+### 修改与优化
+
+- opt: `phpcs.xml.dist` 按项目既有约定调优：4 空格缩进（不要求 Tab）、中文注释不强制句号结尾、钩子回调未使用参数、`WPCA_TEXT_DOMAIN` 常量、Yoda 条件、行尾由 `.gitattributes` 统一；实测违规 **8702 → 1011**（843 errors / 168 warnings，93 files，其中 236 项可由 phpcbf 自动修复）
+- opt: 设置字段注册改为「字段声明驱动」：`Settings_Field_Definitions` 作为唯一声明源，`Settings_Fields` 按 Tab 自动推导区段 id，移除与 `Settings::register_settings()` 重复的 `wpca_general_section`
+
+### 修复
+
+- fix: **设置页致命错误**——`Settings::register_settings()` 在 `admin_init` 调用 `Settings_Fields::getInstance()`，而该类缺单例方法，导致后台请求抛出 `Call to undefined method`；补齐单例
+- fix: **保存设置会清空未纳管分组**——`Settings_Validation::validate()` 只返回 general / menu / resources 等少数键，`update_option` 整体覆盖导致 `menu_items`、`permissions`、`login` 等既有配置丢失；改为“以现有设置为底 + 按声明覆盖”，未知键原样保留
+- fix: **登录防护开关失效**——验证码、登录尝试限制、两步验证此前在 `init()` 中无条件注册钩子（设置形同虚设，登录页被强制要求验证码）；现按 `login.login_captcha` / `login.restrict_login_attempts` / `security.two_factor_auth` 门控
+- fix: **两步验证可锁死账号**——`user_register` / `profile_update` 曾自动写入密钥并把 `wpca_two_factor_enabled` 置 1，用户从未扫码即被强制拦截；现仅在资料页显式启用时置位，且密钥缺失时不再拦截登录并记录日志
+- fix: **两步验证身份一致性**——校验逻辑直接按 `$_POST['wpca_user_id']` 取用户，未校验与本次通过密码校验的账号是否同一人（可用 A 账号密码 + B 账号验证码登录）；现要求 `$user->ID === $user_id`，并补齐 `$_REQUEST['wpca_user_id']` 未定义下标、nonce/验证码 unslash+sanitize
+- fix: TOTP 细节——base32 清理使用单引号 `'\r' '\n' '\t'` 实际从未生效（改为双引号并支持 `-` 分隔）；`str_pad()` 传入 int；校验限定 6 位数字并用 `hash_equals()` 比较
+- fix: 登录尝试限制——`$_SERVER['REMOTE_ADDR']` 缺失时（CLI/Cron）未守卫、读取的 `lockout_duration` 从未生效（固定 300s）、登录成功不清空计数（同一 IP 的正常用户被历史失败连带锁定）；三项均已修正
+- fix: 后台访问限制——读取键为 `permissions.restrict_admin_access`，而保存/默认写的是 `security.restrict_admin_access`，且方法从未挂到钩子上；现统一到 `permissions` 分组、挂 `admin_init`（AJAX/Cron 跳过），并从激活默认值中移除该限制（保持默认关闭）
+- fix: 引导主文件的 fallback autoloader 无法解析命名空间路径且与 `includes/autoload.php` 重复注册，已移除；`Core::init()` 在 `WPCA_PLUGIN_DIR` 未定义时的 require 路径少两级，已修正
+- fix: 仪表盘小工具文案输出由 `_e()` 改为 `esc_html_e()`；修正 `MenuCustomizerOptionsTest` 在 PHP 8.1+ 的 `ReflectionProperty::setValue()` 弃用告警
+
+### 文档同步与缺口登记
+
+- docs: 设置页与登录防护口径同步至 6 份中英文文档（`user-guide` / `FAQ与故障排除` / `功能模块说明` / `安装部署指南` 及 3 份英文镜像）：Tab 数量由“五”更正为四（无 Diagnostics 面板）、后台访问限制键更正为 `permissions.restrict_admin_access`、验证码/尝试限制/2FA 明确为默认关闭且由设置开关控制、2FA 改为资料页录入验证码后启用；`video-tutorial.md` 脚本与版本控制表同步更新
+- found: `diagnostics.*` 四个键（`enable_diagnostics` / `auto_run_diagnostics` / `show_warnings` / `severity_filter`）只写在激活默认值中，无任何读取方与面板，属死配置；已登记 `docs/tasks.md` **TASK-FEAT-006**（落地诊断面板或移除该分组）
+
+### 验证状态（本机实跑，2026-12-01）
+
+- 便携 PHP 8.3.37（仅 `tmp/`，不入库）+ Composer 2.11.3 实跑：`php -l` 覆盖 `includes/` 与 `tests/` **105 文件 0 失败**；PHPUnit **52 tests / 194 assertions 全绿**
+- PHPCS（WordPress 3.4.1 / WPCS 3.4.1）：规则集调优后 **1011 项**（843 errors / 168 warnings，93 files），距“清零后可转阻塞”仍有差距，门禁保持 `continue-on-error`
+- PHPStan 实测 161 条既有告警，集中在 WP 核心符号桩缺失（`WP_Error` / `checked` / `selected` / `WP_Admin_Bar`）与既有单例 `isset()` 写法；本轮改动未新增同类以外的问题
+- 真机待验证：2FA 二步登录链路、验证码图像、锁定计时、四个 Tab 的保存/回显（CI 无法覆盖，见 `docs/tasks.md` VERIFY-004/009）
+
 - docs: 使用说明与变更记录补强（2026-11-25）——修正安装指南中过时的 `wpcleanadmin/cache/` 权限口径为 `uploads/wpca-cache/`，并标注两个非阻塞 CI 门禁；用户指南补齐数据库备份/恢复/删除、缓存后端与清理、诊断面板操作步骤；FAQ 修正 2FA 恢复码的错误交叉引用并新增 Q13 升级后数据迁移；三份英文镜像同步对应改动。变更记录按「新增 / 修改与优化 / 修复 / 文档同步 / 验证状态」分组重排 1.9.18 段
 - ci: 覆盖率门禁失败时把实测百分比写入 annotation；PHPCS 改用 `--report=csv` 按 sniff 聚合输出，便于取得规则集调优基线；`phpcs.xml.dist` 排除项目约定的 `@author` + `@author URI` 双标签冲突
 - chore: 清理仓库根目录由 shell 重定向产生的 `$null` 临时文件
@@ -390,3 +427,4 @@
 
 ### Improved
 - 角色权限管理功能完善
+

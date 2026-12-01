@@ -2,6 +2,8 @@
 /**
  * WPCleanAdmin Settings Fields
  *
+ * 按 `Settings_Field_Definitions` 的声明，把字段注册到对应 Tab 的 settings page。
+ *
  * @package WPCleanAdmin\Modules\Admin\Settings
  * @version 1.9.18
  * @author Tanox
@@ -28,11 +30,31 @@ class Settings_Fields {
     use SettingsFieldsRenderTasks;
 
     /**
+     * 单例实例
+     *
+     * @var Settings_Fields|null
+     */
+    private static $instance = null;
+
+    /**
      * 字段渲染器
      *
      * @var Settings_Field_Renderers
      */
     private $renderers;
+
+    /**
+     * 获取单例
+     *
+     * @return Settings_Fields
+     */
+    public static function getInstance() {
+        if ( null === self::$instance ) {
+            self::$instance = new self();
+        }
+
+        return self::$instance;
+    }
 
     /**
      * Constructor
@@ -43,26 +65,29 @@ class Settings_Fields {
 
     /**
      * Register all settings fields
+     *
+     * 区段由 `Settings::register_settings()` 注册，这里只把字段挂到区段上，
+     * 避免同一 Tab 出现两个同名区段。
      */
     public function register_fields() {
-        // General settings
-        if ( function_exists( '\add_settings_section' ) ) {
-            \add_settings_section(
-                'wpca_general_section',
-                \__( 'General Settings', 'wp-clean-admin' ),
-                array( $this, 'render_general_section' ),
-                'wp-clean-admin-general'
-            );
+        if ( ! function_exists( '\add_settings_field' ) ) {
+            return;
         }
 
-        foreach ( Settings_Field_Definitions::general_fields() as $field ) {
-            if ( function_exists( '\add_settings_field' ) ) {
+        foreach ( Settings_Field_Definitions::groups() as $group => $group_config ) {
+            foreach ( Settings_Field_Definitions::group_fields( $group ) as $field ) {
+                $tab     = isset( $field['tab'] ) ? $field['tab'] : $group_config['tab'];
+                $section = 'wpca_' . $tab . '_settings';
+
+                $field['group']   = $group;
+                $field['section'] = $section;
+
                 \add_settings_field(
                     $field['id'],
                     $field['title'],
                     array( $this, 'render_field' ),
-                    'wp-clean-admin-' . ( isset( $field['group'] ) ? $field['group'] : 'general' ),
-                    $field['section'],
+                    'wp-clean-admin-' . $tab,
+                    $section,
                     $field
                 );
             }
@@ -72,7 +97,7 @@ class Settings_Fields {
     /**
      * Render a single field
      *
-     * @param array $args
+     * @param array $args Field declaration plus group/section.
      */
     public function render_field( $args ) {
         $callback = 'render_' . ( isset( $args['type'] ) ? $args['type'] : '' ) . '_field';
@@ -98,12 +123,5 @@ class Settings_Fields {
         $args['name']  = 'wpca_settings[' . $group . '][' . $id . ']';
 
         $this->renderers->{$callback}( $args );
-    }
-
-    /**
-     * Render general section description
-     */
-    public function render_general_section() {
-        echo '<p>' . \esc_html( \__( 'Configure general plugin behavior.', 'wp-clean-admin' ) ) . '</p>';
     }
 }

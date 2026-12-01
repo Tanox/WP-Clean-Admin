@@ -94,13 +94,13 @@ sequenceDiagram
 
 | 选项卡 | 操作步骤 | 关键配置项 | 生效范围 |
 |--------|----------|------------|----------|
-| General（常规） | 勾选/取消管理栏、仪表盘、WP Logo 开关 → 保存 | `general.clean_admin_bar` / `clean_dashboard` / `remove_wp_logo` | 后台界面 |
-| Cleanup（清理） | 打开菜单简化与小部件移除 → 选择具体小部件/菜单项（按角色） → 保存 | `menu.remove_dashboard_widgets` / `simplify_admin_menu` / `dashboard_widgets` / `role_based_restrictions` | 后台菜单与仪表盘 |
-| Performance（性能） | 逐项启用 emoji/心跳/数据库优化 → 设置缓存 TTL → 保存 | `performance.disable_emojis` / `clean_transients` / `optimize_database` / `cache_enabled` / `cache_expiration`（秒，≤0 回退 3600） | 前台请求与缓存 |
-| Security（安全） | 启用安全头、REST 限制、登录保护 → 保存；2FA 需先完成用户绑定 | `security.hide_wp_version` / `disable_xmlrpc` / `restrict_rest_api` / `restrict_admin_access` | 登录与 HTTP 层 |
-| Diagnostics（诊断） | 查看系统信息、运行诊断、按严重级别过滤告警 | `diagnostics.enable_diagnostics` / `auto_run_diagnostics` / `show_warnings` / `severity_filter` | 诊断面板 |
+| General（常规） | 选择日志级别 → 保存 | `general.log_level` | 插件错误日志 |
+| Cleanup（清理） | 勾选后台清理项 → 保存 | `general.clean_admin_bar` / `clean_dashboard` / `remove_wp_logo` / `resources.remove_admin_toolbar` | 后台界面与前台工具栏 |
+| Performance（性能） | 逐项启用 emoji/oEmbed/心跳 → 设置缓存开关与 TTL → 保存 | `resources.disable_emojis` / `disable_embed` / `disable_heartbeat`；`performance.cache_enabled` / `cache_expiration`（秒，≤0 回退 3600） | 前台请求与缓存 |
+| Security（安全） | 启用版本隐藏/XML-RPC/REST/后台访问限制与登录防护 → 保存；2FA 需先在个人资料页完成绑定 | `security.hide_wp_version` / `disable_xmlrpc` / `restrict_rest_api` / `two_factor_auth`；`permissions.restrict_admin_access`；`login.login_captcha` / `restrict_login_attempts` / `max_login_attempts` / `lockout_duration` | 登录与 HTTP 层 |
 
-- 页面容器 ID：`wpca-settings-tabs`、`wpca-tabs-nav`、`wpca-tabs-content`；按钮 ID：`wpca-tab-general` / `wpca-tab-cleanup` / `wpca-tab-performance` / `wpca-tab-security` / `wpca-tab-diagnostics`；保存按钮 `wpca-save-button`，提示区 `wpca-save-message`。可用于浏览器自动化与问题定位。
+- 设置页当前为四个 Tab（General / Cleanup / Performance / Security）。`diagnostics.*` 键（`enable_diagnostics` / `auto_run_diagnostics` / `show_warnings` / `severity_filter`）目前在激活默认值中保留，尚未有对应面板，调整这些键不会产生界面变化。
+- 页面容器 ID：`wpca-settings-tabs`、`wpca-tabs-nav`、`wpca-tabs-content`；按钮 ID：`wpca-tab-general` / `wpca-tab-cleanup` / `wpca-tab-performance` / `wpca-tab-security`；保存按钮 `wpca-save-button`，提示区 `wpca-save-message`。可用于浏览器自动化与问题定位。
 - 提示：设置保存后由下一次请求通过 `wpca_get_settings()` 读取；无需手动清缓存，但如果使用对象缓存插件，请刷新其缓存以确保选项更新可见。
 
 ## 5. 菜单定制器操作
@@ -128,9 +128,9 @@ sequenceDiagram
 
 | 功能 | 用户操作 | 注意 |
 |------|----------|------|
-| 图形验证码 | 登录页输入图片字符 | 需 PHP GD；缺失时图片不可生成，登录会被拒绝，需联系管理员 |
-| 失败锁定 | 连续失败达到阈值后暂时锁定 | 阈值由 `Login_Attempts` 内部常量控制 |
-| TOTP 2FA | 绑定验证器 App → 登录时输入 6 位动态码 | 请妥善保存恢复方式；表单 nonce 为 `wpca_nonce` |
+| 图形验证码 | 登录页输入图片字符 | 需先在 Security 勾选「Login CAPTCHA」；依赖 PHP GD，缺失时图片不可生成且登录会被拒绝，需联系管理员 |
+| 失败锁定 | 连续失败达到阈值后暂时锁定 | 勾选「Limit Login Attempts」后生效；阈值 `max_login_attempts`（1-20）、锁定时长 `lockout_duration`（秒）；同一 IP 登录成功后计数清零 |
+| TOTP 2FA | 管理员勾选「Enable Two-Factor Auth」→ 用户在个人资料页保存资料生成密钥 → 录入当前 6 位动态码完成启用 → 登录时输入密码与动态码 | 表单 nonce 为 `wpca_nonce`；启用与停用都要当前有效验证码；丢失绑定需清理该用户的 `wpca_two_factor_enabled` / `wpca_two_factor_secret` user meta |
 | 登录页定制 | 设置 LOGO/背景/标题 | 由 `Login_Style*` 组件注入 |
 
 ### 6.3 REST 限制
@@ -164,6 +164,7 @@ sequenceDiagram
 
 | 文档版本 | 适用插件版本 | 日期 | 维护人 | 变更摘要 |
 |----------|--------------|------|--------|----------|
+| 1.3 | 1.9.18 | 2026-12-01 | Tanox | 设置页改为四 Tab 口径；补齐登录防护开关（验证码/尝试限制/2FA 默认关闭）、锁定阈值与 2FA 资料页绑定流程 |
 | 1.2 | 1.9.18 | 2026-11-25 | Tanox | 补充数据库备份/恢复/删除、缓存后端与清理、诊断面板操作步骤；移除已过时的「菜单定制已知问题」标注 |
 | 1.1 | 1.9.18 | 2026-11-25 | Tanox | OPT-001 落地后更新菜单定制保存/导入说明；REST 限制章节改为 403 语义 |
-| 1.0 | 1.9.17 | 2026-11-25 | Tanox | 首版：角色权限表、操作流程图、五 Tab 详细步骤、数据库/安全操作与限制说明 |
+| 1.0 | 1.9.17 | 2026-11-25 | Tanox | 首版：角色权限表、操作流程图、四 Tab 详细步骤、数据库/安全操作与限制说明 |

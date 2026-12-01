@@ -32,6 +32,31 @@
         <exclude name="WordPress.Arrays.ArrayIndentation"/>
         <exclude name="WordPress.Arrays.MultipleStatementAlignment"/>
         <!--
+            CONTRIBUTING §4 规定缩进为 4 个空格并禁用 Tab，因此关闭 WPCS 的
+            “必须用 Tab 缩进”规则（Generic.WhiteSpace.DisallowSpaceIndent）。
+        -->
+        <exclude name="Generic.WhiteSpace.DisallowSpaceIndent"/>
+        <!--
+            中文注释通常不以句号结尾，`Squiz.Commenting.InlineComment.InvalidEndChar`
+            对本项目属于误报。
+        -->
+        <exclude name="Squiz.Commenting.InlineComment.InvalidEndChar"/>
+        <!--
+            WordPress 钩子回调的签名由钩子决定（如 $user_login 未使用时也必须声明），
+            未使用参数属于预期行为。
+        -->
+        <exclude name="Generic.CodeAnalysis.UnusedFunctionParameter"/>
+        <!--
+            文本域统一使用 WPCA_TEXT_DOMAIN 常量，WPCS 无法静态解析常量值。
+        -->
+        <exclude name="WordPress.WP.I18n.NonSingularStringLiteralDomain"/>
+        <!--
+            项目采用现代比较写法（`$value === ''`），不使用 WordPress 的 Yoda 条件。
+        -->
+        <exclude name="WordPress.PHP.YodaConditions"/>
+        <!-- 行尾由仓库根 .gitattributes（* text=auto eol=lf）在提交时统一为 LF -->
+        <exclude name="Generic.Files.LineEndings"/>
+        <!--
             The project convention documents the author as `@author Tanox` plus
             `@author URI: ...` (77 of 103 PHP files), which the Squiz sniff
             rejects. The convention is intentional, so the sniff is disabled.

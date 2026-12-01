@@ -36,29 +36,6 @@ if ( \file_exists( $autoloader_path ) ) {
     }
 }
 
-// Fallback autoloader if main autoloader fails
-\spl_autoload_register( function( $class ) {
-    // Check if the class belongs to our namespace
-    if ( \strpos( $class, 'WPCleanAdmin\\' ) !== 0 ) {
-        return;
-    }
-    
-    // Remove namespace prefix
-    $class_name = \str_replace( 'WPCleanAdmin\\', '', $class );
-    
-    // Convert camelCase to kebab-case and replace underscores with hyphens
-    $file_path = \strtolower( \preg_replace( '/(?<!^)[A-Z]/', '-$0', $class_name ) );
-    $file_path = \str_replace( '_', '-', $file_path );
-    
-    // Build full file path
-    $file = __DIR__ . '/includes/class-wpca-' . $file_path . '.php';
-    
-    // Check if file exists and include it
-    if ( \file_exists( $file ) ) {
-        require_once $file;
-    }
-});
-
 /**
  * Initialize the WP Clean Admin plugin
  *
@@ -155,10 +132,9 @@ if ( \function_exists( '\register_activation_hook' ) ) {
                     'simplify_admin_menu' => 1,
                 ),
                 'security' => array(
-                    'hide_wp_version' => 1,
-                    'disable_xmlrpc' => 1,
-                    'restrict_rest_api' => 1,
-                    'restrict_admin_access' => 1,
+                    'hide_wp_version'    => 1,
+                    'disable_xmlrpc'     => 1,
+                    'restrict_rest_api'  => 1,
                 ),
                 'diagnostics' => array(
                     'enable_diagnostics' => 1,

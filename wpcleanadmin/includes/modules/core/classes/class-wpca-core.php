@@ -52,6 +52,13 @@ class Core {
     private $core_settings;
 
     /**
+     * 安全加固器
+     *
+     * @var Security_Hardening
+     */
+    private $security_hardening;
+
+    /**
      * Get singleton instance
      *
      * @return Core
@@ -78,16 +85,20 @@ class Core {
         if ( defined( 'WPCA_PLUGIN_DIR' ) ) {
             require_once WPCA_PLUGIN_DIR . 'includes/wpca-core-functions.php';
         } else {
-            // Fallback if WPCA_PLUGIN_DIR not defined
-            require_once dirname( __DIR__ ) . '/wpca-core-functions.php';
+            // Fallback if WPCA_PLUGIN_DIR not defined（本文件位于 includes/modules/core/classes/）
+            require_once dirname( __DIR__, 3 ) . '/wpca-core-functions.php';
         }
 
-        $this->security_headers = new Security_Headers();
-        $this->module_loader    = new Module_Loader();
-        $this->core_settings    = new Core_Settings();
+        $this->security_headers   = new Security_Headers();
+        $this->module_loader      = new Module_Loader();
+        $this->core_settings      = new Core_Settings();
+        $this->security_hardening = new Security_Hardening();
 
         // Add security headers
         $this->security_headers->register();
+
+        // 安全加固（版本号隐藏 / XML-RPC 关闭），按设置开关生效
+        $this->security_hardening->register();
 
         // Initialize modules
         // Legacy 加载已在 Module_Loader::load_legacy_modules() 内部通过常量守卫禁用，

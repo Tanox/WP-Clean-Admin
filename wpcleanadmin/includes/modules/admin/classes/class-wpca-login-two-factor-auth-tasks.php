@@ -27,88 +27,64 @@ trait LoginTwoFactorAuthTasks {
      * Render two-factor authentication form
      */
     public function render_two_factor_form(): void {
-        if ( isset( $_REQUEST['wpca_two_factor'] ) && $_REQUEST['wpca_two_factor'] === '1' ) {
-            ?>
-            <div class="wpca-two-factor-form">
-                <h2><?php echo \esc_html( \__( 'Two-Factor Authentication', \WPCA_TEXT_DOMAIN ) ); ?></h2>
-                <p><?php echo \esc_html( \__( 'Please enter the 6-digit code from your authenticator app.', \WPCA_TEXT_DOMAIN ) ); ?></p>
-
-                <label for="wpca_two_factor_code"><?php echo \esc_html( \__( 'Authentication Code', \WPCA_TEXT_DOMAIN ) ); ?></label>
-                <input type="text" name="wpca_two_factor_code" id="wpca_two_factor_code" class="input" value="" size="20" maxlength="6" autocomplete="off" placeholder="123456" />
-
-                <input type="hidden" name="wpca_user_id" value="<?php echo \esc_attr( $_REQUEST['wpca_user_id'] ); ?>" />
-                <input type="hidden" name="wpca_nonce" value="<?php echo \esc_attr( \wp_create_nonce( 'wpca_two_factor' ) ); ?>" />
-            </div>
-            <?php
+        if ( ! isset( $_REQUEST['wpca_two_factor'] ) || '1' !== $_REQUEST['wpca_two_factor'] ) {
+            return;
         }
+
+        $raw_user_id = ( isset( $_REQUEST['wpca_user_id'] ) && is_scalar( $_REQUEST['wpca_user_id'] ) ) ? $_REQUEST['wpca_user_id'] : 0;
+        $user_id     = function_exists( '\absint' ) ? (int) \absint( \wp_unslash( $raw_user_id ) ) : (int) $raw_user_id;
+        ?>
+        <div class="wpca-two-factor-form">
+            <h2><?php echo \esc_html( \__( 'Two-Factor Authentication', WPCA_TEXT_DOMAIN ) ); ?></h2>
+            <p><?php echo \esc_html( \__( 'Please enter the 6-digit code from your authenticator app, together with your username and password.', WPCA_TEXT_DOMAIN ) ); ?></p>
+
+            <label for="wpca_two_factor_code"><?php echo \esc_html( \__( 'Authentication Code', WPCA_TEXT_DOMAIN ) ); ?></label>
+            <input type="text" name="wpca_two_factor_code" id="wpca_two_factor_code" class="input" value="" size="20" maxlength="6" autocomplete="off" inputmode="numeric" placeholder="123456" />
+
+            <input type="hidden" name="wpca_user_id" value="<?php echo \esc_attr( (string) $user_id ); ?>" />
+            <input type="hidden" name="wpca_nonce" value="<?php echo \esc_attr( \wp_create_nonce( 'wpca_two_factor' ) ); ?>" />
+        </div>
+        <?php
     }
 
     /**
      * Check two-factor authentication during login
+     *
+     * 运行在 `wp_authenticate_user` 过滤器（用户名/密码已通过校验）：
+     * 提交验证码时必须与本次通过密码校验的用户是同一账号，否则拒绝，
+     * 避免“用 A 账号的密码 + B 账号的验证码”登录成功。
      *
      * @param object $user
      * @param string $password
      * @return object
      */
     public function check_two_factor_auth( $user, $password ) {
-        // Check if this is a two-factor authentication request
-        if ( isset( $_POST['wpca_two_factor_code'] ) && isset( $_POST['wpca_user_id'] ) && isset( $_POST['wpca_nonce'] ) ) {
-            // Verify nonce
-            if ( ! function_exists( '\wp_verify_nonce' ) || ! \wp_verify_nonce( $_POST['wpca_nonce'], 'wpca_two_factor' ) ) {
-                return new \WP_Error( 'invalid_nonce', \__( 'Invalid nonce.', \WPCA_TEXT_DOMAIN ) );
-            }
-
-            // Get user ID
-            $user_id = intval( $_POST['wpca_user_id'] );
-
-            // Get user object
-            if ( ! function_exists( '\get_userdata' ) ) {
-                return new \WP_Error( 'no_user_data', \__( 'No user data function available.', \WPCA_TEXT_DOMAIN ) );
-            }
-
-            $user = \get_userdata( $user_id );
-            if ( ! $user ) {
-                return new \WP_Error( 'invalid_user', \__( 'Invalid user.', \WPCA_TEXT_DOMAIN ) );
-            }
-
-            // Get two-factor code
-            $code = isset( $_POST['wpca_two_factor_code'] ) ? trim( $_POST['wpca_two_factor_code'] ) : '';
-
-            // Get secret and verify code via TOTP helper
-            $secret = function_exists( '\get_user_meta' ) ? \get_user_meta( $user_id, 'wpca_two_factor_secret', true ) : '';
-            if ( ! $this->totp->verify( $code, $secret ) ) {
-                return new \WP_Error( 'invalid_code', \__( 'Invalid authentication code.', \WPCA_TEXT_DOMAIN ) );
-            }
-
-            // Code is valid, allow login
-            return $user;
-        } elseif ( isset( $user->ID ) ) {
-            // Check if two-factor is enabled for this user
-            $two_factor_enabled = function_exists( '\get_user_meta' ) ? \get_user_meta( $user->ID, 'wpca_two_factor_enabled', true ) : false;
-
-            if ( $two_factor_enabled ) {
-                // Block authentication until a valid code is submitted. The 2FA
-                // form is rendered by render_two_factor_form() when the login
-                // screen is requested with wpca_two_factor=1.
-                $message = \__( 'Two-factor authentication is required for this account.', \WPCA_TEXT_DOMAIN );
-
-                if ( function_exists( '\add_query_arg' ) && function_exists( '\wp_login_url' ) && function_exists( '\wp_create_nonce' ) && function_exists( '\esc_url' ) ) {
-                    $form_url = \add_query_arg(
-                        array(
-                            'wpca_two_factor' => '1',
-                            'wpca_user_id'    => $user->ID,
-                            'wpca_nonce'      => \wp_create_nonce( 'wpca_two_factor' )
-                        ),
-                        \wp_login_url()
-                    );
-                    $message .= ' <a href="' . \esc_url( $form_url ) . '">' . \__( 'Enter your authentication code.', \WPCA_TEXT_DOMAIN ) . '</a>';
-                }
-
-                return new \WP_Error( 'wpca_two_factor_required', $message );
-            }
+        if ( isset( $_POST['wpca_two_factor_code'] ) ) {
+            return $this->verify_submitted_code( $user );
         }
 
-        return $user;
+        if ( ! is_object( $user ) || ! isset( $user->ID ) ) {
+            return $user;
+        }
+
+        if ( ! $this->is_two_factor_active( (int) $user->ID ) ) {
+            return $user;
+        }
+
+        $message = \__( 'Two-factor authentication is required for this account.', WPCA_TEXT_DOMAIN );
+
+        if ( function_exists( '\add_query_arg' ) && function_exists( '\wp_login_url' ) && function_exists( '\wp_create_nonce' ) && function_exists( '\esc_url' ) ) {
+            $form_url = \add_query_arg(
+                array(
+                    'wpca_two_factor' => '1',
+                    'wpca_user_id'    => (int) $user->ID,
+                ),
+                \wp_login_url()
+            );
+            $message .= ' <a href="' . \esc_url( $form_url ) . '">' . \esc_html( \__( 'Enter your authentication code.', WPCA_TEXT_DOMAIN ) ) . '</a>';
+        }
+
+        return new \WP_Error( 'wpca_two_factor_required', $message );
     }
 
     /**
@@ -117,17 +93,86 @@ trait LoginTwoFactorAuthTasks {
      * @param string $username
      */
     public function handle_two_factor_failure( $username ): void {
-        // Check if this is a two-factor authentication failure
-        if ( isset( $_POST['wpca_two_factor_code'] ) ) {
-            // Add error message
-            if ( function_exists( '\add_action' ) ) {
-                \add_action(
-                    'login_message',
-                    function() {
-                        return '<div id="login_error">' . \__( '<strong>ERROR:</strong> Invalid authentication code.', \WPCA_TEXT_DOMAIN ) . '</div>';
-                    }
-                );
-            }
+        if ( ! isset( $_POST['wpca_two_factor_code'] ) ) {
+            return;
         }
+
+        if ( function_exists( '\add_action' ) ) {
+            \add_action( 'login_message', array( $this, 'render_two_factor_error' ) );
+        }
+    }
+
+    /**
+     * 输出两步验证失败提示
+     *
+     * @return string
+     */
+    public function render_two_factor_error(): string {
+        return '<div id="login_error">' . \esc_html( \__( 'Invalid authentication code. Please try again.', WPCA_TEXT_DOMAIN ) ) . '</div>';
+    }
+
+    /**
+     * 用户是否已启用两步验证且持有密钥
+     *
+     * @param int $user_id 用户 ID
+     * @return bool
+     */
+    private function is_two_factor_active( int $user_id ): bool {
+        if ( ! function_exists( '\get_user_meta' ) ) {
+            return false;
+        }
+
+        $enabled = \get_user_meta( $user_id, 'wpca_two_factor_enabled', true );
+        if ( ! $enabled ) {
+            return false;
+        }
+
+        // 缺少密钥时不再拦截登录，避免历史上被自动写入 enabled 的账号被锁死
+        return '' !== $this->get_two_factor_secret( $user_id );
+    }
+
+    /**
+     * 校验本次请求携带的验证码
+     *
+     * @param mixed $user 已通过密码校验的用户对象
+     * @return object
+     */
+    private function verify_submitted_code( $user ) {
+        if ( ! isset( $_POST['wpca_user_id'], $_POST['wpca_nonce'] ) ) {
+            return new \WP_Error( 'invalid_request', \__( 'Authentication request is incomplete.', WPCA_TEXT_DOMAIN ) );
+        }
+
+        $nonce = \sanitize_text_field( \wp_unslash( $_POST['wpca_nonce'] ) );
+        if ( ! function_exists( '\wp_verify_nonce' ) || ! \wp_verify_nonce( $nonce, 'wpca_two_factor' ) ) {
+            return new \WP_Error( 'invalid_nonce', \__( 'Invalid nonce.', WPCA_TEXT_DOMAIN ) );
+        }
+
+        $raw_user_id = is_scalar( $_POST['wpca_user_id'] ) ? $_POST['wpca_user_id'] : 0;
+        $user_id     = function_exists( '\absint' ) ? (int) \absint( \wp_unslash( $raw_user_id ) ) : (int) $raw_user_id;
+
+        // 身份一致性校验：验证码必须属于本次通过用户名/密码校验的账号
+        if ( ! is_object( $user ) || ! isset( $user->ID ) || (int) $user->ID !== $user_id ) {
+            return new \WP_Error( 'invalid_credentials', \__( 'Invalid username or password.', WPCA_TEXT_DOMAIN ) );
+        }
+
+        $secret = $this->get_two_factor_secret( $user_id );
+        if ( '' === $secret ) {
+            // 无密钥可校验：记录日志并放行，避免账号被永久锁死
+            if ( function_exists( '\error_log' ) ) {
+                \error_log( 'WPCA Two-Factor: user ' . $user_id . ' has no secret, skipping enforcement.' );
+            }
+
+            return $user;
+        }
+
+        $code = ( isset( $_POST['wpca_two_factor_code'] ) && is_scalar( $_POST['wpca_two_factor_code'] ) )
+            ? \sanitize_text_field( \wp_unslash( $_POST['wpca_two_factor_code'] ) )
+            : '';
+
+        if ( ! $this->totp->verify( $code, $secret ) ) {
+            return new \WP_Error( 'invalid_code', \__( 'Invalid authentication code.', WPCA_TEXT_DOMAIN ) );
+        }
+
+        return $user;
     }
 }

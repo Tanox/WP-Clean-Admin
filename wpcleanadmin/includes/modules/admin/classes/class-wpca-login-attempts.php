@@ -24,13 +24,33 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Login_Attempts {
 
     /**
+     * 默认失败次数上限
+     */
+    const DEFAULT_MAX_ATTEMPTS = 5;
+
+    /**
+     * 默认锁定时长（秒）
+     */
+    const DEFAULT_LOCKOUT_DURATION = 300;
+
+    /**
      * Register login attempt restriction hooks
+     *
+     * 仅在设置中启用「限制登录尝试」时注册，避免默认就锁死登录入口。
      */
     public function init(): void {
-        if ( function_exists( 'add_filter' ) && function_exists( 'add_action' ) ) {
-            \add_filter( 'authenticate', array( $this, 'check_login_attempts' ), 30, 3 );
-            \add_action( 'wp_login_failed', array( $this, 'log_failed_login' ) );
+        if ( ! function_exists( 'add_filter' ) || ! function_exists( 'add_action' ) ) {
+            return;
         }
+
+        $settings = function_exists( '\wpca_get_settings' ) ? \wpca_get_settings() : array();
+        if ( empty( $settings['login']['restrict_login_attempts'] ) ) {
+            return;
+        }
+
+        \add_filter( 'authenticate', array( $this, 'check_login_attempts' ), 30, 3 );
+        \add_action( 'wp_login_failed', array( $this, 'log_failed_login' ) );
+        \add_action( 'wp_login', array( $this, 'clear_login_attempts' ), 10, 2 );
     }
 
     /**
@@ -42,24 +62,20 @@ class Login_Attempts {
      * @return object
      */
     public function check_login_attempts( $user, $username, $password ) {
-        // Load settings
-        $settings = \wpca_get_settings();
+        $user_ip = $this->get_client_ip();
+        if ( '' === $user_ip ) {
+            return $user;
+        }
 
-        // Get max login attempts
-        $max_attempts = isset( $settings['login']['max_login_attempts'] ) ? intval( $settings['login']['max_login_attempts'] ) : 5;
+        $max_attempts = $this->get_setting_int( 'max_login_attempts', self::DEFAULT_MAX_ATTEMPTS );
+        if ( $max_attempts < 1 ) {
+            $max_attempts = self::DEFAULT_MAX_ATTEMPTS;
+        }
 
-        // Get lockout duration
-        $lockout_duration = isset( $settings['login']['lockout_duration'] ) ? intval( $settings['login']['lockout_duration'] ) : 300;
+        $login_attempts = ( function_exists( '\get_transient' ) ? \get_transient( $this->get_key( $user_ip ) ) : 0 );
 
-        // Get user IP
-        $user_ip = $_SERVER['REMOTE_ADDR'];
-
-        // Get login attempts
-        $login_attempts = ( function_exists( '\get_transient' ) ? \get_transient( 'wpca_login_attempts_' . $user_ip ) : 0 );
-
-        // Check if user is locked out
-        if ( $login_attempts >= $max_attempts ) {
-            return new \WP_Error( 'too_many_attempts', \__( 'Too many login attempts. Please try again later.', \WPCA_TEXT_DOMAIN ) );
+        if ( is_numeric( $login_attempts ) && (int) $login_attempts >= $max_attempts ) {
+            return new \WP_Error( 'too_many_attempts', \__( 'Too many login attempts. Please try again later.', WPCA_TEXT_DOMAIN ) );
         }
 
         return $user;
@@ -71,18 +87,78 @@ class Login_Attempts {
      * @param string $username
      */
     public function log_failed_login( $username ): void {
-        // Get user IP
-        $user_ip = $_SERVER['REMOTE_ADDR'];
-
-        // Get login attempts
-        $login_attempts = ( function_exists( '\get_transient' ) ? \get_transient( 'wpca_login_attempts_' . $user_ip ) : 0 );
-
-        // Increment login attempts
-        $login_attempts = $login_attempts ? $login_attempts + 1 : 1;
-
-        // Set transient
-        if ( function_exists( '\set_transient' ) ) {
-            \set_transient( 'wpca_login_attempts_' . $user_ip, $login_attempts, 300 ); // 5 minutes
+        $user_ip = $this->get_client_ip();
+        if ( '' === $user_ip ) {
+            return;
         }
+
+        $lockout_duration = $this->get_setting_int( 'lockout_duration', self::DEFAULT_LOCKOUT_DURATION );
+        if ( $lockout_duration < 60 ) {
+            $lockout_duration = self::DEFAULT_LOCKOUT_DURATION;
+        }
+
+        $login_attempts = ( function_exists( '\get_transient' ) ? \get_transient( $this->get_key( $user_ip ) ) : 0 );
+        $login_attempts = is_numeric( $login_attempts ) ? (int) $login_attempts + 1 : 1;
+
+        if ( function_exists( '\set_transient' ) ) {
+            \set_transient( $this->get_key( $user_ip ), $login_attempts, $lockout_duration );
+        }
+    }
+
+    /**
+     * 登录成功后清空计数，避免同一 IP 的正常用户被历史失败次数连带锁定
+     *
+     * @param string $user_login
+     * @param object $user
+     */
+    public function clear_login_attempts( $user_login, $user = null ): void {
+        $user_ip = $this->get_client_ip();
+        if ( '' === $user_ip ) {
+            return;
+        }
+
+        if ( function_exists( '\delete_transient' ) ) {
+            \delete_transient( $this->get_key( $user_ip ) );
+        }
+    }
+
+    /**
+     * 读取 login 分组的整型设置
+     *
+     * @param string $key     设置键
+     * @param int    $default 默认值
+     * @return int
+     */
+    private function get_setting_int( string $key, int $default ): int {
+        $settings = function_exists( '\wpca_get_settings' ) ? \wpca_get_settings() : array();
+
+        return isset( $settings['login'][ $key ] ) && is_numeric( $settings['login'][ $key ] )
+            ? (int) $settings['login'][ $key ]
+            : $default;
+    }
+
+    /**
+     * 获取访问者 IP，缺失时返回空串（CLI / Cron 场景不参与限制）
+     *
+     * @return string
+     */
+    private function get_client_ip(): string {
+        if ( empty( $_SERVER['REMOTE_ADDR'] ) ) {
+            return '';
+        }
+
+        $raw = function_exists( '\wp_unslash' ) ? \wp_unslash( $_SERVER['REMOTE_ADDR'] ) : $_SERVER['REMOTE_ADDR'];
+
+        return function_exists( '\sanitize_text_field' ) ? \sanitize_text_field( $raw ) : (string) $raw;
+    }
+
+    /**
+     * transient 键
+     *
+     * @param string $user_ip
+     * @return string
+     */
+    private function get_key( string $user_ip ): string {
+        return 'wpca_login_attempts_' . $user_ip;
     }
 }

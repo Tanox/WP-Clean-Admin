@@ -76,26 +76,31 @@ class Menu_Manager {
      * Initialize the menu manager module
      */
     public function init() {
-        // Load settings
-        $settings = \wpca_get_settings();
-
-        // Apply menu optimizations based on settings
-        if ( isset( $settings['menu'] ) && function_exists( 'add_action' ) ) {
-            // Remove dashboard widgets
-            if ( isset( $settings['menu']['remove_dashboard_widgets'] ) && $settings['menu']['remove_dashboard_widgets'] ) {
-                \add_action( 'wp_dashboard_setup', array( $this, 'remove_dashboard_widgets' ) );
-            }
-
-            // Apply menu customizations
-            $this->simplify_admin_menu_by_settings();
-
-            // Clean admin bar
-            if ( isset( $settings['general']['clean_admin_bar'] ) && $settings['general']['clean_admin_bar'] ) {
-                \add_action( 'admin_bar_menu', array( $this, 'clean_admin_bar' ), 999 );
-            }
-
-            // Apply role-based menu restrictions
-            \add_action( 'admin_menu', array( $this, 'apply_role_based_menu_restrictions' ), 999 );
+        if ( ! function_exists( 'add_action' ) ) {
+            return;
         }
+
+        $settings = function_exists( '\wpca_get_settings' ) ? \wpca_get_settings() : array();
+
+        // 「清理仪表盘」与「移除仪表盘小工具」等效，任一开启即生效
+        if ( ! empty( $settings['menu']['remove_dashboard_widgets'] ) || ! empty( $settings['general']['clean_dashboard'] ) ) {
+            \add_action( 'wp_dashboard_setup', array( $this, 'remove_dashboard_widgets' ) );
+        }
+
+        // Clean admin bar
+        if ( ! empty( $settings['general']['clean_admin_bar'] ) ) {
+            \add_action( 'admin_bar_menu', array( $this, 'clean_admin_bar' ), 999 );
+        }
+
+        // Remove the WordPress logo node (独立开关，与「清理工具栏」互不影响)
+        if ( ! empty( $settings['general']['remove_wp_logo'] ) ) {
+            \add_action( 'admin_bar_menu', array( $this, 'remove_wp_logo_node' ), 999 );
+        }
+
+        // Apply menu customizations（内部按 menu_items / menu_order 决定是否执行）
+        $this->simplify_admin_menu_by_settings();
+
+        // Apply role-based menu restrictions（内部按 role_based_restrictions 决定是否执行）
+        \add_action( 'admin_menu', array( $this, 'apply_role_based_menu_restrictions' ), 999 );
     }
 }

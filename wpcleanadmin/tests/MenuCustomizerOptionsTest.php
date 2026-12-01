@@ -26,7 +26,7 @@ class MenuCustomizerOptionsTest extends TestCase {
         // 重置请求内迁移标记，保证各用例独立
         $property = new ReflectionProperty( Menu_Customizer_Options::class, 'legacy_migrated' );
         $property->setAccessible( true );
-        $property->setValue( false );
+        $property->setValue( null, false );
     }
 
     public function test_single_option_key(): void {

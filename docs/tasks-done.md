@@ -1,7 +1,7 @@
 # WP Clean Admin 已完成任务归档
 
-> **适用基线**：1.9.18　|　**更新日期**：2026-11-23　|　**状态**：历史归档
-> 归档日期：2026-11-05 · 最近补充：2026-11-23 · 维护：Tanox
+> **适用基线**：1.9.18　|　**更新日期**：2026-12-01　|　**状态**：历史归档
+> 归档日期：2026-11-05 · 最近补充：2026-12-01 · 维护：Tanox
 > 本文件收录已从 `docs/tasks.md` 移出的**已完成**任务，保持主清单精简。
 > 版本号变更见根 `CHANGELOG.md`；开发规范见根 `CONTRIBUTING.md`；文档索引见 `docs/README.md`。
 
@@ -111,4 +111,41 @@
 
 ---
 
+## 六、2026-12-01 归档（代码审查与修复批次）
+
+### 6.1 设置系统（P0）
+
+- [x] **设置页致命错误**：`Settings::register_settings()` 在 `admin_init` 调用 `Settings_Fields::getInstance()`，而 `Settings_Fields` 只有构造函数、没有单例方法，后台请求直接抛出 `Call to undefined method`。已补 `getInstance()` 单例并使用单例实例注册字段。
+- [x] **保存设置清空未纳管分组**：`Settings_Validation::validate()` 只返回 `general` / `menu` / `resources` 等少数键，`update_option` 整体覆盖使 `menu_items`、`permissions`、`login` 等既有配置丢失。改为「以现有设置为底 + 按字段声明覆盖」，未声明键原样保留；复选框未提交按 0 处理，数字按 min/max 裁剪，下拉非法值回退首项。
+- [x] **字段声明驱动**：新增 `Settings_Field_Definitions::groups()/fields()/group_fields()` 作为唯一声明源；`Settings_Fields::register_fields()` 按 Tab 自动推导区段 id（`wpca_{tab}_settings`），移除与 `Settings::register_settings()` 重复的 `wpca_general_section`，消除同页两个同名区段。
+
+### 6.2 设置页字段补齐（P1）
+
+- [x] **三个空 Tab 落地**：清理（`general.clean_admin_bar`、`general.clean_dashboard`、`general.remove_wp_logo`、`resources.remove_admin_toolbar`）、性能（`resources.disable_emojis` / `disable_embed` / `disable_heartbeat`、`performance.cache_enabled` / `cache_expiration`）、安全（`security.hide_wp_version` / `disable_xmlrpc` / `restrict_rest_api` / `two_factor_auth`、`permissions.restrict_admin_access`、`login.login_captcha` / `restrict_login_attempts` / `max_login_attempts` / `lockout_duration`），共 19 个字段，键与模块实际读取路径一一对齐。
+- [x] **开关真实生效**：`general.remove_wp_logo` 独立移除工具栏徽标节点（`clean_admin_bar` 不再顺带删除）；新增 `Security_Hardening` 落地版本号隐藏与 XML-RPC 关闭；`permissions.restrict_admin_access` 挂到 `admin_init`（AJAX/Cron 跳过），并从激活默认值移除，保持默认关闭。
+
+### 6.3 登录防护（P0）
+
+- [x] **设置门控**：验证码、登录尝试限制、两步验证此前在 `init()` 中无条件注册钩子，登录页被强制要求验证码、失败即锁定；现按 `login.login_captcha` / `login.restrict_login_attempts` / `security.two_factor_auth` 门控。
+- [x] **2FA 不再锁死账号**：`generate_two_factor_secret()` 仅写密钥、不再置 `wpca_two_factor_enabled`；移除 `user_register` / `profile_update` 自动启用；新增个人资料页入口（展示密钥与 `otpauth://` 串，录入当前 6 位验证码后才启用/停用）；密钥缺失时跳过拦截并写 `error_log`。
+- [x] **身份一致性校验**：`check_two_factor_auth()` 原按 `$_POST['wpca_user_id']` 取用户，未校验该账号是否就是本次密码校验通过的账号（可用 A 账号密码 + B 账号验证码登录）；现要求 `$user->ID === $user_id` 才继续校验验证码，并补齐 `$_REQUEST['wpca_user_id']` 未定义下标、nonce 与验证码的 unslash/sanitize。
+- [x] **TOTP 修正**：base32 清理由单引号 `'\r' '\n' '\t'` 改为双引号并支持 `-` 分隔；`str_pad()` 传入 int 改为 `(string)`；`verify()` 限定 6 位数字并使用 `hash_equals()` 比较。
+- [x] **尝试限制修正**：`REMOTE_ADDR` 缺失（CLI/Cron）时守卫、`lockout_duration` 真正作为 transient 时长、`wp_login` 成功后清空计数（避免同 IP 正常用户被历史失败连带锁定）。
+
+### 6.4 工程与验证
+
+- [x] **PHPCS 规则集调优**：按 `CONTRIBUTING` §4 约定排除「必须 Tab 缩进」「中文注释须句号结尾」「钩子回调未使用参数」「`WPCA_TEXT_DOMAIN` 常量」「Yoda 条件」「行尾」（行尾由 `.gitattributes` 统一）；实测违规 **8702 → 1011**（843 errors / 168 warnings，93 files，236 可自动修复）。
+- [x] **新增测试**：`tests/SettingsValidationTest.php`（保留未纳管键、数值裁剪、下拉回退、非数组输入、字段声明一致性）、`tests/LoginProtectionTest.php`（三处登录防护门控、TOTP RFC 6238 向量、密钥换行容错）；修正 `MenuCustomizerOptionsTest` 的 PHP 8.1+ `ReflectionProperty::setValue()` 弃用告警。
+- [x] **清理与修正**：移除引导主文件中无法解析命名空间的 fallback autoloader（与 `includes/autoload.php` 重复注册）；修正 `Core::init()` 在 `WPCA_PLUGIN_DIR` 未定义时的 require 路径（少两级）；仪表盘小工具文案 `_e()` 改 `esc_html_e()`。
+- [x] **本机实跑**：便携 PHP 8.3.37 + Composer 2.11.3（仅 `tmp/`，不入库）——`php -l` 覆盖 `includes/` 与 `tests/` 105 文件 0 失败；PHPUnit **52 tests / 194 assertions 全绿**；PHPCS 1011 项；PHPStan 161 条既有告警（WP 符号桩与既有单例 `isset()` 写法，本轮改动未新增同类以外问题）。另按 §4.5 拆分新增的验证码图像逻辑（`LoginCaptchaImageTasks`），保持「0 待办 + 3 个登记排除项」。
+
+### 6.5 归档说明
+
+- 本轮无版本切换、无 Release：按项目约定「CI 全绿 + 功能完整前不切版本」，改动记入 `CHANGELOG.md` `[Unreleased]`。
+- `docs/tasks.md` 剩余 **13 项**（P0×4 / P1×4 / P2×5），新增 `VERIFY-009`（登录防护真机链路）与 `VERIFY-004` 的真机回显验证。
+- 本归档时间为 **2026-12-01 21:00 +08:00**，与 `docs/tasks.md` 更新时间戳一致。
+
+---
+
 *归档文件，只读；如需恢复某项请移回 `docs/tasks.md`。*
+

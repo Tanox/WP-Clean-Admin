@@ -45,31 +45,31 @@ trait DashboardWidgetTasks {
 
         ?>
         <div class="wpca-dashboard-widget">
-            <h3><?php \_e( 'Dashboard Overview', WPCA_TEXT_DOMAIN ); ?></h3>
+            <h3><?php \esc_html_e( 'Dashboard Overview', WPCA_TEXT_DOMAIN ); ?></h3>
             <div class="wpca-dashboard-stats">
                 <div class="wpca-stat-item">
-                    <span class="wpca-stat-label"><?php \_e( 'Database Size', WPCA_TEXT_DOMAIN ); ?></span>
+                    <span class="wpca-stat-label"><?php \esc_html_e( 'Database Size', WPCA_TEXT_DOMAIN ); ?></span>
                     <span class="wpca-stat-value"><?php echo esc_html( $stats['database_size'] ); ?></span>
                 </div>
                 <div class="wpca-stat-item">
-                    <span class="wpca-stat-label"><?php \_e( 'Transients', WPCA_TEXT_DOMAIN ); ?></span>
+                    <span class="wpca-stat-label"><?php \esc_html_e( 'Transients', WPCA_TEXT_DOMAIN ); ?></span>
                     <span class="wpca-stat-value"><?php echo esc_html( $stats['transients'] ); ?></span>
                 </div>
                 <div class="wpca-stat-item">
-                    <span class="wpca-stat-label"><?php \_e( 'Orphaned Postmeta', WPCA_TEXT_DOMAIN ); ?></span>
+                    <span class="wpca-stat-label"><?php \esc_html_e( 'Orphaned Postmeta', WPCA_TEXT_DOMAIN ); ?></span>
                     <span class="wpca-stat-value"><?php echo esc_html( $stats['orphaned_postmeta'] ); ?></span>
                 </div>
                 <div class="wpca-stat-item">
-                    <span class="wpca-stat-label"><?php \_e( 'Orphaned Termmeta', WPCA_TEXT_DOMAIN ); ?></span>
+                    <span class="wpca-stat-label"><?php \esc_html_e( 'Orphaned Termmeta', WPCA_TEXT_DOMAIN ); ?></span>
                     <span class="wpca-stat-value"><?php echo esc_html( $stats['orphaned_termmeta'] ); ?></span>
                 </div>
             </div>
             <div class="wpca-dashboard-actions">
                 <button class="button button-primary wpca-quick-action" data-action="cleanup_database">
-                    <?php \_e( 'Quick Database Cleanup', WPCA_TEXT_DOMAIN ); ?>
+                    <?php \esc_html_e( 'Quick Database Cleanup', WPCA_TEXT_DOMAIN ); ?>
                 </button>
                 <button class="button button-secondary wpca-quick-action" data-action="optimize_database">
-                    <?php \_e( 'Optimize Database', WPCA_TEXT_DOMAIN ); ?>
+                    <?php \esc_html_e( 'Optimize Database', WPCA_TEXT_DOMAIN ); ?>
                 </button>
             </div>
         </div>

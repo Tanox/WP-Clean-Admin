@@ -31,7 +31,10 @@ class Login_TOTP {
      * @return bool
      */
     public function verify( string $code, string $secret ): bool {
-        if ( ! $secret ) {
+        $code = trim( $code );
+
+        // 仅接受 6 位数字，避免空串或异常输入参与比较
+        if ( '' === $secret || ! preg_match( '/^\d{6}$/', $code ) ) {
             return false;
         }
 
@@ -39,10 +42,10 @@ class Login_TOTP {
 
         // Check code with time tolerance (±30s)
         for ( $offset = -1; $offset <= 1; $offset++ ) {
-            $time = floor( ( $timestamp + ( $offset * 30 ) ) / 30 );
+            $time = (int) floor( ( $timestamp + ( $offset * 30 ) ) / 30 );
             $otp  = $this->generate_otp( $secret, $time );
 
-            if ( $code === $otp ) {
+            if ( hash_equals( $otp, $code ) ) {
                 return true;
             }
         }
@@ -76,7 +79,7 @@ class Login_TOTP {
         $code %= 1000000;
 
         // Format code to 6 digits
-        return str_pad( $code, 6, '0', STR_PAD_LEFT );
+        return str_pad( (string) $code, 6, '0', STR_PAD_LEFT );
     }
 
     /**
@@ -88,7 +91,8 @@ class Login_TOTP {
     public function base32_decode( string $str ): string {
         $chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
         $str   = strtoupper( $str );
-        $str   = str_replace( array( ' ', '\r', '\n', '\t' ), '', $str );
+        // 去除空格与换行/制表符（旧实现用单引号 '\r' '\n' '\t'，实际未生效）
+        $str   = str_replace( array( ' ', "\r", "\n", "\t", '-' ), '', $str );
 
         $length        = strlen( $str );
         $result        = '';

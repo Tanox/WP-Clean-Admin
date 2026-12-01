@@ -2,7 +2,8 @@
 /**
  * WPCleanAdmin Settings Field Definitions
  *
- * 承载设置字段的声明数据（id / 标题 / 类型 / 分组），从 Settings_Fields 主类抽取。
+ * 设置字段的唯一声明源：id / 标题 / 类型 / 分组 / 所属 Tab。
+ * 设置页渲染（`Settings_Fields`）与保存校验（`Settings_Validation`）均以此为准。
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
  * @version 1.9.18
@@ -23,52 +24,112 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Settings_Field_Definitions {
 
     /**
-     * 获取通用（general）分组字段声明
+     * 分组与默认 Tab 的映射
+     *
+     * Tab 取值与 `Settings::register_settings()` 注册的页面一致
+     * （general / cleanup / performance / security）；单字段可用 `tab` 覆盖。
      *
      * @return array
      */
-    public static function general_fields(): array {
+    public static function groups(): array {
         return array(
-            array(
-                'id'          => 'clean_admin_bar',
-                'title'       => \__( 'Clean Admin Bar', 'wp-clean-admin' ),
-                'type'        => 'checkbox',
-                'description' => \__( 'Remove unnecessary items from the admin bar.', 'wp-clean-admin' ),
-                'section'     => 'wpca_general_section',
-                'group'       => 'general',
-            ),
-            array(
-                'id'          => 'clean_dashboard',
-                'title'       => \__( 'Clean Dashboard', 'wp-clean-admin' ),
-                'type'        => 'checkbox',
-                'description' => \__( 'Remove unnecessary dashboard widgets.', 'wp-clean-admin' ),
-                'section'     => 'wpca_general_section',
-                'group'       => 'general',
-            ),
-            array(
-                'id'          => 'remove_wp_logo',
-                'title'       => \__( 'Remove WP Logo', 'wp-clean-admin' ),
-                'type'        => 'checkbox',
-                'description' => \__( 'Remove the WordPress logo from the admin bar.', 'wp-clean-admin' ),
-                'section'     => 'wpca_general_section',
-                'group'       => 'general',
-            ),
-            array(
-                'id'          => 'log_level',
-                'title'       => \__( 'Log Level', 'wp-clean-admin' ),
-                'type'        => 'select',
-                'options'     => array(
-                    'debug'    => \__( 'Debug', 'wp-clean-admin' ),
-                    'info'     => \__( 'Info', 'wp-clean-admin' ),
-                    'notice'   => \__( 'Notice', 'wp-clean-admin' ),
-                    'warning'  => \__( 'Warning', 'wp-clean-admin' ),
-                    'error'    => \__( 'Error', 'wp-clean-admin' ),
-                    'critical' => \__( 'Critical', 'wp-clean-admin' ),
+            'general'     => array( 'tab' => 'general' ),
+            'resources'   => array( 'tab' => 'performance' ),
+            'performance' => array( 'tab' => 'performance' ),
+            'permissions' => array( 'tab' => 'security' ),
+            'security'    => array( 'tab' => 'security' ),
+            'login'       => array( 'tab' => 'security' ),
+        );
+    }
+
+    /**
+     * 获取指定分组的字段声明
+     *
+     * @param string $group 分组名
+     * @return array
+     */
+    public static function group_fields( string $group ): array {
+        $fields = self::fields();
+
+        return isset( $fields[ $group ] ) ? $fields[ $group ] : array();
+    }
+
+    /**
+     * 获取全部字段声明（按分组组织）
+     *
+     * @return array
+     */
+    public static function fields(): array {
+        return array(
+            'general'     => array(
+                self::field(
+                    'log_level',
+                    \__( 'Log Level', 'wp-clean-admin' ),
+                    'select',
+                    \__( 'Minimum level written to the plugin log.', 'wp-clean-admin' ),
+                    array(
+                        'value'   => 'notice',
+                        'options' => array(
+                            'debug'    => \__( 'Debug', 'wp-clean-admin' ),
+                            'info'     => \__( 'Info', 'wp-clean-admin' ),
+                            'notice'   => \__( 'Notice', 'wp-clean-admin' ),
+                            'warning'  => \__( 'Warning', 'wp-clean-admin' ),
+                            'error'    => \__( 'Error', 'wp-clean-admin' ),
+                            'critical' => \__( 'Critical', 'wp-clean-admin' ),
+                        ),
+                    )
                 ),
-                'description' => \__( 'Select the minimum log level to record.', 'wp-clean-admin' ),
-                'section'     => 'wpca_general_section',
-                'group'       => 'general',
+                self::field( 'clean_admin_bar', \__( 'Clean Admin Bar', 'wp-clean-admin' ), 'checkbox', \__( 'Remove site name, comments, new content and similar nodes from the admin bar.', 'wp-clean-admin' ), array( 'tab' => 'cleanup' ) ),
+                self::field( 'clean_dashboard', \__( 'Clean Dashboard', 'wp-clean-admin' ), 'checkbox', \__( 'Remove the default dashboard widgets and the welcome panel.', 'wp-clean-admin' ), array( 'tab' => 'cleanup' ) ),
+                self::field( 'remove_wp_logo', \__( 'Remove WP Logo', 'wp-clean-admin' ), 'checkbox', \__( 'Hide the WordPress logo node in the admin bar.', 'wp-clean-admin' ), array( 'tab' => 'cleanup' ) ),
             ),
+            'resources'   => array(
+                self::field( 'disable_emojis', \__( 'Disable Emojis', 'wp-clean-admin' ), 'checkbox', \__( 'Remove the WordPress emoji detection script and styles.', 'wp-clean-admin' ) ),
+                self::field( 'disable_embed', \__( 'Disable Embeds', 'wp-clean-admin' ), 'checkbox', \__( 'Remove oEmbed host scripts and discovery links from the front end.', 'wp-clean-admin' ) ),
+                self::field( 'disable_heartbeat', \__( 'Disable Heartbeat', 'wp-clean-admin' ), 'checkbox', \__( 'Deregister the Heartbeat API polling script.', 'wp-clean-admin' ) ),
+                self::field( 'remove_admin_toolbar', \__( 'Hide Admin Toolbar', 'wp-clean-admin' ), 'checkbox', \__( 'Hide the admin toolbar on the front end.', 'wp-clean-admin' ), array( 'tab' => 'cleanup' ) ),
+            ),
+            'performance' => array(
+                self::field( 'cache_enabled', \__( 'Enable Cache', 'wp-clean-admin' ), 'checkbox', \__( 'Enable the built-in API and file cache layer.', 'wp-clean-admin' ), array( 'value' => 1 ) ),
+                self::field( 'cache_expiration', \__( 'Cache Expiration', 'wp-clean-admin' ), 'number', \__( 'Cache lifetime in seconds (60 - 86400).', 'wp-clean-admin' ), array( 'value' => 3600, 'min' => 60, 'max' => 86400, 'step' => 60 ) ),
+            ),
+            'permissions' => array(
+                self::field( 'restrict_admin_access', \__( 'Restrict Admin Access', 'wp-clean-admin' ), 'checkbox', \__( 'Redirect users without the manage_options capability away from wp-admin.', 'wp-clean-admin' ) ),
+            ),
+            'security'    => array(
+                self::field( 'hide_wp_version', \__( 'Hide WP Version', 'wp-clean-admin' ), 'checkbox', \__( 'Remove the generator meta tag from the front end.', 'wp-clean-admin' ) ),
+                self::field( 'disable_xmlrpc', \__( 'Disable XML-RPC', 'wp-clean-admin' ), 'checkbox', \__( 'Reject XML-RPC authentication and drop the XML-RPC method table.', 'wp-clean-admin' ) ),
+                self::field( 'restrict_rest_api', \__( 'Restrict REST API', 'wp-clean-admin' ), 'checkbox', \__( 'Return 403 for anonymous REST requests; authenticated users are unaffected.', 'wp-clean-admin' ) ),
+                self::field( 'two_factor_auth', \__( 'Enable Two-Factor Auth', 'wp-clean-admin' ), 'checkbox', \__( 'Require a TOTP code at login for accounts with two-factor enabled in their profile.', 'wp-clean-admin' ) ),
+            ),
+            'login'       => array(
+                self::field( 'login_captcha', \__( 'Login CAPTCHA', 'wp-clean-admin' ), 'checkbox', \__( 'Require an image CAPTCHA on the login form (requires the GD extension).', 'wp-clean-admin' ) ),
+                self::field( 'restrict_login_attempts', \__( 'Limit Login Attempts', 'wp-clean-admin' ), 'checkbox', \__( 'Lock out an IP address after too many failed login attempts.', 'wp-clean-admin' ) ),
+                self::field( 'max_login_attempts', \__( 'Max Login Attempts', 'wp-clean-admin' ), 'number', \__( 'Failed attempts allowed per IP before lock-out (1 - 20).', 'wp-clean-admin' ), array( 'value' => 5, 'min' => 1, 'max' => 20, 'step' => 1 ) ),
+                self::field( 'lockout_duration', \__( 'Lockout Duration', 'wp-clean-admin' ), 'number', \__( 'Lock-out window in seconds (60 - 86400).', 'wp-clean-admin' ), array( 'value' => 300, 'min' => 60, 'max' => 86400, 'step' => 60 ) ),
+            ),
+        );
+    }
+
+    /**
+     * 构造单条字段声明
+     *
+     * @param string $id          字段 id（对应 `wpca_settings[group][id]`）
+     * @param string $title       字段标题
+     * @param string $type        字段类型（checkbox / select / number / text / textarea / url）
+     * @param string $description 字段说明
+     * @param array  $extra       额外属性（tab / options / min / max / step / value）
+     * @return array
+     */
+    private static function field( string $id, string $title, string $type, string $description, array $extra = array() ): array {
+        return array_merge(
+            array(
+                'id'          => $id,
+                'title'       => $title,
+                'type'        => $type,
+                'description' => $description,
+            ),
+            $extra
         );
     }
 }

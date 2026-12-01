@@ -94,8 +94,7 @@ trait MenuManagerSimplificationTasks {
      * @param \WP_Admin_Bar $wp_admin_bar Admin bar object
      */
     public function clean_admin_bar( \WP_Admin_Bar $wp_admin_bar ): void {
-        // Remove default WordPress admin bar items
-        $wp_admin_bar->remove_node( 'wp-logo' );
+        // Remove default WordPress admin bar items（wp-logo 由 remove_wp_logo_node() 单独处理）
         $wp_admin_bar->remove_node( 'about' );
         $wp_admin_bar->remove_node( 'wporg' );
         $wp_admin_bar->remove_node( 'documentation' );
@@ -107,6 +106,15 @@ trait MenuManagerSimplificationTasks {
         $wp_admin_bar->remove_node( 'new-content' );
         $wp_admin_bar->remove_node( 'w3tc' ); // W3 Total Cache
         $wp_admin_bar->remove_node( 'wpseo-menu' ); // Yoast SEO
+    }
+
+    /**
+     * 隐藏后台工具栏中的 WordPress 徽标节点
+     *
+     * @param \WP_Admin_Bar $wp_admin_bar Admin bar object
+     */
+    public function remove_wp_logo_node( \WP_Admin_Bar $wp_admin_bar ): void {
+        $wp_admin_bar->remove_node( 'wp-logo' );
     }
 
     /**

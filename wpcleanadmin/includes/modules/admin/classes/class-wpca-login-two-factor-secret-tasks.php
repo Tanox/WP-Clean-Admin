@@ -26,17 +26,45 @@ trait LoginTwoFactorSecretTasks {
     /**
      * Generate two-factor authentication secret for user
      *
+     * 仅写入密钥，不自动启用两步验证：用户在个人资料页确认验证码后才置
+     * `wpca_two_factor_enabled`，避免“有密钥但用户从未扫码”导致登录锁死。
+     *
      * @param int $user_id
      */
     public function generate_two_factor_secret( $user_id ): void {
-        // Generate random secret
         $secret = $this->create_random_secret();
 
-        // Save secret to user meta
         if ( function_exists( '\update_user_meta' ) ) {
             \update_user_meta( $user_id, 'wpca_two_factor_secret', $secret );
-            \update_user_meta( $user_id, 'wpca_two_factor_enabled', 1 );
         }
+    }
+
+    /**
+     * 设置用户的两步验证启用状态
+     *
+     * @param int  $user_id 用户 ID
+     * @param bool $enabled 是否启用
+     */
+    public function set_two_factor_enabled( $user_id, bool $enabled ): void {
+        if ( function_exists( '\update_user_meta' ) ) {
+            \update_user_meta( $user_id, 'wpca_two_factor_enabled', $enabled ? 1 : 0 );
+        }
+    }
+
+    /**
+     * 读取用户密钥
+     *
+     * @param int $user_id 用户 ID
+     * @return string
+     */
+    public function get_two_factor_secret( $user_id ): string {
+        if ( ! function_exists( '\get_user_meta' ) ) {
+            return '';
+        }
+
+        $secret = \get_user_meta( $user_id, 'wpca_two_factor_secret', true );
+
+        return is_string( $secret ) ? $secret : '';
     }
 
     /**
@@ -46,7 +74,7 @@ trait LoginTwoFactorSecretTasks {
      */
     public function update_two_factor_secret( $user_id ): void {
         // Check if secret already exists
-        if ( function_exists( '\get_user_meta' ) && ! \get_user_meta( $user_id, 'wpca_two_factor_secret', true ) ) {
+        if ( '' === $this->get_two_factor_secret( $user_id ) ) {
             // Generate new secret if it doesn't exist
             $this->generate_two_factor_secret( $user_id );
         }
@@ -72,32 +100,47 @@ trait LoginTwoFactorSecretTasks {
     /**
      * Generate QR code URL for two-factor authentication
      *
+     * @deprecated 1.9.18 chart.googleapis.com 已停止服务，二维码地址大概率不可用；
+     *             资料页改用 {@see get_otpauth_uri()} 展示 otpauth 串与密钥。
+     *
      * @param int $user_id
      * @return string
      */
     public function get_qr_code_url( $user_id ): string {
-        if ( function_exists( '\get_userdata' ) ) {
-            $user = \get_userdata( $user_id );
-        } else {
-            $user = false;
-        }
-        if ( ! $user ) {
+        $otpauth_url = $this->get_otpauth_uri( $user_id );
+        if ( '' === $otpauth_url ) {
             return '';
         }
-
-        // Get secret
-        $secret = function_exists( '\get_user_meta' ) ? \get_user_meta( $user_id, 'wpca_two_factor_secret', true ) : '';
-        if ( ! $secret ) {
-            return '';
-        }
-
-        // Get site name
-        $site_name = function_exists( '\get_bloginfo' ) ? \get_bloginfo( 'name' ) : 'WordPress';
-
-        // Generate otpauth URL
-        $otpauth_url = 'otpauth://totp/' . urlencode( $site_name . ':' . $user->user_email ) . '?secret=' . $secret . '&issuer=' . urlencode( $site_name );
 
         // Return QR code URL
         return 'https://chart.googleapis.com/chart?chs=200x200&chld=M|0&cht=qr&chl=' . urlencode( $otpauth_url );
+    }
+
+    /**
+     * 生成 otpauth:// 校验串（可交给本地二维码工具或手动录入密钥）
+     *
+     * @param int $user_id 用户 ID
+     * @return string
+     */
+    public function get_otpauth_uri( $user_id ): string {
+        if ( ! function_exists( '\get_userdata' ) ) {
+            return '';
+        }
+
+        $user = \get_userdata( $user_id );
+        if ( ! $user || ! isset( $user->user_email ) ) {
+            return '';
+        }
+
+        $secret = $this->get_two_factor_secret( $user_id );
+        if ( '' === $secret ) {
+            return '';
+        }
+
+        $site_name = function_exists( '\get_bloginfo' ) ? \get_bloginfo( 'name' ) : 'WordPress';
+
+        return 'otpauth://totp/' . rawurlencode( $site_name . ':' . $user->user_email )
+            . '?secret=' . rawurlencode( $secret )
+            . '&issuer=' . rawurlencode( $site_name );
     }
 }

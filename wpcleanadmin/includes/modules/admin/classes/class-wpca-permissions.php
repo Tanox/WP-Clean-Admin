@@ -75,6 +75,12 @@ class Permissions {
         if ( function_exists( 'add_filter' ) ) {
             \add_filter( 'user_has_cap', array( $this, 'filter_user_capabilities' ), 10, 3 );
         }
+
+        // 后台访问限制按设置开关注册（默认关闭，避免影响订阅者等角色的正常后台访问）
+        $settings = function_exists( '\wpca_get_settings' ) ? \wpca_get_settings() : array();
+        if ( ! empty( $settings['permissions']['restrict_admin_access'] ) && function_exists( 'add_action' ) ) {
+            \add_action( 'admin_init', array( $this, 'restrict_admin_access' ) );
+        }
     }
 
     /**

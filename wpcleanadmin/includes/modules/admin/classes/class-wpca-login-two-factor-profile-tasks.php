@@ -1,0 +1,149 @@
+<?php
+/**
+ * WPCleanAdmin Login Two-Factor Profile Tasks
+ *
+ * 个人资料页的两步验证启用/停用入口：展示密钥与 otpauth 串，
+ * 仅在用户提交有效验证码后启用，避免“有密钥却从未录入验证器”导致登录被锁。
+ *
+ * @package WPCleanAdmin
+ * @version 1.9.18
+ * @author Tanox
+ * @author URI: https://github.com/Tanox
+ * @since 1.9.18
+ */
+
+namespace WPCleanAdmin\Modules\Admin\Classes;
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+/**
+ * Login two-factor profile tasks
+ */
+trait LoginTwoFactorProfileTasks {
+
+    /**
+     * 渲染个人资料页的两步验证区段
+     *
+     * @param object $user 用户对象
+     */
+    public function render_profile_section( $user ): void {
+        if ( ! is_object( $user ) || ! isset( $user->ID ) ) {
+            return;
+        }
+
+        if ( ! function_exists( '\current_user_can' ) || ! \current_user_can( 'edit_user', (int) $user->ID ) ) {
+            return;
+        }
+
+        $user_id = (int) $user->ID;
+        $enabled = function_exists( '\get_user_meta' ) ? (bool) \get_user_meta( $user_id, 'wpca_two_factor_enabled', true ) : false;
+        $secret  = $this->get_two_factor_secret( $user_id );
+        $otpauth = $this->get_otpauth_uri( $user_id );
+        ?>
+        <table class="form-table" role="presentation">
+            <tr>
+                <th scope="row"><?php echo \esc_html( \__( 'Two-Factor Authentication', WPCA_TEXT_DOMAIN ) ); ?></th>
+                <td>
+                    <?php if ( $enabled ) : ?>
+                        <p><strong><?php echo \esc_html( \__( 'Enabled', WPCA_TEXT_DOMAIN ) ); ?></strong></p>
+                        <p>
+                            <label for="wpca_two_factor_code"><?php echo \esc_html( \__( 'Authentication Code', WPCA_TEXT_DOMAIN ) ); ?></label><br />
+                            <input type="text" class="small-text" id="wpca_two_factor_code" name="wpca_two_factor_code" maxlength="6" autocomplete="off" inputmode="numeric" value="" />
+                        </p>
+                        <label>
+                            <input type="checkbox" name="wpca_two_factor_disable" value="1" />
+                            <?php echo \esc_html( \__( 'Disable two-factor authentication for this account (current code required).', WPCA_TEXT_DOMAIN ) ); ?>
+                        </label>
+                    <?php else : ?>
+                        <label>
+                            <input type="checkbox" name="wpca_two_factor_enable" value="1" />
+                            <?php echo \esc_html( \__( 'Enable two-factor authentication for this account.', WPCA_TEXT_DOMAIN ) ); ?>
+                        </label>
+                        <p class="description">
+                            <?php echo \esc_html( \__( 'First save the profile to generate your secret, then add it to your authenticator app and enter the current 6-digit code to finish enabling.', WPCA_TEXT_DOMAIN ) ); ?>
+                        </p>
+                        <p>
+                            <label for="wpca_two_factor_code"><?php echo \esc_html( \__( 'Authentication Code', WPCA_TEXT_DOMAIN ) ); ?></label><br />
+                            <input type="text" class="small-text" id="wpca_two_factor_code" name="wpca_two_factor_code" maxlength="6" autocomplete="off" inputmode="numeric" value="" />
+                        </p>
+                    <?php endif; ?>
+
+                    <?php if ( '' !== $secret ) : ?>
+                        <p>
+                            <?php echo \esc_html( \__( 'Secret:', WPCA_TEXT_DOMAIN ) ); ?>
+                            <code><?php echo \esc_html( $secret ); ?></code>
+                        </p>
+                        <?php if ( '' !== $otpauth ) : ?>
+                            <p class="description">
+                                <code><?php echo \esc_html( $otpauth ); ?></code>
+                            </p>
+                        <?php endif; ?>
+                    <?php endif; ?>
+
+                    <?php
+                    if ( function_exists( '\wp_nonce_field' ) ) {
+                        \wp_nonce_field( 'wpca_two_factor_profile', 'wpca_two_factor_profile_nonce' );
+                    }
+                    ?>
+                </td>
+            </tr>
+        </table>
+        <?php
+    }
+
+    /**
+     * 保存个人资料页的两步验证设置
+     *
+     * @param int $user_id 用户 ID
+     */
+    public function save_profile_settings( $user_id ): void {
+        $user_id = (int) $user_id;
+
+        if ( ! function_exists( '\current_user_can' ) || ! \current_user_can( 'edit_user', $user_id ) ) {
+            return;
+        }
+
+        if ( ! isset( $_POST['wpca_two_factor_profile_nonce'] ) ) {
+            return;
+        }
+
+        $nonce = \sanitize_text_field( \wp_unslash( $_POST['wpca_two_factor_profile_nonce'] ) );
+        if ( ! function_exists( '\wp_verify_nonce' ) || ! \wp_verify_nonce( $nonce, 'wpca_two_factor_profile' ) ) {
+            return;
+        }
+
+        $code = ( isset( $_POST['wpca_two_factor_code'] ) && is_scalar( $_POST['wpca_two_factor_code'] ) )
+            ? \sanitize_text_field( \wp_unslash( $_POST['wpca_two_factor_code'] ) )
+            : '';
+
+        // 停用同样要求当前有效验证码：避免会话被劫持后直接关闭二步验证。
+        if ( isset( $_POST['wpca_two_factor_disable'] ) ) {
+            if ( $this->totp->verify( $code, $this->get_two_factor_secret( $user_id ) ) ) {
+                $this->set_two_factor_enabled( $user_id, false );
+            }
+
+            return;
+        }
+
+        if ( ! isset( $_POST['wpca_two_factor_enable'] ) ) {
+            return;
+        }
+
+        // 尚未生成密钥时先生成，供用户下一次加载资料页时录入验证器
+        if ( '' === $this->get_two_factor_secret( $user_id ) ) {
+            $this->generate_two_factor_secret( $user_id );
+
+            return;
+        }
+
+        if ( '' === $code ) {
+            return;
+        }
+
+        if ( $this->totp->verify( $code, $this->get_two_factor_secret( $user_id ) ) ) {
+            $this->set_two_factor_enabled( $user_id, true );
+        }
+    }
+}

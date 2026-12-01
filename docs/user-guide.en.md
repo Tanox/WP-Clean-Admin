@@ -36,7 +36,7 @@
 ## 2. Quick Start
 
 1. Install and activate the plugin (see [`installation-guide.en.md`](installation-guide.en.md) §3).
-2. Go to **WP Clean Admin → Settings** in the admin area; the page has five tabs: General / Cleanup / Performance / Security / Diagnostics.
+2. Go to **WP Clean Admin → Settings** in the admin area; the page has four tabs: General / Cleanup / Performance / Security.
 3. Keep the defaults, enable features one by one, and verify the effect on both the front end and the admin area.
 4. For 2FA: complete the TOTP binding with a test account first, then enforce the policy on other accounts.
 5. For Chinese-language sites, use the bundled `wp-clean-admin-zh_CN.mo` translation file.
@@ -96,13 +96,13 @@ sequenceDiagram
 
 | Tab | Steps | Key settings | Effect scope |
 |-----|-------|--------------|--------------|
-| General | Tick or untick the admin bar, dashboard and WP logo switches → Save | `general.clean_admin_bar` / `clean_dashboard` / `remove_wp_logo` | Admin interface |
-| Cleanup | Enable menu simplification and widget removal → pick specific widgets/menu items (optionally per role) → Save | `menu.remove_dashboard_widgets` / `simplify_admin_menu` / `dashboard_widgets` / `role_based_restrictions` | Admin menu and dashboard |
-| Performance | Enable emoji/heartbeat/database optimization one by one → set the cache TTL → Save | `performance.disable_emojis` / `clean_transients` / `optimize_database` / `cache_enabled` / `cache_expiration` (seconds; values ≤ 0 fall back to 3600) | Front-end requests and cache |
-| Security | Enable security headers, REST restriction and login protection → Save; 2FA requires binding each user first | `security.hide_wp_version` / `disable_xmlrpc` / `restrict_rest_api` / `restrict_admin_access` | Login and HTTP layer |
-| Diagnostics | Review system information, run diagnostics, filter warnings by severity | `diagnostics.enable_diagnostics` / `auto_run_diagnostics` / `show_warnings` / `severity_filter` | Diagnostics panel |
+| General | Pick the log level → Save | `general.log_level` | Plugin error log |
+| Cleanup | Tick the admin-cleaning switches → Save | `general.clean_admin_bar` / `clean_dashboard` / `remove_wp_logo` / `resources.remove_admin_toolbar` | Admin interface and front-end toolbar |
+| Performance | Enable emoji/oEmbed/heartbeat switches one by one → set the cache switch and TTL → Save | `resources.disable_emojis` / `disable_embed` / `disable_heartbeat`; `performance.cache_enabled` / `cache_expiration` (seconds; values ≤ 0 fall back to 3600) | Front-end requests and cache |
+| Security | Enable version hiding / XML-RPC / REST / admin access restriction and login protection → Save; 2FA requires binding on the user profile first | `security.hide_wp_version` / `disable_xmlrpc` / `restrict_rest_api` / `two_factor_auth`; `permissions.restrict_admin_access`; `login.login_captcha` / `restrict_login_attempts` / `max_login_attempts` / `lockout_duration` | Login and HTTP layer |
 
-- Container IDs: `wpca-settings-tabs`, `wpca-tabs-nav`, `wpca-tabs-content`; button IDs: `wpca-tab-general` / `wpca-tab-cleanup` / `wpca-tab-performance` / `wpca-tab-security` / `wpca-tab-diagnostics`; save button `wpca-save-button`, message area `wpca-save-message`. These are useful for browser automation and troubleshooting.
+- The settings page currently has four tabs (General / Cleanup / Performance / Security). The `diagnostics.*` keys (`enable_diagnostics` / `auto_run_diagnostics` / `show_warnings` / `severity_filter`) are kept in the activation defaults but have no panel yet, so changing them has no visible effect.
+- Container IDs: `wpca-settings-tabs`, `wpca-tabs-nav`, `wpca-tabs-content`; button IDs: `wpca-tab-general` / `wpca-tab-cleanup` / `wpca-tab-performance` / `wpca-tab-security`; save button `wpca-save-button`, message area `wpca-save-message`. These are useful for browser automation and troubleshooting.
 - Note: settings are read on the next request through `wpca_get_settings()`. No manual cache flush is required, but if you use an object-cache plugin, flush its cache so the updated option becomes visible.
 
 ## 5. Menu Customizer
@@ -130,9 +130,9 @@ sequenceDiagram
 
 | Feature | What the user does | Notes |
 |---------|-------------------|-------|
-| Image captcha | Types the characters shown on the login page | Requires PHP GD; without it the image cannot be generated and the login is rejected — contact an administrator |
-| Failed-attempt lockout | Temporarily locked after reaching the failure threshold | The threshold is an internal constant of `Login_Attempts` |
-| TOTP 2FA | Binds an authenticator app → enters the 6-digit code at login | Keep your recovery method safe; the form nonce is `wpca_nonce` |
+| Image captcha | Types the characters shown on the login page | Tick "Login CAPTCHA" under Security first (off by default since 1.9.18); requires PHP GD — without it no image is generated and the login is rejected |
+| Failed-attempt lockout | Temporarily locked after reaching the failure threshold | Enabled by "Limit Login Attempts"; threshold `max_login_attempts` (1–20) and `lockout_duration` (seconds); a successful login resets the counter for that IP |
+| TOTP 2FA | Administrator ticks "Enable Two-Factor Auth" → the user saves the profile to generate a secret → enters the current 6-digit code to enable → enters password plus code at login | Form nonce `wpca_nonce`; both enabling and disabling require a currently valid code; if the binding is lost, clear the user's `wpca_two_factor_enabled` / `wpca_two_factor_secret` user meta |
 | Login page customization | Sets the logo, background and title | Injected by the `Login_Style*` components |
 
 ### 6.3 REST restriction
@@ -166,5 +166,7 @@ sequenceDiagram
 
 | Document version | Applies to plugin version | Date | Maintainer | Summary |
 |------------------|---------------------------|------|------------|---------|
+| 1.2 | 1.9.18 | 2026-12-01 | Tanox | Four-tab wording; documented the login protection switches (captcha/attempt limit/2FA off by default), lockout thresholds and the profile-page 2FA binding flow; aligned with `user-guide.md` v1.3 |
 | 1.1 | 1.9.18 | 2026-11-25 | Tanox | Expanded database backup/restore/delete steps, added cache backend and diagnostics sections; aligned with `user-guide.md` v1.2 |
 | 1.0 | 1.9.18 | 2026-11-25 | Tanox | English mirror of `user-guide.md`: roles and capabilities, operation flow diagrams, five-tab walkthrough, database/security operations and limitations |
+
