@@ -1,6 +1,6 @@
 # WP Clean Admin User Guide (English)
 
-> **Applies to**: 1.9.18  |  **Last updated**: 2026-11-25  |  **Status**: User documentation
+> **Applies to**: 1.9.19  |  **Last updated**: 2026-12-02  |  **Status**: User documentation
 > This document is aimed at site administrators and editors. See [`installation-guide.en.md`](installation-guide.en.md) for installation and [`faq-troubleshooting.en.md`](faq-troubleshooting.en.md) for common questions.
 > The Simplified Chinese original is [`user-guide.md`](user-guide.md); when the two diverge, the Chinese original wins.
 
@@ -36,7 +36,7 @@
 ## 2. Quick Start
 
 1. Install and activate the plugin (see [`installation-guide.en.md`](installation-guide.en.md) §3).
-2. Go to **WP Clean Admin → Settings** in the admin area; the page has four tabs: General / Cleanup / Performance / Security.
+2. Go to **WP Clean Admin → Settings** in the admin area; the page has five tabs: General / Cleanup / Performance / Security / Diagnostics.
 3. Keep the defaults, enable features one by one, and verify the effect on both the front end and the admin area.
 4. For 2FA: complete the TOTP binding with a test account first, then enforce the policy on other accounts.
 5. For Chinese-language sites, use the bundled `wp-clean-admin-zh_CN.mo` translation file.
@@ -101,8 +101,10 @@ sequenceDiagram
 | Performance | Enable emoji/oEmbed/heartbeat switches one by one → set the cache switch and TTL → Save | `resources.disable_emojis` / `disable_embed` / `disable_heartbeat`; `performance.cache_enabled` / `cache_expiration` (seconds; values ≤ 0 fall back to 3600) | Front-end requests and cache |
 | Security | Enable version hiding / XML-RPC / REST / admin access restriction and login protection → Save; 2FA requires binding on the user profile first | `security.hide_wp_version` / `disable_xmlrpc` / `restrict_rest_api` / `two_factor_auth`; `permissions.restrict_admin_access`; `login.login_captcha` / `restrict_login_attempts` / `max_login_attempts` / `lockout_duration` | Login and HTTP layer |
 
-- The settings page currently has four tabs (General / Cleanup / Performance / Security). The `diagnostics.*` keys (`enable_diagnostics` / `auto_run_diagnostics` / `show_warnings` / `severity_filter`) are kept in the activation defaults but have no panel yet, so changing them has no visible effect.
-- Container IDs: `wpca-settings-tabs`, `wpca-tabs-nav`, `wpca-tabs-content`; button IDs: `wpca-tab-general` / `wpca-tab-cleanup` / `wpca-tab-performance` / `wpca-tab-security`; save button `wpca-save-button`, message area `wpca-save-message`. These are useful for browser automation and troubleshooting.
+| Diagnostics | Enable diagnostics → optionally enable auto-run/warnings → pick a severity → Save | `diagnostics.enable_diagnostics` / `auto_run_diagnostics` / `show_warnings` / `severity_filter` | Admin notices and health report |
+
+- The settings page has five tabs (General / Cleanup / Performance / Security / Diagnostics) with 23 fields in total. `diagnostics.*` became a real feature in 1.9.19: `Diagnostics_Health` refreshes a 12-hour report cache (`wpca_health_report` transient) on `admin_init` and renders `#wpca-health-notice` according to `show_warnings` / `severity_filter`.
+- Container IDs: `wpca-settings-wrap`, `wpca-settings-tabs`, `wpca-tabs-nav`, `wpca-tabs-content`; tab button IDs `wpca-tab-btn-general` / `-cleanup` / `-performance` / `-security` / `-diagnostics` (panels use `wpca-tab-{tab}`); save area `wpca-settings-submit` / `wpca-save-button` / `wpca-save-message`. These are useful for browser automation and troubleshooting.
 - Note: settings are read on the next request through `wpca_get_settings()`. No manual cache flush is required, but if you use an object-cache plugin, flush its cache so the updated option becomes visible.
 
 ## 5. Menu Customizer
@@ -166,6 +168,7 @@ sequenceDiagram
 
 | Document version | Applies to plugin version | Date | Maintainer | Summary |
 |------------------|---------------------------|------|------------|---------|
+| 1.3 | 1.9.19 | 2026-12-02 | Tanox | Five tabs / 23 fields; Diagnostics delivered as health checks plus notices; semantic ID list; settings URL corrected to `options-general.php?page=wp-clean-admin` |
 | 1.2 | 1.9.18 | 2026-12-01 | Tanox | Four-tab wording; documented the login protection switches (captcha/attempt limit/2FA off by default), lockout thresholds and the profile-page 2FA binding flow; aligned with `user-guide.md` v1.3 |
 | 1.1 | 1.9.18 | 2026-11-25 | Tanox | Expanded database backup/restore/delete steps, added cache backend and diagnostics sections; aligned with `user-guide.md` v1.2 |
 | 1.0 | 1.9.18 | 2026-11-25 | Tanox | English mirror of `user-guide.md`: roles and capabilities, operation flow diagrams, five-tab walkthrough, database/security operations and limitations |

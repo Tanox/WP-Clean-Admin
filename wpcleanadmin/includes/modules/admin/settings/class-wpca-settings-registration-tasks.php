@@ -6,7 +6,7 @@
  * 主类 `Settings` 通过 `use SettingsRegistrationTasks;` 组合。
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
- * @version 1.9.18
+ * @version 1.9.19
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -60,6 +60,11 @@ trait SettingsRegistrationTasks {
                 'id' => 'wpca_security_settings',
                 'title' => \__( 'Security Settings', $text_domain ),
                 'callback' => array( $this, 'render_security_settings_section' )
+            ),
+            'diagnostics' => array(
+                'id' => 'wpca_diagnostics_settings',
+                'title' => \__( 'Diagnostics Settings', $text_domain ),
+                'callback' => array( $this, 'render_diagnostics_settings_section' )
             )
         );
 

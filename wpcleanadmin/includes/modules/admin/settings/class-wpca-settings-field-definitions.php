@@ -6,7 +6,7 @@
  * 设置页渲染（`Settings_Fields`）与保存校验（`Settings_Validation`）均以此为准。
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
- * @version 1.9.18
+ * @version 1.9.19
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18
@@ -27,7 +27,7 @@ class Settings_Field_Definitions {
      * 分组与默认 Tab 的映射
      *
      * Tab 取值与 `Settings::register_settings()` 注册的页面一致
-     * （general / cleanup / performance / security）；单字段可用 `tab` 覆盖。
+     * （general / cleanup / performance / security / diagnostics）；单字段可用 `tab` 覆盖。
      *
      * @return array
      */
@@ -39,6 +39,7 @@ class Settings_Field_Definitions {
             'permissions' => array( 'tab' => 'security' ),
             'security'    => array( 'tab' => 'security' ),
             'login'       => array( 'tab' => 'security' ),
+            'diagnostics' => array( 'tab' => 'diagnostics' ),
         );
     }
 
@@ -107,6 +108,26 @@ class Settings_Field_Definitions {
                 self::field( 'restrict_login_attempts', \__( 'Limit Login Attempts', 'wp-clean-admin' ), 'checkbox', \__( 'Lock out an IP address after too many failed login attempts.', 'wp-clean-admin' ) ),
                 self::field( 'max_login_attempts', \__( 'Max Login Attempts', 'wp-clean-admin' ), 'number', \__( 'Failed attempts allowed per IP before lock-out (1 - 20).', 'wp-clean-admin' ), array( 'value' => 5, 'min' => 1, 'max' => 20, 'step' => 1 ) ),
                 self::field( 'lockout_duration', \__( 'Lockout Duration', 'wp-clean-admin' ), 'number', \__( 'Lock-out window in seconds (60 - 86400).', 'wp-clean-admin' ), array( 'value' => 300, 'min' => 60, 'max' => 86400, 'step' => 60 ) ),
+            ),
+            'diagnostics' => array(
+                self::field( 'enable_diagnostics', \__( 'Enable Diagnostics', 'wp-clean-admin' ), 'checkbox', \__( 'Run the built-in site health checks.', 'wp-clean-admin' ), array( 'value' => 1 ) ),
+                self::field( 'auto_run_diagnostics', \__( 'Auto Run Diagnostics', 'wp-clean-admin' ), 'checkbox', \__( 'Refresh the health report automatically on dashboard load (cached for 12 hours).', 'wp-clean-admin' ) ),
+                self::field( 'show_warnings', \__( 'Show Warnings', 'wp-clean-admin' ), 'checkbox', \__( 'Show an admin notice when the health check finds problems.', 'wp-clean-admin' ), array( 'value' => 1 ) ),
+                self::field(
+                    'severity_filter',
+                    \__( 'Severity Filter', 'wp-clean-admin' ),
+                    'select',
+                    \__( 'Minimum severity shown in the admin notice.', 'wp-clean-admin' ),
+                    array(
+                        'value'   => 'all',
+                        'options' => array(
+                            'all'      => \__( 'All severities', 'wp-clean-admin' ),
+                            'critical' => \__( 'Critical only', 'wp-clean-admin' ),
+                            'high'     => \__( 'Critical and high', 'wp-clean-admin' ),
+                            'medium'   => \__( 'Medium and above', 'wp-clean-admin' ),
+                        ),
+                    )
+                ),
             ),
         );
     }

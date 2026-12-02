@@ -1,7 +1,7 @@
 # WP Clean Admin 已完成任务归档
 
-> **适用基线**：1.9.18　|　**更新日期**：2026-12-01　|　**状态**：历史归档
-> 归档日期：2026-11-05 · 最近补充：2026-12-01 · 维护：Tanox
+> **适用基线**：1.9.19　|　**更新日期**：2026-12-02　|　**状态**：历史归档
+> 归档日期：2026-11-05 · 最近补充：2026-12-02 · 维护：Tanox
 > 本文件收录已从 `docs/tasks.md` 移出的**已完成**任务，保持主清单精简。
 > 版本号变更见根 `CHANGELOG.md`；开发规范见根 `CONTRIBUTING.md`；文档索引见 `docs/README.md`。
 
@@ -144,6 +144,43 @@
 - 本轮无版本切换、无 Release：按项目约定「CI 全绿 + 功能完整前不切版本」，改动记入 `CHANGELOG.md` `[Unreleased]`。
 - `docs/tasks.md` 剩余 **13 项**（P0×4 / P1×4 / P2×5），新增 `VERIFY-009`（登录防护真机链路）与 `VERIFY-004` 的真机回显验证。
 - 本归档时间为 **2026-12-01 21:00 +08:00**，与 `docs/tasks.md` 更新时间戳一致。
+
+---
+
+## 七、2026-12-02 归档（第二轮全量审查批次）
+
+### 7.1 默认设置单一来源（P1）
+
+- [x] `includes/wpca-default-settings.php`：`wpca_default_settings()` 提供激活钩子/运行时/校验共用的默认结构，`wpca_merge_settings()` 递归深合并（现有值优先），修掉 `array_merge` 浅合并导致站点已有分组覆盖新增默认键的问题。
+- [x] 默认键对齐模块真实读取路径（`resources.disable_*`、`performance.cache_*`、`permissions.restrict_admin_access`、`security.*`、`login.*`、`diagnostics.*`），删除无读取方的 `performance.optimize_database` / `clean_transients`；`Core_Settings::get_default_settings()` 改为委托，`Core::init()` 与激活钩子均 `require_once` 该文件。
+
+### 7.2 诊断能力落地（P2，TASK-FEAT-006 闭环）
+
+- [x] 设置页第五个 Tab「Diagnostics」：`Settings_Field_Definitions` 新增 `diagnostics` 分组 4 字段（启用诊断=1 / 自动运行=0 / 显示警告=1 / 严重程度筛选=all），`Settings_Registration_Tasks` 注册第 5 个 section（`wpca_diagnostics_settings`），`Settings_Render_Tasks` 抽出统一的区段说明输出。
+- [x] 新增 `Diagnostics_Health` + `DiagnosticsHealthChecksTasks`：5 项检查（PHP<7.4 critical、WP<5.0 high、`WP_DEBUG_DISPLAY` medium、匿名 REST medium、XML-RPC medium）；`admin_init` 刷新 12h transient `wpca_health_report`；`#wpca-health-notice` 仅 `manage_options` 可见，critical→`notice-error`，其余 `notice-warning`；严重程度按阈值过滤（非法值按 `all`）。
+- [x] 测试：`tests/DiagnosticsHealthTest.php`（关闭时零钩子、`show_warnings=0` 无通知、阈值语义、非法值回退），`SettingsValidationTest` 新增 diagnostics 校验/默认值覆盖/深合并 3 用例。
+
+### 7.3 缺陷修复（P0/P1）
+
+- [x] **设置页链接 404**：`wpca_get_settings_url()`、`Helpers::get_settings_url()`、插件动作链接统一改为 `options-general.php?page=wp-clean-admin`（页面由 `add_options_page()` 注册）。
+- [x] **设置页 JS `TypeError`**：`$('.wpca-settings-form').offset()` 空集合取 `.top` 抛错 → 改 `#wpca-settings-form` 并判空；`wpcaSettingsLocalize` 增加兜底；原生提交不再 `disabled` 按钮；Tab 切换补 `aria-selected` 并用 `replaceState`。
+- [x] **输入读取加固**：`wpca_get_current_tab()` / `wpca_is_settings_page()`（类型守卫 + `wp_unslash` + `sanitize_key`）、`get_server_info()` / `get_current_admin_url()`、验证码用户键（IP 校验）、2FA 表单与 `wpca_user_id`、后台页面限制的 `$_GET['page']`、仪表盘 `SERVER_SOFTWARE`（缺失返回空串）。
+
+### 7.4 语义化 ID 与原型对齐
+
+- [x] 设置页补 `#wpca-settings-wrap`、`#wpca-settings-form`、`#wpca-settings-submit`、`#wpca-tab-btn-*` / `#wpca-tab-*`（含 diagnostics）；插件列表「设置」链接补 `#wpca-plugin-settings-link`。
+- [x] `prototype/index.html` 对齐真实 23 字段 / 五 Tab：常规补日志级别、清理补前台工具栏、性能改为资源与缓存字段、安全补权限/验证码/尝试限制/锁定参数；Tab 按钮补 `aria-controls`，字段行补 `#wpca-field-row-*`；菜单定制树标注 `data-implemented="false"` 并登记 TASK-FEAT-007。
+
+### 7.5 文件拆分与版本（P1）
+
+- [x] `includes/wpca-wordpress-stubs.php` 775 行拆为 5 个分区文件（core/i18n/data/misc/content）+ 13 行 loader；`tests/wp-polyfill.php` 264 行拆为 core/admin 两文件；设置页 JS 269 行拆为 `wpca-settings.js` / `-save.js` / `-menu.js`；引导主文件 212→192 行。全仓 **>200 行 PHP 文件 0 个、登记排除项 0**。
+- [x] 全仓 PHP `@version`（116 文件）、插件头 `Version`、`WPCA_VERSION`、`readme.txt` Stable tag 统一 bump 至 **1.9.19**。
+
+### 7.6 验证与归档说明
+
+- [x] 本机实跑：`php -l` **119 文件 0 失败**；PHPUnit **58 tests / 259 assertions 全绿**；PHPCS **813 errors / 176 warnings / 104 files**（188 可自动修复），较本轮起点 1128/181 下降 315。
+- [x] `docs/tasks.md` 剩余 **15 项**（P0×4 / P1×4 / P2×7），新增 `TASK-FEAT-007`（菜单树 UI）、`TASK-FEAT-008`（`restrict_specific_pages` 死功能）；`CHANGELOG.md` 新建 `[1.9.19]` 段。
+- 本归档时间为 **2026-12-02 12:00 +08:00**，与 `docs/tasks.md` 更新时间戳一致。真机验证（VERIFY-004/009）仍待执行，故未发 Release。
 
 ---
 

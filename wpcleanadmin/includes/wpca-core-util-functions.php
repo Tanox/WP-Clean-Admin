@@ -5,7 +5,7 @@
  * 承载版本、调试与日志等通用工具，从 wpca-core-functions.php 按职责抽取。
  *
  * @package WPCleanAdmin
- * @version 1.9.18
+ * @version 1.9.19
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.10
@@ -42,13 +42,13 @@ function wpca_log( $message, $context = 'general' ) {
     if ( ! wpca_is_debug() ) {
         return;
     }
-    
+
     $log_message = sprintf( '[WPCleanAdmin] [%s] %s', $context, $message );
-    
+
     if ( is_array( $message ) || is_object( $message ) ) {
         $log_message = sprintf( '[WPCleanAdmin] [%s] %s', $context, print_r( $message, true ) );
     }
-    
+
     error_log( $log_message );
 }
 

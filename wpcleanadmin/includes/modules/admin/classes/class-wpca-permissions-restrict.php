@@ -5,7 +5,7 @@
  * 承载后台访问与特定页面的限制/重定向逻辑，从 Permissions 主类抽取。
  *
  * @package WPCleanAdmin
- * @version  1.9.18
+ * @version  1.9.19
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -56,8 +56,9 @@ class Permissions_Restrict {
 
         // Check if specific admin page restriction is enabled
         if ( isset( $settings['permissions']['restrict_specific_pages'] ) && $settings['permissions']['restrict_specific_pages'] ) {
-            // Get current admin page
-            $current_page = isset( $_GET['page'] ) ? ( function_exists( 'sanitize_text_field' ) ? \sanitize_text_field( $_GET['page'] ) : $_GET['page'] ) : '';
+            // Get current admin page（unslash + 白名单化，避免未定义下标与注入）
+            $page_raw     = ( isset( $_GET['page'] ) && is_string( $_GET['page'] ) ) ? \wp_unslash( $_GET['page'] ) : '';
+            $current_page = function_exists( 'sanitize_key' ) ? \sanitize_key( $page_raw ) : preg_replace( '/[^a-z0-9_\-]/', '', strtolower( $page_raw ) );
 
             // Check if current page is restricted
             if ( isset( $settings['permissions']['restricted_pages'] ) && in_array( $current_page, $settings['permissions']['restricted_pages'], true ) ) {

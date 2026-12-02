@@ -3,7 +3,7 @@
  * WPCleanAdmin PSR-4 Autoloader
  *
  * @package WPCleanAdmin
- * @version 1.9.18
+ * @version 1.9.19
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -34,20 +34,20 @@ spl_autoload_register( function( $class ) {
     if ( strpos( $class, 'WPCleanAdmin\\' ) !== 0 ) {
         return;
     }
-    
+
     // Remove namespace prefix
     $class_name = str_replace( 'WPCleanAdmin\\', '', $class );
-    
+
     // Split namespace parts
     $namespace_parts = explode( '\\', $class_name );
     $class_basename = array_pop( $namespace_parts );
-    
+
     // 历史类名含下划线（如 Security_Headers）时，先去除下划线再转 kebab-case，
     // 避免生成双连字符文件名（class-wpca-security--headers.php）导致类不可加载。
     // 后续应按 CONTRIBUTING.md §3 将下划线类名统一改为 PascalCase（见 docs/tasks.md）。
     $class_basename = str_replace( '_', '', $class_basename );
     $class_file     = strtolower( preg_replace( '/(?<!^)[A-Z]/', '-$0', $class_basename ) );
-    
+
     // Build directory path from namespace parts
     $dir_path = '';
     if ( ! empty( $namespace_parts ) ) {
@@ -55,13 +55,13 @@ spl_autoload_register( function( $class ) {
             $dir_path .= strtolower( $part ) . '/';
         }
     }
-    
+
     // Build full file path
     $plugin_dir = defined( 'WPCA_PLUGIN_DIR' ) ? WPCA_PLUGIN_DIR : dirname( dirname( __FILE__ ) ) . '/';
-    
+
     // Check for files in different locations
     $file_locations = array();
-    
+
     // Check for modular structure first
     if ( ! empty( $namespace_parts ) && $namespace_parts[0] === 'Modules' ) {
         // Rebuild dir path without 'modules' prefix
@@ -72,29 +72,29 @@ spl_autoload_register( function( $class ) {
                 $modular_dir_path .= strtolower( $part ) . '/';
             }
         }
-        
+
         // For modular structure
         $file_locations[] = $plugin_dir . 'includes/modules/' . $modular_dir_path . 'class-wpca-' . $class_file . '.php';
         $file_locations[] = $plugin_dir . 'includes/modules/' . $modular_dir_path . $class_file . '.php';
-        
+
         // For modular classes without prefix
         $file_locations[] = $plugin_dir . 'includes/modules/' . $modular_dir_path . $class_basename . '.php';
-    } 
+    }
     // For AJAX handlers
     elseif ( ! empty( $namespace_parts ) && $namespace_parts[0] === 'AJAX' ) {
         $file_locations[] = $plugin_dir . 'includes/' . $dir_path . $class_file . '-ajax.php';
         $file_locations[] = $plugin_dir . 'includes/ajax/' . $class_file . '-ajax.php';
-    } 
+    }
     // For Settings handlers
     elseif ( ! empty( $namespace_parts ) && $namespace_parts[0] === 'Settings' ) {
         $file_locations[] = $plugin_dir . 'includes/' . $dir_path . $class_file . '.php';
         $file_locations[] = $plugin_dir . 'includes/settings/' . $class_file . '.php';
-    } 
+    }
     // For main classes
     else {
         $file_locations[] = $plugin_dir . 'includes/class-wpca-' . $class_file . '.php';
     }
-    
+
     // Check if any of the file locations exist
     foreach ( $file_locations as $file ) {
         if ( file_exists( $file ) ) {

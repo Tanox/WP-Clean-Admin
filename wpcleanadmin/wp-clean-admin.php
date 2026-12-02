@@ -3,7 +3,7 @@
  * Plugin Name: WP Clean Admin
  * Plugin URI: https://github.com/Tanox/WP-Clean-Admin
  * Description: A comprehensive WordPress admin cleanup and optimization plugin
- * Version: 1.9.18
+ * Version: 1.9.19
  * Author: Tanox
  * Author URI: https://github.com/Tanox
  * License: GPL v2 or later
@@ -20,10 +20,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants
-define( 'WPCA_VERSION', '1.9.18' );
+define( 'WPCA_VERSION', '1.9.19' );
 define( 'WPCA_PLUGIN_DIR', ( \function_exists( '\plugin_dir_path' ) ? \plugin_dir_path( __FILE__ ) : \dirname( __FILE__ ) . '/' ) );
 define( 'WPCA_PLUGIN_URL', ( \function_exists( '\plugin_dir_url' ) ? \plugin_dir_url( __FILE__ ) : '' ) );
 define( 'WPCA_TEXT_DOMAIN', 'wp-clean-admin' );
+
+// Load default settings definition (shared by activation hook and Core_Settings)
+$defaults_path = WPCA_PLUGIN_DIR . 'includes/wpca-default-settings.php';
+if ( \file_exists( $defaults_path ) ) {
+    require_once $defaults_path;
+}
 
 // Load autoloader
 $autoloader_path = WPCA_PLUGIN_DIR . 'includes/autoload.php';
@@ -96,7 +102,7 @@ function wpca_emergency_deactivate() {
             \deactivate_plugins( array( $plugin_basename ) );
 
             // 若当前请求为激活操作，则输出停用提示并终止
-            if ( isset( $_GET['action'] ) && $_GET['action'] === 'activate' && \function_exists( '\wp_die' ) && \function_exists( '\esc_html__' ) ) {
+            if ( isset( $_GET['action'] ) && is_string( $_GET['action'] ) && 'activate' === $_GET['action'] && \function_exists( '\wp_die' ) && \function_exists( '\esc_html__' ) ) {
                 \wp_die(
                     \esc_html__(
                         'WP Clean Admin 插件因严重错误已被自动停用。请查看错误日志以获取更多信息。',
@@ -115,40 +121,14 @@ function wpca_emergency_deactivate() {
 if ( \function_exists( '\register_activation_hook' ) ) {
     \register_activation_hook( __FILE__, function() {
         try {
-            // Set default settings directly
-            $default_settings = array(
-                'general' => array(
-                    'clean_admin_bar' => 1,
-                    'clean_dashboard' => 1,
-                    'remove_wp_logo' => 1,
-                ),
-                'performance' => array(
-                    'optimize_database' => 1,
-                    'clean_transients' => 1,
-                    'disable_emojis' => 1,
-                ),
-                'menu' => array(
-                    'remove_dashboard_widgets' => 1,
-                    'simplify_admin_menu' => 1,
-                ),
-                'security' => array(
-                    'hide_wp_version'    => 1,
-                    'disable_xmlrpc'     => 1,
-                    'restrict_rest_api'  => 1,
-                ),
-                'diagnostics' => array(
-                    'enable_diagnostics' => 1,
-                    'auto_run_diagnostics' => 0,
-                    'show_warnings' => 1,
-                    'severity_filter' => 'all',
-                ),
-            );
-            
+            // 默认设置来自 includes/wpca-default-settings.php（唯一来源）
+            $default_settings = ( \function_exists( '\wpca_default_settings' ) ? \wpca_default_settings() : array() );
+
             // Update settings if they don't exist
             if ( \function_exists( '\get_option' ) && \function_exists( '\update_option' ) ) {
                 $current_settings = \get_option( 'wpca_settings', array() );
                 $current_settings = \is_array( $current_settings ) ? $current_settings : array();
-                $updated_settings = \array_merge( $default_settings, $current_settings );
+                $updated_settings = ( \function_exists( '\wpca_merge_settings' ) ? \wpca_merge_settings( $default_settings, $current_settings ) : $current_settings );
                 \update_option( 'wpca_settings', $updated_settings );
             }
             
@@ -194,7 +174,7 @@ if ( \function_exists( '\register_deactivation_hook' ) ) {
 function wpca_add_plugin_action_links( $links ) {
     if ( \function_exists( '\admin_url' ) && \function_exists( '\esc_url' ) && \function_exists( '\esc_html' ) && \function_exists( '\__' ) ) {
         $settings_link = array(
-            '<a href="' . \esc_url( \admin_url( 'admin.php?page=wp-clean-admin' ) ) . '">' . \esc_html( \__( 'Settings', WPCA_TEXT_DOMAIN ) ) . '</a>'
+            '<a id="wpca-plugin-settings-link" href="' . \esc_url( \admin_url( 'options-general.php?page=wp-clean-admin' ) ) . '">' . \esc_html( \__( 'Settings', WPCA_TEXT_DOMAIN ) ) . '</a>'
         );
         return \array_merge( $settings_link, $links );
     }

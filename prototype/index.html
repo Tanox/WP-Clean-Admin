@@ -100,19 +100,19 @@
 
                         <div class="wpca-settings-tabs" id="wpca-settings-tabs">
                             <div class="wpca-tabs-nav" role="tablist" aria-label="设置分组" id="wpca-tabs-nav">
-                                <button type="button" id="wpca-tab-btn-general" class="wpca-tab-button is-active" role="tab" aria-selected="true" data-tab="general">
+                                <button type="button" id="wpca-tab-btn-general" class="wpca-tab-button is-active" role="tab" aria-selected="true" aria-controls="wpca-tab-general" data-tab="general">
                                     <svg class="wpca-tab-ico"><use href="#i-settings"/></svg>常规
                                 </button>
-                                <button type="button" id="wpca-tab-btn-cleanup" class="wpca-tab-button" role="tab" aria-selected="false" data-tab="cleanup">
+                                <button type="button" id="wpca-tab-btn-cleanup" class="wpca-tab-button" role="tab" aria-selected="false" aria-controls="wpca-tab-cleanup" data-tab="cleanup">
                                     <svg class="wpca-tab-ico"><use href="#i-tools"/></svg>清理
                                 </button>
-                                <button type="button" id="wpca-tab-btn-performance" class="wpca-tab-button" role="tab" aria-selected="false" data-tab="performance">
+                                <button type="button" id="wpca-tab-btn-performance" class="wpca-tab-button" role="tab" aria-selected="false" aria-controls="wpca-tab-performance" data-tab="performance">
                                     <svg class="wpca-tab-ico"><use href="#i-dashboard"/></svg>性能
                                 </button>
-                                <button type="button" id="wpca-tab-btn-security" class="wpca-tab-button" role="tab" aria-selected="false" data-tab="security">
+                                <button type="button" id="wpca-tab-btn-security" class="wpca-tab-button" role="tab" aria-selected="false" aria-controls="wpca-tab-security" data-tab="security">
                                     <svg class="wpca-tab-ico"><use href="#i-wp"/></svg>安全
                                 </button>
-                                <button type="button" id="wpca-tab-btn-diagnostics" class="wpca-tab-button" role="tab" aria-selected="false" data-tab="diagnostics">
+                                <button type="button" id="wpca-tab-btn-diagnostics" class="wpca-tab-button" role="tab" aria-selected="false" aria-controls="wpca-tab-diagnostics" data-tab="diagnostics">
                                     <svg class="wpca-tab-ico"><use href="#i-comments"/></svg>诊断
                                 </button>
                             </div>
@@ -124,15 +124,34 @@
                                     <p class="wpca-section-desc">配置 WP Clean Admin 插件的基础设置。</p>
                                     <table class="form-table" role="presentation">
                                         <tbody>
-                                            <tr>
+                                            <tr id="wpca-field-row-log-level">
+                                                <th scope="row"><label for="wpca_log_level">日志级别</label></th>
+                                                <td>
+                                                    <select id="wpca_log_level" name="wpca_settings[general][log_level]">
+                                                        <option value="debug">调试</option>
+                                                        <option value="info">信息</option>
+                                                        <option value="notice" selected>提示</option>
+                                                        <option value="warning">警告</option>
+                                                        <option value="error">错误</option>
+                                                        <option value="critical">严重</option>
+                                                    </select>
+                                                    <p class="description">写入插件日志的最低级别。</p>
+                                                </td>
+                                            </tr>
+                                            <tr id="wpca-field-row-clean-admin-bar">
                                                 <th scope="row"><label for="wpca_clean_admin_bar">清理管理工具条</label></th>
                                                 <td><input type="checkbox" id="wpca_clean_admin_bar" name="wpca_settings[general][clean_admin_bar]" value="1" checked />
-                                                    <label for="wpca_clean_admin_bar">移除管理工具条中不必要的项目。</label></td>
+                                                    <label for="wpca_clean_admin_bar">移除站点名称、评论、新建内容等工具条节点。</label></td>
                                             </tr>
-                                            <tr>
+                                            <tr id="wpca-field-row-clean-dashboard">
+                                                <th scope="row"><label for="wpca_clean_dashboard">清理仪表盘</label></th>
+                                                <td><input type="checkbox" id="wpca_clean_dashboard" name="wpca_settings[general][clean_dashboard]" value="1" checked />
+                                                    <label for="wpca_clean_dashboard">移除默认仪表盘小工具与欢迎面板。</label></td>
+                                            </tr>
+                                            <tr id="wpca-field-row-remove-wp-logo">
                                                 <th scope="row"><label for="wpca_remove_wp_logo">移除 WordPress 标志</label></th>
                                                 <td><input type="checkbox" id="wpca_remove_wp_logo" name="wpca_settings[general][remove_wp_logo]" value="1" checked />
-                                                    <label for="wpca_remove_wp_logo">移除管理工具条上的 WordPress 标志。</label></td>
+                                                    <label for="wpca_remove_wp_logo">隐藏管理工具条上的 WordPress 标志节点。</label></td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -144,21 +163,25 @@
                                     <p class="wpca-section-desc">配置后台菜单与仪表盘的清理方式。</p>
                                     <table class="form-table" role="presentation">
                                         <tbody>
-                                            <tr>
-                                                <th scope="row"><label for="wpca_remove_dashboard_widgets">移除仪表盘小工具</label></th>
-                                                <td><input type="checkbox" id="wpca_remove_dashboard_widgets" name="wpca_settings[menu][remove_dashboard_widgets]" value="1" checked />
-                                                    <label for="wpca_remove_dashboard_widgets">移除不必要的仪表盘小工具。</label></td>
+                                            <tr id="wpca-field-row-remove-admin-toolbar">
+                                                <th scope="row"><label for="wpca_remove_admin_toolbar">隐藏前台管理工具条</label></th>
+                                                <td><input type="checkbox" id="wpca_remove_admin_toolbar" name="wpca_settings[resources][remove_admin_toolbar]" value="1" />
+                                                    <label for="wpca_remove_admin_toolbar">在前台隐藏管理工具条。</label></td>
                                             </tr>
-                                            <tr>
-                                                <th scope="row"><label for="wpca_simplify_admin_menu">简化管理菜单</label></th>
-                                                <td><input type="checkbox" id="wpca_simplify_admin_menu" name="wpca_settings[menu][simplify_admin_menu]" value="1" checked />
-                                                    <label for="wpca_simplify_admin_menu">通过移除不必要的项目来简化管理菜单。</label></td>
+                                            <tr id="wpca-field-row-cleanup-status">
+                                                <th scope="row">菜单定制器</th>
+                                                <td>
+                                                    <p class="description" id="wpca-menu-customization-status">
+                                                        菜单定制已由独立模块 <code>Menu_Customizer</code> 提供（数据源 <code>wpca_menu_customizer_settings</code>，4 个 AJAX 接口无条件注册）。
+                                                        下方树形 UI 为 <strong>规划中</strong> 的交互草图，当前设置页尚未渲染该区域（跟踪任务 TASK-FEAT-007）。
+                                                    </p>
+                                                </td>
                                             </tr>
                                             <tr>
                                                 <th scope="row">菜单定制</th>
                                                 <td>
-                                                    <div class="wpca-menu-customization" id="wpca-menu-customization">
-                                                        <p>自定义管理菜单项及其顺序。</p>
+                                                    <div class="wpca-menu-customization" id="wpca-menu-customization" data-implemented="false">
+                                                        <p>自定义管理菜单项及其顺序（交互草图，插件当前未渲染该 UI）。</p>
                                                         <div class="wpca-menu-items">
                                                             <div class="wpca-menu-items-header">
                                                                 <h4>菜单项</h4>
@@ -239,15 +262,30 @@
                                     <p class="wpca-section-desc">配置性能优化相关设置。</p>
                                     <table class="form-table" role="presentation">
                                         <tbody>
-                                            <tr>
-                                                <th scope="row"><label for="wpca_optimize_database">优化数据库</label></th>
-                                                <td><input type="checkbox" id="wpca_optimize_database" name="wpca_settings[performance][optimize_database]" value="1" checked />
-                                                    <label for="wpca_optimize_database">自动优化数据库表。</label></td>
+                                            <tr id="wpca-field-row-disable-emojis">
+                                                <th scope="row"><label for="wpca_disable_emojis">禁用 Emoji 脚本</label></th>
+                                                <td><input type="checkbox" id="wpca_disable_emojis" name="wpca_settings[resources][disable_emojis]" value="1" checked />
+                                                    <label for="wpca_disable_emojis">移除 WordPress 的 Emoji 检测脚本与样式。</label></td>
                                             </tr>
-                                            <tr>
-                                                <th scope="row"><label for="wpca_clean_transients">清理临时数据</label></th>
-                                                <td><input type="checkbox" id="wpca_clean_transients" name="wpca_settings[performance][clean_transients]" value="1" checked />
-                                                    <label for="wpca_clean_transients">自动清理过期的临时数据（transients）。</label></td>
+                                            <tr id="wpca-field-row-disable-embed">
+                                                <th scope="row"><label for="wpca_disable_embed">禁用 Embed</label></th>
+                                                <td><input type="checkbox" id="wpca_disable_embed" name="wpca_settings[resources][disable_embed]" value="1" />
+                                                    <label for="wpca_disable_embed">移除 oEmbed 宿主脚本与前台发现链接。</label></td>
+                                            </tr>
+                                            <tr id="wpca-field-row-disable-heartbeat">
+                                                <th scope="row"><label for="wpca_disable_heartbeat">禁用 Heartbeat</label></th>
+                                                <td><input type="checkbox" id="wpca_disable_heartbeat" name="wpca_settings[resources][disable_heartbeat]" value="1" />
+                                                    <label for="wpca_disable_heartbeat">注销 Heartbeat API 轮询脚本。</label></td>
+                                            </tr>
+                                            <tr id="wpca-field-row-cache-enabled">
+                                                <th scope="row"><label for="wpca_cache_enabled">启用缓存</label></th>
+                                                <td><input type="checkbox" id="wpca_cache_enabled" name="wpca_settings[performance][cache_enabled]" value="1" />
+                                                    <label for="wpca_cache_enabled">启用内置 API 与文件缓存层。</label></td>
+                                            </tr>
+                                            <tr id="wpca-field-row-cache-expiration">
+                                                <th scope="row"><label for="wpca_cache_expiration">缓存有效期（秒）</label></th>
+                                                <td><input type="number" id="wpca_cache_expiration" name="wpca_settings[performance][cache_expiration]" value="3600" min="60" max="86400" step="60" />
+                                                    <p class="description">取值范围 60 - 86400 秒。</p></td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -259,25 +297,50 @@
                                     <p class="wpca-section-desc">配置站点安全加固设置。</p>
                                     <table class="form-table" role="presentation">
                                         <tbody>
-                                            <tr>
+                                            <tr id="wpca-field-row-hide-wp-version">
                                                 <th scope="row"><label for="wpca_hide_wp_version">隐藏 WordPress 版本</label></th>
                                                 <td><input type="checkbox" id="wpca_hide_wp_version" name="wpca_settings[security][hide_wp_version]" value="1" checked />
-                                                    <label for="wpca_hide_wp_version">隐藏 WordPress 版本信息。</label></td>
+                                                    <label for="wpca_hide_wp_version">移除前台的 generator meta 标签。</label></td>
                                             </tr>
-                                            <tr>
+                                            <tr id="wpca-field-row-disable-xmlrpc">
                                                 <th scope="row"><label for="wpca_disable_xmlrpc">禁用 XML-RPC</label></th>
                                                 <td><input type="checkbox" id="wpca_disable_xmlrpc" name="wpca_settings[security][disable_xmlrpc]" value="1" checked />
-                                                    <label for="wpca_disable_xmlrpc">禁用 XML-RPC 功能。</label></td>
+                                                    <label for="wpca_disable_xmlrpc">拒绝 XML-RPC 认证并清空方法表。</label></td>
                                             </tr>
-                                            <tr>
+                                            <tr id="wpca-field-row-restrict-rest-api">
                                                 <th scope="row"><label for="wpca_restrict_rest_api">限制 REST API</label></th>
                                                 <td><input type="checkbox" id="wpca_restrict_rest_api" name="wpca_settings[security][restrict_rest_api]" value="1" checked />
-                                                    <label for="wpca_restrict_rest_api">仅允许已登录用户访问 REST API。</label></td>
+                                                    <label for="wpca_restrict_rest_api">匿名 REST 请求返回 403；已登录用户不受影响。</label></td>
                                             </tr>
-                                            <tr>
+                                            <tr id="wpca-field-row-two-factor-auth">
+                                                <th scope="row"><label for="wpca_two_factor_auth">启用两步验证</label></th>
+                                                <td><input type="checkbox" id="wpca_two_factor_auth" name="wpca_settings[security][two_factor_auth]" value="1" />
+                                                    <label for="wpca_two_factor_auth">对已在个人资料中开启两步验证的账号要求 TOTP 验证码。</label></td>
+                                            </tr>
+                                            <tr id="wpca-field-row-restrict-admin-access">
                                                 <th scope="row"><label for="wpca_restrict_admin_access">限制后台访问</label></th>
-                                                <td><input type="checkbox" id="wpca_restrict_admin_access" name="wpca_settings[security][restrict_admin_access]" value="1" checked />
-                                                    <label for="wpca_restrict_admin_access">仅允许具备相应权限的用户访问后台。</label></td>
+                                                <td><input type="checkbox" id="wpca_restrict_admin_access" name="wpca_settings[permissions][restrict_admin_access]" value="1" />
+                                                    <label for="wpca_restrict_admin_access">将不具备 manage_options 的用户重定向出后台。</label></td>
+                                            </tr>
+                                            <tr id="wpca-field-row-login-captcha">
+                                                <th scope="row"><label for="wpca_login_captcha">登录验证码</label></th>
+                                                <td><input type="checkbox" id="wpca_login_captcha" name="wpca_settings[login][login_captcha]" value="1" />
+                                                    <label for="wpca_login_captcha">登录表单要求图形验证码（需 GD 扩展）。</label></td>
+                                            </tr>
+                                            <tr id="wpca-field-row-restrict-login-attempts">
+                                                <th scope="row"><label for="wpca_restrict_login_attempts">限制登录尝试</label></th>
+                                                <td><input type="checkbox" id="wpca_restrict_login_attempts" name="wpca_settings[login][restrict_login_attempts]" value="1" />
+                                                    <label for="wpca_restrict_login_attempts">失败次数过多后锁定该 IP。</label></td>
+                                            </tr>
+                                            <tr id="wpca-field-row-max-login-attempts">
+                                                <th scope="row"><label for="wpca_max_login_attempts">最大尝试次数</label></th>
+                                                <td><input type="number" id="wpca_max_login_attempts" name="wpca_settings[login][max_login_attempts]" value="5" min="1" max="20" step="1" />
+                                                    <p class="description">1 - 20 次。</p></td>
+                                            </tr>
+                                            <tr id="wpca-field-row-lockout-duration">
+                                                <th scope="row"><label for="wpca_lockout_duration">锁定时长（秒）</label></th>
+                                                <td><input type="number" id="wpca_lockout_duration" name="wpca_settings[login][lockout_duration]" value="300" min="60" max="86400" step="60" />
+                                                    <p class="description">60 - 86400 秒。</p></td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -330,7 +393,7 @@
 
                 <div id="wpfooter" role="contentinfo">
                     <p id="footer-left" class="alignleft">感谢使用 <a href="https://wordpress.org/">WordPress</a> 创建站点。</p>
-                    <p id="footer-upgrade" class="alignright">版本 1.9.18</p>
+                    <p id="footer-upgrade" class="alignright">版本 1.9.19</p>
                 </div>
             </div>
         </div>

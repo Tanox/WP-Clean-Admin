@@ -5,7 +5,7 @@
  * 承载仪表盘统计与系统信息的数据获取逻辑，从 Dashboard 主类抽取。
  *
  * @package WPCleanAdmin
- * @version  1.9.18
+ * @version  1.9.19
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -82,11 +82,17 @@ class Dashboard_Data {
             'debug_mode'   => defined( 'WP_DEBUG' ) && WP_DEBUG ? \__( 'Yes', WPCA_TEXT_DOMAIN ) : \__( 'No', WPCA_TEXT_DOMAIN ),
         );
 
+        $server_software = '';
+        if ( isset( $_SERVER['SERVER_SOFTWARE'] ) && is_string( $_SERVER['SERVER_SOFTWARE'] ) ) {
+            $raw             = \wp_unslash( $_SERVER['SERVER_SOFTWARE'] );
+            $server_software = function_exists( 'sanitize_text_field' ) ? \sanitize_text_field( $raw ) : $raw;
+        }
+
         // Server information
         $info['server'] = array(
             'php_version'     => phpversion(),
             'mysql_version'   => $wpdb->db_version(),
-            'server_software' => $_SERVER['SERVER_SOFTWARE'],
+            'server_software' => $server_software,
             'memory_limit'    => ini_get( 'memory_limit' ),
         );
 

@@ -6,7 +6,7 @@
  * 主类 `Settings` 通过 `use SettingsEnqueueTasks;` 组合。
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
- * @version 1.9.18
+ * @version 1.9.19
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -49,12 +49,26 @@ trait SettingsEnqueueTasks {
                 true
             );
 
-            // Enqueue settings-specific script from modular structure
-            $settings_script_path = $plugin_url . 'includes/modules/admin/settings/assets/js/wpca-settings.js';
+            // Settings scripts（§4.5 拆分：保存提示 / 菜单草图 / 核心 Tab 交互）
+            $settings_base = $plugin_url . 'includes/modules/admin/settings/assets/js/';
+            \wp_enqueue_script(
+                'wpca-settings-save',
+                $settings_base . 'wpca-settings-save.js',
+                array( 'jquery', 'wpca-main' ),
+                $plugin_version,
+                true
+            );
+            \wp_enqueue_script(
+                'wpca-settings-menu',
+                $settings_base . 'wpca-settings-menu.js',
+                array( 'jquery', 'wpca-settings-save' ),
+                $plugin_version,
+                true
+            );
             \wp_enqueue_script(
                 'wpca-settings',
-                $settings_script_path,
-                array( 'jquery', 'wpca-main' ),
+                $settings_base . 'wpca-settings.js',
+                array( 'jquery', 'wpca-main', 'wpca-settings-save', 'wpca-settings-menu' ),
                 $plugin_version,
                 true
             );

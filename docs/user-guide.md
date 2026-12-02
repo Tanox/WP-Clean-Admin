@@ -1,6 +1,6 @@
 # WP Clean Admin 用户操作指南
 
-> **适用基线**：1.9.18　|　**更新日期**：2026-11-25　|　**状态**：用户文档
+> **适用基线**：1.9.19　|　**更新日期**：2026-12-02　|　**状态**：用户文档
 > 本文面向站点管理员与编辑用户。安装部署见 [`安装部署指南.md`](安装部署指南.md)；常见问题见 [`FAQ与故障排除.md`](FAQ与故障排除.md)；功能背景见 [`功能模块说明.md`](功能模块说明.md)。
 
 ## 目录
@@ -98,9 +98,10 @@ sequenceDiagram
 | Cleanup（清理） | 勾选后台清理项 → 保存 | `general.clean_admin_bar` / `clean_dashboard` / `remove_wp_logo` / `resources.remove_admin_toolbar` | 后台界面与前台工具栏 |
 | Performance（性能） | 逐项启用 emoji/oEmbed/心跳 → 设置缓存开关与 TTL → 保存 | `resources.disable_emojis` / `disable_embed` / `disable_heartbeat`；`performance.cache_enabled` / `cache_expiration`（秒，≤0 回退 3600） | 前台请求与缓存 |
 | Security（安全） | 启用版本隐藏/XML-RPC/REST/后台访问限制与登录防护 → 保存；2FA 需先在个人资料页完成绑定 | `security.hide_wp_version` / `disable_xmlrpc` / `restrict_rest_api` / `two_factor_auth`；`permissions.restrict_admin_access`；`login.login_captcha` / `restrict_login_attempts` / `max_login_attempts` / `lockout_duration` | 登录与 HTTP 层 |
+| Diagnostics（诊断） | 启用诊断 → 按需开启自动运行/告警 → 选择严重程度 → 保存 | `diagnostics.enable_diagnostics` / `auto_run_diagnostics` / `show_warnings` / `severity_filter` | 后台通知与健康报告 |
 
-- 设置页当前为四个 Tab（General / Cleanup / Performance / Security）。`diagnostics.*` 键（`enable_diagnostics` / `auto_run_diagnostics` / `show_warnings` / `severity_filter`）目前在激活默认值中保留，尚未有对应面板，调整这些键不会产生界面变化。
-- 页面容器 ID：`wpca-settings-tabs`、`wpca-tabs-nav`、`wpca-tabs-content`；按钮 ID：`wpca-tab-general` / `wpca-tab-cleanup` / `wpca-tab-performance` / `wpca-tab-security`；保存按钮 `wpca-save-button`，提示区 `wpca-save-message`。可用于浏览器自动化与问题定位。
+- 设置页共五个 Tab（General / Cleanup / Performance / Security / Diagnostics），合计 23 个字段；`diagnostics.*` 已于 1.9.19 落地为真实功能：`Diagnostics_Health` 在 `admin_init` 刷新 12 小时报告缓存（transient `wpca_health_report`），并按 `show_warnings` / `severity_filter` 输出 `#wpca-health-notice` 通知。
+- 页面容器 ID：`wpca-settings-wrap`、`wpca-settings-tabs`、`wpca-tabs-nav`、`wpca-tabs-content`；Tab 按钮 ID：`wpca-tab-btn-general` / `-cleanup` / `-performance` / `-security` / `-diagnostics`（面板 ID 对应 `wpca-tab-{tab}`）；保存区 `wpca-settings-submit` / `wpca-save-button` / `wpca-save-message`。可用于浏览器自动化与问题定位。
 - 提示：设置保存后由下一次请求通过 `wpca_get_settings()` 读取；无需手动清缓存，但如果使用对象缓存插件，请刷新其缓存以确保选项更新可见。
 
 ## 5. 菜单定制器操作
@@ -164,6 +165,7 @@ sequenceDiagram
 
 | 文档版本 | 适用插件版本 | 日期 | 维护人 | 变更摘要 |
 |----------|--------------|------|--------|----------|
+| 1.4 | 1.9.19 | 2026-12-02 | Tanox | 设置页改为五 Tab / 23 字段，Diagnostics 落地为健康自检与告警；补语义化 ID 清单；修正设置页入口为 `options-general.php?page=wp-clean-admin` |
 | 1.3 | 1.9.18 | 2026-12-01 | Tanox | 设置页改为四 Tab 口径；补齐登录防护开关（验证码/尝试限制/2FA 默认关闭）、锁定阈值与 2FA 资料页绑定流程 |
 | 1.2 | 1.9.18 | 2026-11-25 | Tanox | 补充数据库备份/恢复/删除、缓存后端与清理、诊断面板操作步骤；移除已过时的「菜单定制已知问题」标注 |
 | 1.1 | 1.9.18 | 2026-11-25 | Tanox | OPT-001 落地后更新菜单定制保存/导入说明；REST 限制章节改为 403 语义 |

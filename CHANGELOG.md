@@ -3,6 +3,89 @@
 > 版本号唯一来源：`wpcleanadmin/wp-clean-admin.php` 的 `Version:` 与 `WPCA_VERSION`。
 > 变更格式与同步清单见 `CONTRIBUTING.md` §5 / §9.2；纯文档变更不提升插件版本，记录于 `[Unreleased]`。
 
+## [Unreleased]
+
+- docs: 后续纯文档变更记录于此；代码变更请同步提升 `Version` / `WPCA_VERSION` / `readme.txt` Stable tag 并新建版本段
+
+## [1.9.19] - 2026-12-02
+
+> 第二轮全量审查批次：代码/安全/性能修复 + 原型对齐 + 文件拆分 + 版本 bump。`@version` 全仓同步至 1.9.19。
+
+### 新增（Added）
+
+- feat: 默认设置单一来源 `includes/wpca-default-settings.php`——`wpca_default_settings()` 与递归深合并 `wpca_merge_settings()`；激活钩子、`Core_Settings`、设置校验共用同一份结构，修掉浅合并导致站点已有分组覆盖新增默认键的问题；移除无读取方的死键 `performance.optimize_database` / `clean_transients`
+- feat: 诊断能力落地（TASK-FEAT-006 闭环）——设置页第五个 Tab「Diagnostics」，新增 4 个字段（启用诊断 / 自动运行 / 显示警告 / 严重程度筛选）；新增 `Diagnostics_Health`（`core/classes/`）执行真实健康自检：PHP<7.4、WP<5.0、`WP_DEBUG_DISPLAY`、匿名 REST、XML-RPC 共 5 项，`admin_init` 刷新 12 小时 transient `wpca_health_report`，`show_warnings` 控制 `#wpca-health-notice` 通知，严重程度按阈值过滤
+- feat: 语义化 ID——设置页补 `#wpca-settings-wrap`、`#wpca-settings-form`、`#wpca-settings-submit`、`#wpca-tab-btn-*` / `#wpca-tab-*`（含 diagnostics），插件列表「设置」链接补 `#wpca-plugin-settings-link`；原型同步补 `aria-controls`、字段行 `#wpca-field-row-*` 与状态说明节点
+- perf: `includes/wpca-wordpress-stubs.php`（775 行）拆为 5 个分区文件（core/i18n/data/misc/content）+ 13 行 loader；`tests/wp-polyfill.php`（264 行）拆为 core/admin 两文件；设置页 JS 269 行拆为 `wpca-settings.js`（核心交互）/ `-save.js`（提示与 AJAX）/ `-menu.js`（菜单草图）；引导主文件 212→192 行。全仓 **>200 行 PHP 文件归零**，登记排除项全部解除
+
+### 修复（Fixed）
+
+- fix: 设置页 URL 错误——`wpca_get_settings_url()`、`Helpers::get_settings_url()`、插件动作链接此前指向 `admin.php?page=wp-clean-admin`，而页面由 `add_options_page()` 注册，正确入口为 `options-general.php?page=wp-clean-admin`（原链接会 404）
+- fix: 设置页 JS `TypeError`——`$('.wpca-settings-form').offset()` 在无该类时为空集合取 `.top` 抛错，改用 `#wpca-settings-form` 并判空；`wpcaSettingsLocalize` 增加兜底，避免本地化缺失时中断；原生提交不再禁用按钮（部分浏览器会丢弃被禁用按钮的提交）
+- fix: 设置页 Tab 切换补齐 `aria-selected` 与 URL 参数回退（`replaceState` 不再叠加 hash），折叠区改用当前区块的相邻内容，避免误收起后续所有区块
+- security: 输入读取加固——`wpca_get_current_tab()` / `wpca_is_settings_page()`（`sanitize_key` + 类型守卫）、`get_server_info()` / `get_current_admin_url()`（`isset` + `wp_unslash` + `sanitize_text_field` / `esc_url_raw`）、验证码用户键（`FILTER_VALIDATE_IP` 校验）、2FA 表单（`is_scalar` + unslash）、后台页面限制（`is_string` + `sanitize_key`）、仪表盘服务器信息（缺失返回空串）
+
+### 文档同步（Docs）
+
+- docs: 原型 `prototype/index.html` 对齐真实 23 字段 / 五 Tab（常规补日志级别、清理补前台工具栏、性能改为资源与缓存字段、安全补权限/验证码/尝试限制/锁定参数），菜单定制树标注为规划中（`data-implemented="false"`，跟踪 TASK-FEAT-007），页脚版本 1.9.19
+- docs: `CHANGELOG` / `tasks` / `tasks-done` / `user-guide(.en)` / `功能模块说明` / `安装部署指南(.en)` / `FAQ与故障排除` / `video-tutorial` / `优化建议` 统一为「五 Tab / 23 字段 / Diagnostics 已落地」，并登记菜单树 UI、`restrict_specific_pages` 死功能两项缺口
+
+### 验证状态（本机实跑，2026-12-02）
+
+- PHP 8.3.37：`php -l` 全量 **119 文件 0 失败**；PHPUnit **58 tests / 259 assertions 全绿**（新增 `DiagnosticsHealthTest` 4 用例与设置校验 3 用例）
+- PHPCS（WPCS 3.4.1）：**813 errors / 176 warnings / 104 files**，其中 188 项可 `phpcbf` 自动修复；较本轮起点 1128/181 下降 315（行尾空白清零），门禁仍 `continue-on-error`
+- 真机待验证：五 Tab 保存/回显、诊断通知呈现、验证码/锁定/2FA 链路（VERIFY-004/009 仍打开）
+
+### 2026-12-01 审查批次（并入本版本）
+
+#### 新增
+
+- feat: 设置页补齐三个空 Tab 的字段（共 19 项，声明与模块实际读取的键一一对齐）：清理（清理工具栏 / 清理仪表盘 / 隐藏 WP 徽标 / 前台隐藏工具栏）、性能（表情符号 / oEmbed / Heartbeat / 缓存开关与有效期）、安全（版本号隐藏 / XML-RPC / REST / 两步验证 / 用户资料页启用入口 / 登录验证码 / 尝试限制与锁定参数）、权限（后台访问限制）
+- feat: `general.remove_wp_logo` 独立开关（此前 WP 徽标只能随「清理工具栏」一并移除）；`security.hide_wp_version`、`security.disable_xmlrpc` 首次落地为运行期实现（新增 `Security_Hardening`）
+- feat: 两步验证个人资料页入口——展示密钥与 `otpauth://` 串，启用与停用均需录入当前 6 位验证码，避免“有密钥但用户从未录入验证器”或被劫持会话直接关闭 2FA
+- test: 新增 `SettingsValidationTest`、`LoginProtectionTest`（分组保留、数值裁剪、下拉回退、三处登录防护门控、TOTP RFC 6238 向量与密钥换行容错）
+
+#### 修改与优化
+
+- opt: `phpcs.xml.dist` 按项目既有约定调优：4 空格缩进（不要求 Tab）、中文注释不强制句号结尾、钩子回调未使用参数、`WPCA_TEXT_DOMAIN` 常量、Yoda 条件、行尾由 `.gitattributes` 统一；实测违规 **8702 → 1011**（843 errors / 168 warnings，93 files，其中 236 项可由 phpcbf 自动修复）
+- opt: 设置字段注册改为「字段声明驱动」：`Settings_Field_Definitions` 作为唯一声明源，`Settings_Fields` 按 Tab 自动推导区段 id，移除与 `Settings::register_settings()` 重复的 `wpca_general_section`
+
+#### 修复
+
+- fix: **设置页致命错误**——`Settings::register_settings()` 在 `admin_init` 调用 `Settings_Fields::getInstance()`，而该类缺单例方法，导致后台请求抛出 `Call to undefined method`；补齐单例
+- fix: **保存设置会清空未纳管分组**——`Settings_Validation::validate()` 只返回 general / menu / resources 等少数键，`update_option` 整体覆盖导致 `menu_items`、`permissions`、`login` 等既有配置丢失；改为“以现有设置为底 + 按声明覆盖”，未知键原样保留
+- fix: **登录防护开关失效**——验证码、登录尝试限制、两步验证此前在 `init()` 中无条件注册钩子（设置形同虚设，登录页被强制要求验证码）；现按 `login.login_captcha` / `login.restrict_login_attempts` / `security.two_factor_auth` 门控
+- fix: **两步验证可锁死账号**——`user_register` / `profile_update` 曾自动写入密钥并把 `wpca_two_factor_enabled` 置 1，用户从未扫码即被强制拦截；现仅在资料页显式启用时置位，且密钥缺失时不再拦截登录并记录日志
+- fix: **两步验证身份一致性**——校验逻辑直接按 `$_POST['wpca_user_id']` 取用户，未校验与本次通过密码校验的账号是否同一人（可用 A 账号密码 + B 账号验证码登录）；现要求 `$user->ID === $user_id`，并补齐 `$_REQUEST['wpca_user_id']` 未定义下标、nonce/验证码 unslash+sanitize
+- fix: TOTP 细节——base32 清理使用单引号 `'\r' '\n' '\t'` 实际从未生效（改为双引号并支持 `-` 分隔）；`str_pad()` 传入 int；校验限定 6 位数字并用 `hash_equals()` 比较
+- fix: 登录尝试限制——`$_SERVER['REMOTE_ADDR']` 缺失时（CLI/Cron）未守卫、读取的 `lockout_duration` 从未生效（固定 300s）、登录成功不清空计数（同一 IP 的正常用户被历史失败连带锁定）；三项均已修正
+- fix: 后台访问限制——读取键为 `permissions.restrict_admin_access`，而保存/默认写的是 `security.restrict_admin_access`，且方法从未挂到钩子上；现统一到 `permissions` 分组、挂 `admin_init`（AJAX/Cron 跳过），并从激活默认值中移除该限制（保持默认关闭）
+- fix: 引导主文件的 fallback autoloader 无法解析命名空间路径且与 `includes/autoload.php` 重复注册，已移除；`Core::init()` 在 `WPCA_PLUGIN_DIR` 未定义时的 require 路径少两级，已修正
+- fix: 仪表盘小工具文案输出由 `_e()` 改为 `esc_html_e()`；修正 `MenuCustomizerOptionsTest` 在 PHP 8.1+ 的 `ReflectionProperty::setValue()` 弃用告警
+
+#### 文档同步与缺口登记
+
+- docs: 设置页与登录防护口径同步至 6 份中英文文档（`user-guide` / `FAQ与故障排除` / `功能模块说明` / `安装部署指南` 及 3 份英文镜像）：Tab 数量由“五”更正为四（无 Diagnostics 面板）、后台访问限制键更正为 `permissions.restrict_admin_access`、验证码/尝试限制/2FA 明确为默认关闭且由设置开关控制、2FA 改为资料页录入验证码后启用；`video-tutorial.md` 脚本与版本控制表同步更新
+- found: `diagnostics.*` 四个键（`enable_diagnostics` / `auto_run_diagnostics` / `show_warnings` / `severity_filter`）只写在激活默认值中，无任何读取方与面板，属死配置；已登记 `docs/tasks.md` **TASK-FEAT-006**（落地诊断面板或移除该分组）
+
+#### 验证状态（本机实跑，2026-12-01）
+
+- 便携 PHP 8.3.37（仅 `tmp/`，不入库）+ Composer 2.11.3 实跑：`php -l` 覆盖 `includes/` 与 `tests/` **105 文件 0 失败**；PHPUnit **52 tests / 194 assertions 全绿**
+- PHPCS（WordPress 3.4.1 / WPCS 3.4.1）：规则集调优后 **1011 项**（843 errors / 168 warnings，93 files），距“清零后可转阻塞”仍有差距，门禁保持 `continue-on-error`
+- PHPStan 实测 161 条既有告警，集中在 WP 核心符号桩缺失（`WP_Error` / `checked` / `selected` / `WP_Admin_Bar`）与既有单例 `isset()` 写法；本轮改动未新增同类以外的问题
+- 真机待验证：2FA 二步登录链路、验证码图像、锁定计时、五个 Tab 的保存/回显（CI 无法覆盖，见 `docs/tasks.md` VERIFY-004/009）
+
+#### 其他（文档与 CI 收尾）
+
+- docs: 使用说明与变更记录补强（2026-11-25）——修正安装指南中过时的 `wpcleanadmin/cache/` 权限口径为 `uploads/wpca-cache/`，并标注两个非阻塞 CI 门禁；用户指南补齐数据库备份/恢复/删除、缓存后端与清理、诊断面板操作步骤；FAQ 修正 2FA 恢复码的错误交叉引用并新增 Q13 升级后数据迁移；三份英文镜像同步对应改动。变更记录按「新增 / 修改与优化 / 修复 / 文档同步 / 验证状态」分组重排 1.9.18 段
+- ci: 覆盖率门禁失败时把实测百分比写入 annotation；PHPCS 改用 `--report=csv` 按 sniff 聚合输出，便于取得规则集调优基线；`phpcs.xml.dist` 排除项目约定的 `@author` + `@author URI` 双标签冲突
+- chore: 清理仓库根目录由 shell 重定向产生的 `$null` 临时文件
+- docs: 系统性文档完善（2026-11-25）——新增 `docs/项目概述.md`（背景/目标/技术栈/架构）、`docs/安装部署指南.md`（依赖清单/配置步骤/多环境/验证）、`docs/功能模块说明.md`（按模块核心逻辑+Mermaid 业务流程图）、`docs/API接口文档.md` + `docs/openapi.yaml`（OpenAPI 3.1，覆盖 4 个已注册 AJAX action 的路径/方法/参数/响应/错误码/示例，并标注无 REST 路由）、`docs/FAQ与故障排除.md`、`docs/优化建议.md`（12 项建议均含背景/实施方案/量化预期/优先级与未来展望）；扩充 `docs/user-guide.md`（角色权限/操作流程图/详细步骤）；更新 `docs/README.md` 索引与阅读路径、`docs/api-reference.md` 契约差异说明；所有现行文档统一目录、适用基线、状态与文末版本控制表
+- docs: `docs/tasks.md` 新增 §F：12 项优化项（P0×1/P1×7/P2×4）与 7 项待验证细节，逐项标注优先级、责任人、计划完成时间；更新优先级建议、统计摘要与进度日志
+- docs: 任务清单治理（2026-11-23）——C 类 2 项与 D 类已完成项（CI 7.4 lint 矩阵）归档至 `docs/tasks-done.md`；B 类功能增强提案批量落地 15/16：新增 6 份规范（T001 `error-handling`、T002 `performance-monitoring`、T003 `security-audit`、T004 `developer-guide`、T006 `theme-template-optimization`、T007 `composer-dependency`），补齐 T009 `phpstan.neon.dist` 与 composer `phpstan` 脚本（T010/T011 配置既有），新增 T013 `docs/user-guide.md`、T014 `docs/api-reference.md`、T016 `examples/sample-extension.php`；T015 视频教程阻塞（待制作资源）。差距复核后 T003/T004 定位为 CONTRIBUTING §4.4 的执行检查表与快速上手索引，不重复既有条款
+- docs: 文档索引登记 `docs/user-guide.md` / `docs/api-reference.md`
+- docs: 规范文档整理——重写 `openspec/AGENTS.md`（仅保留 OpenSpec 流程，消除与 `CONTRIBUTING.md` 重复的过时规范）；将 `.github/CONTRIBUTING.md` 改为权威规范指针；修正 `openspec/README.md` 目录树与命名格式、`openspec/project.md` 与 plugin-architecture 设计文档的 PHP 7.0/develop/camelCase 等过时表述；根 `AGENTS.md` 与 `docs/审计报告_20260808.md` 移除误用的 OPENSPEC 标记；补齐多份文档的适用基线头与安全章节引用（§4.4）
+
 ## [1.9.18] - 2026-11-25
 
 > 按变更类型分组；`OPT-*` 编号对应 [`docs/优化建议.md`](docs/优化建议.md) 的实施方案，未完成项见 [`docs/tasks.md`](docs/tasks.md)。
@@ -44,54 +127,6 @@
 - CI workflow 成功，`release.yml` 自动发布 tag **`v1.9.18`**；PHPUnit 5 个矩阵（PHP 7.4/8.0/8.1/8.2/8.3）与 PHP Syntax Lint 全部通过
 - `PHP_CodeSniffer` 与 `Coverage Gate (>= 70%)` 仍为失败但**非阻塞**（`continue-on-error: true`）：PHPCS 首次实跑 68 errors / 46 lines（已排除重复 `@author` 约定后待复测），覆盖率低于 70%；两项转阻塞前需完成 `TASK-DOC-012A/012B`
 - 本机无 PHP/Composer 运行时，所有 PHP 改动均由 CI 验证；未新增 `wpca/v1` REST 路由，对外接口仍为 AJAX
-
-## [Unreleased]
-
-### 新增
-
-- feat: 设置页补齐三个空 Tab 的字段（共 19 项，声明与模块实际读取的键一一对齐）：清理（清理工具栏 / 清理仪表盘 / 隐藏 WP 徽标 / 前台隐藏工具栏）、性能（表情符号 / oEmbed / Heartbeat / 缓存开关与有效期）、安全（版本号隐藏 / XML-RPC / REST / 两步验证 / 用户资料页启用入口 / 登录验证码 / 尝试限制与锁定参数）、权限（后台访问限制）
-- feat: `general.remove_wp_logo` 独立开关（此前 WP 徽标只能随「清理工具栏」一并移除）；`security.hide_wp_version`、`security.disable_xmlrpc` 首次落地为运行期实现（新增 `Security_Hardening`）
-- feat: 两步验证个人资料页入口——展示密钥与 `otpauth://` 串，启用与停用均需录入当前 6 位验证码，避免“有密钥但用户从未录入验证器”或被劫持会话直接关闭 2FA
-- test: 新增 `SettingsValidationTest`、`LoginProtectionTest`（分组保留、数值裁剪、下拉回退、三处登录防护门控、TOTP RFC 6238 向量与密钥换行容错）
-
-### 修改与优化
-
-- opt: `phpcs.xml.dist` 按项目既有约定调优：4 空格缩进（不要求 Tab）、中文注释不强制句号结尾、钩子回调未使用参数、`WPCA_TEXT_DOMAIN` 常量、Yoda 条件、行尾由 `.gitattributes` 统一；实测违规 **8702 → 1011**（843 errors / 168 warnings，93 files，其中 236 项可由 phpcbf 自动修复）
-- opt: 设置字段注册改为「字段声明驱动」：`Settings_Field_Definitions` 作为唯一声明源，`Settings_Fields` 按 Tab 自动推导区段 id，移除与 `Settings::register_settings()` 重复的 `wpca_general_section`
-
-### 修复
-
-- fix: **设置页致命错误**——`Settings::register_settings()` 在 `admin_init` 调用 `Settings_Fields::getInstance()`，而该类缺单例方法，导致后台请求抛出 `Call to undefined method`；补齐单例
-- fix: **保存设置会清空未纳管分组**——`Settings_Validation::validate()` 只返回 general / menu / resources 等少数键，`update_option` 整体覆盖导致 `menu_items`、`permissions`、`login` 等既有配置丢失；改为“以现有设置为底 + 按声明覆盖”，未知键原样保留
-- fix: **登录防护开关失效**——验证码、登录尝试限制、两步验证此前在 `init()` 中无条件注册钩子（设置形同虚设，登录页被强制要求验证码）；现按 `login.login_captcha` / `login.restrict_login_attempts` / `security.two_factor_auth` 门控
-- fix: **两步验证可锁死账号**——`user_register` / `profile_update` 曾自动写入密钥并把 `wpca_two_factor_enabled` 置 1，用户从未扫码即被强制拦截；现仅在资料页显式启用时置位，且密钥缺失时不再拦截登录并记录日志
-- fix: **两步验证身份一致性**——校验逻辑直接按 `$_POST['wpca_user_id']` 取用户，未校验与本次通过密码校验的账号是否同一人（可用 A 账号密码 + B 账号验证码登录）；现要求 `$user->ID === $user_id`，并补齐 `$_REQUEST['wpca_user_id']` 未定义下标、nonce/验证码 unslash+sanitize
-- fix: TOTP 细节——base32 清理使用单引号 `'\r' '\n' '\t'` 实际从未生效（改为双引号并支持 `-` 分隔）；`str_pad()` 传入 int；校验限定 6 位数字并用 `hash_equals()` 比较
-- fix: 登录尝试限制——`$_SERVER['REMOTE_ADDR']` 缺失时（CLI/Cron）未守卫、读取的 `lockout_duration` 从未生效（固定 300s）、登录成功不清空计数（同一 IP 的正常用户被历史失败连带锁定）；三项均已修正
-- fix: 后台访问限制——读取键为 `permissions.restrict_admin_access`，而保存/默认写的是 `security.restrict_admin_access`，且方法从未挂到钩子上；现统一到 `permissions` 分组、挂 `admin_init`（AJAX/Cron 跳过），并从激活默认值中移除该限制（保持默认关闭）
-- fix: 引导主文件的 fallback autoloader 无法解析命名空间路径且与 `includes/autoload.php` 重复注册，已移除；`Core::init()` 在 `WPCA_PLUGIN_DIR` 未定义时的 require 路径少两级，已修正
-- fix: 仪表盘小工具文案输出由 `_e()` 改为 `esc_html_e()`；修正 `MenuCustomizerOptionsTest` 在 PHP 8.1+ 的 `ReflectionProperty::setValue()` 弃用告警
-
-### 文档同步与缺口登记
-
-- docs: 设置页与登录防护口径同步至 6 份中英文文档（`user-guide` / `FAQ与故障排除` / `功能模块说明` / `安装部署指南` 及 3 份英文镜像）：Tab 数量由“五”更正为四（无 Diagnostics 面板）、后台访问限制键更正为 `permissions.restrict_admin_access`、验证码/尝试限制/2FA 明确为默认关闭且由设置开关控制、2FA 改为资料页录入验证码后启用；`video-tutorial.md` 脚本与版本控制表同步更新
-- found: `diagnostics.*` 四个键（`enable_diagnostics` / `auto_run_diagnostics` / `show_warnings` / `severity_filter`）只写在激活默认值中，无任何读取方与面板，属死配置；已登记 `docs/tasks.md` **TASK-FEAT-006**（落地诊断面板或移除该分组）
-
-### 验证状态（本机实跑，2026-12-01）
-
-- 便携 PHP 8.3.37（仅 `tmp/`，不入库）+ Composer 2.11.3 实跑：`php -l` 覆盖 `includes/` 与 `tests/` **105 文件 0 失败**；PHPUnit **52 tests / 194 assertions 全绿**
-- PHPCS（WordPress 3.4.1 / WPCS 3.4.1）：规则集调优后 **1011 项**（843 errors / 168 warnings，93 files），距“清零后可转阻塞”仍有差距，门禁保持 `continue-on-error`
-- PHPStan 实测 161 条既有告警，集中在 WP 核心符号桩缺失（`WP_Error` / `checked` / `selected` / `WP_Admin_Bar`）与既有单例 `isset()` 写法；本轮改动未新增同类以外的问题
-- 真机待验证：2FA 二步登录链路、验证码图像、锁定计时、四个 Tab 的保存/回显（CI 无法覆盖，见 `docs/tasks.md` VERIFY-004/009）
-
-- docs: 使用说明与变更记录补强（2026-11-25）——修正安装指南中过时的 `wpcleanadmin/cache/` 权限口径为 `uploads/wpca-cache/`，并标注两个非阻塞 CI 门禁；用户指南补齐数据库备份/恢复/删除、缓存后端与清理、诊断面板操作步骤；FAQ 修正 2FA 恢复码的错误交叉引用并新增 Q13 升级后数据迁移；三份英文镜像同步对应改动。变更记录按「新增 / 修改与优化 / 修复 / 文档同步 / 验证状态」分组重排 1.9.18 段
-- ci: 覆盖率门禁失败时把实测百分比写入 annotation；PHPCS 改用 `--report=csv` 按 sniff 聚合输出，便于取得规则集调优基线；`phpcs.xml.dist` 排除项目约定的 `@author` + `@author URI` 双标签冲突
-- chore: 清理仓库根目录由 shell 重定向产生的 `$null` 临时文件
-- docs: 系统性文档完善（2026-11-25）——新增 `docs/项目概述.md`（背景/目标/技术栈/架构）、`docs/安装部署指南.md`（依赖清单/配置步骤/多环境/验证）、`docs/功能模块说明.md`（按模块核心逻辑+Mermaid 业务流程图）、`docs/API接口文档.md` + `docs/openapi.yaml`（OpenAPI 3.1，覆盖 4 个已注册 AJAX action 的路径/方法/参数/响应/错误码/示例，并标注无 REST 路由）、`docs/FAQ与故障排除.md`、`docs/优化建议.md`（12 项建议均含背景/实施方案/量化预期/优先级与未来展望）；扩充 `docs/user-guide.md`（角色权限/操作流程图/详细步骤）；更新 `docs/README.md` 索引与阅读路径、`docs/api-reference.md` 契约差异说明；所有现行文档统一目录、适用基线、状态与文末版本控制表
-- docs: `docs/tasks.md` 新增 §F：12 项优化项（P0×1/P1×7/P2×4）与 7 项待验证细节，逐项标注优先级、责任人、计划完成时间；更新优先级建议、统计摘要与进度日志
-- docs: 任务清单治理（2026-11-23）——C 类 2 项与 D 类已完成项（CI 7.4 lint 矩阵）归档至 `docs/tasks-done.md`；B 类功能增强提案批量落地 15/16：新增 6 份规范（T001 `error-handling`、T002 `performance-monitoring`、T003 `security-audit`、T004 `developer-guide`、T006 `theme-template-optimization`、T007 `composer-dependency`），补齐 T009 `phpstan.neon.dist` 与 composer `phpstan` 脚本（T010/T011 配置既有），新增 T013 `docs/user-guide.md`、T014 `docs/api-reference.md`、T016 `examples/sample-extension.php`；T015 视频教程阻塞（待制作资源）。差距复核后 T003/T004 定位为 CONTRIBUTING §4.4 的执行检查表与快速上手索引，不重复既有条款
-- docs: 文档索引登记 `docs/user-guide.md` / `docs/api-reference.md`
-- docs: 规范文档整理——重写 `openspec/AGENTS.md`（仅保留 OpenSpec 流程，消除与 `CONTRIBUTING.md` 重复的过时规范）；将 `.github/CONTRIBUTING.md` 改为权威规范指针；修正 `openspec/README.md` 目录树与命名格式、`openspec/project.md` 与 plugin-architecture 设计文档的 PHP 7.0/develop/camelCase 等过时表述；根 `AGENTS.md` 与 `docs/审计报告_20260808.md` 移除误用的 OPENSPEC 标记；补齐多份文档的适用基线头与安全章节引用（§4.4）
 
 ## [1.9.17] - 2026-11-08
 

@@ -5,7 +5,7 @@
  * 覆盖：保留未纳管键、按声明校验/裁剪、复选框缺省为 0、非法下拉回退。
  *
  * @package WPCleanAdmin
- * @version 1.9.18
+ * @version 1.9.19
  */
 
 namespace WPCleanAdmin\Tests;
@@ -99,9 +99,50 @@ class SettingsValidationTest extends TestCase {
         $this->assertSame( 60, $validated['login']['lockout_duration'] );
     }
 
+    public function test_diagnostics_fields_validate_and_fall_back(): void {
+        $validated = Settings_Validation::getInstance()->validate(
+            array(
+                'diagnostics' => array(
+                    'enable_diagnostics' => '1',
+                    'severity_filter'    => 'not-a-level',
+                ),
+            )
+        );
+
+        $this->assertSame( 1, $validated['diagnostics']['enable_diagnostics'] );
+        $this->assertSame( 0, $validated['diagnostics']['auto_run_diagnostics'] );
+        // 非法下拉回退到声明中的首个选项
+        $this->assertSame( 'all', $validated['diagnostics']['severity_filter'] );
+    }
+
+    public function test_defaults_cover_every_declared_field(): void {
+        $defaults = wpca_default_settings();
+
+        foreach ( Settings_Field_Definitions::fields() as $group => $fields ) {
+            $this->assertArrayHasKey( $group, $defaults, 'Default settings missing group: ' . $group );
+            foreach ( $fields as $field ) {
+                $this->assertArrayHasKey(
+                    $field['id'],
+                    $defaults[ $group ],
+                    'Default settings missing field: ' . $group . '.' . $field['id']
+                );
+            }
+        }
+    }
+
+    public function test_deep_merge_keeps_defaults_for_missing_nested_keys(): void {
+        $merged = wpca_merge_settings(
+            array( 'general' => array( 'a' => 1, 'b' => 2 ) ),
+            array( 'general' => array( 'b' => 9 ) )
+        );
+
+        $this->assertSame( 1, $merged['general']['a'] );
+        $this->assertSame( 9, $merged['general']['b'] );
+    }
+
     public function test_field_declarations_are_consistent(): void {
         $groups       = Settings_Field_Definitions::groups();
-        $allowed_tabs = array( 'general', 'cleanup', 'performance', 'security' );
+        $allowed_tabs = array( 'general', 'cleanup', 'performance', 'security', 'diagnostics' );
 
         foreach ( Settings_Field_Definitions::fields() as $group => $fields ) {
             $this->assertArrayHasKey( $group, $groups, 'Declared group missing from groups(): ' . $group );

@@ -6,7 +6,7 @@
  * 从 wpca-core-functions.php 按职责抽取。
  *
  * @package WPCleanAdmin
- * @version 1.9.18
+ * @version 1.9.19
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.10
@@ -33,9 +33,9 @@ function wpca_current_user_can() {
 function wpca_admin_notice( $message, $type = 'info' ) {
     $allowed_types = array( 'success', 'error', 'warning', 'info' );
     $type = in_array( $type, $allowed_types ) ? $type : 'info';
-    
-    echo '<div class="notice notice-' . ( function_exists( 'esc_attr' ) ? \esc_attr( $type ) : htmlspecialchars( $type, ENT_QUOTES, 'UTF-8' ) ) . ' is-dismissible">';
-    echo '<p>' . ( function_exists( 'esc_html' ) ? \esc_html( $message ) : htmlspecialchars( $message, ENT_QUOTES, 'UTF-8' ) ) . '</p>';
+
+    echo '<div class="notice notice-' . ( function_exists( 'esc_attr' ) ? \esc_attr( $type ) : htmlspecialchars( $type, ENT_QUOTES, 'UTF-8' ) ) . ' is-dismissible">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- 已通过 esc_attr/htmlspecialchars 转义
+    echo '<p>' . ( function_exists( 'esc_html' ) ? \esc_html( $message ) : htmlspecialchars( $message, ENT_QUOTES, 'UTF-8' ) ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- 已通过 esc_html/htmlspecialchars 转义
     echo '</div>';
 }
 
@@ -46,7 +46,13 @@ function wpca_admin_notice( $message, $type = 'info' ) {
  * @return string Current tab
  */
 function wpca_get_current_tab( $default = 'dashboard' ) {
-    return isset( $_GET['tab'] ) ? ( function_exists( 'sanitize_text_field' ) ? \sanitize_text_field( $_GET['tab'] ) : $_GET['tab'] ) : $default;
+    if ( ! isset( $_GET['tab'] ) || ! is_string( $_GET['tab'] ) ) {
+        return $default;
+    }
+
+    $raw = function_exists( '\wp_unslash' ) ? \wp_unslash( $_GET['tab'] ) : $_GET['tab'];
+
+    return function_exists( 'sanitize_key' ) ? \sanitize_key( $raw ) : preg_replace( '/[^a-z0-9_\-]/', '', strtolower( $raw ) );
 }
 
 /**
@@ -56,7 +62,8 @@ function wpca_get_current_tab( $default = 'dashboard' ) {
  * @return string Settings page URL
  */
 function wpca_get_settings_url( $tab = '' ) {
-    $url = function_exists( 'admin_url' ) ? \admin_url( 'admin.php?page=wp-clean-admin' ) : '';
+    // 设置页通过 add_options_page() 注册，真实入口是 options-general.php（此前误用 admin.php 会 404）
+    $url = function_exists( 'admin_url' ) ? \admin_url( 'options-general.php?page=wp-clean-admin' ) : '';
 
     if ( ! empty( $tab ) ) {
         // 使用 add_query_arg 构建查询参数，避免手工拼接导致的 XSS / 重复转义问题
@@ -76,7 +83,14 @@ function wpca_get_settings_url( $tab = '' ) {
  * @return bool True if current page is WPCA settings page, false otherwise
  */
 function wpca_is_settings_page() {
-    return isset( $_GET['page'] ) && $_GET['page'] === 'wp-clean-admin';
+    if ( ! isset( $_GET['page'] ) || ! is_string( $_GET['page'] ) ) {
+        return false;
+    }
+
+    $raw = function_exists( '\wp_unslash' ) ? \wp_unslash( $_GET['page'] ) : $_GET['page'];
+    $page = function_exists( 'sanitize_key' ) ? \sanitize_key( $raw ) : preg_replace( '/[^a-z0-9_\-]/', '', strtolower( $raw ) );
+
+    return 'wp-clean-admin' === $page;
 }
 
 /**
@@ -105,7 +119,7 @@ function wpca_get_text_domain() {
  */
 function wpca_get_admin_page_title( $tab = '' ) {
     $translate = function_exists( '__' ) ? function( $text, $domain ) { return __( $text, $domain ); } : function( $text, $domain ) { return $text; };
-    
+
     $text_domain = defined( 'WPCA_TEXT_DOMAIN' ) ? WPCA_TEXT_DOMAIN : 'wp-clean-admin';
     $titles = array(
         'dashboard' => $translate( 'WP Clean Admin Dashboard', $text_domain ),
@@ -119,6 +133,6 @@ function wpca_get_admin_page_title( $tab = '' ) {
         'resources' => $translate( 'Resource Optimization', $text_domain ),
         'reset' => $translate( 'Reset Settings', $text_domain )
     );
-    
+
     return isset( $titles[ $tab ] ) ? $titles[ $tab ] : $translate( 'WP Clean Admin', $text_domain );
 }

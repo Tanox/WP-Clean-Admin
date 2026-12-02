@@ -6,7 +6,7 @@
  * 主类 `Settings` 通过 `use SettingsRenderTasks;` 组合。
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
- * @version 1.9.18
+ * @version 1.9.19
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -24,23 +24,37 @@ if ( ! defined( 'ABSPATH' ) ) {
 trait SettingsRenderTasks {
 
     public function render_general_settings_section() {
-        $text_domain = defined( 'WPCA_TEXT_DOMAIN' ) ? WPCA_TEXT_DOMAIN : 'wp-clean-admin';
-        echo '<p>' . \__( 'Configure general settings for WP Clean Admin plugin.', $text_domain ) . '</p>';
+        $this->render_section_description( \__( 'Configure general settings for WP Clean Admin plugin.', 'wp-clean-admin' ) );
     }
 
     public function render_cleanup_settings_section() {
-        $text_domain = defined( 'WPCA_TEXT_DOMAIN' ) ? WPCA_TEXT_DOMAIN : 'wp-clean-admin';
-        echo '<p>' . \__( 'Configure cleanup settings for WP Clean Admin plugin.', $text_domain ) . '</p>';
+        $this->render_section_description( \__( 'Configure cleanup settings for WP Clean Admin plugin.', 'wp-clean-admin' ) );
     }
 
     public function render_performance_settings_section() {
-        $text_domain = defined( 'WPCA_TEXT_DOMAIN' ) ? WPCA_TEXT_DOMAIN : 'wp-clean-admin';
-        echo '<p>' . \__( 'Configure performance optimization settings for WP Clean Admin plugin.', $text_domain ) . '</p>';
+        $this->render_section_description( \__( 'Configure performance optimization settings for WP Clean Admin plugin.', 'wp-clean-admin' ) );
     }
 
     public function render_security_settings_section() {
-        $text_domain = defined( 'WPCA_TEXT_DOMAIN' ) ? WPCA_TEXT_DOMAIN : 'wp-clean-admin';
-        echo '<p>' . \__( 'Configure security settings for WP Clean Admin plugin.', $text_domain ) . '</p>';
+        $this->render_section_description( \__( 'Configure security settings for WP Clean Admin plugin.', 'wp-clean-admin' ) );
+    }
+
+    public function render_diagnostics_settings_section() {
+        $this->render_section_description( \__( 'Configure built-in site health diagnostics.', 'wp-clean-admin' ) );
+    }
+
+    /**
+     * 输出区段说明（统一转义）
+     *
+     * @param string $description 说明文本
+     */
+    private function render_section_description( $description ): void {
+        if ( function_exists( '\esc_html' ) ) {
+            echo '<p>' . \esc_html( $description ) . '</p>';
+            return;
+        }
+
+        echo '<p>' . $description . '</p>';
     }
 
     public function render_settings_page() {

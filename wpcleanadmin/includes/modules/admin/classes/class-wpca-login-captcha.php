@@ -5,7 +5,7 @@
  * 承载登录 CAPTCHA 的生成、图像渲染与校验逻辑，从 Login 主类抽取。
  *
  * @package WPCleanAdmin
- * @version  1.9.18
+ * @version  1.9.19
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -74,13 +74,19 @@ class Login_Captcha {
      * @return string Visitor key, or empty string when unavailable
      */
     private function get_captcha_user_key(): string {
-        if ( ! isset( $_SERVER['REMOTE_ADDR'] ) ) {
+        if ( ! isset( $_SERVER['REMOTE_ADDR'] ) || ! is_string( $_SERVER['REMOTE_ADDR'] ) ) {
             return '';
         }
 
         $raw = function_exists( '\wp_unslash' ) ? \wp_unslash( $_SERVER['REMOTE_ADDR'] ) : $_SERVER['REMOTE_ADDR'];
+        $ip  = filter_var( $raw, FILTER_VALIDATE_IP );
 
-        return function_exists( '\sanitize_text_field' ) ? \sanitize_text_field( $raw ) : $raw;
+        // 非法 IP 不参与存储，避免任意字符串污染 transient 键
+        if ( false === $ip ) {
+            return '';
+        }
+
+        return function_exists( '\sanitize_text_field' ) ? \sanitize_text_field( $ip ) : $ip;
     }
 
     /**

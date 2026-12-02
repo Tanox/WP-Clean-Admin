@@ -5,7 +5,7 @@
  * 承载设置页面（Tab 布局 HTML）的渲染，从 Settings 主类抽取。
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
- * @version  1.9.18
+ * @version  1.9.19
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -28,10 +28,10 @@ class Settings_Page {
     public function render(): void {
         $text_domain = defined( 'WPCA_TEXT_DOMAIN' ) ? WPCA_TEXT_DOMAIN : 'wp-clean-admin';
         ?>
-        <div class="wrap wpca-settings-wrap">
+        <div class="wrap wpca-settings-wrap" id="wpca-settings-wrap">
             <h1><?php echo \esc_html( ( function_exists( 'get_admin_page_title' ) ? \get_admin_page_title() : 'WP Clean Admin' ) ); ?></h1>
 
-            <form method="post" action="options.php" id="wpca-settings-form">
+            <form method="post" action="options.php" id="wpca-settings-form" class="wpca-settings-form">
                 <?php
                 if ( function_exists( 'settings_fields' ) ) {
                     \settings_fields( 'wp-clean-admin' );
@@ -56,6 +56,10 @@ class Settings_Page {
                         <button type="button" class="wpca-tab-button" id="wpca-tab-btn-security" role="tab" aria-selected="false" aria-controls="wpca-tab-security" data-tab="security">
                             <span class="dashicons dashicons-shield"></span>
                             <?php echo \esc_html( \__( 'Security', $text_domain ) ); ?>
+                        </button>
+                        <button type="button" class="wpca-tab-button" id="wpca-tab-btn-diagnostics" role="tab" aria-selected="false" aria-controls="wpca-tab-diagnostics" data-tab="diagnostics">
+                            <span class="dashicons dashicons-heart"></span>
+                            <?php echo \esc_html( \__( 'Diagnostics', $text_domain ) ); ?>
                         </button>
                     </div>
 
@@ -95,11 +99,20 @@ class Settings_Page {
                             }
                             ?>
                         </div>
+
+                        <!-- Diagnostics Tab -->
+                        <div class="wpca-tab-content" id="wpca-tab-diagnostics" role="tabpanel" aria-labelledby="wpca-tab-btn-diagnostics">
+                            <?php
+                            if ( function_exists( 'do_settings_sections' ) ) {
+                                \do_settings_sections( 'wp-clean-admin-diagnostics' );
+                            }
+                            ?>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Submit Button -->
-                <div class="wpca-settings-submit">
+                <div class="wpca-settings-submit" id="wpca-settings-submit">
                     <?php
                     if ( function_exists( 'submit_button' ) ) {
                         \submit_button( \__( 'Save Changes', $text_domain ), 'primary', 'submit', false, array( 'id' => 'wpca-save-button' ) );

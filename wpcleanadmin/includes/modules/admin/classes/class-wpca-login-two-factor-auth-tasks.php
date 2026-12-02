@@ -6,7 +6,7 @@
  * 主类 `Login_TwoFactor` 通过 `use LoginTwoFactorAuthTasks;` 组合。
  *
  * @package WPCleanAdmin
- * @version 1.9.18
+ * @version 1.9.19
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -27,12 +27,19 @@ trait LoginTwoFactorAuthTasks {
      * Render two-factor authentication form
      */
     public function render_two_factor_form(): void {
-        if ( ! isset( $_REQUEST['wpca_two_factor'] ) || '1' !== $_REQUEST['wpca_two_factor'] ) {
+        $flag = ( isset( $_REQUEST['wpca_two_factor'] ) && is_scalar( $_REQUEST['wpca_two_factor'] ) )
+            ? \sanitize_text_field( \wp_unslash( $_REQUEST['wpca_two_factor'] ) )
+            : '';
+
+        if ( '1' !== $flag ) {
             return;
         }
 
-        $raw_user_id = ( isset( $_REQUEST['wpca_user_id'] ) && is_scalar( $_REQUEST['wpca_user_id'] ) ) ? $_REQUEST['wpca_user_id'] : 0;
-        $user_id     = function_exists( '\absint' ) ? (int) \absint( \wp_unslash( $raw_user_id ) ) : (int) $raw_user_id;
+        // 仅用于回填隐藏字段；真正的身份校验在 check_two_factor_auth() 中完成
+        $raw_user_id = ( isset( $_REQUEST['wpca_user_id'] ) && is_scalar( $_REQUEST['wpca_user_id'] ) )
+            ? \wp_unslash( $_REQUEST['wpca_user_id'] )
+            : 0;
+        $user_id     = function_exists( '\absint' ) ? (int) \absint( $raw_user_id ) : (int) $raw_user_id;
         ?>
         <div class="wpca-two-factor-form">
             <h2><?php echo \esc_html( \__( 'Two-Factor Authentication', WPCA_TEXT_DOMAIN ) ); ?></h2>
@@ -147,8 +154,8 @@ trait LoginTwoFactorAuthTasks {
             return new \WP_Error( 'invalid_nonce', \__( 'Invalid nonce.', WPCA_TEXT_DOMAIN ) );
         }
 
-        $raw_user_id = is_scalar( $_POST['wpca_user_id'] ) ? $_POST['wpca_user_id'] : 0;
-        $user_id     = function_exists( '\absint' ) ? (int) \absint( \wp_unslash( $raw_user_id ) ) : (int) $raw_user_id;
+        $raw_user_id = is_scalar( $_POST['wpca_user_id'] ) ? \wp_unslash( $_POST['wpca_user_id'] ) : 0;
+        $user_id     = function_exists( '\absint' ) ? (int) \absint( $raw_user_id ) : (int) $raw_user_id;
 
         // 身份一致性校验：验证码必须属于本次通过用户名/密码校验的账号
         if ( ! is_object( $user ) || ! isset( $user->ID ) || (int) $user->ID !== $user_id ) {

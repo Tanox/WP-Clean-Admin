@@ -6,7 +6,7 @@
  * 设置未开启时不注册任何钩子，保持 WordPress 默认行为。
  *
  * @package WPCleanAdmin\Modules\Core\Classes
- * @version 1.9.18
+ * @version 1.9.19
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18

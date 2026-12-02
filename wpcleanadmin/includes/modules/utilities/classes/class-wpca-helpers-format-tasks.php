@@ -5,7 +5,7 @@
  * 承载格式化与环境信息读取逻辑，从 Helpers 主类抽取。
  *
  * @package WPCleanAdmin
- * @version  1.9.18
+ * @version  1.9.19
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.14
@@ -126,7 +126,13 @@ trait HelpersFormatTasks {
      * @return string Server information
      */
     public function get_server_info(): string {
-        return $_SERVER['SERVER_SOFTWARE'];
+        if ( ! isset( $_SERVER['SERVER_SOFTWARE'] ) || ! is_string( $_SERVER['SERVER_SOFTWARE'] ) ) {
+            return '';
+        }
+
+        $raw = function_exists( '\wp_unslash' ) ? \wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) : $_SERVER['SERVER_SOFTWARE'];
+
+        return function_exists( 'sanitize_text_field' ) ? \sanitize_text_field( $raw ) : $raw;
     }
 
     /**
@@ -156,7 +162,18 @@ trait HelpersFormatTasks {
      * @return string Current admin page URL
      */
     public function get_current_admin_url() {
-        return \admin_url( \add_query_arg( array(), $_SERVER['REQUEST_URI'] ) );
+        $request_uri = '';
+
+        if ( isset( $_SERVER['REQUEST_URI'] ) && is_string( $_SERVER['REQUEST_URI'] ) ) {
+            $raw         = function_exists( '\wp_unslash' ) ? \wp_unslash( $_SERVER['REQUEST_URI'] ) : $_SERVER['REQUEST_URI'];
+            $request_uri = function_exists( '\esc_url_raw' ) ? \esc_url_raw( $raw ) : $raw;
+        }
+
+        if ( '' === $request_uri ) {
+            return \admin_url();
+        }
+
+        return \admin_url( $request_uri );
     }
 
     /**
@@ -166,10 +183,14 @@ trait HelpersFormatTasks {
      * @return string Settings page URL
      */
     public function get_settings_url( $tab = '' ) {
-        $url = \admin_url( 'admin.php?page=wp-clean-admin' );
+        if ( function_exists( '\wpca_get_settings_url' ) ) {
+            return \wpca_get_settings_url( $tab );
+        }
+
+        $url = \admin_url( 'options-general.php?page=wp-clean-admin' );
 
         if ( ! empty( $tab ) ) {
-            $url .= '&tab=' . $tab;
+            $url = \add_query_arg( 'tab', $tab, $url );
         }
 
         return $url;

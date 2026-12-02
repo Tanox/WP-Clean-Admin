@@ -6,7 +6,7 @@
  * TOTP 生成结果与 RFC 6238 测试向量一致，且能容忍密钥中的换行与空格。
  *
  * @package WPCleanAdmin
- * @version 1.9.18
+ * @version 1.9.19
  */
 
 namespace WPCleanAdmin\Tests;

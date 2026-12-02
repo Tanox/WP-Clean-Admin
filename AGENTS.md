@@ -1,6 +1,6 @@
 # WP Clean Admin AI 助手指令
 
-> **适用基线**：1.9.18　|　**更新日期**：2026-11-07
+> **适用基线**：1.9.19　|　**更新日期**：2026-12-02
 > 本文档为 AI 助手提供工作指南与目录边界。**编码风格、命名约定、提交格式、分支管理、代码审查、测试与版本管理的完整规范以根 [`CONTRIBUTING.md`](CONTRIBUTING.md) 为唯一权威来源**；本文不重复其条文。
 
 ## 1. 何时参考本文件
@@ -39,7 +39,7 @@
 
 ## 3. 项目概述
 
-WP Clean Admin 是 WordPress 后台清理与优化插件，当前版本 **1.9.18**，最低 PHP 7.4 / WordPress 5.0，Text Domain `wp-clean-admin`。
+WP Clean Admin 是 WordPress 后台清理与优化插件，当前版本 **1.9.19**，最低 PHP 7.4 / WordPress 5.0，Text Domain `wp-clean-admin`。
 
 - **运行期唯一权威体系**：`WPCleanAdmin\Modules\*`（`admin/` / `core/` / `utilities/`）
 - **入口**：`wp-clean-admin.php` → `plugins_loaded` → `WPCleanAdmin\Modules\Core\Classes\Core` → `Module_Loader::safe_init()`
@@ -127,7 +127,7 @@ openspec/
 
 **AI 助手执行要点**：
 
-1. 拆分超 200 行文件用「主类 `require_once` + `use` 任务 trait」或「组合 trait」范式，公开 API 保持不变；`wpca-wordpress-stubs.php` 与引导主文件为登记在案的排除项。
+1. 拆分超 200 行文件用「主类 `require_once` + `use` 任务 trait」或「组合 trait」范式，公开 API 保持不变；函数桩已按分区拆为 `wpca-wordpress-stubs-*.php`（loader 仅 require），引导主文件已降至 200 行以内，**当前无登记排除项**（>200 行 PHP 文件实测为 0）。
 2. 类名禁止下划线（autoload 会产生双连字符文件名导致加载失败）。
 3. 本机无 PHP 运行时不得声称测试通过，须在提交信息标注「待 CI/PHP 环境验证」。
 4. 提交后按项目约定执行 `git push origin main` 同步远端。

@@ -5,7 +5,7 @@
  * 承载插件选项的读取、写入与递归消毒，从 wpca-core-functions.php 按职责抽取。
  *
  * @package WPCleanAdmin
- * @version 1.9.18
+ * @version 1.9.19
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.10
@@ -57,14 +57,14 @@ function wpca_update_settings( $settings ) {
     if ( ! is_array( $settings ) ) {
         return false;
     }
-    
+
     // Filter settings to ensure they are valid
     $validated_settings = array();
-    
+
     foreach ( $settings as $key => $value ) {
         // Sanitize key
         $sanitized_key = function_exists( 'sanitize_key' ) ? \sanitize_key( $key ) : $key;
-        
+
         // Validate and sanitize value based on type
         if ( is_array( $value ) ) {
             // Recursively validate nested arrays
@@ -79,15 +79,15 @@ function wpca_update_settings( $settings ) {
             // Skip invalid types
             continue;
         }
-        
+
         $validated_settings[ $sanitized_key ] = $sanitized_value;
     }
-    
+
     // Allow other plugins to modify settings before saving
     if ( function_exists( 'apply_filters' ) ) {
         $validated_settings = \apply_filters( 'wpca_update_settings', $validated_settings );
     }
-    
+
     $updated = function_exists( 'update_option' ) ? \update_option( 'wpca_settings', $validated_settings ) : false;
 
     // 写路径后失效请求级缓存，保证同请求内读取到最新设置
@@ -104,10 +104,10 @@ function wpca_update_settings( $settings ) {
  */
 function wpca_sanitize_nested_array( $array ) {
     $sanitized = array();
-    
+
     foreach ( $array as $key => $value ) {
         $sanitized_key = function_exists( 'sanitize_key' ) ? \sanitize_key( $key ) : $key;
-        
+
         if ( is_array( $value ) ) {
             $sanitized[ $sanitized_key ] = wpca_sanitize_nested_array( $value );
         } elseif ( is_string( $value ) ) {
@@ -118,7 +118,7 @@ function wpca_sanitize_nested_array( $array ) {
             $sanitized[ $sanitized_key ] = $value;
         }
     }
-    
+
     return $sanitized;
 }
 
@@ -131,11 +131,11 @@ function wpca_sanitize_nested_array( $array ) {
  */
 function wpca_get_database_settings( $key = '', $default = false ) {
     $settings = function_exists( 'get_option' ) ? \get_option( 'wpca_database_settings', array() ) : array();
-    
+
     if ( empty( $key ) ) {
         return $settings;
     }
-    
+
     return isset( $settings[ $key ] ) ? $settings[ $key ] : $default;
 }
 
@@ -148,11 +148,11 @@ function wpca_get_database_settings( $key = '', $default = false ) {
  */
 function wpca_get_performance_settings( $key = '', $default = false ) {
     $settings = function_exists( 'get_option' ) ? \get_option( 'wpca_performance_settings', array() ) : array();
-    
+
     if ( empty( $key ) ) {
         return $settings;
     }
-    
+
     return isset( $settings[ $key ] ) ? $settings[ $key ] : $default;
 }
 
@@ -166,7 +166,7 @@ function wpca_sanitize_array( $data ) {
     if ( ! is_array( $data ) ) {
         return function_exists( 'sanitize_text_field' ) ? \sanitize_text_field( $data ) : $data;
     }
-    
+
     foreach ( $data as &$value ) {
         if ( is_array( $value ) ) {
             $value = wpca_sanitize_array( $value );
@@ -174,6 +174,6 @@ function wpca_sanitize_array( $data ) {
             $value = function_exists( 'sanitize_text_field' ) ? \sanitize_text_field( $value ) : $value;
         }
     }
-    
+
     return $data;
 }

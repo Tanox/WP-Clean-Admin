@@ -1,110 +1,117 @@
 /**
- * WP Clean Admin Settings JavaScript
- * 
+ * WP Clean Admin Settings — 核心交互（Tab / 表单 / 折叠）
+ *
+ * 保存提示与 AJAX 见 wpca-settings-save.js；菜单定制草图交互见 wpca-settings-menu.js。
+ *
  * @package WPCleanAdmin\Modules\Admin\Settings
- * @version 1.8.5
+ * @version 1.9.19
  * @author Tanox
  * @since 1.8.0
  */
 
-(function($) {
+(function ($) {
     'use strict';
 
-    /**
-     * WPCleanAdmin Settings Module
-     */
     window.WPCleanAdmin = window.WPCleanAdmin || {};
     WPCleanAdmin.Settings = WPCleanAdmin.Settings || {};
 
     /**
      * Initialize settings functionality
      */
-    WPCleanAdmin.Settings.init = function() {
+    WPCleanAdmin.Settings.init = function () {
         this.setupTabs();
         this.setupFormHandling();
         this.setupSectionToggle();
-        this.setupMenuCustomization();
-        this.setupSaveMessage();
+
+        if (typeof this.setupMenuCustomization === 'function') {
+            this.setupMenuCustomization();
+        }
+
+        if (typeof this.setupSaveMessage === 'function') {
+            this.setupSaveMessage();
+        }
     };
 
     /**
      * Setup settings tabs functionality
      */
-    WPCleanAdmin.Settings.setupTabs = function() {
-        const tabButtons = $('.wpca-tab-button');
-        const tabContents = $('.wpca-tab-content');
+    WPCleanAdmin.Settings.setupTabs = function () {
+        var tabButtons = $('.wpca-tab-button');
+        var tabContents = $('.wpca-tab-content');
 
-        tabButtons.on('click', function() {
-            const tabId = $(this).data('tab');
+        function activateTab(tabId) {
+            if (!$('#wpca-tab-' + tabId).length) {
+                return;
+            }
 
-            tabButtons.removeClass('active');
+            tabButtons.removeClass('active').attr('aria-selected', 'false');
             tabContents.removeClass('active');
 
-            $(this).addClass('active');
-            $(`#wpca-tab-${tabId}`).addClass('active');
+            tabButtons.filter('[data-tab="' + tabId + '"]').addClass('active').attr('aria-selected', 'true');
+            $('#wpca-tab-' + tabId).addClass('active');
+        }
 
-            $('html, body').animate({
-                scrollTop: $('.wpca-settings-form').offset().top - 20
-            }, 300);
+        tabButtons.on('click', function () {
+            var tabId = $(this).data('tab');
 
-            // Update URL hash
-            window.history.pushState({ tab: tabId }, '', `?page=wp-clean-admin&tab=${tabId}`);
+            activateTab(tabId);
+
+            var $form = $('#wpca-settings-form');
+            if ($form.length && $.fn.animate) {
+                $('html, body').animate({
+                    scrollTop: $form.offset().top - 20
+                }, 300);
+            }
+
+            window.history.replaceState({ tab: tabId }, '', '?page=wp-clean-admin&tab=' + encodeURIComponent(tabId));
         });
 
         // Handle hash change
-        $(window).on('hashchange', function() {
-            const hash = window.location.hash.substring(1);
-            if (hash.startsWith('tab-')) {
-                const tabId = hash.replace('tab-', '');
-                $(`.wpca-tab-button[data-tab="${tabId}"]`).click();
+        $(window).on('hashchange', function () {
+            var hash = window.location.hash.substring(1);
+            if (hash.indexOf('tab-') === 0) {
+                activateTab(hash.replace('tab-', ''));
             }
         });
 
         // Initialize from URL parameter
-        const urlParams = new URLSearchParams(window.location.search);
-        const initialTab = urlParams.get('tab');
-        if (initialTab && $(`.wpca-tab-button[data-tab="${initialTab}"]`).length) {
-            $(`.wpca-tab-button[data-tab="${initialTab}"]`).click();
+        var initialTab = new URLSearchParams(window.location.search).get('tab');
+        if (initialTab) {
+            activateTab(initialTab);
         }
     };
 
     /**
      * Setup form submission handling
      */
-    WPCleanAdmin.Settings.setupFormHandling = function() {
-        const form = $('#wpca-settings-form');
-        let submitButton;
-        let originalText;
+    WPCleanAdmin.Settings.setupFormHandling = function () {
+        var form = $('#wpca-settings-form');
 
-        // Handle successful submission
-        form.on('submit_success', function() {
-            WPCleanAdmin.Settings.showSuccess();
-            if (submitButton) {
-                submitButton.val(originalText).prop('disabled', false);
+        // AJAX 保存路径预留；原生提交时页面会重载
+        form.on('submit_success', function () {
+            if (typeof WPCleanAdmin.Settings.showSuccess === 'function') {
+                WPCleanAdmin.Settings.showSuccess();
             }
         });
 
-        // Handle failed submission
-        form.on('submit_error', function() {
-            WPCleanAdmin.Settings.showError();
-            if (submitButton) {
-                submitButton.val(originalText).prop('disabled', false);
+        form.on('submit_error', function () {
+            if (typeof WPCleanAdmin.Settings.showError === 'function') {
+                WPCleanAdmin.Settings.showError();
             }
         });
 
-        form.on('submit', function(e) {
-            WPCleanAdmin.Settings.showSaving();
-            
-            // Add loading state to submit button
-            submitButton = form.find('input[type="submit"]');
-            originalText = submitButton.val();
-            submitButton.val(wpcaSettingsLocalize.savingText).prop('disabled', true);
+        form.on('submit', function () {
+            // 仅提示保存中，不禁用提交按钮（禁用会导致部分浏览器丢弃原生提交）
+            if (typeof WPCleanAdmin.Settings.showSaving === 'function') {
+                WPCleanAdmin.Settings.showSaving();
+            }
         });
 
-        // Handle form reset
-        form.on('reset', function() {
-            setTimeout(function() {
-                WPCleanAdmin.Settings.hideSaveMessage();
+        form.on('reset', function () {
+            setTimeout(function () {
+                if (typeof WPCleanAdmin.Settings.hideSaveMessage === 'function') {
+                    WPCleanAdmin.Settings.hideSaveMessage();
+                }
             }, 100);
         });
     };
@@ -112,159 +119,22 @@
     /**
      * Setup section toggle functionality
      */
-    WPCleanAdmin.Settings.setupSectionToggle = function() {
-        $('.wpca-settings-section h3').on('click', function(e) {
-            // Don't toggle if clicking on input elements
+    WPCleanAdmin.Settings.setupSectionToggle = function () {
+        $('.wpca-settings-section h3').on('click', function (e) {
             if ($(e.target).is('input, label, a, button')) {
                 return;
             }
 
-            const section = $(this).closest('.wpca-settings-section');
-            const content = section.nextUntil('.wpca-settings-section');
-
+            var section = $(this).closest('.wpca-settings-section');
             section.toggleClass('collapsed');
-            content.slideToggle(200);
+            section.nextUntil('.wpca-settings-section').slideToggle(200);
         });
     };
 
-    /**
-     * Setup menu customization functionality
-     */
-    WPCleanAdmin.Settings.setupMenuCustomization = function() {
-        // Select all menu items
-        $('#wpca-select-all-menu-items').on('click', function() {
-            $('.wpca-menu-tree input[type="checkbox"]').prop('checked', true);
-        });
-
-        // Deselect all menu items
-        $('#wpca-deselect-all-menu-items').on('click', function() {
-            $('.wpca-menu-tree input[type="checkbox"]').prop('checked', false);
-        });
-
-        // Toggle submenu items
-        $('.wpca-menu-item-header').on('click', function(e) {
-            if (!$(e.target).is('input[type="checkbox"]')) {
-                const submenu = $(this).next('.wpca-submenu-items');
-                if (submenu.length > 0) {
-                    submenu.slideToggle(200);
-                    $(this).toggleClass('expanded');
-                }
-            }
-        });
-
-        // Make menu order list sortable
-        if ($.fn.sortable) {
-            $('#wpca-menu-order-list').sortable({
-                handle: '.wpca-menu-order-handle',
-                update: function(event, ui) {
-                    $(this).find('.wpca-menu-order-item').each(function(index) {
-                        $(this).find('input[type="hidden"]').val($(this).data('menu-slug'));
-                    });
-                }
-            });
-        }
-
-        // Reset menu order
-        $('#wpca-reset-menu-order').on('click', function() {
-            const menuOrderList = $('#wpca-menu-order-list');
-            const originalOrder = [];
-
-            menuOrderList.find('.wpca-menu-order-item').each(function() {
-                originalOrder.push($(this).clone());
-            });
-
-            menuOrderList.empty();
-            $.each(originalOrder, function(index, item) {
-                menuOrderList.append(item);
-            });
-
-            menuOrderList.find('.wpca-menu-order-item').each(function(index) {
-                $(this).find('input[type="hidden"]').val($(this).data('menu-slug'));
-            });
-        });
-    };
-
-    /**
-     * Show saving message
-     */
-    WPCleanAdmin.Settings.showSaving = function() {
-        const saveMessage = $('#wpca-save-message');
-        saveMessage.empty().append($('<span>').addClass('wpca-saving').text(wpcaSettingsLocalize.savingText));
-        saveMessage.show();
-    };
-
-    /**
-     * Show success message
-     */
-    WPCleanAdmin.Settings.showSuccess = function() {
-        const saveMessage = $('#wpca-save-message');
-        saveMessage.empty().append($('<span>').addClass('wpca-success').text(wpcaSettingsLocalize.successText));
-
-        setTimeout(function() {
-            WPCleanAdmin.Settings.hideSaveMessage();
-        }, 3000);
-    };
-
-    /**
-     * Show error message
-     */
-    WPCleanAdmin.Settings.showError = function() {
-        const saveMessage = $('#wpca-save-message');
-        saveMessage.empty().append($('<span>').addClass('wpca-error').text(wpcaSettingsLocalize.errorText));
-    };
-
-    /**
-     * Hide save message
-     */
-    WPCleanAdmin.Settings.hideSaveMessage = function() {
-        const saveMessage = $('#wpca-save-message');
-        saveMessage.hide().empty();
-    };
-
-    /**
-     * Save message styles moved to assets/css/wpca-settings.css
-     */
-    WPCleanAdmin.Settings.setupSaveMessage = function() {
-        return;
-    };
-
-    /**
-     * Handle AJAX save
-     */
-    WPCleanAdmin.Settings.ajaxSave = function(data, callback) {
-        $.ajax({
-            url: wpcaSettingsLocalize.ajaxurl,
-            type: 'POST',
-            data: data,
-            dataType: 'json',
-            beforeSend: function() {
-                WPCleanAdmin.Settings.showSaving();
-            },
-            success: function(response) {
-                if (response.success) {
-                    WPCleanAdmin.Settings.showSuccess();
-                } else {
-                    WPCleanAdmin.Settings.showError();
-                }
-                if (callback) callback(response);
-            },
-            error: function() {
-                WPCleanAdmin.Settings.showError();
-                if (callback) callback({ success: false });
-            }
-        });
-    };
-
-    /**
-     * Initialize on document ready
-     */
-    $(document).ready(function() {
+    $(document).ready(function () {
         WPCleanAdmin.Settings.init();
     });
 
-    /**
-     * Export for use in other scripts
-     */
     window.WPCleanAdminSettings = WPCleanAdmin.Settings;
 
 })(jQuery);
