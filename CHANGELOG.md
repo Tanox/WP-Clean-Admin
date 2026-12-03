@@ -5,6 +5,7 @@
 
 ## [Unreleased]
 
+- docs: 新增 `docs/测试计划.md`（测试范围、分层、环境与工具、功能/兼容/安全/性能、边界、验收标准、缺陷与回归、用例组织与报告），并登记到 `docs/README.md` 文档地图
 - docs: 后续纯文档变更记录于此；代码变更请同步提升 `Version` / `WPCA_VERSION` / `readme.txt` Stable tag 并新建版本段
 
 ## [1.9.19] - 2026-12-02
