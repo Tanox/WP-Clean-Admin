@@ -173,83 +173,8 @@
                                                 <td>
                                                     <p class="description" id="wpca-menu-customization-status">
                                                         菜单定制已由独立模块 <code>Menu_Customizer</code> 提供（数据源 <code>wpca_menu_customizer_settings</code>，4 个 AJAX 接口无条件注册）。
-                                                        下方树形 UI 为 <strong>规划中</strong> 的交互草图，当前设置页尚未渲染该区域（跟踪任务 TASK-FEAT-007）。
+                                                        设置页不渲染树形 UI；未实现的树/排序草图已正式移除（TASK-FEAT-007 结案），避免原型与插件实际能力脱节。
                                                     </p>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">菜单定制</th>
-                                                <td>
-                                                    <div class="wpca-menu-customization" id="wpca-menu-customization" data-implemented="false">
-                                                        <p>自定义管理菜单项及其顺序（交互草图，插件当前未渲染该 UI）。</p>
-                                                        <div class="wpca-menu-items">
-                                                            <div class="wpca-menu-items-header">
-                                                                <h4>菜单项</h4>
-                                                                <div class="wpca-menu-items-actions">
-                                                                    <button type="button" class="button button-small" id="wpca-select-all-menu-items">全选</button>
-                                                                    <button type="button" class="button button-small" id="wpca-deselect-all-menu-items">取消全选</button>
-                                                                </div>
-                                                            </div>
-                                                            <div class="wpca-menu-tree" id="wpca-menu-tree">
-                                                                <div class="wpca-menu-item wpca-menu-item-level-1">
-                                                                    <div class="wpca-menu-item-header">
-                                                                        <input type="checkbox" checked />
-                                                                        <label>仪表盘</label>
-                                                                        <span class="wpca-menu-item-slug">index.php</span>
-                                                                        <span class="wpca-menu-item-toggle">▼</span>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="wpca-menu-item wpca-menu-item-level-1">
-                                                                    <div class="wpca-menu-item-header">
-                                                                        <input type="checkbox" checked />
-                                                                        <label>文章</label>
-                                                                        <span class="wpca-menu-item-slug">edit.php</span>
-                                                                        <span class="wpca-menu-item-toggle">▼</span>
-                                                                    </div>
-                                                                    <div class="wpca-submenu-items">
-                                                                        <div class="wpca-menu-item wpca-menu-item-level-2"><input type="checkbox" checked /><label>全部文章</label><span class="wpca-menu-item-slug">edit.php</span></div>
-                                                                        <div class="wpca-menu-item wpca-menu-item-level-2"><input type="checkbox" checked /><label>写文章</label><span class="wpca-menu-item-slug">post-new.php</span></div>
-                                                                        <div class="wpca-menu-item wpca-menu-item-level-2"><input type="checkbox" checked /><label>分类目录</label><span class="wpca-menu-item-slug">edit-tags.php?taxonomy=category</span></div>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="wpca-menu-item wpca-menu-item-level-1">
-                                                                    <div class="wpca-menu-item-header">
-                                                                        <input type="checkbox" checked />
-                                                                        <label>设置</label>
-                                                                        <span class="wpca-menu-item-slug">options-general.php</span>
-                                                                        <span class="wpca-menu-item-toggle">▼</span>
-                                                                    </div>
-                                                                    <div class="wpca-submenu-items">
-                                                                        <div class="wpca-menu-item wpca-menu-item-level-2"><input type="checkbox" checked /><label>常规</label><span class="wpca-menu-item-slug">options-general.php</span></div>
-                                                                        <div class="wpca-menu-item wpca-menu-item-level-2"><input type="checkbox" checked /><label>Clean Admin</label><span class="wpca-menu-item-slug">options-general.php?page=wp-clean-admin</span></div>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="wpca-menu-item wpca-menu-item-level-1">
-                                                                    <div class="wpca-menu-item-header">
-                                                                        <input type="checkbox" checked />
-                                                                        <label>插件</label>
-                                                                        <span class="wpca-menu-item-slug">plugins.php</span>
-                                                                        <span class="wpca-menu-item-toggle">▼</span>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="wpca-menu-order">
-                                                            <div class="wpca-menu-order-header">
-                                                                <h4>菜单顺序</h4>
-                                                                <div class="wpca-menu-order-actions">
-                                                                    <button type="button" class="button button-small" id="wpca-reset-menu-order">恢复默认顺序</button>
-                                                                </div>
-                                                            </div>
-                                                            <p>拖拽以重新排序菜单项：</p>
-                                                            <div class="wpca-menu-order-list" id="wpca-menu-order-list">
-                                                                <div class="wpca-menu-order-item" data-menu-slug="index.php"><span class="wpca-menu-order-handle">⠿</span><span class="wpca-menu-order-title">仪表盘</span></div>
-                                                                <div class="wpca-menu-order-item" data-menu-slug="edit.php"><span class="wpca-menu-order-handle">⠿</span><span class="wpca-menu-order-title">文章</span></div>
-                                                                <div class="wpca-menu-order-item" data-menu-slug="options-general.php"><span class="wpca-menu-order-handle">⠿</span><span class="wpca-menu-order-title">设置</span></div>
-                                                                <div class="wpca-menu-order-item" data-menu-slug="plugins.php"><span class="wpca-menu-order-handle">⠿</span><span class="wpca-menu-order-title">插件</span></div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
                                                 </td>
                                             </tr>
                                         </tbody>

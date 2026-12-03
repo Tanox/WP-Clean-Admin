@@ -81,6 +81,11 @@ class Permissions {
         if ( ! empty( $settings['permissions']['restrict_admin_access'] ) && function_exists( 'add_action' ) ) {
             \add_action( 'admin_init', array( $this, 'restrict_admin_access' ) );
         }
+
+        // 页面级限制按设置开关注册（默认关闭），未配置时不会产生任何钩子开销。
+        if ( ! empty( $settings['permissions']['restrict_specific_pages'] ) && function_exists( 'add_action' ) ) {
+            \add_action( 'admin_init', array( $this, 'restrict_specific_admin_pages' ) );
+        }
     }
 
     /**

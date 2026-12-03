@@ -49,7 +49,9 @@ if ( ! function_exists( 'wpca_default_settings' ) ) {
                 'simplify_admin_menu'      => 1,
             ),
             'permissions' => array(
-                'restrict_admin_access' => 0,
+                'restrict_admin_access'  => 0,
+                'restrict_specific_pages' => 0,
+                'restricted_pages'        => '',
             ),
             'security'    => array(
                 'hide_wp_version'   => 1,

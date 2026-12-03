@@ -41,27 +41,26 @@ trait DashboardWidgetTasks {
      * Render dashboard widget
      */
     public function render_dashboard_widget() {
-        $stats = $this->data->get_dashboard_stats();
-
+        // 首屏先输出骨架，统计数据由 AJAX 异步填充，避免重型查询阻塞仪表盘渲染。
         ?>
-        <div class="wpca-dashboard-widget">
+        <div class="wpca-dashboard-widget" id="wpca-dashboard-widget">
             <h3><?php \esc_html_e( 'Dashboard Overview', WPCA_TEXT_DOMAIN ); ?></h3>
-            <div class="wpca-dashboard-stats">
-                <div class="wpca-stat-item">
+            <div class="wpca-dashboard-stats" id="wpca-dashboard-stats" aria-busy="true">
+                <div class="wpca-stat-item wpca-stat-skeleton">
                     <span class="wpca-stat-label"><?php \esc_html_e( 'Database Size', WPCA_TEXT_DOMAIN ); ?></span>
-                    <span class="wpca-stat-value"><?php echo esc_html( $stats['database_size'] ); ?></span>
+                    <span class="wpca-stat-value" data-stat="database_size">&hellip;</span>
                 </div>
-                <div class="wpca-stat-item">
+                <div class="wpca-stat-item wpca-stat-skeleton">
                     <span class="wpca-stat-label"><?php \esc_html_e( 'Transients', WPCA_TEXT_DOMAIN ); ?></span>
-                    <span class="wpca-stat-value"><?php echo esc_html( $stats['transients'] ); ?></span>
+                    <span class="wpca-stat-value" data-stat="transients">&hellip;</span>
                 </div>
-                <div class="wpca-stat-item">
+                <div class="wpca-stat-item wpca-stat-skeleton">
                     <span class="wpca-stat-label"><?php \esc_html_e( 'Orphaned Postmeta', WPCA_TEXT_DOMAIN ); ?></span>
-                    <span class="wpca-stat-value"><?php echo esc_html( $stats['orphaned_postmeta'] ); ?></span>
+                    <span class="wpca-stat-value" data-stat="orphaned_postmeta">&hellip;</span>
                 </div>
-                <div class="wpca-stat-item">
+                <div class="wpca-stat-item wpca-stat-skeleton">
                     <span class="wpca-stat-label"><?php \esc_html_e( 'Orphaned Termmeta', WPCA_TEXT_DOMAIN ); ?></span>
-                    <span class="wpca-stat-value"><?php echo esc_html( $stats['orphaned_termmeta'] ); ?></span>
+                    <span class="wpca-stat-value" data-stat="orphaned_termmeta">&hellip;</span>
                 </div>
             </div>
             <div class="wpca-dashboard-actions">

@@ -96,6 +96,8 @@ class Settings_Field_Definitions {
             ),
             'permissions' => array(
                 self::field( 'restrict_admin_access', \__( 'Restrict Admin Access', 'wp-clean-admin' ), 'checkbox', \__( 'Redirect users without the manage_options capability away from wp-admin.', 'wp-clean-admin' ) ),
+                self::field( 'restrict_specific_pages', \__( 'Restrict Specific Pages', 'wp-clean-admin' ), 'checkbox', \__( 'Redirect non-administrators away from the admin pages listed below.', 'wp-clean-admin' ) ),
+                self::field( 'restricted_pages', \__( 'Restricted Pages', 'wp-clean-admin' ), 'textarea', \__( 'One admin page slug per line (for example: tools.php, options-general.php).', 'wp-clean-admin' ) ),
             ),
             'security'    => array(
                 self::field( 'hide_wp_version', \__( 'Hide WP Version', 'wp-clean-admin' ), 'checkbox', \__( 'Remove the generator meta tag from the front end.', 'wp-clean-admin' ) ),

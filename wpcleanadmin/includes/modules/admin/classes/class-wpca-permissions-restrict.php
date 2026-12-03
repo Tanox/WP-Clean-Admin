@@ -55,13 +55,17 @@ class Permissions_Restrict {
         $settings = \wpca_get_settings();
 
         // Check if specific admin page restriction is enabled
-        if ( isset( $settings['permissions']['restrict_specific_pages'] ) && $settings['permissions']['restrict_specific_pages'] ) {
-            // Get current admin page（unslash + 白名单化，避免未定义下标与注入）
-            $page_raw     = ( isset( $_GET['page'] ) && is_string( $_GET['page'] ) ) ? \wp_unslash( $_GET['page'] ) : '';
-            $current_page = function_exists( 'sanitize_key' ) ? \sanitize_key( $page_raw ) : preg_replace( '/[^a-z0-9_\-]/', '', strtolower( $page_raw ) );
+        if ( ! empty( $settings['permissions']['restrict_specific_pages'] ) ) {
+            // Plugin pages use ?page=slug; core pages are exposed via $pagenow.
+            $page_raw = ( isset( $_GET['page'] ) && is_string( $_GET['page'] ) ) ? \wp_unslash( $_GET['page'] ) : '';
+            if ( '' === $page_raw && isset( $GLOBALS['pagenow'] ) && is_string( $GLOBALS['pagenow'] ) ) {
+                $page_raw = $GLOBALS['pagenow'];
+            }
+            $current_page = $this->normalize_page_slug( $page_raw );
 
-            // Check if current page is restricted
-            if ( isset( $settings['permissions']['restricted_pages'] ) && in_array( $current_page, $settings['permissions']['restricted_pages'], true ) ) {
+            // Normalize the textarea value (one slug per line) into a clean slug list.
+            $restricted_pages = $this->get_restricted_pages( $settings );
+            if ( '' !== $current_page && in_array( $current_page, $restricted_pages, true ) ) {
                 // Check if user has access to restricted page
                 if ( ! ( function_exists( 'current_user_can' ) && \current_user_can( 'manage_options' ) ) ) {
                     // Redirect to admin dashboard
@@ -72,5 +76,59 @@ class Permissions_Restrict {
                 }
             }
         }
+    }
+
+    /**
+     * Parse the restricted-pages setting into a sanitized slug list.
+     *
+     * Accepts a newline/comma separated string (textarea) or a pre-built array
+     * (legacy / imported settings) and returns unique sanitized slugs.
+     *
+     * @param array $settings Plugin settings.
+     * @return array List of restricted page slugs.
+     */
+    private function get_restricted_pages( array $settings ): array {
+        $raw = isset( $settings['permissions']['restricted_pages'] ) ? $settings['permissions']['restricted_pages'] : array();
+
+        if ( is_string( $raw ) ) {
+            $raw = preg_split( '/[\r\n,]+/', $raw );
+        }
+
+        if ( ! is_array( $raw ) ) {
+            return array();
+        }
+
+        $pages = array();
+        foreach ( $raw as $page ) {
+            if ( ! is_string( $page ) || '' === trim( $page ) ) {
+                continue;
+            }
+
+            $slug = $this->normalize_page_slug( $page );
+            if ( '' !== $slug ) {
+                $pages[ $slug ] = $slug;
+            }
+        }
+
+        return array_values( $pages );
+    }
+
+    /**
+     * Normalize an admin page identifier to a comparable slug.
+     *
+     * Keeps dots so core file names such as tools.php can be compared, while
+     * still whitelisting characters to avoid injection via crafted input.
+     *
+     * @param mixed $value Raw page identifier.
+     * @return string Normalized slug, or empty string when invalid.
+     */
+    private function normalize_page_slug( $value ): string {
+        if ( ! is_string( $value ) ) {
+            return '';
+        }
+
+        $slug = strtolower( trim( $value ) );
+
+        return preg_replace( '/[^a-z0-9_.\-]/', '', $slug );
     }
 }

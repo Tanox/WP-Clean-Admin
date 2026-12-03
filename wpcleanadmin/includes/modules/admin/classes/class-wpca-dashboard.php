@@ -18,6 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once __DIR__ . '/class-wpca-dashboard-data.php';
 require_once __DIR__ . '/class-wpca-dashboard-widget-tasks.php';
 require_once __DIR__ . '/class-wpca-dashboard-data-tasks.php';
+require_once __DIR__ . '/class-wpca-dashboard-ajax-tasks.php';
 
 /**
  * Dashboard class
@@ -26,6 +27,7 @@ class Dashboard {
 
     use DashboardWidgetTasks;
     use DashboardDataTasks;
+    use DashboardAjaxTasks;
 
     /**
      * Singleton instance
@@ -71,6 +73,9 @@ class Dashboard {
 
             // Enqueue dashboard scripts and styles
             \add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_dashboard_scripts' ) );
+
+            // Lazy stats endpoint (skeleton is rendered first, filled via AJAX)
+            \add_action( 'wp_ajax_wpca_dashboard_stats', array( $this, 'ajax_get_stats' ) );
         }
     }
 }
