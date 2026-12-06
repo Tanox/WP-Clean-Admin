@@ -37,7 +37,9 @@
 | [`优化建议.md`](优化建议.md) | 代码/架构/性能/UX 评估结论与 12 项优化建议（背景/方案/效果/优先级/实施状态） | 评估结论（12 项已于 1.9.18 实施） |
 | [`api-reference.md`](api-reference.md) / [`api-reference.en.md`](api-reference.en.md) | 全局函数、过滤器、选项与核心类速查（T014） | 快速参考；HTTP 契约以上方 OpenAPI 文档为准 |
 | [`临时文件管理规范.md`](临时文件管理规范.md) | 仓库临时文件目录、命名与清理约定 | 快速参考 |
+| [`版本管理规范.md`](版本管理规范.md) | 根 `VERSION` 单一版本源、受管声明矩阵、更新流程、冻结范围与校验机制 | 权威 |
 | [`测试计划.md`](测试计划.md) | 完整测试策略：范围、分层、环境与工具、功能/兼容/安全/性能、边界、验收标准、缺陷与回归、用例组织与报告 | 权威 |
+| [`overview-modules.en.md`](overview-modules.en.md) / [`optimizations.en.md`](optimizations.en.md) | `功能模块说明.md` / `优化建议.md` 的英文镜像（TASK-DOC-014） | 现行文档（英） |
 
 ### 1.3 其它目录
 
@@ -78,7 +80,7 @@
 ## 3. 版本与状态标注（必须）
 
 - 每份文档首部用引用块（`>`）标注：`适用基线`（当前插件版本）、`更新日期`、必要时加 `状态`（权威 / 历史快照 / 进行中）。
-- 版本号必须与 `wpcleanadmin/wp-clean-admin.php` 的 `Version:` 一致；**禁止**在文档中写死旧版本作为「当前版本」。
+- 版本号必须与根 `VERSION` 一致（插件头 `Version:` 与 `WPCA_VERSION` 为派生声明）；**禁止**在文档中写死旧版本作为「当前版本」。
 - 历史文档中出现旧版本号（如 1.8.3）时，必须同时标注「历史基线快照，不代表当前状态」，并在 §1 索引中被标为历史快照。
 - 提及具体提交时写短哈希（如 `5fd486d`）；版本变更历史只写入 `CHANGELOG.md`，其它文档引用而不复制。
 - 状态术语统一：权威、快速参考、用户文档、助手指令、历史快照、进行中、待办、已完成、阻塞、只读。
@@ -97,7 +99,7 @@
 | 治理拆分 | 泛指的「重构」 |
 | 原型（4 个静态文件） | `prototype/ui/`、`prototype/php/`、双 UI 入口 |
 | 引导主文件 | 核心类 `Core`（指 `wp-clean-admin.php` 时） |
-| 版本源（插件头 `Version:` + `WPCA_VERSION`） | 各文件各自维护版本号 |
+| 版本源（根 `VERSION`；派生：插件头 `Version:` + `WPCA_VERSION`） | 各文件各自维护版本号 |
 
 ---
 
@@ -107,7 +109,7 @@
 
 | 变更类型 | 必须更新的文档 |
 |----------|----------------|
-| 版本号变化 | 按 `CONTRIBUTING.md` §9.2 清单：`wp-clean-admin.php`、`readme.txt`、`README.md`/`README.en.md`、`CHANGELOG.md`、`prototype/index.html`、`AGENTS.md` §3、语言文件头、`CONTRIBUTING.md`/`docs/README.md`/`docs/tasks.md` 适用基线、改动 PHP 文件头 `@version` |
+| 版本号变化 | 只改根 `VERSION`，运行 `php tools/version-sync.php --write`；派生插件头/常量、`readme.txt`、`README.md`/`README.en.md`、原型、语言文件头、`@version`、治理文档适用基线；`CHANGELOG.md` 人工补版本小节；详见 [`版本管理规范.md`](版本管理规范.md) |
 | 新增/变更英文镜像 | 对应中文原文的 `.en.md` 文件（含「适用基线」头与文末版本控制表）；新增中文文档时同步登记英文镜像状态（未翻译须在本文 §1.2 明确标注） |
 | 目录结构变化 | `CONTRIBUTING.md` §2、`DEVELOPMENT.md`、`AGENTS.md` §2、本文 §1、`wpcleanadmin/includes/modules/README.md` |
 | 新增/修改公开 API | `CHANGELOG.md`、对应 `openspec/specs/<功能>/spec.md` |
@@ -124,7 +126,7 @@
 | `DEVELOPMENT.md` | 引用不存在的 `prototype/php/`、`prototype/ui/`、`USE_MOCK`、`Core::init_modules()` | 已按当前代码重写 |
 | `AGENTS.md` | 两个 `## 3.`、§5.2 声称所有文档须带 OPENSPEC 标记、§7 模块表为已归档 legacy 类名 | 已修正 |
 | `.github/PULL_REQUEST_TEMPLATE.md` | 引用当时不存在的 `CONTRIBUTING.md` | 已补建该文件 |
-| `README.md` / `README.en.md` / `SECURITY.md` / `openspec/AGENTS.md` | 历史版本标注不一致（1.9.13 / 1.9.10 / 1.8.x / 1.8.5） | 2026-11-07 治理节点统一至 1.9.14，此后随版本继续同步（当前 1.9.18） |
+| `README.md` / `README.en.md` / `SECURITY.md` / `openspec/AGENTS.md` | 历史版本标注不一致（1.9.13 / 1.9.10 / 1.8.x / 1.8.5） | 2026-11-07 治理节点统一至 1.9.14，此后随根 `VERSION` 继续同步 |
 | `wpcleanadmin/includes/modules/README.md` | 描述不存在的 `frontend/`、`admin/ajax/` 与 `Core::init_modules()` | 已按实际目录重写 |
 | `.github/workflows/ci.yml` | 触发不存在的 `develop` 分支 | 已对齐为 `main` + PR |
 | `docs/设计规范_20260808.md`、`docs/审计报告_20260808.md` | 基于 1.8.3 基线，描述已废弃的原型目录结构 | 已于 2026-11-25 删除（内容已失效且与现行原型不符），本索引同步移除引用 |
@@ -135,6 +137,7 @@
 
 | 文档版本 | 适用插件版本 | 日期 | 维护人 | 变更摘要 |
 |----------|--------------|------|--------|----------|
+| 1.3 | 1.9.19 | 2026-12-06 | Tanox | 登记 `版本管理规范.md`；版本标注与同步规则改为根 `VERSION` 单一来源 |
 | 1.2 | 1.9.19 | 2026-12-03 | Tanox | 登记 `测试计划.md` 到 §1.2 文档地图 |
 | 1.1 | 1.9.18 | 2026-11-25 | Tanox | 新增英文镜像章节与索引行（`README.en.md` 等 6 份）；移除已删除历史快照文档的索引与同步清单引用；登记 `临时文件管理规范.md`；`优化建议.md` 状态更新为已实施 |
 | 1.0 | 1.9.17 | 2026-11-25 | Tanox | 首版：文档地图、编写格式、版本与状态标注、术语表、同步清单与历史偏差 |

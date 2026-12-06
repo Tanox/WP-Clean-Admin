@@ -1,7 +1,7 @@
 name: Release
 
 # 在 main 分支上 CI 全绿（conclusion == success）后自动发布 Release。
-# 发布内容：v{插件头版本号} tag + 按 .gitattributes export-ignore 打包的插件 zip。
+# 发布内容：v{根 VERSION 版本号} tag + 按 .gitattributes export-ignore 打包的插件 zip。
 # 幂等：tag 已存在（该版本已发布过）则跳过，不重复发布。
 on:
   workflow_run:
@@ -27,14 +27,25 @@ jobs:
           ref: ${{ github.event.workflow_run.head_sha }}
           fetch-depth: 0
 
-      - name: Read plugin version
+      - name: Read canonical version
         id: ver
+        # The root VERSION file is the only release version source. CI's
+        # version-consistency job has already proven every managed declaration
+        # matches it before this workflow is allowed to run.
         run: |
-          VERSION=$(grep -oPm1 '(?<=^ \* Version: )[\d.]+' wpcleanadmin/wp-clean-admin.php)
-          if [ -z "$VERSION" ]; then
-            echo "::error::Cannot read plugin version from wpcleanadmin/wp-clean-admin.php"
+          VERSION=$(tr -d '\r\n' < VERSION)
+          if ! printf '%s' "$VERSION" | grep -Eq '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'; then
+            echo "::error::VERSION must be a plain MAJOR.MINOR.PATCH value"
             exit 1
           fi
+          grep -q "^ \* Version: $VERSION$" wpcleanadmin/wp-clean-admin.php || {
+            echo "::error::Plugin header Version does not match VERSION=$VERSION"
+            exit 1
+          }
+          grep -q "define( 'WPCA_VERSION', '$VERSION' );" wpcleanadmin/wp-clean-admin.php || {
+            echo "::error::WPCA_VERSION does not match VERSION=$VERSION"
+            exit 1
+          }
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "Releasing version: $VERSION"
 

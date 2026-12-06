@@ -78,7 +78,7 @@ Legacy menu customization data is migrated **idempotently** from `wpca_settings.
 3. **Browser developer tools**: check console errors, the `admin-ajax.php` requests and responses in Network, and the settings page semantic IDs (`wpca-settings-tabs` and so on).
 4. **Database verification**: query `wpca_%` in `wp_options`; the cache entry prefix is `wpca_cache_%`; user meta uses the `wpca_` prefix.
 5. **Autoload smoke test**: `tests/PluginAutoloadSmokeTest.php` verifies that the classes load (requires a PHP environment; executed by CI).
-6. **Version verification**: `Version:` and `WPCA_VERSION` in `wpcleanadmin/wp-clean-admin.php` must match (currently 1.9.18); version history lives in `CHANGELOG.md`.
+6. **Version verification**: the root `VERSION` file is the single source of truth; `Version:` and `WPCA_VERSION` in `wpcleanadmin/wp-clean-admin.php` are synchronized by `tools/version-sync.php --write`. Run `php tools/version-sync.php` to verify consistency. Version history lives in `CHANGELOG.md`.
 
 ## 4. Emergency Recovery
 
@@ -92,7 +92,7 @@ Legacy menu customization data is migrated **idempotently** from `wpca_settings.
 
 ## 5. Pre-Submission Checklist
 
-- [ ] The plugin version matches `WPCA_VERSION` (1.9.18) and the package is complete (contains `includes/modules/` and `uninstall.php`)
+- [ ] The root `VERSION`, plugin header `Version:`, and `WPCA_VERSION` agree (`php tools/version-sync.php` passes), and the package is complete (contains `includes/modules/` and `uninstall.php`)
 - [ ] You have worked through this FAQ and the troubleshooting matrix
 - [ ] You recorded the WordPress/PHP/MySQL versions, the browser, the reproduction steps and the Network response body
 - [ ] You can clearly separate "known limitation" (this document / OPT-*) from a new problem

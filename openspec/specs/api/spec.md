@@ -12,7 +12,7 @@ WP Clean Admin API 提供了一系列用于管理和配置 WP Clean Admin 插件
 ## 2. 基本信息
 
 ### 2.1 API 版本
-插件版本与 API 版本同源，唯一来源为 `wpcleanadmin/wp-clean-admin.php` 的 `Version:` 与 `WPCA_VERSION`；变更记录见根 `CHANGELOG.md`。本文不写死当前版本号，避免文档漂移。
+插件版本与 API 版本同源，唯一来源为仓库根 `VERSION`（派生到插件头 `Version:` 与 `WPCA_VERSION`）；变更记录见根 `CHANGELOG.md`。本文不写死当前版本号，避免文档漂移。
 
 ### 2.2 命名空间
 - 全局函数：`wpca_` 前缀，直接可用（见第 3 节）

@@ -31,6 +31,24 @@ jobs:
           done < <( find wpcleanadmin -type f -name '*.php' -print0 )
           exit $status
 
+  version-consistency:
+    name: Version Consistency
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+      - name: Verify VERSION file format
+        run: |
+          test -f VERSION
+          php -r '$v = file_get_contents("VERSION"); if (!preg_match("/\\A(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\n\\z/", $v)) { fwrite(STDERR, "VERSION must be one LF-terminated MAJOR.MINOR.PATCH line\n"); exit(1); }'
+      - name: Verify all managed declarations match VERSION
+        # Single source of truth: root VERSION. Any drift blocks merge and release.
+        run: php tools/version-sync.php
+
   phpcs:
     name: PHP_CodeSniffer
     runs-on: ubuntu-latest

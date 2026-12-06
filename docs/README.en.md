@@ -78,7 +78,7 @@
 ## 3. Version and Status Labels (Mandatory)
 
 - Every document header uses a blockquote (`>`) carrying `适用基线` (applicable baseline — the current plugin version), `更新日期` (last updated) and, where relevant, `状态` (authoritative / historical snapshot / in progress).
-- The version must match `Version:` in `wpcleanadmin/wp-clean-admin.php`; **never hard-code an outdated version** in a document as "the current version".
+- The version must match the root `VERSION` (the plugin header `Version:` and `WPCA_VERSION` are derived declarations); **never hard-code an outdated version** in a document as "the current version".
 - When a historical document mentions an older version (e.g. 1.8.3), it must also be labeled "historical baseline snapshot, does not reflect the current state" and marked as a historical snapshot in the §1 index.
 - When referring to a specific commit, use the short hash (e.g. `5fd486d`); version history belongs in `CHANGELOG.md` only — other documents link to it instead of copying it.
 - Standard status vocabulary: authoritative, quick reference, user documentation, assistant instructions, historical snapshot, in progress, todo, done, blocked, read-only.
@@ -97,7 +97,7 @@ The complete glossary lives in `CONTRIBUTING.md` §10. Summary (left column is t
 | Governance split | the generic term "refactoring" |
 | Prototype (four static files) | `prototype/ui/`, `prototype/php/`, dual UI entry points |
 | Bootstrap main file | "Core class" (when referring to `wp-clean-admin.php`) |
-| Version source (plugin header `Version:` + `WPCA_VERSION`) | each file maintaining its own version number |
+| Version source (root `VERSION`; derived: plugin header `Version:` + `WPCA_VERSION`) | each file maintaining its own version number |
 
 ---
 
@@ -135,4 +135,5 @@ After changing code, check whether documentation needs syncing using the table b
 
 | Document version | Applies to plugin version | Date | Maintainer | Summary |
 |------------------|---------------------------|------|------------|---------|
+| 1.1 | 1.9.19 | 2026-12-06 | Tanox | Version labels and sync rules now derive from the root `VERSION`; document index records the version management specification |
 | 1.0 | 1.9.18 | 2026-11-25 | Tanox | English mirror of the documentation index: documentation map, writing format, version and status labels, terminology, sync checklist and historical deviations |

@@ -95,16 +95,17 @@ openspec/
 - `openspec/specs/` 与 `changes/` 下目录使用小写字母和连字符
 - 带日期的快照文档：`名称_YYYYMMDD.md`（如 `审计报告_20260808.md`）；历史文件保留原名不重命名
 - **OPENSPEC 标记的适用范围**：仅 `openspec/` 目录下的规范与提案文档必须包含 `<!-- OPENSPEC:START -->` / `<!-- OPENSPEC:END -->`；根目录与 `docs/` 下文档不使用该标记
-- 每份文档须在首部标注适用基线版本与更新日期；版本号必须与插件头 `Version:` 一致
+- 每份文档须在首部标注适用基线版本与更新日期；版本号必须与根 `VERSION` 一致
 - 章节编号连续，同一文档内不得重复编号；状态值统一为 `待办` / `进行中` / `已完成` / `阻塞`
 - 完整格式约定见 [`docs/README.md`](docs/README.md)
 
 ### 6.2 版本管理
 
 - MAJOR：不兼容的公开 API 变更；MINOR：向后兼容的新功能；PATCH：向后兼容的修复、重构拆分
-- 版本号唯一来源：`wp-clean-admin.php` 的 `Version:` 与 `WPCA_VERSION`
+- 版本号唯一来源：仓库根 `VERSION`（单行 `MAJOR.MINOR.PATCH`）；插件头 `Version:` 与 `WPCA_VERSION` 为派生声明
+- 只改 `VERSION`，运行 `php tools/version-sync.php --write` 同步；`php tools/version-sync.php` 校验，CI `version-consistency` 阻断漂移
 - **纯文档/规范变更不提升插件版本**，仅写入 `CHANGELOG.md` 的 `[Unreleased]` 段
-- 同步清单与发布步骤见 `CONTRIBUTING.md` §9
+- 完整规范见 [`docs/版本管理规范.md`](docs/版本管理规范.md)；同步清单与发布步骤见 `CONTRIBUTING.md` §9
 
 ### 6.3 术语一致性
 

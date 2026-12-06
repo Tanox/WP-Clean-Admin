@@ -77,7 +77,7 @@
 3. **浏览器开发者工具**：检查控制台错误、Network 中 `admin-ajax.php` 请求与响应、设置页语义 ID（`wpca-settings-tabs` 等）。
 4. **数据库核对**：`wp_options` 中查询 `wpca_%`；缓存项前缀 `wpca_cache_%`；用户元数据前缀 `wpca_`。
 5. **自动加载冒烟测试**：`tests/PluginAutoloadSmokeTest.php` 检查类可加载（需 PHP 环境，由 CI 执行）。
-6. **版本核对**：`wpcleanadmin/wp-clean-admin.php` 的 `Version:` 与 `WPCA_VERSION` 必须一致（当前 1.9.18）；版本历史见 `CHANGELOG.md`。
+6. **版本核对**：根目录 `VERSION` 是唯一版本源，`wpcleanadmin/wp-clean-admin.php` 的 `Version:` 与 `WPCA_VERSION` 由 `tools/version-sync.php --write` 同步；运行 `php tools/version-sync.php` 校验一致性。版本历史见 `CHANGELOG.md`。
 
 ## 4. 紧急恢复
 
@@ -91,7 +91,7 @@
 
 ## 5. 提交问题前检查清单
 
-- [ ] 插件版本与 `WPCA_VERSION` 一致（1.9.18），包完整（含 `includes/modules/`、`uninstall.php`）
+- [ ] 根 `VERSION` 与插件头 `Version:`、`WPCA_VERSION` 一致（`php tools/version-sync.php` 通过），包完整（含 `includes/modules/`、`uninstall.php`）
 - [ ] 已按 FAQ 与故障排除矩阵自查
 - [ ] 记录 WordPress/PHP/MySQL 版本、浏览器、复现步骤、Network 响应体
 - [ ] 明确区分“已知限制”（本文/OPT-*）与新问题

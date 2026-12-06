@@ -1,12 +1,24 @@
 # Changelog
 
-> 版本号唯一来源：`wpcleanadmin/wp-clean-admin.php` 的 `Version:` 与 `WPCA_VERSION`。
-> 变更格式与同步清单见 `CONTRIBUTING.md` §5 / §9.2；纯文档变更不提升插件版本，记录于 `[Unreleased]`。
+> 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `WPCA_VERSION` 为派生声明。
+> 变更格式见 `CONTRIBUTING.md` §5；版本更新与同步流程见 `CONTRIBUTING.md` §9 与 `docs/版本管理规范.md`。纯文档变更不提升插件版本，记录于 `[Unreleased]`。
 
 ## [Unreleased]
 
-- docs: 新增 `docs/测试计划.md`（测试范围、分层、环境与工具、功能/兼容/安全/性能、边界、验收标准、缺陷与回归、用例组织与报告），并登记到 `docs/README.md` 文档地图
-- docs: 后续纯文档变更记录于此；代码变更请同步提升 `Version` / `WPCA_VERSION` / `readme.txt` Stable tag 并新建版本段
+### 代码变更（待合并至下一版本段）
+
+- feat: TASK-FEAT-008 页面级后台访问限制补齐——`permissions.restrict_specific_pages` / `restricted_pages` 字段声明与默认值、`admin_init` 钩子挂载，页面 slug 归一化支持 `tools.php` 等核心页（原 `$_GET['page']` 路径无法匹配核心页）；新增 `tests/PermissionsRestrictionTest.php`
+- feat: TASK-DOC-010A 仪表盘统计骨架 AJAX 懒加载——新增 `DashboardAjaxTasks`（nonce + `manage_options` 校验 + 统一 `Response` DTO）、`wp_ajax_wpca_dashboard_stats` 端点，首屏骨架 + JS `.text()` 填充；新增 `tests/DashboardAjaxTest.php`
+- docs: TASK-FEAT-007 正式移除原型未实现的菜单树/排序草图；保留 `Menu_Customizer` 4 个 AJAX 接口的状态说明
+- docs: TASK-DOC-014 新增 `overview-modules.en.md` / `optimizations.en.md` 两份英文镜像（累计 8 份）
+- docs: 新增 `docs/测试计划.md`（测试范围、分层、环境与工具、功能/兼容/安全/性能、边界、验收标准、缺陷与回归、用例组织与报告）
+- test: 新增 2 个测试文件；本机实测 lint 122 文件 0 失败、PHPUnit 67 tests / 285 assertions 全绿、PHPCS 基线 827 errors / 178 warnings（191 可自动修复）
+- build: 版本号管理改为仓库根 `VERSION` 单一来源——新增 `tools/version-sync.php`（默认只读校验、`--write` 同步），覆盖插件头/常量、`readme.txt`、语言文件、PHP/JS/CSS `@version`、README、原型、AGENTS/CONTRIBUTING 与 `docs/*.md` 适用基线；新增 CI 阻断 job `version-consistency`；`release.yml` 改为读取 `VERSION` 并校验插件身份；新增 `docs/版本管理规范.md`
+- 待办：发布前只修改根 `VERSION` 并运行 `php tools/version-sync.php --write`，同步更新 `CHANGELOG.md`；按 `docs/版本管理规范.md` 与 `CONTRIBUTING.md` §9 执行，不再手工维护派生声明
+
+### 通用说明
+
+- docs: 后续纯文档变更记录于此；代码变更按 `docs/版本管理规范.md` 只修改根 `VERSION`、运行同步工具并新建版本段
 
 ## [1.9.19] - 2026-12-02
 

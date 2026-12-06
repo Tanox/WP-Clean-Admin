@@ -1,3 +1,9 @@
+/**
+ * WP Clean Admin Dashboard JS
+ *
+ * @package WPCA
+ * @version 1.9.19
+ */
 jQuery(document).ready(function($) {
     /**
      * 生成带样式的状态文本节点（避免使用 .html() 注入服务端文本）

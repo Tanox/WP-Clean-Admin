@@ -44,7 +44,7 @@
 
 | 项 | 值 | 来源 |
 |----|-----|------|
-| 插件版本 | `1.9.17` | `wpcleanadmin/wp-clean-admin.php` 的 `Version:` 与 `WPCA_VERSION` |
+| 插件版本 | `1.9.19` | 根 `VERSION`（派生到插件头 `Version:` 与 `WPCA_VERSION`） |
 | 最低 PHP | 7.4 | 插件头 `Requires PHP` / `composer.json` |
 | 最低 WordPress | 5.0 | 插件头 `Requires at least` |
 | Text Domain | `wp-clean-admin` | 插件头 / 常量 `WPCA_TEXT_DOMAIN` |
@@ -307,21 +307,28 @@ class Dashboard {
 
 ### 9.1 单一来源
 
-版本号唯一来源是 `wpcleanadmin/wp-clean-admin.php` 的插件头 `Version:` 与紧随其后的 `define('WPCA_VERSION', ...)`。两处必须始终相同。**禁止**在其它文件中硬编码版本数字作为回退值。
+版本号唯一来源是仓库根目录 `VERSION`：UTF-8 无 BOM、LF、单行 `MAJOR.MINOR.PATCH`（如 `1.9.19`），不带 `v` 前缀与说明文字。插件头 `Version:`、`WPCA_VERSION`、`readme.txt`、语言文件、前端资产 `@version`、README、原型与治理文档中的当前版本均为**派生声明**，只能由同步工具写入，**禁止手工修改**。
 
-### 9.2 变更时须同步的文件
+完整格式、受管矩阵、冻结范围与验收标准见 [`docs/版本管理规范.md`](docs/版本管理规范.md)。
+
+### 9.2 派生声明清单
+
+人工只编辑 `VERSION`，然后运行 `php tools/version-sync.php --write`。工具负责下列派生声明：
 
 | 文件 | 字段 |
 |------|------|
+| `VERSION` | 唯一人工编辑入口，格式见 §9.1 |
 | `wpcleanadmin/wp-clean-admin.php` | `Version:` 头 + `WPCA_VERSION` 常量 |
-| `wpcleanadmin/readme.txt` | `Stable tag`、`== Changelog ==`、`Upgrade Notice` |
+| `wpcleanadmin/readme.txt` | `Stable tag`（历史 changelog 小节冻结） |
 | `README.md` / `README.en.md` | 首段版本标注 |
-| `CHANGELOG.md` | 顶部新增版本小节 |
 | `prototype/index.html` | 顶部注释版本 + 页脚 `版本 X` |
-| `AGENTS.md` | §3 项目概述版本 |
 | `wpcleanadmin/languages/*.pot` / `*.po` | `Project-Id-Version` |
-| `CONTRIBUTING.md` / `docs/README.md` / `AGENTS.md` / `docs/tasks.md` | 首部「适用基线」 |
-| 本次改动的所有 PHP 文件 | 文件头 `@version` |
+| `wpcleanadmin/**/*.php` / `*.js` / `*.css` | 文件头 `@version`（运行期 PHP，排除 `vendor` 与 `tests`；引导主文件由插件头覆盖） |
+| `AGENTS.md` | 首部适用基线 + §3 当前版本 |
+| `CONTRIBUTING.md` | 首部适用基线 + §1 “插件版本”事实行 |
+| `docs/*.md` | 首部适用基线 |
+
+`CHANGELOG.md` 的版本小节由人工按发布内容撰写，不参与自动同步；历史版本记录不得改写。
 
 ### 9.3 版本号语义
 
@@ -329,22 +336,23 @@ class Dashboard {
 - **MINOR**：向后兼容的新功能。
 - **PATCH**：向后兼容的 bug 修复、重构拆分、依赖与配置调整。
 - **纯文档/规范变更不提升插件版本**，仅在 `CHANGELOG.md` 的 `[Unreleased]` 段记录（避免运行时版本无意义跳动）。
-- 根目录 `update_versions.php` / `update_versions.ps1` 硬编码 `1.8.0 → 1.8.1`，**已废弃，禁止使用**；版本更新按 §9.2 清单执行。
+- 版本更新统一通过 `VERSION` + `php tools/version-sync.php --write` 完成；`php tools/version-sync.php` 为只读校验，任何漂移返回非零。
+- 根目录 `update_versions.php` / `update_versions.ps1` 硬编码 `1.8.0 → 1.8.1`，**已废弃，禁止使用**。
 
 ### 9.4 发布流程（CI 全绿自动发布）
 
 **发布由 `.github/workflows/release.yml` 自动完成**：`workflow_run` 监听 `CI` 工作流，当其在 `main` 分支上**全部 job 结论为 success** 时自动触发。流程为：
 
-1. 读取插件头 `Version:` 作为发布版本（读取失败即失败，不发布）。
+1. 从根 `VERSION` 读取发布版本，并校验插件头 `Version:` 与 `WPCA_VERSION` 同值；读取或校验失败即失败，不发布。
 2. 幂等检查：tag `v<版本>` 已存在则跳过（同版本不重复发布）。
 3. `git archive` 打包 `wpcleanadmin/` 为 `wp-clean-admin-v<版本>.zip`（目录重命名为 `wp-clean-admin`；`.gitattributes` 的 `export-ignore` 自动排除 `tests/`、`.github/`、`docs/`、`openspec/`、`prototype/`、`archive/`、`composer.*` 等非运行时文件）。
 4. 用 `gh release create v<版本> --generate-notes` 创建 GitHub Release 并上传 zip。
 
 人工职责（发布前完成，无需手动打 tag / 传包）：
 
-1. 按 §9.2 bump 版本并更新 `CHANGELOG.md`（将 `[Unreleased]` 归入新版本小节）。
-2. 运行 §7.1 全部自检项。
-3. 推送 `main`，等待 CI 全绿——**CI 失败则不会发布**（`phpcs` 当前非阻塞，不影响发布门禁；整改后应纳入）。
+1. 只修改根 `VERSION`，运行 `php tools/version-sync.php --write`，更新 `CHANGELOG.md`（将 `[Unreleased]` 归入新版本小节）。
+2. 运行 `php tools/version-sync.php` 与 §7.1 全部自检项，确认零漂移。
+3. 推送 `main`，等待 CI 全绿——其中 `version-consistency` job 为阻断门禁，**CI 失败则不会发布**（`phpcs` 当前非阻塞，不影响发布门禁；整改后应纳入）。
 4. 生成翻译模板（`wp i18n make-pot`）并补齐 `zh_CN` 翻译（在 bump 同一提交内完成）。
 5. 在 GitHub Release 页面核对自动生成的发布说明与资产，必要时编辑补充。
 
@@ -363,7 +371,7 @@ class Dashboard {
 | 治理拆分 | 单文件 >200 行按职责拆 trait 的工作 | 「重构（泛指）」 |
 | 原型 | `prototype/` 下 4 个静态文件 | 「`prototype/ui/`、`prototype/php/`」「高保真版/旧版双入口」 |
 | 引导主文件 | `wpcleanadmin/wp-clean-admin.php` | 「核心类 Core」 |
-| 版本源 | 插件头 `Version:` + `WPCA_VERSION` | 「各文件各自维护版本号」 |
+| 版本源 | 根 `VERSION`（派生：插件头 `Version:` + `WPCA_VERSION`） | 「各文件各自维护版本号」 |
 
 ---
 
