@@ -1,7 +1,7 @@
 # WP Clean Admin 已完成任务归档
 
-> **适用基线**：1.9.19　|　**更新日期**：2026-12-02　|　**状态**：历史归档
-> 归档日期：2026-11-05 · 最近补充：2026-12-02 · 维护：Tanox
+> **适用基线**：1.9.19　|　**更新日期**：2026-12-03　|　**状态**：历史归档
+> 归档日期：2026-11-05 · 最近补充：2026-12-03 · 维护：Tanox
 > 本文件收录已从 `docs/tasks.md` 移出的**已完成**任务，保持主清单精简。
 > 版本号变更见根 `CHANGELOG.md`；开发规范见根 `CONTRIBUTING.md`；文档索引见 `docs/README.md`。
 
@@ -181,6 +181,51 @@
 - [x] 本机实跑：`php -l` **119 文件 0 失败**；PHPUnit **58 tests / 259 assertions 全绿**；PHPCS **813 errors / 176 warnings / 104 files**（188 可自动修复），较本轮起点 1128/181 下降 315。
 - [x] `docs/tasks.md` 剩余 **15 项**（P0×4 / P1×4 / P2×7），新增 `TASK-FEAT-007`（菜单树 UI）、`TASK-FEAT-008`（`restrict_specific_pages` 死功能）；`CHANGELOG.md` 新建 `[1.9.19]` 段。
 - 本归档时间为 **2026-12-02 12:00 +08:00**，与 `docs/tasks.md` 更新时间戳一致。真机验证（VERIFY-004/009）仍待执行，故未发 Release。
+
+---
+
+## 八、2026-12-03 12:00 +08:00 归档（本轮任务推进批次）
+
+> 本轮从 `docs/tasks.md` 移出 4 项已完成/已结案任务，附完整实施与验证信息。代码改动记入 `CHANGELOG.md` `[Unreleased]`，未提升插件版本（仍为 1.9.19）。
+
+### 8.1 TASK-FEAT-008 — 页面级后台访问限制死功能补齐（P2，已完成）
+
+- **原状态**：`permissions.restrict_specific_pages` / `restricted_pages` 与 `Permissions_Restrict::restrict_specific_admin_pages()` 无字段声明、无钩子挂载，属死功能。
+- **实施**：
+  - `class-wpca-settings-field-definitions.php`：permissions 分组新增 `restrict_specific_pages`（checkbox）与 `restricted_pages`（textarea，每行一个页面 slug）两个字段。
+  - `includes/wpca-default-settings.php`：新增默认值 `restrict_specific_pages=0`、`restricted_pages=''`（默认关闭，不影响既有站点）。
+  - `class-wpca-permissions.php::init()`：按 `restrict_specific_pages` 开关挂载 `admin_init` → `restrict_specific_admin_pages`，未启用时零钩子开销。
+  - `class-wpca-permissions-restrict.php`：新增 `normalize_page_slug()`（保留点号，支持 `tools.php` 等核心页）与 `get_restricted_pages()`（支持换行/逗号分隔字符串或数组、去重、白名单化）；当前页优先取 `$_GET['page']`，回退 `$GLOBALS['pagenow']`。
+  - `tests/PermissionsRestrictionTest.php`：覆盖字段声明、默认值与 6 组归一化边界。
+- **验证**：`token_get_all(TOKEN_PARSE)` lint 122 文件 0 失败；PHPUnit 67 tests / 285 assertions 全绿。
+
+### 8.2 TASK-FEAT-007 — 菜单定制树 UI 草图正式移除（P2，已结案）
+
+- **原状态**：原型 `#wpca-menu-customization` 树/全选/排序交互草图在插件中无服务端渲染入口，`wpca-settings-menu.js` 仅在元素存在时生效；任务允许「实现渲染或正式移除」二选一。
+- **实施**：选择「正式移除」路径 —— 从 `prototype/index.html` 移除未实现的树/排序草图块（约 74 行），并同步删除 `prototype/app.js` 中对应的树展开/全选/拖拽排序交互（约 56 行）与 `prototype/wpca-components.css` 中的菜单树/排序样式（约 24 行）；保留并改写状态说明，明确菜单定制由 `Menu_Customizer` 的 4 个 AJAX 接口提供。插件侧 `wpca-settings-menu.js` 保留（元素不存在时自动 no-op，移除它需联动修改 enqueue 与依赖，收益低），不在本轮扩大改动面。
+- **验证**：DOMDocument 解析错误数与 HEAD 一致（57 项既有解析提示，无新增）；`prototype/` 下 `wpca-menu-tree` / `wpca-menu-order-list` / `wpca-select-all-menu-items` / `wpca-menu-item-header` 引用归零；`app.js` 花括号配平（9/9）。
+
+### 8.3 TASK-DOC-010A — 仪表盘小部件 AJAX 懒加载骨架（P2，已完成）
+
+- **原状态**：OPT-010 残留项，仪表盘首屏同步执行重型统计查询。
+- **实施**：
+  - 新增 `class-wpca-dashboard-ajax-tasks.php`（`DashboardAjaxTasks` trait）：`verify_dashboard_ajax_request()` 校验 `_wpnonce`（`wpca_ajax_nonce`）与 `manage_options`，`ajax_get_stats()` 经 `WPCleanAdmin\AJAX\Response` 返回统计。
+  - `class-wpca-dashboard.php`：引入并使用 trait，注册 `wp_ajax_wpca_dashboard_stats`。
+  - `class-wpca-dashboard-widget-tasks.php`：首屏输出骨架（`aria-busy="true"` + `data-stat` 占位），不再同步调用 `get_dashboard_stats()`。
+  - `assets/js/wpca-dashboard.js`：AJAX 拉取统计并用 `.text()` 填充（避免 HTML 注入），失败/空响应降级显示 `—`。
+  - `tests/DashboardAjaxTest.php`：验证非法 nonce 返回 `ERROR_AUTH`(1007)。
+- **验证**：PHPUnit 67/285 全绿；lint 122/0。真机填充路径待 VERIFY-008 在有 WordPress 运行时的环境复核。
+
+### 8.4 TASK-DOC-014 — 功能模块说明 / 优化建议英文镜像（P2，已完成）
+
+- **实施**：新增 `docs/overview-modules.en.md`（对应 `功能模块说明.md`）与 `docs/optimizations.en.md`（对应 `优化建议.md`），逐节对应中文原文，记录本轮 TASK-FEAT-007/008 结案、DOC-010A 骨架落地与 PHPCS 实测基线 827/178。
+- **同步**：`docs/README.md` §1.2 文档地图登记两条镜像行；英文镜像累计 8 份。
+
+### 8.5 归档说明
+
+- 本轮完成后 `docs/tasks.md` 剩余 **12 项**（P0×4 / P1×5 / P2×3），其中阻塞 8 项（VERIFY-001/002/003/004/006/008/009 缺 WordPress 运行时、B-T015 缺录制资源；TASK-DOC-012A 另有覆盖率驱动缺失）；新增 TASK-REL-001 跟踪发布前版本 bump。
+- 阻塞项按用户要求保留真实状态，未做虚假「已完成」标记；本机实证基线：lint 122/0、PHPUnit 67/285、PHPCS 827/178。
+- 本归档时间为 **2026-12-03 12:00 +08:00**，与 `docs/tasks.md` 本次更新时间戳一致。
 
 ---
 
