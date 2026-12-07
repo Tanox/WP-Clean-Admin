@@ -6,7 +6,7 @@
  * 主类通过 `use DiagnosticsHealthChecksTasks;` 组合。
  *
  * @package WPCleanAdmin\Modules\Core\Classes
- * @version 1.9.19
+ * @version 1.9.20
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18

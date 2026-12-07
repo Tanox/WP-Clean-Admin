@@ -2,12 +2,12 @@
 /**
  * WPCleanAdmin Default Settings
  *
- * 插件默认设置的唯一来源：激活钩子、`Core_Settings` 与设置校验共享同一份结构，
+ * 插件默认设置的唯一来源：激活钩子与设置校验共享同一份结构，
  * 避免多处硬编码默认值导致键路径漂移（历史上 `performance.disable_emojis`
  * 与模块实际读取的 `resources.disable_emojis` 不一致）。
  *
  * @package WPCleanAdmin
- * @version 1.9.19
+ * @version 1.9.20
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18

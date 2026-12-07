@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // 守卫化全局 polyfill：兜底插件代码在 CLI 测试环境可能调用的 WP 函数
 require_once __DIR__ . '/wp-polyfill.php';
 
-// 默认设置唯一来源（激活钩子与 Core_Settings 共用，测试同样需要）
+// 默认设置唯一来源（激活钩子与设置校验共用，测试同样需要）
 require_once dirname( __DIR__ ) . '/includes/wpca-default-settings.php';
 
 // 定义插件核心常量（主插件文件在测试环境中不加载，故在此补齐）

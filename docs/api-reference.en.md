@@ -1,6 +1,6 @@
 # WP Clean Admin API Quick Reference (English)
 
-> **Applies to**: 1.9.19  |  **Last updated**: 2026-12-02  |  **Status**: Quick reference
+> **Applies to**: 1.9.20  |  **Last updated**: 2026-12-02  |  **Status**: Quick reference
 > The **authoritative HTTP contract** is [`API接口文档.md`](API接口文档.md) and [`openapi.yaml`](openapi.yaml); this document is a quick reference for global functions, options and core classes. The extension capability spec lives in [`extension-api/spec.md`](../openspec/changes/规范改进与功能增强计划/specs/extension-api/spec.md) — no forward-looking promises are made here.
 > The Simplified Chinese original is [`api-reference.md`](api-reference.md); when the two diverge, the Chinese original wins.
 

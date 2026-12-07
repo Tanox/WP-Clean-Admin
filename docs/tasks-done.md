@@ -1,7 +1,7 @@
 # WP Clean Admin 已完成任务归档
 
-> **适用基线**：1.9.19　|　**更新日期**：2026-12-03　|　**状态**：历史归档
-> 归档日期：2026-11-05 · 最近补充：2026-12-03 · 维护：Tanox
+> **适用基线**：1.9.20　|　**更新日期**：2026-12-07　|　**状态**：历史归档
+> 归档日期：2026-11-05 · 最近补充：2026-12-07 · 维护：Tanox
 > 本文件收录已从 `docs/tasks.md` 移出的**已完成**任务，保持主清单精简。
 > 版本号变更见根 `CHANGELOG.md`；开发规范见根 `CONTRIBUTING.md`；文档索引见 `docs/README.md`。
 
@@ -226,6 +226,27 @@
 - 本轮完成后 `docs/tasks.md` 剩余 **12 项**（P0×4 / P1×5 / P2×3），其中阻塞 8 项（VERIFY-001/002/003/004/006/008/009 缺 WordPress 运行时、B-T015 缺录制资源；TASK-DOC-012A 另有覆盖率驱动缺失）；新增 TASK-REL-001 跟踪发布前版本 bump。
 - 阻塞项按用户要求保留真实状态，未做虚假「已完成」标记；本机实证基线：lint 122/0、PHPUnit 67/285、PHPCS 827/178。
 - 本归档时间为 **2026-12-03 12:00 +08:00**，与 `docs/tasks.md` 本次更新时间戳一致。
+
+---
+
+## 九、2026-12-07 清理批次
+
+### 9.1 TASK-CLEAN-001 — 冗余文件与死代码清理（P1，已完成）
+
+- **文件清理**：删除根目录废弃脚本 `update_versions.php` / `update_versions.ps1`（硬编码 1.8.0→1.8.1，已被 `tools/version-sync.php` 取代）；删除未实现菜单树 UI 对应的 `wpca-settings-menu.js`；删除仅被已删激活回调使用的 `Core_Settings`；清理 `tmp/`（127.9 MB 便携工具链与缓存）、`.phpunit.result.cache` 与 3 个空目录。
+- **死代码清理**：移除 `Module_Loader::load_legacy_modules()`、`Core::activate()/deactivate()`、`wpca_emergency_deactivate()`、设置页空方法 `setupSaveMessage()`、无调用 `ajaxSave()` 及 `submit_success` / `submit_error` 自定义事件；`wpca-main.js` 精简为全局 AJAX 错误提示，删除与当前设置页冲突的旧 Tab/表单处理器。
+- **配套同步**：`.gitattributes` 移除旧脚本 export-ignore；`CONTRIBUTING.md` / `DEVELOPMENT.md` / `版本管理规范.md` 改为“旧脚本已移除”；`项目概述.md` / `overview.en.md` 启动链移除 `Core_Settings` 与 legacy 注释。
+- **验证**：PHP lint 全部通过；`node --check` 全部 JS 通过；`php tools/version-sync.php` 返回 `All managed version declarations match VERSION=1.9.20`。
+
+### 9.2 TASK-REL-001 — 发布前版本 bump（P1，已完成）
+
+- 根 `VERSION` 由 `1.9.19` 提升至 `1.9.20`，运行 `php tools/version-sync.php --write` 同步 138 个受管声明；只读校验通过。
+- `CHANGELOG.md` 将原 `[Unreleased]` 归入 `[1.9.20] - 2026-12-07`，补充冗余清理与验证记录。
+
+### 9.3 归档说明
+
+- 本批次完成后 `docs/tasks.md` 剩余 **11 项**（P0×4 / P1×4 / P2×3），阻塞 8 项。
+- 本归档时间为 **2026-12-07 18:00 +08:00**，与 `docs/tasks.md` 本次更新时间戳一致。
 
 ---
 

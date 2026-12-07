@@ -1,6 +1,6 @@
 # WP Clean Admin 贡献与开发规范
 
-> **状态**：权威（本项目开发规范的唯一来源）　|　**适用基线**：1.9.19　|　**生效日期**：2026-11-07
+> **状态**：权威（本项目开发规范的唯一来源）　|　**适用基线**：1.9.20　|　**生效日期**：2026-11-07
 > **维护者**：Tanox　|　**仓库**：https://github.com/Tanox/WP-Clean-Admin
 
 本文档定义 WP Clean Admin 的编码风格、命名约定、目录组织、提交信息格式、分支管理、代码审查流程、测试、版本管理与发布流程。**所有贡献者（含 AI 助手）在修改代码或文档前必须阅读本文**。
@@ -44,7 +44,7 @@
 
 | 项 | 值 | 来源 |
 |----|-----|------|
-| 插件版本 | `1.9.19` | 根 `VERSION`（派生到插件头 `Version:` 与 `WPCA_VERSION`） |
+| 插件版本 | `1.9.20` | 根 `VERSION`（派生到插件头 `Version:` 与 `WPCA_VERSION`） |
 | 最低 PHP | 7.4 | 插件头 `Requires PHP` / `composer.json` |
 | 最低 WordPress | 5.0 | 插件头 `Requires at least` |
 | Text Domain | `wp-clean-admin` | 插件头 / 常量 `WPCA_TEXT_DOMAIN` |
@@ -337,7 +337,7 @@ class Dashboard {
 - **PATCH**：向后兼容的 bug 修复、重构拆分、依赖与配置调整。
 - **纯文档/规范变更不提升插件版本**，仅在 `CHANGELOG.md` 的 `[Unreleased]` 段记录（避免运行时版本无意义跳动）。
 - 版本更新统一通过 `VERSION` + `php tools/version-sync.php --write` 完成；`php tools/version-sync.php` 为只读校验，任何漂移返回非零。
-- 根目录 `update_versions.php` / `update_versions.ps1` 硬编码 `1.8.0 → 1.8.1`，**已废弃，禁止使用**。
+- 根目录旧版 `update_versions.php` / `update_versions.ps1` 已移除；版本同步仅使用 `tools/version-sync.php`。
 
 ### 9.4 发布流程（CI 全绿自动发布）
 

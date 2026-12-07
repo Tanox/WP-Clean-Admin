@@ -1,6 +1,6 @@
 # WP Clean Admin — Optimization Assessment & Roadmap
 
-> **Applies to baseline**: 1.9.19 | **Updated**: 2026-12-03 | **Status**: assessment (12 items implemented in 1.9.18)
+> **Applies to baseline**: 1.9.20 | **Updated**: 2026-12-03 | **Status**: assessment (12 items implemented in 1.9.18)
 > Scope: authoritative `wpcleanadmin/includes/modules/**` plus runtime-loaded root files; excludes `archive/`, `tests/`, `vendor/`.
 > Method: static code review and cross-reference. Effect estimates are code-path based and must be confirmed in CI / on a real site.
 > Open items (coverage baseline, PHPCS blocking gate, multisite review) are tracked in [`tasks.md`](tasks.md).

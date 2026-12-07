@@ -8,7 +8,7 @@
  * `severity_filter` 决定通知中呈现的最低严重级别。
  *
  * @package WPCleanAdmin\Modules\Core\Classes
- * @version 1.9.19
+ * @version 1.9.20
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18

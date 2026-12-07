@@ -41,6 +41,4 @@ wpcleanadmin/phpcs.xml.dist      export-ignore
 CONTRIBUTING.md     export-ignore
 DEVELOPMENT.md      export-ignore
 AGENTS.md           export-ignore
-update_versions.php export-ignore
-update_versions.ps1 export-ignore
 .gitattributes      export-ignore

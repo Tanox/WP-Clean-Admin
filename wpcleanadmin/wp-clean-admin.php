@@ -3,7 +3,7 @@
  * Plugin Name: WP Clean Admin
  * Plugin URI: https://github.com/Tanox/WP-Clean-Admin
  * Description: A comprehensive WordPress admin cleanup and optimization plugin
- * Version: 1.9.19
+ * Version: 1.9.20
  * Author: Tanox
  * Author URI: https://github.com/Tanox
  * License: GPL v2 or later
@@ -20,12 +20,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants
-define( 'WPCA_VERSION', '1.9.19' );
+define( 'WPCA_VERSION', '1.9.20' );
 define( 'WPCA_PLUGIN_DIR', ( \function_exists( '\plugin_dir_path' ) ? \plugin_dir_path( __FILE__ ) : \dirname( __FILE__ ) . '/' ) );
 define( 'WPCA_PLUGIN_URL', ( \function_exists( '\plugin_dir_url' ) ? \plugin_dir_url( __FILE__ ) : '' ) );
 define( 'WPCA_TEXT_DOMAIN', 'wp-clean-admin' );
 
-// Load default settings definition (shared by activation hook and Core_Settings)
+// Load default settings definition (shared by activation hook and settings validation)
 $defaults_path = WPCA_PLUGIN_DIR . 'includes/wpca-default-settings.php';
 if ( \file_exists( $defaults_path ) ) {
     require_once $defaults_path;
@@ -83,39 +83,6 @@ function wpca_init() {
 if ( \function_exists( '\add_action' ) ) {
     \add_action( 'plugins_loaded', 'wpca_init' );
 }
-
-/**
- * 紧急停用插件函数
- * 
- * 当插件出现严重错误时，可手动调用此函数立即停用插件。
- * 注意：此函数默认未挂载到任何钩子，需手动触发。
- *
- * @since 1.8.0
- */
-function wpca_emergency_deactivate() {
-    // 获取当前插件的 basename
-    if ( \function_exists( '\plugin_basename' ) ) {
-        $plugin_basename = \plugin_basename( __FILE__ );
-
-        // 如果 deactivate_plugins 函数可用，则执行停用
-        if ( \function_exists( '\deactivate_plugins' ) ) {
-            \deactivate_plugins( array( $plugin_basename ) );
-
-            // 若当前请求为激活操作，则输出停用提示并终止
-            if ( isset( $_GET['action'] ) && is_string( $_GET['action'] ) && 'activate' === $_GET['action'] && \function_exists( '\wp_die' ) && \function_exists( '\esc_html__' ) ) {
-                \wp_die(
-                    \esc_html__(
-                        'WP Clean Admin 插件因严重错误已被自动停用。请查看错误日志以获取更多信息。',
-                        'wp-clean-admin'
-                    )
-                );
-            }
-        }
-    }
-}
-
-// Emergency deactivation function - call manually when needed
-// Note: This function is not hooked by default to avoid automatic deactivation
 
 // Register activation hook
 if ( \function_exists( '\register_activation_hook' ) ) {

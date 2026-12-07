@@ -79,4 +79,4 @@ prototype/index.html
 
 版本号唯一来源为仓库根 `VERSION`（单行 `MAJOR.MINOR.PATCH`）；插件头 `Version:` 与 `WPCA_VERSION` 是派生声明。只改 `VERSION` 后运行 `php tools/version-sync.php --write`，再用 `php tools/version-sync.php` 校验；语义、发布步骤与冻结范围见 `CONTRIBUTING.md` §9 与 `docs/版本管理规范.md`。变更记录写入根 `CHANGELOG.md`。
 
-> 根目录 `update_versions.php` / `update_versions.ps1` 已废弃（硬编码 1.8.0→1.8.1），禁止使用。
+> 根目录旧版 `update_versions.php` / `update_versions.ps1` 已移除，版本同步仅使用 `tools/version-sync.php`。

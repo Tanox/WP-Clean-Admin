@@ -1,85 +1,33 @@
 /**
- * WP Clean Admin Main JavaScript
+ * WP Clean Admin — 全局 AJAX 错误提示
+ *
+ * 设置页 Tab / 表单 / 保存提示分别由 settings 目录下的脚本负责。
+ * 本文件仅提供跨页面统一的 AJAX 失败提示，避免各模块重复 alert。
  *
  * @package WPCA
- * @version 1.9.19
+ * @version 1.9.20
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
-// Use IIFE to encapsulate the plugin
-(function($) {
+(function ($) {
     'use strict';
-    
-    // Global WPCA object
-    window.WPCleanAdmin = {
-        /**
-         * Initialize the plugin
-         */
-        init: function() {
-            this.initTabs();
-            this.initSettings();
-            this.initAjax();
-        },
-        
-        /**
-         * Initialize tabs functionality
-         */
-        initTabs: function() {
-            // Tab switching functionality
-            $(document).on('click', '.wpca-tabs-nav li a', function(e) {
-                e.preventDefault();
-                
-                const tabId = $(this).attr('href');
-                const tabContainer = $(this).closest('.wpca-tabs');
-                
-                // Remove active classes
-                tabContainer.find('.wpca-tabs-nav li').removeClass('active');
-                tabContainer.find('.wpca-tab-content').removeClass('active');
-                
-                // Add active classes
-                $(this).parent().addClass('active');
-                tabContainer.find(tabId).addClass('active');
-            });
-        },
-        
-        /**
-         * Initialize settings functionality
-         */
-        initSettings: function() {
-            // Settings form submission
-            $(document).on('submit', '.wpca-settings-form', function(e) {
-                // Add loading state
-                $(this).find('input[type="submit"]').prop('disabled', true).val(wpca_settings_vars.saving || 'Saving...');
-            });
-        },
-        
-        /**
-         * Initialize AJAX functionality
-         */
-        initAjax: function() {
-            // AJAX error handling: non-blocking inline notice (no alert dialog)
-            $(document).ajaxError(function(event, xhr, settings, error) {
-                console.error('WPCA AJAX Error:', error);
 
-                var $notice = $('#wpca-ajax-notice');
-                if (!$notice.length) {
-                    $notice = $('<div>')
-                        .attr('id', 'wpca-ajax-notice')
-                        .attr('role', 'status')
-                        .attr('aria-live', 'polite')
-                        .addClass('wpca-inline-message wpca-inline-error');
-                    $('body').append($notice);
-                }
-                $notice.text(wpca_settings_vars.ajax_error || 'An AJAX error occurred. Please try again.');
-                $notice.show();
-            });
+    window.WPCleanAdmin = window.WPCleanAdmin || {};
+
+    $(document).ajaxError(function (event, xhr, settings, error) {
+        console.error('WPCA AJAX Error:', error);
+
+        var l10n = window.wpcaSettingsLocalize || {};
+        var $notice = $('#wpca-ajax-notice');
+        if (!$notice.length) {
+            $notice = $('<div>')
+                .attr('id', 'wpca-ajax-notice')
+                .attr('role', 'status')
+                .attr('aria-live', 'polite')
+                .addClass('wpca-inline-message wpca-inline-error');
+            $('body').append($notice);
         }
-    };
-    
-    // Initialize when DOM is ready
-    $(document).ready(function() {
-        window.WPCleanAdmin.init();
+        $notice.text(l10n.ajax_error || 'An AJAX error occurred. Please try again.').show();
     });
 })(jQuery);
-

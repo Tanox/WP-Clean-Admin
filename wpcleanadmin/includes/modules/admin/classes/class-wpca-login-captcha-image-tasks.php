@@ -6,7 +6,7 @@
  * 主类 `Login_Captcha` 通过 `use LoginCaptchaImageTasks;` 组合。
  *
  * @package WPCleanAdmin
- * @version 1.9.19
+ * @version 1.9.20
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18

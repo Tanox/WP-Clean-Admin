@@ -6,7 +6,7 @@
  * 主类 `Settings` 通过 `use SettingsEnqueueTasks;` 组合。
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
- * @version 1.9.19
+ * @version 1.9.20
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -49,7 +49,7 @@ trait SettingsEnqueueTasks {
                 true
             );
 
-            // Settings scripts（§4.5 拆分：保存提示 / 菜单草图 / 核心 Tab 交互）
+            // Settings scripts（§4.5 拆分：保存提示 / 核心 Tab 交互）
             $settings_base = $plugin_url . 'includes/modules/admin/settings/assets/js/';
             \wp_enqueue_script(
                 'wpca-settings-save',
@@ -59,16 +59,9 @@ trait SettingsEnqueueTasks {
                 true
             );
             \wp_enqueue_script(
-                'wpca-settings-menu',
-                $settings_base . 'wpca-settings-menu.js',
-                array( 'jquery', 'wpca-settings-save' ),
-                $plugin_version,
-                true
-            );
-            \wp_enqueue_script(
                 'wpca-settings',
                 $settings_base . 'wpca-settings.js',
-                array( 'jquery', 'wpca-main', 'wpca-settings-save', 'wpca-settings-menu' ),
+                array( 'jquery', 'wpca-main', 'wpca-settings-save' ),
                 $plugin_version,
                 true
             );
@@ -80,7 +73,6 @@ trait SettingsEnqueueTasks {
                     'savingText' => \__( 'Saving...', $text_domain ),
                     'successText' => \__( 'Settings saved successfully.', $text_domain ),
                     'errorText' => \__( 'Error saving settings.', $text_domain ),
-                    'ajaxurl' => function_exists( 'admin_url' ) ? \admin_url( 'admin-ajax.php' ) : ''
                 ) );
             }
         }

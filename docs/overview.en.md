@@ -1,6 +1,6 @@
 # WP Clean Admin Project Overview (English)
 
-> **Applies to**: 1.9.19  |  **Last updated**: 2026-12-02  |  **Status**: Current document
+> **Applies to**: 1.9.20  |  **Last updated**: 2026-12-02  |  **Status**: Current document
 > Authoritative standards: [`CONTRIBUTING.md`](../CONTRIBUTING.md); version history: [`CHANGELOG.md`](../CHANGELOG.md); documentation index: [`docs/README.md`](README.md). This document describes only what the current code actually implements; forward-looking material lives in [`优化建议.md`](优化建议.md).
 > The Simplified Chinese original is [`项目概述.md`](项目概述.md); when the two diverge, the Chinese original wins.
 
@@ -62,7 +62,7 @@ flowchart TD
     A[wp-clean-admin.php<br/>bootstrap main file] --> B[includes/autoload.php<br/>PSR-4 autoloading]
     A --> C[wpca_init @ plugins_loaded]
     C --> D[Modules\\Core\\Classes\\Core]
-    D --> E[Core_Settings / Security_Headers / Error_Handler]
+    D --> E[Security_Headers / Security_Hardening / Error_Handler]
     D --> F[Module_Loader<br/>safe_init instantiates one by one]
     F --> G[Admin modules<br/>Settings / Dashboard / Menu / Permissions / User_Roles / Login]
     F --> H[Utilities modules<br/>Cache / Helpers / i18n / Resources]
@@ -77,9 +77,9 @@ flowchart TD
 | Constant definitions | `wpcleanadmin/wp-clean-admin.php:23-26` | `WPCA_VERSION`, `WPCA_PLUGIN_DIR`, `WPCA_PLUGIN_URL`, `WPCA_TEXT_DOMAIN` |
 | Autoload registration | `wp-clean-admin.php:29-31`, `includes/autoload.php:32-105` | PSR-4 mapping for the module classes and `WPCleanAdmin\AJAX\Settings`; fallback loader at `:40-60` |
 | Initialization hook | `wp-clean-admin.php:70-101` | `plugins_loaded` → `wpca_init()`: loads the textdomain (`:76`) and instantiates `Core::getInstance()` (`:81-83`); exceptions are logged |
-| Core assembly | `modules/core/classes/class-wpca-core.php:76-97` | Includes `includes/wpca-core-functions.php` (`:79`); assembles `Security_Headers` (`:85`), `Module_Loader` (`:86`), `Core_Settings` (`:87`); legacy calls are explicitly commented out (`:93-95`) |
+| Core assembly | `modules/core/classes/class-wpca-core.php` | Includes `includes/wpca-core-functions.php`; assembles `Security_Headers`, `Module_Loader`, `Security_Hardening`, `Diagnostics_Health`; never loads `archive/` legacy code |
 | Module loading | `modules/core/classes/class-wpca-module-loader.php:90-120` | `safe_init()` catches `Throwable`; order: `Settings` → `Error_Handler` → `Dashboard/Menu_Manager/Menu_Customizer/Permissions/User_Roles/Login` → `Cache/Helpers/i18n/Resources` |
-| Activation / deactivation | `wp-clean-admin.php:139-190` / `:194-209` | Activation merges the default settings and calls `flush_rewrite_rules()`; deactivation only flushes; no data is deleted |
+| Activation / deactivation | `wp-clean-admin.php` | Activation merges the default settings and calls `flush_rewrite_rules()`; deactivation only flushes; no data is deleted |
 | Uninstall | `uninstall.php` | Deletes `wpca_*` options/transients/usermeta; since 1.9.18 it also clears WP-Cron events and the file cache directory (`uploads/wpca-cache`); backup and log directories still need manual cleanup |
 
 ### 4.3 Configuration and data flow

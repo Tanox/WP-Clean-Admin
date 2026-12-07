@@ -1,10 +1,10 @@
 /**
  * WP Clean Admin Settings — 核心交互（Tab / 表单 / 折叠）
  *
- * 保存提示与 AJAX 见 wpca-settings-save.js；菜单定制草图交互见 wpca-settings-menu.js。
+ * 保存提示与 AJAX 见 wpca-settings-save.js。
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
- * @version 1.9.19
+ * @version 1.9.20
  * @author Tanox
  * @since 1.8.0
  */
@@ -22,14 +22,6 @@
         this.setupTabs();
         this.setupFormHandling();
         this.setupSectionToggle();
-
-        if (typeof this.setupMenuCustomization === 'function') {
-            this.setupMenuCustomization();
-        }
-
-        if (typeof this.setupSaveMessage === 'function') {
-            this.setupSaveMessage();
-        }
     };
 
     /**
@@ -86,19 +78,6 @@
      */
     WPCleanAdmin.Settings.setupFormHandling = function () {
         var form = $('#wpca-settings-form');
-
-        // AJAX 保存路径预留；原生提交时页面会重载
-        form.on('submit_success', function () {
-            if (typeof WPCleanAdmin.Settings.showSuccess === 'function') {
-                WPCleanAdmin.Settings.showSuccess();
-            }
-        });
-
-        form.on('submit_error', function () {
-            if (typeof WPCleanAdmin.Settings.showError === 'function') {
-                WPCleanAdmin.Settings.showError();
-            }
-        });
 
         form.on('submit', function () {
             // 仅提示保存中，不禁用提交按钮（禁用会导致部分浏览器丢弃原生提交）
