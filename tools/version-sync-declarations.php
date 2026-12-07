@@ -77,7 +77,11 @@ function wpca_sync_declarations( string $root, string $version, bool $write, arr
 	// User-facing entry points.
 	wpca_apply_patterns(
 		$root . '/README.md',
-		array( array( '/(?<prefix>\*\*版本\s+)(?<version>[0-9]+\.[0-9]+\.[0-9]+)(?<suffix>\*\*)/', -1 ) ),
+		array(
+			array( '/(?<prefix>\*\*版本\s+)(?<version>[0-9]+\.[0-9]+\.[0-9]+)(?<suffix>\*\*)/', -1 ),
+			array( '/(?<prefix>\|\s*当前版本\s*\|\s*)(?<version>[0-9]+\.[0-9]+\.[0-9]+)(?<suffix>\s*\|)/', -1 ),
+			array( '/(?<prefix>当前版本\s+)(?<version>[0-9]+\.[0-9]+\.[0-9]+)(?<suffix>[，,])/u', -1 ),
+		),
 		$version,
 		$write,
 		$errors,
@@ -86,7 +90,30 @@ function wpca_sync_declarations( string $root, string $version, bool $write, arr
 
 	wpca_apply_patterns(
 		$root . '/README.en.md',
-		array( array( '/(?<prefix>\*\*Version\s+)(?<version>[0-9]+\.[0-9]+\.[0-9]+)(?<suffix>\*\*)/', -1 ) ),
+		array(
+			array( '/(?<prefix>\*\*Version\s+)(?<version>[0-9]+\.[0-9]+\.[0-9]+)(?<suffix>\*\*)/', -1 ),
+			array( '/(?<prefix>\|\s*Current version\s*\|\s*)(?<version>[0-9]+\.[0-9]+\.[0-9]+)(?<suffix>\s*\|)/', -1 ),
+			array( '/(?<prefix>version\s+)(?<version>[0-9]+\.[0-9]+\.[0-9]+)(?<suffix>,\s+supporting)/', -1 ),
+		),
+		$version,
+		$write,
+		$errors,
+		$updated
+	);
+
+	// Machine-readable citation and AI retrieval files.
+	wpca_apply_patterns(
+		$root . '/CITATION.cff',
+		array( array( '/(?<prefix>version:\s*")(?<version>[0-9]+\.[0-9]+\.[0-9]+)(?<suffix>")/', -1 ) ),
+		$version,
+		$write,
+		$errors,
+		$updated
+	);
+
+	wpca_apply_patterns(
+		$root . '/llms.txt',
+		array( array( '/(?<prefix>Current version:\s*)(?<version>[0-9]+\.[0-9]+\.[0-9]+)/', -1 ) ),
 		$version,
 		$write,
 		$errors,

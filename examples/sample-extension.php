@@ -11,7 +11,7 @@
  * 使用方式：作为 mu-plugin 放入 wp-content/mu-plugins/，或包装为普通插件。
  *
  * @package WPCleanAdmin_Example_Extension
- * @version 1.9.17
+ * @version 1.10.1
  */
 
 namespace WPCleanAdminExample;
@@ -48,9 +48,9 @@ final class Sample_Extension {
      * @return array 修改后的设置数组。
      */
     public static function guard_settings( array $settings ): array {
-        // 示例：禁用自动优化数据库，避免与站点自有维护计划冲突。
-        if ( isset( $settings['performance']['optimize_database'] ) ) {
-            $settings['performance']['optimize_database'] = 0;
+        // 示例：保留 Heartbeat，避免与站点前端脚本的轮询需求冲突。
+        if ( isset( $settings['resources']['disable_heartbeat'] ) ) {
+            $settings['resources']['disable_heartbeat'] = 0;
         }
 
         return $settings;

@@ -1,155 +1,236 @@
 # WP Clean Admin
 
-Make your WordPress admin cleaner, faster, and more secure! **Version 1.10.1**
+> A WordPress admin cleanup, menu management, performance and security hardening plugin — less admin clutter, more control.
 
-> Development rules: [`CONTRIBUTING.md`](CONTRIBUTING.md) · Documentation index: [`docs/README.md`](docs/README.md) · Changelog: [`CHANGELOG.md`](CHANGELOG.md).
+**Version 1.10.1**
 
-✨ **Key Benefits**:
-- ✨ One-click cleanup of cluttered admin area
-- 🚀 Significantly faster admin loading
-- 🔒 Enhanced website security
-- 🎛️ Flexible menu customization
-- 📦 Easy database management
-- 🌐 Multi-language support (Chinese, English)
+[![Version](https://img.shields.io/github/v/release/Tanox/WP-Clean-Admin?label=version&sort=semver)](https://github.com/Tanox/WP-Clean-Admin/releases)
+[![License](https://img.shields.io/github/license/Tanox/WP-Clean-Admin)](LICENSE)
+[![WordPress](https://img.shields.io/badge/WordPress-5.0%2B-21759b)](https://wordpress.org/)
+[![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4)](https://www.php.net/)
+[![CI](https://github.com/Tanox/WP-Clean-Admin/actions/workflows/ci.yml/badge.svg)](https://github.com/Tanox/WP-Clean-Admin/actions/workflows/ci.yml)
 
----
+<p align="center">
+  <img src="assets/social-preview.jpg" alt="WP Clean Admin — WordPress admin cleanup and optimization plugin" width="100%">
+</p>
 
-## Why Choose WP Clean Admin?
+Development rules: [`CONTRIBUTING.md`](CONTRIBUTING.md) · Documentation index: [`docs/README.md`](docs/README.md) · Changelog: [`CHANGELOG.md`](CHANGELOG.md).
 
-Is your WordPress admin area looking messy? Too many unnecessary menu items, widgets, and features? WP Clean Admin helps you:
+## Table of Contents
 
-- **Clean Up Clutter**: Hide unwanted menus, widgets, and redundant information
-- **Speed Things Up**: Disable unnecessary features and make your admin fly
-- **Boost Security**: Protect your site from common security threats
-- **Simplify Management**: Make the admin interface work your way
+- [Overview](#overview)
+- [At a Glance](#at-a-glance)
+- [Core Features](#core-features)
+- [Installation](#installation)
+- [Quick Start](#quick-start)
+- [Usage Examples](#usage-examples)
+- [Compatibility and Boundaries](#compatibility-and-boundaries)
+- [FAQ](#faq)
+- [Developer Docs](#developer-docs)
+- [Security and Privacy](#security-and-privacy)
+- [Links](#links)
+- [License](#license)
+- [Prototype and Design System](#prototype-and-design-system)
+- [Changelog](#changelog)
 
----
+## Overview
+
+WP Clean Admin is an open-source WordPress admin management plugin. It reduces admin menu clutter, removes unused dashboard widgets, adds login protection, and makes site health status easier to inspect. It is built for content creators, site owners, designers, and developers who want a cleaner WordPress admin without editing core files.
+
+The plugin is opt-in by design: every behavior change is controlled by an explicit setting, and settings are stored in WordPress options. When the plugin is deleted, `uninstall.php` removes the plugin's options, transients, user meta, and cache directories.
+
+## At a Glance
+
+| Item | Value |
+|------|-------|
+| Plugin name | WP Clean Admin |
+| Plugin slug | `wp-clean-admin` |
+| Current version | 1.10.1 |
+| License | GPL-2.0-or-later |
+| Minimum environment | WordPress 5.0+, PHP 7.4+, MySQL 5.6+ |
+| Text domain | `wp-clean-admin` |
+| Admin languages | Simplified Chinese, English |
+| Code namespace | `WPCleanAdmin\Modules\*` |
+| Repository | https://github.com/Tanox/WP-Clean-Admin |
+| Docs index | [`docs/README.md`](docs/README.md) |
+| Changelog | [`CHANGELOG.md`](CHANGELOG.md) |
 
 ## Core Features
 
-### 🧹 Admin Cleanup
-- **Menu Simplification**: Hide unnecessary admin menu items for a cleaner interface
-- **Dashboard Optimization**: Remove unwanted dashboard widgets
-- **Login Page Customization**: Customize login page appearance
-- **Admin Bar Cleanup**: Hide unnecessary items from the top admin bar
+| Capability | What it does | Where |
+|------------|--------------|-------|
+| Admin menu manager | Drag to reorder top-level menus, move items up/down, show or hide top-level and submenu items; Settings and the plugin page are protected from being hidden | Settings > Clean Admin > Menu |
+| Admin cleanup | Clean admin bar nodes, remove default dashboard widgets and the welcome panel, hide the WordPress logo, hide the front-end admin toolbar | Settings > Clean Admin > Cleanup |
+| Performance options | Disable WordPress emoji scripts, front-end oEmbed scripts and discovery links, and Heartbeat API polling; built-in API/file cache layer with configurable lifetime | Settings > Clean Admin > Performance |
+| Security hardening | Hide WordPress version, disable XML-RPC, restrict anonymous REST API requests, restrict admin access by capability, restrict specific admin pages | Settings > Clean Admin > Security |
+| Login protection | Login CAPTCHA, failed-attempt lockout, TOTP two-factor authentication, login logo/background/footer/title/body class customization | Settings > Clean Admin > Security |
+| Site diagnostics | Checks PHP/WordPress versions, `WP_DEBUG_DISPLAY`, anonymous REST, XML-RPC and other health items; severity filter and admin notices | Settings > Clean Admin > Diagnostics |
+| Dashboard overview | Database size, transient count, orphaned post meta and orphaned term meta counts | WordPress Dashboard |
+| Internationalization | Simplified Chinese and English language packs, following WordPress i18n conventions | Site-wide |
 
-### 🚀 Performance Optimization
-- **Disable Emojis**: Remove WordPress emoji features for faster loading
-- **Resource Optimization**: Minify and combine CSS/JS files
-- **Resource Preloading**: Preload critical resources for better experience
-- **Heartbeat Control**: Disable or adjust WordPress Heartbeat API to reduce server load
+<p align="center">
+  <img src="assets/features.svg" alt="WP Clean Admin core features" width="100%">
+</p>
 
-### 🔒 Security Enhancement
-- **Hide Version**: Remove WordPress version info to prevent targeted attacks
-- **Login Protection**: Add CAPTCHA to prevent spam logins
-- **Two-Factor Authentication**: Support for 2FA to increase account security
-- **Login Attempt Restriction**: Limit login attempts to prevent brute-force attacks
-- **Access Control**: Restrict admin access by user role
+## Installation
 
-### 🎛️ Menu Customization
-- **Role-Based Restrictions**: Show/hide menus based on user roles
-- **Menu Reordering**: Customize the order of admin menus
-- **Create Groups**: Organize related menus into custom groups
-- **Admin Bar Customization**: Customize what appears in the top admin bar
+### Option 1: Upload the release ZIP
 
-### 💾 Database Management
-- **One-Click Optimization**: Automatically optimize database tables
-- **Backup & Restore**: Easily create and download database backups, restore anytime
-- **Smart Cleanup**: Clean transients, orphaned metadata, and expired cron events
+1. Download the latest `wp-clean-admin-v*.zip` from [Releases](https://github.com/Tanox/WP-Clean-Admin/releases).
+2. In WordPress admin, go to **Plugins > Add New > Upload Plugin**.
+3. Select the ZIP file, click **Install Now**, then **Activate**.
 
----
+### Option 2: Manual upload
+
+Place the extracted `wp-clean-admin/` directory under:
+
+```text
+wp-content/plugins/wp-clean-admin/
+```
+
+Then activate it from the Plugins screen.
+
+### Option 3: WP-CLI
+
+```bash
+wp plugin install wp-clean-admin.zip --activate
+```
+
+After activation, the plugin entry is available at **Settings > Clean Admin**. If the entry is missing, confirm the current user has the `manage_options` capability.
 
 ## Quick Start
 
-### Installation
+1. Go to **Settings > Clean Admin** and review the General tab.
+2. Open the Menu tab, drag admin menus into your preferred order, and uncheck items you want to hide.
+3. Enable the Cleanup, Performance, Security, and Diagnostics options you need, then click **Save Changes**.
+4. Open the WordPress Dashboard to see database size, transients, and orphaned metadata counts.
 
-1. Download the plugin zip file
-2. In your WordPress admin, go to **Plugins > Add New**
-3. Click **Upload Plugin**, select the zip file you downloaded
-4. Click **Install Now**, then click **Activate**
+## Usage Examples
 
-Or you can upload via FTP to `wp-content/plugins/` directory, then activate in admin.
+### Example 1: Simplify the admin menu
 
-### Get Started in 3 Steps
+Go to **Settings > Clean Admin > Menu**:
 
-1. **Access Settings**: After activation, find "WP Clean Admin" in the left menu
-2. **Configure Features**: Use the tabbed interface to enable features as needed
-3. **Save & Apply**: Click "Save Settings" and the plugin starts working immediately!
+- Drag Posts, Media, and Pages to positions you use most.
+- Uncheck top-level or submenu items you do not need.
+- Settings and WP Clean Admin are protected and cannot be hidden, so you cannot lock yourself out of the settings screen.
 
----
+### Example 2: Restrict admin access
 
-## Usage Guide
+Go to **Settings > Clean Admin > Security**:
 
-### Settings Page
-- Navigate to **Settings > Clean Admin** to configure the plugin
-- Use the top tabs to switch between different feature modules
-- Remember to save after each change
+- Enable **Restrict Admin Access** to redirect users without `manage_options` away from wp-admin.
+- To restrict only specific pages, enable **Restrict Specific Pages** and list one slug per line:
 
-### Database Management
-- Go to **Settings > Clean Admin > Database**
-- Click "Optimize Database" to auto-optimize tables
-- Click "Backup Database" to create a backup
-- Click "Restore Database" when you need to restore
+```text
+tools.php
+options-general.php
+```
 
-### Cleanup Operations
-- Go to **Settings > Clean Admin > Cleanup**
-- Select the cleanup options you want to run
-- Click "Run Cleanup" to start the process
+### Example 3: Adjust settings with a filter
 
-### Performance Optimization
-- Go to **Settings > Clean Admin > Performance**
-- Toggle optimization options on/off
-- Save settings to apply immediately
+Third-party extensions can modify settings before they are saved:
 
-### Security Settings
-- Go to **Settings > Clean Admin > Security**
-- Enable security features as needed
-- Save settings to apply immediately
+```php
+add_filter( 'wpca_update_settings', function ( array $settings ): array {
+    // Keep the plugin from fighting a site-level maintenance plan.
+    if ( isset( $settings['resources']['disable_heartbeat'] ) ) {
+        $settings['resources']['disable_heartbeat'] = 0;
+    }
 
----
+    return $settings;
+} );
+```
 
-## Requirements
+See [`examples/sample-extension.php`](examples/sample-extension.php) for a complete example.
 
-- WordPress 5.0 or higher
-- PHP 7.4 or higher
-- MySQL 5.6 or higher
+## Compatibility and Boundaries
 
----
+- Supports WordPress 5.0+, PHP 7.4+, MySQL 5.6+; does not modify WordPress core files.
+- Admin cleanup, menu management, and login customization affect wp-admin or the login screen. Emoji, oEmbed, front-end toolbar, version hiding, and REST restrictions can affect the front end or APIs.
+- The plugin includes a built-in cache layer. If the site already uses page cache or object cache, disable the built-in cache first to avoid duplicate caching.
+- Multisite network activation is not part of the official test matrix; validate menu management and access restrictions on a staging network first.
+- The plugin does not provide database backup, restore, or table optimization. The dashboard only reports database size and orphaned-data counts; use your hosting or database tooling for cleanup.
+- No site data is sent to external services. Diagnostics run locally and are cached.
 
-## Get Support
+## FAQ
 
-Have questions or suggestions? Visit our [GitHub repository](https://github.com/Tanox/WP-Clean-Admin) to submit an issue, we'll respond soon!
+### Does it affect the front end?
 
----
+It depends on the options you enable. Admin cleanup and menu management only affect wp-admin. Emoji, oEmbed, Heartbeat, front-end toolbar, version hiding, and REST restrictions can affect the front end or APIs. Enable options one at a time and test.
 
-## License
+### Is it compatible with caching plugins?
 
-WP Clean Admin is licensed under GPL-2.0+.
+Usually yes, but the built-in cache can overlap with page cache or object cache. If the site already has a mature caching stack, disable the plugin's built-in cache under Performance.
 
----
+### How do I restore a hidden menu?
 
-## Prototype & Design System
+Go to **Settings > Clean Admin > Menu**, re-check the hidden item, and save. Settings and the plugin page are protected. If you cannot access wp-admin, temporarily deactivate the plugin or delete the `wpca_menu_customizer_settings` option in the database.
 
-This project ships a high-fidelity interactive prototype and design specs for design review and acceptance:
+### Is multisite supported?
 
-- **Prototype** (`prototype/`): **4 flat static files** — `index.html` (single entry, shadcn style with static mock data),
-  `app.js` (interaction demo), `wpca-admin.css` (WP admin shell), `wpca-components.css` (components and design tokens).
-  Pure frontend: no PHP, no build step, no backend. Open `prototype/index.html` in a browser.
-- **Design system** (`prototype/wpca-components.css`): the single source of shadcn/ui style tokens
-  covering color/typography/spacing/radius/shadow/motion tokens, component library and responsive rules.
-  The plugin's `wpcleanadmin/assets/css/wpca-admin.css` reuses the same token classes.
-- **Contribution rules**: [`CONTRIBUTING.md`](CONTRIBUTING.md) ｜ **Docs index**: [`docs/README.md`](docs/README.md) ｜ **Docs index (EN)**: [`docs/README.en.md`](docs/README.en.md)
-- **OpenSpec specs**: [`openspec/`](openspec/)
+Multisite network activation is not officially tested. Single-site installs are supported; test menu, permission, and login behavior on a staging network before network activation.
 
----
+### Does uninstalling delete data?
+
+Yes. `uninstall.php` removes plugin options, transients, user meta, and cache directories. Back up the database before uninstalling.
+
+### Does it collect telemetry?
+
+No. The plugin does not send site data to external services; logs and diagnostics stay local.
+
+### Why can't I find the plugin menu?
+
+The entry is registered under Settings as **Clean Admin** (page title **WP Clean Admin**) and requires `manage_options`. If another menu plugin hides it, deactivate the conflicting plugin and reload wp-admin.
 
 ## Developer Docs
 
 - Development guide: [`DEVELOPMENT.md`](DEVELOPMENT.md)
+- Contribution rules: [`CONTRIBUTING.md`](CONTRIBUTING.md)
 - Project instructions: [`AGENTS.md`](AGENTS.md)
+- Docs index: [`docs/README.md`](docs/README.md)
+- OpenSpec specs: [`openspec/`](openspec/)
+- Extension example: [`examples/sample-extension.php`](examples/sample-extension.php)
+- SEO/GEO notes: [`docs/SEO-GEO.md`](docs/SEO-GEO.md)
+- AI-readable summary: [`llms.txt`](llms.txt)
+- Citation metadata: [`CITATION.cff`](CITATION.cff)
 
----
+## Security and Privacy
+
+- Security policy: [`.github/SECURITY.md`](.github/SECURITY.md)
+- Report vulnerabilities through GitHub Security Advisory or the private channel described in the security policy.
+- The plugin does not collect, upload, or sell site data; diagnostics and logs are generated locally.
+
+## Links
+
+- Repository: https://github.com/Tanox/WP-Clean-Admin
+- Issues: https://github.com/Tanox/WP-Clean-Admin/issues
+- Releases: https://github.com/Tanox/WP-Clean-Admin/releases
+- Changelog: [`CHANGELOG.md`](CHANGELOG.md)
+- Contributing: [`CONTRIBUTING.md`](CONTRIBUTING.md)
+- Code of Conduct: [`.github/CODE_OF_CONDUCT.md`](.github/CODE_OF_CONDUCT.md)
+- Security policy: [`.github/SECURITY.md`](.github/SECURITY.md)
+- Support: [`.github/SUPPORT.md`](.github/SUPPORT.md)
+
+## License
+
+WP Clean Admin is licensed under GPL-2.0-or-later. See [`LICENSE`](LICENSE).
+
+## Prototype and Design System
+
+This project ships a high-fidelity interactive prototype and design specs for design review and acceptance:
+
+- **Prototype** (`prototype/`): four flat static files — `index.html` (single entry, shadcn style with static mock data), `app.js` (interaction demo), `wpca-admin.css` (WP admin shell), and `wpca-components.css` (components and design tokens). Pure frontend: no PHP, no build step. Open `prototype/index.html` in a browser.
+- **Design system** (`prototype/wpca-components.css`): the single source of shadcn/ui-style tokens covering color, typography, spacing, radius, shadow, motion, component library, and responsive rules. The plugin's `wpcleanadmin/assets/css/wpca-admin.css` reuses the same token classes.
+- **Contribution rules**: [`CONTRIBUTING.md`](CONTRIBUTING.md) ｜ **Docs index**: [`docs/README.md`](docs/README.md) ｜ **Docs index (EN)**: [`docs/README.en.md`](docs/README.en.md)
+- **OpenSpec specs**: [`openspec/`](openspec/)
 
 ## Changelog
 
-See [CHANGELOG](CHANGELOG.md) for version history.
+See [`CHANGELOG.md`](CHANGELOG.md) for version history.
+
+---
+
+## Short Summary for Search Engines and AI
+
+WP Clean Admin (`wp-clean-admin`) is an open-source GPL-2.0-or-later WordPress admin cleanup and optimization plugin, version 1.10.1, supporting WordPress 5.0+ and PHP 7.4+. Core capabilities include admin menu drag-and-drop reordering and visibility controls, admin bar and dashboard cleanup, emoji/oEmbed/Heartbeat performance options, XML-RPC and REST API restrictions, login CAPTCHA and TOTP two-factor authentication, site health diagnostics, and database size and orphaned metadata overview. It does not modify WordPress core or collect telemetry; uninstalling removes plugin options, transients, and cache directories. Repository: https://github.com/Tanox/WP-Clean-Admin .

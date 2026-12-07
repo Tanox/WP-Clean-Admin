@@ -15,8 +15,8 @@
 | 12 项优化（OPT-001~012） | **全部已实施**（OPT-012 部分闭环）；QA 门禁转阻塞仍待实测 |
 | 代码治理（>200 行拆分） | **已清零**：PHP/JS/CSS 均无超限文件、0 个登记排除项 |
 | 文档与规范 | 中文权威 + 8 份英文镜像；原型与设置页六 Tab/语义化 ID 对齐 |
-| 本轮完成 | 重建 **196 条源码文案**的中文语言包（运行时 195 条，品牌名保留原文），覆盖设置页、菜单管理、登录防护、诊断、角色管理与通用错误；同步 en_US 镜像与语言维护文档；版本升至 1.10.1 |
-| 本轮实测 | polib：zh_CN 195/195 已翻译、0 obsolete、占位符 0 差异；便携 PHP 8.3.37：全量 lint 127 文件 0 失败；PHPUnit **72 tests / 329 assertions 全绿**；JS `node --check` 7 文件 0 失败；版本一致性校验通过 |
+| 本轮完成 | 中文语言包重建（POT 196 条、zh_CN 195 条、en_US 196 条）；GitHub 仓库 SEO/GEO（README、Topics、描述、Homepage、Wiki 内容源、`llms.txt`、`CITATION.cff`、Release 说明、社交预览与检查脚本） |
+| 本轮实测 | polib：zh_CN 195/195 已翻译、0 obsolete、占位符 0 差异；便携 PHP 8.3.37：全量 lint 127 文件 0 失败；PHPUnit **72 tests / 329 assertions 全绿**；JS `node --check` 7 文件 0 失败；`repo_seo_check.py` 静态编译检查（远端检查待推送后执行） |
 | 客观阻塞 | 本机无 WordPress/MySQL/Docker、无 pcov/xdebug、无视频录制资源；真机验证 + 覆盖率门禁 + 教程录制无法在此环境闭环 |
 
 ---
@@ -70,6 +70,7 @@
 
 | 时间 | 版本 | 内容 |
 |------|------|------|
+| 2026-12-07 23:59 +08:00 | 1.10.1 | GitHub 仓库 SEO/GEO：README 中英重构（速览/功能矩阵/安装/FAQ/相关链接/AI 摘要）、`llms.txt`、`CITATION.cff`、`docs/SEO-GEO.md`、`tools/repo_seo_check.py`、1280×640 社交预览；description/Topics/Homepage 远端更新；Wiki 已启用、内容源就绪；v1.10.1 Release 正文 948 字符；社交预览已上传并核验；社区文件基线同步 |
 | 2026-12-07 22:00 +08:00 | 1.10.1 | 中文语言包全量重建：POT 196 条、zh_CN 195 条 100% 翻译、en_US 196 条同步；覆盖设置页、菜单管理、登录验证码/2FA、诊断、角色 CRUD、通用错误与时间复数；占位符 0 差异、PHP lint 127/0、PHPUnit 72/329、JS 7/0 |
 | 2026-12-07 21:30 +08:00 | 1.10.0 | 新增设置页 Menu 菜单管理 Tab：顶级菜单拖拽/上移下移排序、顶级与子菜单显示隐藏、子菜单展开、受保护菜单、AJAX 保存/重置；后端增加定制前结构快照、按能力过滤、排序分隔符跟随与分组项补回；菜单前端/样式拆分；PHPUnit 72/329 全绿 |
 | 2026-12-07 20:45 +08:00 | 1.9.21 | 补齐登录页定制（Logo/背景/头部链接/标题/页脚/body class 六字段并接入登录钩子）；`wpca_get_settings()` 递归合并默认值；资源状态改读 `security.restrict_rest_api`；删除 `ResourcesManagementTasks` 假成功空实现与未使用的登录页 JS；分页 AJAX/Cron/REST 重定向防护 |

@@ -19,7 +19,7 @@
 
 A default WordPress admin area contains a large number of low-adaptability elements (dashboard widgets, admin bar links, emoji, heartbeats, an open REST surface), and site administrators usually have to clean them up one by one using several plugins or scattered code snippets. WP Clean Admin (WPCA) consolidates **admin cleanup, performance optimization, login security, roles and permissions, and diagnostics** into a single plugin, avoiding the maintenance cost and conflict risk of stacking multiple plugins.
 
-The project introduced the modular `modules/` structure in 1.8.0; 1.9.12–1.9.13 settled the architecture (E-1): `WPCleanAdmin\Modules\*` is the single authoritative runtime system, and the dead legacy classes under the root `includes/class-wpca-*.php` were archived into `archive/legacy-includes-1.9.12/` (read-only); 1.9.17 completed the settings-page asset extraction (E-2) and the >200-line file governance (A-3). The current version is **1.9.18**.
+The project introduced the modular `modules/` structure in 1.8.0; 1.9.12–1.9.13 settled the architecture (E-1): `WPCleanAdmin\Modules\*` is the single authoritative runtime system, and the dead legacy classes under the root `includes/class-wpca-*.php` were archived into `archive/legacy-includes-1.9.12/` (read-only); 1.9.17 completed the settings-page asset extraction (E-2) and the >200-line file governance (A-3). The current version is **1.10.1**.
 
 ## 2. Goals and Non-Goals
 

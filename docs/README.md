@@ -1,6 +1,6 @@
 # 文档索引与编写约定
 
-> **适用基线**：1.10.1　|　**更新日期**：2026-12-03
+> **适用基线**：1.10.1　|　**更新日期**：2026-12-07
 > 本文是 `docs/` 目录的索引与文档元规范。开发规范（编码、命名、提交、分支、审查）以根 [`CONTRIBUTING.md`](../CONTRIBUTING.md) 为唯一权威来源，本文不重复其条文。
 > 每份现行文档均含目录、适用基线、状态与文末版本控制表；历史快照除外。
 
@@ -37,8 +37,14 @@
 | [`优化建议.md`](优化建议.md) | 代码/架构/性能/UX 评估结论与 12 项优化建议（背景/方案/效果/优先级/实施状态） | 评估结论（12 项已于 1.9.18 实施） |
 | [`api-reference.md`](api-reference.md) / [`api-reference.en.md`](api-reference.en.md) | 全局函数、过滤器、选项与核心类速查（T014） | 快速参考；HTTP 契约以上方 OpenAPI 文档为准 |
 | [`临时文件管理规范.md`](临时文件管理规范.md) | 仓库临时文件目录、命名与清理约定 | 快速参考 |
+| [`SEO-GEO.md`](SEO-GEO.md) | GitHub 仓库 SEO/GEO 基线、关键词策略、结构化内容、检查方法与效果评估 | 进行中 |
+| [`../repo-meta.json`](../repo-meta.json) | 仓库 SEO/GEO 优化前后元数据快照 | 证据快照 |
+| [`wiki/`](wiki/) | GitHub Wiki 页面内容源（Home / Installation / Configuration / FAQ / Troubleshooting） | 内容源 |
 | [`版本管理规范.md`](版本管理规范.md) | 根 `VERSION` 单一版本源、受管声明矩阵、更新流程、冻结范围与校验机制 | 权威 |
 | [`测试计划.md`](测试计划.md) | 完整测试策略：范围、分层、环境与工具、功能/兼容/安全/性能、边界、验收标准、缺陷与回归、用例组织与报告 | 权威 |
+| [`SEO-GEO.md`](SEO-GEO.md) | GitHub 仓库 SEO/GEO 基线、改动、发布流程与可验证的检查方法 | 现行文档 |
+| [`releases/`](releases/) | 已发布版本的结构化 Release notes 源文件 | 发布记录 |
+| [`wiki/`](wiki/) | GitHub Wiki 页面源文件（首页、安装、配置、FAQ、故障排除） | Wiki 内容源 |
 | [`overview-modules.en.md`](overview-modules.en.md) / [`optimizations.en.md`](optimizations.en.md) | `功能模块说明.md` / `优化建议.md` 的英文镜像（TASK-DOC-014） | 现行文档（英） |
 
 ### 1.3 其它目录

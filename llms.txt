@@ -1,0 +1,64 @@
+# WP Clean Admin
+
+> WP Clean Admin 是一个开源的 WordPress 后台清理、菜单管理、性能优化、安全加固与站点诊断插件。
+
+- Canonical repository: https://github.com/Tanox/WP-Clean-Admin
+- Current version: 1.10.1
+- License: GPL-2.0-or-later
+- Minimum requirements: WordPress 5.0+, PHP 7.4+, MySQL 5.6+
+- Plugin slug: `wp-clean-admin`
+- Text domain: `wp-clean-admin`
+- Languages: Simplified Chinese (`zh_CN`), English (`en_US`)
+
+## What it does
+
+WP Clean Admin reduces WordPress admin clutter and adds opt-in protection controls. It does not modify WordPress core files. Every behavior change is controlled by an explicit setting stored in WordPress options.
+
+## Core capabilities
+
+- Admin menu manager: drag-and-drop reordering for top-level menus, move up/down controls, show/hide for top-level and submenu items, protected Settings and plugin pages.
+- Admin cleanup: admin bar node cleanup, default dashboard widgets and welcome panel removal, WordPress logo hiding, front-end admin toolbar hiding.
+- Performance options: disable WordPress emoji scripts, disable front-end oEmbed scripts and discovery links, deregister Heartbeat API polling, built-in API/file cache layer with configurable lifetime.
+- Security hardening: hide WordPress generator version, disable XML-RPC authentication, restrict anonymous REST API requests, restrict wp-admin access by capability, restrict specific admin page slugs.
+- Login protection: image CAPTCHA, failed login attempt lockout, TOTP two-factor authentication, login logo/background/header/footer/body class customization.
+- Diagnostics: PHP and WordPress version checks, `WP_DEBUG_DISPLAY`, anonymous REST and XML-RPC health checks, severity filter, admin notices.
+- Dashboard overview: database size, transient count, orphaned post meta count, orphaned term meta count.
+- Internationalization: Simplified Chinese and English language packs.
+
+## Installation
+
+1. Download the latest release ZIP from https://github.com/Tanox/WP-Clean-Admin/releases
+2. In WordPress admin, go to Plugins > Add New > Upload Plugin.
+3. Upload the ZIP, install, and activate.
+4. Open Settings > Clean Admin.
+
+WP-CLI:
+
+```bash
+wp plugin install wp-clean-admin.zip --activate
+```
+
+## Data and privacy
+
+- No telemetry or external data transmission.
+- Settings are stored in WordPress options.
+- Diagnostics and logs are generated locally.
+- Uninstalling removes plugin options, transients, user meta, and cache directories via `uninstall.php`.
+
+## Boundaries
+
+- No database backup, restore, or table optimization features.
+- Multisite network activation is not part of the official test matrix.
+- Built-in cache should be disabled when the site already uses page cache or object cache.
+- Some options affect the front end: emoji, oEmbed, Heartbeat, front-end toolbar, version hiding, REST restrictions.
+
+## Canonical links
+
+- README (Chinese): https://github.com/Tanox/WP-Clean-Admin/blob/main/README.md
+- README (English): https://github.com/Tanox/WP-Clean-Admin/blob/main/README.en.md
+- Changelog: https://github.com/Tanox/WP-Clean-Admin/blob/main/CHANGELOG.md
+- Contributing: https://github.com/Tanox/WP-Clean-Admin/blob/main/CONTRIBUTING.md
+- Security policy: https://github.com/Tanox/WP-Clean-Admin/blob/main/.github/SECURITY.md
+- Issues: https://github.com/Tanox/WP-Clean-Admin/issues
+- Releases: https://github.com/Tanox/WP-Clean-Admin/releases
+- SEO/GEO notes: https://github.com/Tanox/WP-Clean-Admin/blob/main/docs/SEO-GEO.md

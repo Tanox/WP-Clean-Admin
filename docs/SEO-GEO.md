@@ -1,0 +1,195 @@
+# GitHub 仓库 SEO/GEO 优化说明
+
+> **适用基线**：1.10.1　|　**更新日期**：2026-12-07　|　**状态**：进行中（Wiki 首页初始化待 GitHub 网页端）
+
+本文记录 `Tanox/WP-Clean-Admin` 仓库页面的搜索引擎优化（SEO）与生成式引擎优化（GEO）基线、实际改动、验收口径和可重复执行的检查方法。
+
+## 1. 目标与边界
+
+- 覆盖中文检索意图：WordPress 后台清理插件、WordPress 后台优化、WordPress 菜单管理、WordPress 后台安全、WordPress 站点诊断、WordPress 登录防护。
+- 覆盖英文检索意图：WordPress admin cleanup plugin、WordPress menu manager、WordPress admin performance、WordPress security hardening、WordPress diagnostics、WordPress login protection。
+- 让仓库首屏、README、Release、Wiki 与机器可读文件给出一致的项目实体信息。
+- GitHub 仓库页的标题和 Open Graph 描述由仓库名、About 描述与 README 派生；本方案通过仓库名、description、Topics、README、Release 和 Wiki 完成优化。
+- 不把项目描述为数据库备份/恢复/表优化工具；插件仅提供数据库体积与孤立数据概览。
+
+## 2. 优化前基线（2026-12-07）
+
+基线取自 HEAD `6a4e1ad`（`v1.10.1`）与 GitHub REST API。
+
+| 项目 | 优化前状态 |
+|------|------------|
+| 仓库名称 | `WP-Clean-Admin`，已含核心品牌词 |
+| 仓库描述 | 仅中文体验型文案，缺少英文检索词与具体功能词 |
+| Topics | 9 个：`admin`、`cleanup`、`customization`、`dashboard`、`php`、`web`、`wordpress`、`wordpress-admin`、`wordpress-plugin` |
+| Homepage | `wpca.ewuse.com`；DNS 无法解析，`curl` 返回 `Could not resolve host` |
+| Wiki | 关闭（`has_wiki=false`） |
+| README.md | 约 5,668 字节；无目录、速览表、安装示例、FAQ、徽章与集中链接区 |
+| README.en.md | 约 5,601 字节；与中文结构基本镜像，但同样缺少结构化检索信息 |
+| README 准确性 | 含“数据库备份/恢复/表优化”“CSS/JS 压缩合并/预加载”等当前代码未提供的能力 |
+| 社交预览 | 无自定义 social preview；仅有仓库内 SVG 展示图 |
+| 最新 Release | `v1.10.1` body 仅 25 字符，只有 `Full Changelog` 链接 |
+| GEO 文件 | 无 `llms.txt`、无 `CITATION.cff`、无 SEO/GEO 检查脚本 |
+| 社区健康文件 | 行为准则、贡献入口、安全政策、支持说明已存在，但基线仍写 1.9.17，安全支持表仍写 1.9.x |
+
+## 3. 优化后状态（2026-12-07）
+
+| 项目 | 当前状态 | 验证方式 |
+|------|----------|----------|
+| 仓库名称 | 保留 `WP-Clean-Admin`，避免破坏链接与发布流程 | GitHub API `name` |
+| 仓库描述 | 中英双语，覆盖 WordPress、后台清理、菜单管理、性能、安全、XML-RPC/REST、诊断 | GitHub API `description` |
+| Topics | 20 个：`wordpress`、`wordpress-plugin`、`dashboard`、`php`、`wordpress-admin`、`diagnostics`、`menu-manager`、`admin-cleanup`、`admin-bar`、`admin-menu`、`gpl-2`、`login-security`、`rest-api`、`site-health`、`two-factor-authentication`、`wp-admin`、`xml-rpc`、`database`、`performance`、`security` | GitHub API `/topics` |
+| Homepage | `https://github.com/Tanox/WP-Clean-Admin#readme`，HTTP 可访问 | 检查脚本 `homepage_live` |
+| Wiki | `has_wiki=true`；内容源 `docs/wiki/` 已就绪，首页需网页端初始化 | GitHub API + 本地文件 |
+| README.md | 16 个二级章节：目录、项目简介、项目速览、核心功能、安装、快速上手、使用示例、兼容性、FAQ、开发者文档、安全、链接、许可证、原型、更新日志、AI 摘要 | 本地统计 + 检查脚本 |
+| README.en.md | 与中文镜像对齐，同样包含 16 个二级章节 | 本地统计 |
+| README 准确性 | 删除未实现的数据库备份/恢复/表优化、CSS/JS 合并/预加载描述；明确数据库能力仅为体积与孤立数据概览 | 人工复核 |
+| 社交预览 | `assets/social-preview.jpg`（1280×640，148,992 字节）已上传到 GitHub Settings，仓库页面 `og:image` 返回同尺寸同 SHA256 图片 | 本地文件 + `og:image` 校验 |
+| 最新 Release | body 更新为约 948 字符的结构化说明：安装、版本变更、升级注意、验证与完整变更链接 | GitHub API releases |
+| Release 工作流 | 从 `CHANGELOG.md` 提取当前版本段落，生成结构化 notes；不再只靠 `--generate-notes` | `.github/workflows/release.yml` |
+| GEO 文件 | 新增 `llms.txt`、`CITATION.cff`、`docs/SEO-GEO.md`、`tools/repo_seo_check.py` 与 `tools/repo_seo_lib.py` | 本地文件 + 检查脚本 |
+| Wiki 内容源 | `docs/wiki/` 提供 Home、Installation、Configuration、FAQ、Troubleshooting 与发布说明 | 本地文件 |
+| 社区健康文件 | `.github/` 入口文件基线同步到 1.10.1，安全支持表改为 1.10.x | `git diff` |
+
+## 4. 仓库名称决策
+
+仓库名称保留 `WP-Clean-Admin`，不执行改名。原因：
+
+- 名称已包含 `WP`、`Clean`、`Admin` 三个核心检索词，与插件品牌、插件 slug、文档和 Release 资产一致。
+- 改名会改变远端地址、徽章链接、Release 下载地址、Wiki 地址和外部引用，短期收益低于链接断裂风险。
+- 检索意图的补充主要通过 description、Topics、README 首屏与 `llms.txt` 完成，而不是依赖仓库名堆词。
+
+## 5. 改动清单
+
+- `README.md` / `README.en.md`：重构为可抽取的事实型结构，补齐关键词、FAQ、安装示例、能力矩阵和 canonical links。
+- `assets/social-preview.jpg`：GitHub 社交预览图，1280×640，低于 GitHub 1 MB 上限。
+- `llms.txt`：面向生成式引擎的纯文本项目摘要、能力边界、安装方式与 canonical links。
+- `CITATION.cff`：标准软件引用元数据，含版本、许可证、关键词与仓库地址。
+- `docs/wiki/`：Wiki 页面内容源（Home、Installation、Configuration、FAQ、Troubleshooting）。
+- `.github/workflows/release.yml`：从 `CHANGELOG.md` 自动提取当前版本段落，生成结构化 Release notes。
+- `tools/repo_seo_check.py` + `tools/repo_seo_lib.py`：通过 GitHub REST API 检查仓库元数据、README 结构、社区文件、Release 说明与 GEO 文件。
+- `tools/version-sync-declarations.php`：把 `README.md` / `README.en.md` / `CITATION.cff` / `llms.txt` 的版本展示纳入版本一致性门禁。
+- `.github/CONTRIBUTING.md` / `.github/SECURITY.md` / `.github/SUPPORT.md`：刷新适用基线与支持版本表。
+- GitHub 远端：description、topics、homepage、has_wiki 已通过 REST API 更新；Release body 已更新。
+
+## 6. 面向生成式引擎的内容结构
+
+### 6.1 稳定实体声明
+
+- 规范名称：WP Clean Admin
+- 别名：`wp-clean-admin`、WP Clean Admin WordPress plugin、WordPress 后台清理插件
+- 实体类型：WordPress admin cleanup and optimization plugin
+- 仓库：`https://github.com/Tanox/WP-Clean-Admin`
+- 版本：1.10.1
+- 许可证：GPL-2.0-or-later
+- 运行环境：WordPress 5.0+、PHP 7.4+、MySQL 5.6+
+
+### 6.2 目标问题与直接答案
+
+| 问题 | 期望被抽取的答案 |
+|------|------------------|
+| WP Clean Admin 是什么？ | 开源的 WordPress 后台清理、菜单管理、性能优化、安全加固与站点诊断插件 |
+| 能做什么？ | 菜单拖拽排序与显示隐藏、后台清理、Emoji/oEmbed/Heartbeat 选项、XML-RPC/REST 限制、验证码/2FA、诊断与仪表盘概览 |
+| 怎么安装？ | 下载 Release ZIP → 插件后台上传 → 启用 → 设置 > Clean Admin |
+| 是否收集数据？ | 不收集遥测；诊断与日志在本地生成 |
+| 支持数据库备份吗？ | 不支持；仅展示数据库体积与孤立数据统计 |
+| 支持多站点吗？ | 未列入官方测试矩阵，网络启用前须在测试环境验证 |
+| 许可证是什么？ | GPL-2.0-or-later |
+
+### 6.3 结构化载体
+
+- `llms.txt`：纯文本事实摘要，适合检索增强与助手引用。
+- `CITATION.cff`：标准软件引用元数据，GitHub 可直接展示“Cite this repository”。
+- `README.md` 的“项目速览”“核心功能”“兼容性与边界”“常见问题”“给搜索引擎与 AI 的简短摘要”。
+- `docs/wiki/`：面向最终用户的短页面，避免把 AI 引用引向过长的过程文档。
+- `docs/openapi.yaml`：HTTP 契约的机器可读来源；插件无自定义 `wpca/v1` REST 路由，AI 不得虚构接口。
+
+### 6.4 供外部文档站复用的 JSON-LD 示例
+
+GitHub 会剥离 README 中的 `<script>`，因此不在 README 内联 JSON-LD。外部文档站可使用以下事实块：
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "WP Clean Admin",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "WordPress 5.0+, PHP 7.4+",
+  "softwareVersion": "1.10.1",
+  "license": "https://spdx.org/licenses/GPL-2.0-or-later.html",
+  "url": "https://github.com/Tanox/WP-Clean-Admin",
+  "description": "WordPress admin cleanup, menu management, performance, security hardening and diagnostics plugin."
+}
+```
+
+## 7. 可验证的检查方法
+
+### 7.1 远端检查（推送后）
+
+```bash
+python tools/repo_seo_check.py --owner Tanox --repo WP-Clean-Admin \
+  --output docs/seo-after-20261207.json
+```
+
+退出码 0 表示全部检查项通过。检查项包括：公开状态、描述关键词、Topics 数量与必需词、Homepage 可访问性、许可证、Wiki 状态、README 章节与关键词、Release 说明长度、社区健康文件、`llms.txt` 与 `CITATION.cff`。
+
+### 7.2 搜索可见性对比
+
+在优化前后使用同一组查询、同一地区、同一登录状态，记录 GitHub 搜索结果首页是否出现仓库：
+
+| 查询 | 观察点 |
+|------|--------|
+| `WordPress admin cleanup plugin` | 是否出现、出现位置 |
+| `WordPress menu manager plugin` | 是否出现、出现位置 |
+| `WordPress admin performance security plugin` | 是否出现、出现位置 |
+| `WordPress 后台清理 插件` | 是否出现、出现位置 |
+| `WordPress 菜单管理 插件` | 是否出现、出现位置 |
+
+至少观察 7 天与 30 天两个窗口；不要把单次排名波动当作成败。
+
+### 7.3 流量与 AI 回答抽样
+
+- GitHub Insights → Traffic：对比优化前 14 天与优化后 14/30 天的 Views、Unique visitors、Clones、Referring sites、Popular content。
+- 生成式引擎抽样问题：
+  - “What is WP Clean Admin?”
+  - “WP Clean Admin 是什么？能做什么？”
+  - “Which WordPress plugin can reorder and hide admin menus?”
+  - “WP Clean Admin 支持数据库备份吗？”
+- 验收标准：不得把项目描述成数据库备份工具；不得声称支持多站点网络；不得遗漏 GPL-2.0-or-later。
+
+### 7.4 社交预览验证
+
+GitHub 没有公开 social preview 上传 API。需打开 `https://github.com/Tanox/WP-Clean-Admin/settings`，在 Social preview 中上传 `assets/social-preview.jpg`。上传后已通过仓库页面 `og:image` 校验：返回 1280×640、148,992 字节，SHA256 与本地 `assets/social-preview.jpg` 一致。可用 Slack / X / LinkedIn 分享预览或第三方 OG 调试器复核；平台可能缓存旧图，需等待刷新或手动 Scrape Again。
+
+## 8. 效果评估口径
+
+| 指标 | 优化前 | 当前实测 | 目标 |
+|------|--------|----------|------|
+| About 描述 | 中文旧文案，无英文功能词 | 中英双语，含核心功能词 | 无乱码、含核心功能词 |
+| Topics | 9 | 20 | ≥ 12 且覆盖核心能力 |
+| README.md 结构 | 无目录/速览/FAQ/链接区 | 16 个二级章节，含速览/FAQ/链接/AI 摘要 | 含目录、速览、安装、FAQ、链接、AI 摘要 |
+| README.en.md 结构 | 与中文基本镜像，缺结构化信息 | 16 个二级章节，与中文对齐 | 与中文对齐 |
+| Release 说明 | 25 字符 | 约 948 字符 | ≥ 200 字符且包含安装/升级信息 |
+| GEO 文件 | 0 | `llms.txt`、`CITATION.cff`、SEO 文档、检查脚本 | 均可被检查脚本验证 |
+| 社交预览 | 默认图 | 已上传并验证：`og:image` 1280×640，SHA256 `FB88E4CC260B…` | `og:image` 指向自定义图 |
+| Wiki 内容 | 空 | 本地 6 个源页面 | 推送到 GitHub Wiki |
+
+说明：GitHub 不提供搜索展示量或关键词排名 API；搜索排名受账号、地区、时间与平台排序策略影响。上述方法用于验证“是否被索引与能否被正确理解”，不能替代第三方 SEO 排名工具。
+
+## 9. 维护流程
+
+1. 任何影响项目定位、核心功能、安装方式或许可证的改动，必须同步更新 `README.md`、`README.en.md` 与 `llms.txt`。
+2. 发布前运行本地检查；发布后运行远端检查并保存退出码与报告摘要。
+3. 版本发布必须先写入 `CHANGELOG.md` 的对应小节；Release 工作流按 `## [版本]` 提取正文，缺失即失败。
+4. 新增或删除 Topics 时，保持与 README 能力矩阵一致，不添加无法验证的关键词。
+5. 每季度复核失效链接、Release 说明、Wiki 页面与社交预览；发现 404 或 DNS 失败立即替换。
+6. 社交预览图更新后必须手动上传到 GitHub Settings；不要把“资产已入仓”写成“已上线”。
+
+## 10. 版本控制
+
+| 文件 | 版本 | 说明 |
+|------|------|------|
+| `docs/SEO-GEO.md` | 1.10.1 | 新建；记录 SEO/GEO 基线、实现与验收 |
+| `tools/repo_seo_check.py` | 1.10.1 | 新建；SEO/GEO 可重复检查入口 |
+| `tools/repo_seo_lib.py` | 1.10.1 | 新建；SEO/GEO 检查逻辑 |
+| `README.md` | 1.10.1 | 重构用户入口与结构化事实 |
+| `README.en.md` | 1.10.1 | 英文镜像同步 |

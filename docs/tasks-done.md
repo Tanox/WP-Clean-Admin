@@ -312,5 +312,24 @@
 
 ---
 
+## 十二、2026-12-07 GitHub SEO/GEO 优化批次
+
+### 12.1 TASK-SEO-001 — 仓库页面 SEO/GEO 与内容治理（P1，已完成）
+
+- **仓库元数据**：description 改为中英双语，覆盖 WordPress、后台清理、菜单管理、性能、安全、XML-RPC/REST、诊断；Topics 由 9 个扩展为 20 个；homepage 从无法解析的 `wpca.ewuse.com` 改为仓库 README 锚点；启用 Wiki。
+- **README**：中英文 README 重构为徽章、社交预览、目录、项目简介、项目速览、功能矩阵、安装、快速上手、使用示例、兼容边界、FAQ、开发者文档、安全隐私、相关链接、许可证与 AI 摘要；删除未实现的数据库备份/恢复/表优化、CSS/JS 合并/预加载描述。
+- **GEO 资产**：新增 `llms.txt`、`CITATION.cff`、`docs/SEO-GEO.md`、`tools/repo_seo_check.py`、`tools/repo_seo_lib.py` 与 `assets/social-preview.jpg`（1280×640，已上传并核验 `og:image`）。
+- **Release**：v1.10.1 Release 正文补全安装、变更、升级与验证信息（948 字符）；`.github/workflows/release.yml` 改为从 `CHANGELOG.md` 提取当前版本段落生成结构化说明。
+- **社区文件**：`.github/CONTRIBUTING.md`、`.github/SECURITY.md`、`.github/SUPPORT.md` 基线同步至 1.10.1，安全支持表更新为 1.10.x。
+- **Wiki 内容源**：新增 `docs/wiki/` 首页、安装、配置、FAQ、故障排除页面源文件。
+- **验证**：`tools/repo_seo_check.py` 检查仓库元数据、README 结构、社区文件、Release 说明与 GEO 文件；推送后执行远端检查并记录退出码。
+
+### 12.2 归档说明
+
+- 本批次为文档/仓库页面治理，不提升插件版本；变更记录见 `CHANGELOG.md` 的 `[Unreleased]` 段。
+- 本归档时间为 **2026-12-07 23:59 +08:00**。
+
+---
+
 *归档文件，只读；如需恢复某项请移回 `docs/tasks.md`。*
 

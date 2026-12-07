@@ -70,6 +70,46 @@ jobs:
           cd build
           zip -r "../wp-clean-admin-v${{ steps.ver.outputs.version }}.zip" wp-clean-admin
 
+      - name: Generate structured release notes
+        if: steps.gate.outputs.skip == 'false'
+        run: |
+          VER="${{ steps.ver.outputs.version }}"
+          # Extract the current version section from CHANGELOG.md. Historical
+          # sections are intentionally left in the changelog and linked below.
+          awk -v ver="$VER" '
+            index($0, "## [" ver "]") == 1 { found=1; next }
+            found && /^## \[/ { exit }
+            found { print }
+          ' CHANGELOG.md > release-notes.md
+
+          if [ ! -s release-notes.md ]; then
+            echo "::error::CHANGELOG.md has no section for $VER"
+            exit 1
+          fi
+
+          PREV=$(git describe --tags --abbrev=0 "${{ github.event.workflow_run.head_sha }}^" 2>/dev/null || true)
+          {
+            echo "## WP Clean Admin v$VER"
+            echo
+            echo "WordPress 后台清理、菜单管理与安全加固插件。"
+            echo
+            echo "### 安装"
+            echo
+            echo "1. 下载下方 \`wp-clean-admin-v$VER.zip\`。"
+            echo "2. WordPress 后台进入「插件 > 安装插件 > 上传插件」，选择 ZIP 并安装。"
+            echo "3. 启用后进入「设置 > Clean Admin」配置。"
+            echo
+            echo "### 本版本变更"
+            echo
+            cat release-notes.md
+            echo
+            if [ -n "$PREV" ]; then
+              echo "**Full Changelog**: https://github.com/${{ github.repository }}/compare/$PREV...v$VER"
+            else
+              echo "**Full Changelog**: https://github.com/${{ github.repository }}/commits/v$VER"
+            fi
+          } > release-body.md
+
       - name: Create GitHub Release
         if: steps.gate.outputs.skip == 'false'
         env:
@@ -78,6 +118,6 @@ jobs:
           VER="${{ steps.ver.outputs.version }}"
           gh release create "v$VER" \
             --target "${{ github.event.workflow_run.head_sha }}" \
-            --title "WP Clean Admin v$VER" \
-            --generate-notes \
+            --title "WP Clean Admin v$VER — WordPress Admin Cleanup & Optimization" \
+            --notes-file release-body.md \
             "wp-clean-admin-v$VER.zip"

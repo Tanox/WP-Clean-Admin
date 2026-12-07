@@ -3,6 +3,17 @@
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `WPCA_VERSION` 为派生声明。
 > 变更格式见 `CONTRIBUTING.md` §5；版本更新与同步流程见 `CONTRIBUTING.md` §9 与 `docs/版本管理规范.md`。纯文档变更不提升插件版本，记录于 `[Unreleased]`。
 
+## [Unreleased]
+
+### 文档（Docs）
+
+- docs(seo): 重构中英文 README（项目速览、功能矩阵、安装示例、FAQ、相关链接、AI 摘要），新增 `llms.txt`、`CITATION.cff`、`docs/SEO-GEO.md`、`tools/repo_seo_check.py` 与 `tools/repo_seo_lib.py`。
+- docs(seo): 更新 GitHub 仓库 description、20 个 Topics、Homepage 与 Wiki 开关；`assets/social-preview.jpg`（1280×640）已上传并核验 `og:image`。
+- build(release): Release 工作流改为从 `CHANGELOG.md` 提取当前版本段落生成结构化说明；当前 v1.10.1 Release 正文已同步补全（948 字符）。
+- docs(community): 同步 `.github/CONTRIBUTING.md`、`.github/SECURITY.md`、`.github/SUPPORT.md` 的适用基线与安全支持版本表至 1.10.1。
+- docs(wiki): 新增 `docs/wiki/` 首页、安装、配置、FAQ、故障排除页面源文件；GitHub Wiki 首页待网页端初始化。
+- build(version): `version-sync` 覆盖 `CITATION.cff` 与 `llms.txt` 的版本声明。
+
 ## [1.10.1] - 2026-12-07
 
 ### 修复（Fixed）
