@@ -41,7 +41,7 @@ if ( ! function_exists( 'wpca_default_settings' ) ) {
                 'remove_admin_toolbar' => 0,
             ),
             'performance' => array(
-                'cache_enabled'    => 0,
+                'cache_enabled'    => 1,
                 'cache_expiration' => 3600,
             ),
             'menu'        => array(
@@ -64,6 +64,12 @@ if ( ! function_exists( 'wpca_default_settings' ) ) {
                 'restrict_login_attempts' => 0,
                 'max_login_attempts'      => 5,
                 'lockout_duration'        => 300,
+                'login_logo_url'          => '',
+                'login_background_url'    => '',
+                'login_header_url'        => '',
+                'login_header_title'      => '',
+                'login_footer_content'    => '',
+                'login_body_class'        => '',
             ),
             'diagnostics' => array(
                 'enable_diagnostics'   => 1,

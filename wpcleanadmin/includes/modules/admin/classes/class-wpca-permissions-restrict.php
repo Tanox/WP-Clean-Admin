@@ -51,6 +51,11 @@ class Permissions_Restrict {
      * Restrict access to specific admin pages
      */
     public function restrict_specific_admin_pages(): void {
+        // AJAX / REST / Cron 请求不参与页面重定向，避免破坏后台异步请求。
+        if ( ( defined( 'DOING_AJAX' ) && DOING_AJAX ) || ( defined( 'DOING_CRON' ) && DOING_CRON ) || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+            return;
+        }
+
         // Load settings
         $settings = \wpca_get_settings();
 

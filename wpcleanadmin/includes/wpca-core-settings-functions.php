@@ -25,7 +25,10 @@ function wpca_get_settings( $key = '', $default = false ) {
     // 请求级记忆化：避免同一请求内重复读取全量设置
     if ( ! array_key_exists( 'wpca_settings_cache', $GLOBALS ) ) {
         $settings = function_exists( 'get_option' ) ? \get_option( 'wpca_settings', array() ) : array();
-        $GLOBALS['wpca_settings_cache'] = is_array( $settings ) ? $settings : array();
+        $settings = function_exists( 'wpca_default_settings' ) && function_exists( 'wpca_merge_settings' )
+            ? \wpca_merge_settings( \wpca_default_settings(), is_array( $settings ) ? $settings : array() )
+            : ( is_array( $settings ) ? $settings : array() );
+        $GLOBALS['wpca_settings_cache'] = $settings;
     }
 
     $settings = $GLOBALS['wpca_settings_cache'];

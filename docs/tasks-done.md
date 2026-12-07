@@ -275,6 +275,8 @@
 - **设置页**：嵌套字段回退选择器改为 `input[name$="[field]"]`，恢复无独立 ID 的复选框联动；`password` 字段输出 `value` 修复回显；首次保存时若 `option_page` 未注册，自动创建默认分组，避免被 `settings_fields` 白名单拦截。
 - **常量/保存**：`Secret_Key` 改回类常量 `self::SECRET_KEY`，避免 PHP 8 未定义常量错误；保存时只接受已知分组并递归清洗，防止任意数组写入 options。
 - **资源与工具栏**：后台 CSS/JS 版本改用 `filemtime()`；前台 `show_admin_bar` 过滤仅在非后台注册，保留管理员后台工具栏。
+- **登录页定制**：补齐 Logo/背景/头部链接/标题/页脚/body class 六个设置字段，接入 `login_head` / `login_headerurl` / `login_headertext` / `login_footer` / `login_body_class`；删除未使用的登录页 JS。
+- **设置读取**：`wpca_get_settings()` 以默认设置递归补齐，升级站点无需重新激活即可获得新增默认键；资源状态改读 `security.restrict_rest_api`，移除假成功的资源管理空实现。
 - **验证**：全仓 PHP lint 通过；PHPUnit 67 tests / 285 assertions 全绿；`dist/wp-clean-admin-v1.9.21.zip` 构建成功（120 文件、175,406 字节、顶层 `wp-clean-admin/`、无 `\\` 路径）。
 
 ### 10.5 归档说明

@@ -17,6 +17,8 @@
 - fix: `password` 类型设置字段由 `checked` 改为输出 `value`，密码字段可正常回显；“保存更改”在设置不存在时自动创建默认分组，避免首次保存被 `settings_fields` 的 `option_page` 白名单拦截
 - fix: `Secret_Key` 伪常量改回类常量 `self::SECRET_KEY`，避免未定义常量在 PHP 8 抛出 `Error`；设置保存时对未知分组做递归清洗，避免任意数组写入 options
 - fix: 后台资源版本改用 `filemtime()`，CSS/JS 更新不再依赖静态版本号而导致浏览器缓存旧文件；前台 `show_admin_bar` 过滤仅在非后台注册，避免管理员后台工具栏被隐藏
+- feat: 登录页定制从“文档有、代码未挂载”补齐为可用功能——新增 Logo/背景/头部链接/标题/页脚/body class 六个设置字段，接入 `login_head`、`login_headerurl`、`login_headertext`、`login_footer`、`login_body_class`，删除未使用的登录页 JS
+- fix: `wpca_get_settings()` 读取时以默认设置递归补齐，升级站点无需重新激活即可获得新增默认键；资源状态读取改为 `security.restrict_rest_api`，并移除返回假成功的 `ResourcesManagementTasks` 空实现
 
 ### 变更（Changed）
 

@@ -24,13 +24,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 trait LoginStyleTasks {
 
     /**
-     * Enqueue login scripts and styles (delegated)
-     */
-    public function enqueue_login_scripts() {
-        $this->style->enqueue_login_scripts();
-    }
-
-    /**
      * Filter login header URL (delegated)
      *
      * @param string $url

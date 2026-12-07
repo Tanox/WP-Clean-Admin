@@ -107,8 +107,10 @@ class Login {
 
         // Add login hooks
         if ( function_exists( 'add_action' ) && function_exists( 'add_filter' ) ) {
-            \add_action( 'login_enqueue_scripts', array( $this, 'enqueue_login_scripts' ) );
+            // 登录页 Logo/背景/标题/页脚定制（仅当对应设置非空时生效）
+            $this->style->customize_login_page();
             \add_filter( 'login_headerurl', array( $this, 'filter_login_header_url' ) );
+            \add_filter( 'login_headertext', array( $this, 'filter_login_header_title' ) );
             \add_filter( 'login_headertitle', array( $this, 'filter_login_header_title' ) );
             \add_action( 'login_footer', array( $this, 'add_login_footer_content' ) );
             \add_filter( 'login_body_class', array( $this, 'filter_login_body_class' ) );

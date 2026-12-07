@@ -2,7 +2,7 @@
 /**
  * WPCleanAdmin Login Style Enqueue Tasks
  *
- * 登录页脚本/样式入队与头部/页脚/Body 过滤器，公开 API 不变。
+ * 登录页头部 URL/标题、页脚与 Body class 过滤器，公开 API 不变。
  * 主类 `Login_Style` 通过 `use LoginStyleEnqueueTasks;` 组合。
  *
  * @package WPCleanAdmin
@@ -22,38 +22,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Login style enqueue tasks
  */
 trait LoginStyleEnqueueTasks {
-
-    /**
-     * Enqueue login scripts and styles
-     */
-    public function enqueue_login_scripts(): void {
-        // Load settings
-        $settings = \wpca_get_settings();
-
-        // Enqueue custom login styles if enabled
-        if ( isset( $settings['login'] ) && isset( $settings['login']['custom_login_styles'] ) && $settings['login']['custom_login_styles'] ) {
-            // Enqueue login CSS（文件不存在时跳过，避免 404）
-            if ( function_exists( '\wp_enqueue_style' ) && defined( 'WPCA_PLUGIN_DIR' ) && \file_exists( WPCA_PLUGIN_DIR . 'assets/css/wpca-login.css' ) ) {
-                \wp_enqueue_style(
-                    'wpca-login',
-                    WPCA_PLUGIN_URL . 'assets/css/wpca-login.css',
-                    array(),
-                    WPCA_VERSION
-                );
-            }
-
-            // Enqueue login JS
-            if ( function_exists( '\wp_enqueue_script' ) ) {
-                \wp_enqueue_script(
-                    'wpca-login',
-                    WPCA_PLUGIN_URL . 'assets/js/wpca-login.js',
-                    array( 'jquery' ),
-                    WPCA_VERSION,
-                    true
-                );
-            }
-        }
-    }
 
     /**
      * Filter login header URL

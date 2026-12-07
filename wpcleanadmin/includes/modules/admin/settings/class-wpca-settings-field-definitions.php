@@ -110,6 +110,12 @@ class Settings_Field_Definitions {
                 self::field( 'restrict_login_attempts', \__( 'Limit Login Attempts', 'wp-clean-admin' ), 'checkbox', \__( 'Lock out an IP address after too many failed login attempts.', 'wp-clean-admin' ) ),
                 self::field( 'max_login_attempts', \__( 'Max Login Attempts', 'wp-clean-admin' ), 'number', \__( 'Failed attempts allowed per IP before lock-out (1 - 20).', 'wp-clean-admin' ), array( 'value' => 5, 'min' => 1, 'max' => 20, 'step' => 1 ) ),
                 self::field( 'lockout_duration', \__( 'Lockout Duration', 'wp-clean-admin' ), 'number', \__( 'Lock-out window in seconds (60 - 86400).', 'wp-clean-admin' ), array( 'value' => 300, 'min' => 60, 'max' => 86400, 'step' => 60 ) ),
+                self::field( 'login_logo_url', \__( 'Login Logo URL', 'wp-clean-admin' ), 'url', \__( 'Replace the WordPress login logo. Leave empty to keep the default.', 'wp-clean-admin' ) ),
+                self::field( 'login_background_url', \__( 'Login Background URL', 'wp-clean-admin' ), 'url', \__( 'Set a full background image for the login page. Leave empty to keep the default.', 'wp-clean-admin' ) ),
+                self::field( 'login_header_url', \__( 'Login Header URL', 'wp-clean-admin' ), 'url', \__( 'Target URL of the login page logo link.', 'wp-clean-admin' ) ),
+                self::field( 'login_header_title', \__( 'Login Header Title', 'wp-clean-admin' ), 'text', \__( 'Title attribute of the login page logo link.', 'wp-clean-admin' ) ),
+                self::field( 'login_footer_content', \__( 'Login Footer Content', 'wp-clean-admin' ), 'textarea', \__( 'Optional text or basic HTML shown below the login form.', 'wp-clean-admin' ) ),
+                self::field( 'login_body_class', \__( 'Login Body Class', 'wp-clean-admin' ), 'text', \__( 'Extra CSS class added to the login page body.', 'wp-clean-admin' ) ),
             ),
             'diagnostics' => array(
                 self::field( 'enable_diagnostics', \__( 'Enable Diagnostics', 'wp-clean-admin' ), 'checkbox', \__( 'Run the built-in site health checks.', 'wp-clean-admin' ), array( 'value' => 1 ) ),

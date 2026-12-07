@@ -17,7 +17,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once __DIR__ . '/class-wpca-resources-optimization-tasks.php';
 require_once __DIR__ . '/class-wpca-resources-stats-tasks.php';
-require_once __DIR__ . '/class-wpca-resources-management-tasks.php';
 
 /**
  * Resources class
@@ -26,7 +25,6 @@ class Resources {
 
     use ResourcesOptimizationTasks;
     use ResourcesStatsTasks;
-    use ResourcesManagementTasks;
 
     /**
      * Singleton instance

@@ -66,7 +66,7 @@ trait ResourcesStatsTasks {
         return array(
             'emojis_disabled' => isset( $settings['resources']['disable_emojis'] ) ? $settings['resources']['disable_emojis'] : false,
             'embed_disabled' => isset( $settings['resources']['disable_embed'] ) ? $settings['resources']['disable_embed'] : false,
-            'rest_api_disabled' => isset( $settings['resources']['disable_rest_api'] ) ? $settings['resources']['disable_rest_api'] : false,
+            'rest_api_disabled' => ! empty( $settings['security']['restrict_rest_api'] ),
             'heartbeat_disabled' => isset( $settings['resources']['disable_heartbeat'] ) ? $settings['resources']['disable_heartbeat'] : false,
             'admin_toolbar_removed' => isset( $settings['resources']['remove_admin_toolbar'] ) ? $settings['resources']['remove_admin_toolbar'] : false,
             'dashboard_widgets_removed' => ! empty( $settings['menu']['remove_dashboard_widgets'] ) || ! empty( $settings['general']['clean_dashboard'] ),

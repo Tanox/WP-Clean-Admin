@@ -32,13 +32,13 @@ trait LoginStyleCustomizeTasks {
 
         // Customize login page based on settings
         if ( isset( $settings['login'] ) && function_exists( 'add_action' ) ) {
-            // Change login logo
-            if ( isset( $settings['login']['custom_login_logo'] ) && $settings['login']['custom_login_logo'] && isset( $settings['login']['login_logo_url'] ) && ! empty( $settings['login']['login_logo_url'] ) ) {
+            // Change login logo（URL 非空即生效）
+            if ( ! empty( $settings['login']['login_logo_url'] ) ) {
                 \add_action( 'login_head', array( $this, 'add_custom_login_logo' ) );
             }
 
-            // Change login background
-            if ( isset( $settings['login']['custom_login_background'] ) && $settings['login']['custom_login_background'] && isset( $settings['login']['login_background_url'] ) && ! empty( $settings['login']['login_background_url'] ) ) {
+            // Change login background（URL 非空即生效）
+            if ( ! empty( $settings['login']['login_background_url'] ) ) {
                 \add_action( 'login_head', array( $this, 'add_custom_login_background' ) );
             }
         }
