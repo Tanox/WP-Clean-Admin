@@ -1,803 +1,827 @@
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Clean Admin 1.10.0\n"
+"Project-Id-Version: WP Clean Admin 1.10.1\n"
 "Report-Msgid-Bugs-To: https://github.com/Tanox/WP-Clean-Admin\n"
-"POT-Creation-Date: 2026-01-27 00:00+0000\n"
-"PO-Revision-Date: 2026-01-27 00:00+0000\n"
-"Last-Translator: Sut\n"
-"Language-Team: \n"
+"POT-Creation-Date: 2026-12-07 22:00+0800\n"
+"PO-Revision-Date: 2026-12-07 22:00+0800\n"
+"Last-Translator: Tanox\n"
+"Language-Team: 简体中文\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Manual\n"
-
-# ===========================================================
-# Plugin Core Strings
-# ===========================================================
-# 品牌名不翻译：移除 `WP Clean Admin` 条目，避免任何 .mo 中的空翻译覆盖插件名。
-msgid "WP Clean Admin Settings"
-msgstr "WP Clean Admin 设置"
-
-msgid "Settings"
-msgstr "设置"
-
-# ===========================================================
-# Database Optimization Module
-# ===========================================================
-msgid "Cleanup action completed successfully."
-msgstr "清理操作成功完成。"
-
-msgid "Cleanup action failed."
-msgstr "清理操作失败。"
-
-msgid "Database cleanup error: %s"
-msgstr "数据库清理错误：%s"
-
-msgid "Database cleanup error"
-msgstr "数据库清理错误"
-
-msgid "Database optimization completed successfully."
-msgstr "数据库优化成功完成。"
-
-msgid "Database optimization failed."
-msgstr "数据库优化失败。"
-
-msgid "Optimize database tables"
-msgstr "优化数据库表"
-
-msgid "Remove auto-saved drafts"
-msgstr "删除自动保存的草稿"
-
-msgid "Remove expired transients"
-msgstr "删除过期的临时数据"
-
-msgid "Remove old post revisions"
-msgstr "删除旧的文章修订版本"
-
-msgid "Remove orphan comment meta"
-msgstr "删除孤立的评论元数据"
-
-msgid "Remove orphan post meta"
-msgstr "删除孤立的文章元数据"
-
-msgid "Remove orphan term meta"
-msgstr "删除孤立的分类元数据"
-
-msgid "Remove orphan user meta"
-msgstr "删除孤立的用户元数据"
-
-msgid "Remove pingbacks and trackbacks"
-msgstr "删除引用和回溯"
-
-msgid "Remove spam comments"
-msgstr "删除垃圾评论"
-
-msgid "Remove trashed comments"
-msgstr "删除已回收站的评论"
-
-msgid "Remove trashed posts"
-msgstr "删除已回收站的文章"
-
-msgid "Remove unapproved comments"
-msgstr "删除未批准的评论"
-
-# ===========================================================
-# New Database Optimization Strings
-# ===========================================================
-msgid "Database Settings"
-msgstr "数据库设置"
-
-msgid "Database"
-msgstr "数据库"
-
-msgid "Database Cleanup Settings"
-msgstr "数据库清理设置"
-
-msgid "Database Optimization Settings"
-msgstr "数据库优化设置"
-
-msgid "Scheduled Cleanup Settings"
-msgstr "定时清理设置"
-
-msgid "Clean up post revisions"
-msgstr "清理文章修订版本"
-
-msgid "Clean up auto drafts"
-msgstr "清理自动草稿"
-
-msgid "Clean up trashed posts"
-msgstr "清理已回收站的文章"
-
-msgid "Clean up spam comments"
-msgstr "清理垃圾评论"
-
-msgid "Clean up trashed comments"
-msgstr "清理已回收站的评论"
-
-msgid "Clean up orphaned data"
-msgstr "清理孤立数据"
-
-msgid "Clean up expired transients"
-msgstr "清理过期的临时数据"
-
-msgid "Clean up oEmbed cache"
-msgstr "清理 oEmbed 缓存"
-
-msgid "Configure which types of data to clean up from your WordPress database."
-msgstr "配置要从 WordPress 数据库中清理的数据类型。"
-
-msgid "Configure database table optimization settings."
-msgstr "配置数据库表优化设置。"
-
-msgid "Configure automatic scheduled database cleanup."
-msgstr "配置自动定时数据库清理。"
-
-msgid "Remove old post revisions"
-msgstr "删除旧的文章修订版本"
-
-msgid "Remove auto drafts"
-msgstr "删除自动草稿"
-
-msgid "Remove trashed posts"
-msgstr "删除已回收站的文章"
-
-msgid "Remove spam comments"
-msgstr "删除垃圾评论"
-
-msgid "Remove trashed comments"
-msgstr "删除已回收站的评论"
-
-msgid "Remove orphaned data (postmeta, commentmeta, etc.)"
-msgstr "删除孤立数据（文章元数据、评论元数据等）"
-
-msgid "Remove expired transients"
-msgstr "删除过期的临时数据"
-
-msgid "Remove old oEmbed cache"
-msgstr "删除旧的 oEmbed 缓存"
-
-msgid "Automatically optimize database tables after cleanup"
-msgstr "清理后自动优化数据库表"
-
-msgid "Disabled"
-msgstr "已禁用"
-
-msgid "Daily"
-msgstr "每天"
-
-msgid "Weekly"
-msgstr "每周"
-
-msgid "Monthly"
-msgstr "每月"
-
-msgid "WP Clean Admin - Database Settings"
-msgstr "WP Clean Admin - 数据库设置"
-
-msgid "Database Information"
-msgstr "数据库信息"
-
-msgid "Loading database information..."
-msgstr "正在加载数据库信息..."
-
-msgid "Database Actions"
-msgstr "数据库操作"
-
-msgid "Run Database Cleanup"
-msgstr "运行数据库清理"
-
-msgid "Optimize Database Tables"
-msgstr "优化数据库表"
-
-msgid "Cleanup Statistics"
-msgstr "清理统计"
-
-msgid "Loading cleanup statistics..."
-msgstr "正在加载清理统计..."
-
-msgid "Clean up post revisions"
-msgstr "清理文章修订版本"
-
-msgid "Clean up auto drafts"
-msgstr "清理自动草稿"
-
-msgid "Clean up trashed posts"
-msgstr "清理已回收站的文章"
-
-msgid "Clean up spam comments"
-msgstr "清理垃圾评论"
-
-msgid "Clean up trashed comments"
-msgstr "清理已回收站的评论"
-
-msgid "Clean up orphan postmeta"
-msgstr "清理孤立的文章元数据"
-
-msgid "Clean up orphan commentmeta"
-msgstr "清理孤立的评论元数据"
-
-msgid "Clean up orphan term relationships"
-msgstr "清理孤立的分类关系"
-
-msgid "Clean up orphan usermeta"
-msgstr "清理孤立的用户元数据"
-
-msgid "Clean up expired transients"
-msgstr "清理过期的临时数据"
-
-msgid "Clean up oEmbed cache"
-msgstr "清理 oEmbed 缓存"
-
-msgid "Insufficient permissions"
-msgstr "权限不足"
-
-msgid "Database tables optimized successfully"
-msgstr "数据库表优化成功"
-
-msgid "Failed to optimize tables"
-msgstr "优化表失败"
-
-msgid "Database cleanup completed successfully"
-msgstr "数据库清理成功完成"
-
-msgid "Failed to run database cleanup"
-msgstr "运行数据库清理失败"
-
-# ===========================================================
-# Settings Module
-# ===========================================================
-msgid "About"
-msgstr "关于"
-
-msgid "About WP Clean Admin"
-msgstr "关于 WP Clean Admin"
-
-msgid "Accent"
-msgstr "强调色"
-
-msgid "Activity"
-msgstr "活动"
-
-msgid "Add custom CSS to the login page."
-msgstr "向登录页面添加自定义 CSS。"
-
-msgid "A powerful WordPress admin cleanup and optimization plugin."
-msgstr "一个强大的 WordPress 后台清理和优化插件。"
-
-msgid "Are you sure you want to reset about page settings to default?"
-msgstr "您确定要将关于页面设置重置为默认值吗？"
-
-msgid "Are you sure you want to reset all settings to default?"
-msgstr "您确定要将所有设置重置为默认值吗？"
-
-msgid "Are you sure you want to reset general settings to default?"
-msgstr "您确定要将通用设置重置为默认值吗？"
-
-msgid "Are you sure you want to reset login page settings to default?"
-msgstr "您确定要将登录页面设置重置为默认值吗？"
-
-msgid "Are you sure you want to reset the menu order to default?"
-msgstr "您确定要将菜单顺序重置为默认值吗？"
-
-msgid "Are you sure you want to reset visual style settings to default?"
-msgstr "您确定要将视觉样式设置重置为默认值吗？"
-
-msgid "At a Glance"
-msgstr "概览"
-
-msgid "Author"
-msgstr "作者"
-
-msgid "Blue"
-msgstr "蓝色"
-
-msgid "Compact"
-msgstr "紧凑"
-
-msgid "Dark"
-msgstr "深色"
-
-msgid "Default"
-msgstr "默认"
-
-msgid "Description"
-msgstr "描述"
-
-msgid "Donate"
-msgstr "捐赠"
-
-msgid "Documentation"
-msgstr "文档"
-
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: polib 1.2.0\n"
+"X-Poedit-KeywordsList: __;_e;esc_html__;esc_html_e;esc_attr__;esc_attr_e;_x;_ex;_n:1,2;_nx:1,2;translate\n"
+
+#: includes/modules/utilities/classes/class-wpca-helpers-format-tasks.php:59
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d 天"
+
+#: includes/modules/utilities/classes/class-wpca-helpers-format-tasks.php:62
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] "%d 小时"
+
+#: includes/modules/utilities/classes/class-wpca-helpers-format-tasks.php:65
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d 分钟"
+
+#: includes/modules/utilities/classes/class-wpca-helpers-format-tasks.php:68
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d 秒"
+
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:97
+msgid "%d submenus"
+msgstr "%d 个子菜单"
+
+#: includes/modules/utilities/classes/class-wpca-helpers-error-tasks.php:99
+msgid "A database error occurred. Please check the logs for more details."
+msgstr "数据库发生错误，请查看日志了解详情。"
+
+#: includes/modules/utilities/classes/class-wpca-helpers-error-tasks.php:102
+msgid "A file operation failed. Please check file permissions and try again."
+msgstr "文件操作失败，请检查文件权限后重试。"
+
+#: includes/modules/admin/classes/class-wpca-menu-manager-restrict.php:114
+msgid "Admin menu cleaned successfully"
+msgstr "后台菜单清理成功"
+
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:47
+msgid "Admin Menu Manager"
+msgstr "后台菜单管理"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:132
+msgid "All severities"
+msgstr "所有严重程度"
+
+#: includes/modules/utilities/classes/class-wpca-helpers-error-tasks.php:103
+msgid "An AJAX request failed. Please try again."
+msgstr "AJAX 请求失败，请重试。"
+
+#: includes/modules/utilities/classes/class-wpca-helpers-error-tasks.php:106
+msgid "An unknown error occurred. Please try again."
+msgstr "发生未知错误，请重试。"
+
+#: includes/modules/core/classes/class-wpca-diagnostics-health-checks-tasks.php:51
+msgid ""
+"Anonymous REST API requests are allowed; enable the REST restriction in "
+"Security settings."
+msgstr "当前允许匿名 REST API 请求；请在「安全」设置中启用 REST 限制。"
+
+#: includes/modules/admin/classes/class-wpca-login-two-factor-auth-tasks.php:48
+msgid "Authentication Code"
+msgstr "验证码"
+
+#: includes/modules/utilities/classes/class-wpca-helpers-error-tasks.php:105
+msgid "Authentication failed. Please log in again."
+msgstr "认证失败，请重新登录。"
+
+#: includes/modules/admin/classes/class-wpca-login-two-factor-auth-tasks.php:149
+msgid "Authentication request is incomplete."
+msgstr "认证请求不完整。"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:122
+msgid "Auto Run Diagnostics"
+msgstr "自动运行诊断"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:95
+msgid "Cache Expiration"
+msgstr "缓存有效期"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:95
+msgid "Cache lifetime in seconds (60 - 86400)."
+msgstr "缓存有效期（秒，60 - 86400）。"
+
+#: includes/modules/admin/classes/class-wpca-login-captcha.php:111
+msgid "CAPTCHA"
+msgstr "验证码"
+
+#: includes/modules/admin/settings/class-wpca-settings-registration-tasks.php:31
+msgid "Clean Admin"
+msgstr "后台清理"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:83
+msgid "Clean Admin Bar"
+msgstr "精简管理工具栏"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:84
+msgid "Clean Dashboard"
+msgstr "精简仪表盘"
+
+#: includes/wpca-core-admin-functions.php:132
+msgid "Cleanup"
+msgstr "清理"
+
+#: includes/modules/admin/settings/class-wpca-settings-registration-tasks.php:51
+msgid "Cleanup Settings"
+msgstr "清理设置"
+
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:54
+msgid "Collapse all"
+msgstr "全部收起"
+
+#: includes/modules/admin/settings/class-wpca-settings-render-tasks.php:43
+msgid "Configure built-in site health diagnostics."
+msgstr "配置内置的站点健康诊断。"
+
+#: includes/modules/admin/settings/class-wpca-settings-render-tasks.php:31
+msgid "Configure cleanup settings for WP Clean Admin plugin."
+msgstr "配置 WP Clean Admin 插件的清理设置。"
+
+#: includes/modules/admin/settings/class-wpca-settings-render-tasks.php:27
+msgid "Configure general settings for WP Clean Admin plugin."
+msgstr "配置 WP Clean Admin 插件的基础设置。"
+
+#: includes/modules/admin/settings/class-wpca-settings-render-tasks.php:35
+msgid "Configure performance optimization settings for WP Clean Admin plugin."
+msgstr "配置 WP Clean Admin 插件的性能优化设置。"
+
+#: includes/modules/admin/settings/class-wpca-settings-render-tasks.php:39
+msgid "Configure security settings for WP Clean Admin plugin."
+msgstr "配置 WP Clean Admin 插件的安全设置。"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:79
+msgid "Critical"
+msgstr "严重"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:134
+msgid "Critical and high"
+msgstr "严重和高"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:133
+msgid "Critical only"
+msgstr "仅严重"
+
+#: includes/modules/admin/classes/class-wpca-dashboard-widget-tasks.php:47
+msgid "Dashboard Overview"
+msgstr "仪表盘概览"
+
+#: includes/wpca-core-admin-functions.php:127
+msgid "Database Optimization"
+msgstr "数据库优化"
+
+#: includes/modules/admin/classes/class-wpca-dashboard-widget-tasks.php:50
+msgid "Database Size"
+msgstr "数据库大小"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:74
+msgid "Debug"
+msgstr "调试"
+
+#: includes/modules/core/classes/class-wpca-diagnostics-health-checks-tasks.php:46
+msgid ""
+"Debug mode is displaying errors on screen; disable WP_DEBUG_DISPLAY in "
+"production."
+msgstr "调试模式正在页面上显示错误；生产环境请关闭 WP_DEBUG_DISPLAY。"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:90
+msgid "Deregister the Heartbeat API polling script."
+msgstr "注销 Heartbeat API 轮询脚本。"
+
+#: includes/modules/admin/settings/class-wpca-settings-page.php:68
+msgid "Diagnostics"
+msgstr "诊断"
+
+#: includes/modules/admin/settings/class-wpca-settings-registration-tasks.php:66
+msgid "Diagnostics Settings"
+msgstr "诊断设置"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:89
+msgid "Disable Embeds"
+msgstr "禁用嵌入"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:88
+msgid "Disable Emojis"
+msgstr "禁用 Emoji"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:90
+msgid "Disable Heartbeat"
+msgstr "禁用 Heartbeat"
+
+#: includes/modules/admin/classes/class-wpca-login-two-factor-profile-tasks.php:57
+msgid ""
+"Disable two-factor authentication for this account (current code required)."
+msgstr "为此账户禁用双重身份验证（需要当前验证码）。"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:104
+msgid "Disable XML-RPC"
+msgstr "禁用 XML-RPC"
+
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:78
+msgid "Drag to reorder"
+msgstr "拖拽排序"
+
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:49
+msgid ""
+"Drag to reorder top-level menus, then uncheck items to hide them. Settings "
+"and this plugin page are protected from being hidden."
+msgstr "拖拽调整顶级菜单顺序，取消勾选即可隐藏；「设置」与本插件页面受保护，无法隐藏。"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:94
+msgid "Enable Cache"
+msgstr "启用缓存"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:121
+msgid "Enable Diagnostics"
+msgstr "启用诊断"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:94
+msgid "Enable the built-in API and file cache layer."
+msgstr "启用内置 API 与文件缓存层。"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:106
+msgid "Enable Two-Factor Auth"
+msgstr "启用双重身份验证"
+
+#: includes/modules/admin/classes/class-wpca-login-two-factor-profile-tasks.php:62
+msgid "Enable two-factor authentication for this account."
+msgstr "为此账户启用双重身份验证。"
+
+#: includes/modules/admin/classes/class-wpca-login-two-factor-profile-tasks.php:50
+msgid "Enabled"
+msgstr "已启用"
+
+#: includes/modules/admin/classes/class-wpca-login-captcha.php:115
+msgid "Enter CAPTCHA code"
+msgstr "输入验证码"
+
+#: includes/modules/admin/classes/class-wpca-login-two-factor-auth-tasks.php:91
+msgid "Enter your authentication code."
+msgstr "请输入验证码。"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:78
 msgid "Error"
 msgstr "错误"
 
-msgid "Failed to reset menu order"
-msgstr "重置菜单顺序失败"
+#: includes/modules/admin/settings/class-wpca-settings-enqueue-tasks.php:81
+msgid "Error saving settings."
+msgstr "保存设置时出错。"
 
-msgid "Failed to reset settings"
-msgstr "重置设置失败"
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:53
+msgid "Expand all"
+msgstr "全部展开"
 
-msgid "Feature Request"
-msgstr "功能请求"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:118
+msgid "Extra CSS class added to the login page body."
+msgstr "添加到登录页 body 的额外 CSS 类名。"
 
-msgid "Font Awesome"
-msgstr "Font Awesome"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:111
+msgid "Failed attempts allowed per IP before lock-out (1 - 20)."
+msgstr "锁定前每个 IP 允许的失败次数（1 - 20）。"
 
-msgid "Found a bug? Please report it on GitHub."
-msgstr "发现 bug？请在 GitHub 上报告。"
+#: includes/modules/admin/classes/class-wpca-user-roles-data-crud-tasks.php:37
+msgid "Failed to create role"
+msgstr "创建角色失败"
 
+#: includes/modules/admin/classes/class-wpca-user-roles-data-crud-tasks.php:66
+msgid "Failed to delete role"
+msgstr "删除角色失败"
+
+#: includes/modules/admin/classes/class-wpca-user-roles-data-crud-tasks.php:95
+msgid "Failed to duplicate role"
+msgstr "复制角色失败"
+
+#: includes/modules/admin/classes/class-wpca-menu-customizer-ajax-tasks.php:123
+msgid "Failed to import menu customizer settings"
+msgstr "导入菜单定制设置失败"
+
+#: includes/modules/admin/classes/class-wpca-menu-customizer-ajax-tasks.php:86
+msgid "Failed to reset menu customizer settings"
+msgstr "重置菜单定制设置失败"
+
+#: includes/modules/admin/settings/class-wpca-settings-enqueue-tasks.php:139
+msgid "Failed to reset menu settings."
+msgstr "重置菜单设置失败。"
+
+#: includes/modules/admin/classes/class-wpca-menu-customizer-ajax-tasks.php:70
+msgid "Failed to save menu customizer settings"
+msgstr "保存菜单定制设置失败"
+
+#: includes/modules/admin/settings/class-wpca-settings-enqueue-tasks.php:135
+msgid "Failed to save menu settings."
+msgstr "保存菜单设置失败。"
+
+#: includes/modules/admin/classes/class-wpca-login-two-factor-profile-tasks.php:65
+msgid ""
+"First save the profile to generate your secret, then add it to your "
+"authenticator app and enter the current 6-digit code to finish enabling."
+msgstr "请先保存个人资料以生成密钥，再将其添加到身份验证器应用，并输入当前的 6 位验证码完成启用。"
+
+#: includes/modules/admin/settings/class-wpca-settings-page.php:48
 msgid "General"
-msgstr "通用"
+msgstr "常规"
 
+#: includes/modules/admin/settings/class-wpca-settings-registration-tasks.php:46
 msgid "General Settings"
-msgstr "通用设置"
+msgstr "常规设置"
 
-msgid "Get help and support for WP Clean Admin."
-msgstr "获取 WP Clean Admin 的帮助和支持。"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:91
+msgid "Hide Admin Toolbar"
+msgstr "隐藏前台工具栏"
 
-msgid "Green"
-msgstr "绿色"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:91
+msgid "Hide the admin toolbar on the front end."
+msgstr "在前台隐藏管理工具栏。"
 
-msgid "Have a feature idea? Suggest it on GitHub."
-msgstr "有功能想法？在 GitHub 上提出建议。"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:85
+msgid "Hide the WordPress logo node in the admin bar."
+msgstr "隐藏管理工具栏中的 WordPress 标志节点。"
 
-msgid "Hide Admin Bar Items"
-msgstr "隐藏管理栏项目"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:103
+msgid "Hide WP Version"
+msgstr "隐藏 WP 版本"
 
-msgid "Hide Admin Menu Items"
-msgstr "隐藏管理菜单项目"
-
-msgid "Hide Dashboard Widgets"
-msgstr "隐藏仪表盘小部件"
-
-msgid "Hide Frontend Admin Bar"
-msgstr "隐藏前端管理栏"
-
-msgid "Hide the admin bar on the frontend for all users."
-msgstr "为所有用户隐藏前端的管理栏。"
-
-msgid "Hide the \"Thank you for creating with WordPress\" text in the admin footer."
-msgstr "隐藏管理页脚中的\"感谢使用 WordPress 创建\"文本。"
-
-msgid "Hide the WordPress version number from the footer."
-msgstr "从页脚隐藏 WordPress 版本号。"
-
-msgid "Hide WordPress Footer"
-msgstr "隐藏 WordPress 页脚"
-
-msgid "Hide WordPress Version"
-msgstr "隐藏 WordPress 版本"
-
-msgid "Home Link"
-msgstr "首页链接"
-
-msgid "If you enjoy using this plugin, please consider leaving a 5-star review on WordPress.org."
-msgstr "如果您喜欢使用此插件，请考虑在 WordPress.org 上留下 5 星评价。"
-
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:75
 msgid "Info"
 msgstr "信息"
 
-msgid "Invalid action."
-msgstr "无效操作。"
-
-msgid "Invalid request"
-msgstr "无效请求"
-
-msgid "Invalid tab specified"
-msgstr "指定的标签无效"
-
-msgid "Language Switcher"
-msgstr "语言切换器"
-
-msgid "Large"
-msgstr "大"
-
-msgid "Login Background"
-msgstr "登录背景"
-
-msgid "Login Custom CSS"
-msgstr "登录自定义 CSS"
-
-msgid "Login Elements"
-msgstr "登录元素"
-
-msgid "Login Logo"
-msgstr "登录徽标"
-
-msgid "Login Page"
-msgstr "登录页面"
-
-msgid "Login Page Customization"
-msgstr "登录页面自定义"
-
-msgid "Login Page Settings"
-msgstr "登录页面设置"
-
-msgid "Login Style"
-msgstr "登录样式"
-
-msgid "Medium"
-msgstr "中等"
-
-msgid "Menu Customization"
-msgstr "菜单自定义"
-
-msgid "Menu Customization Settings"
-msgstr "菜单自定义设置"
-
-msgid "Menu order reset successfully"
-msgstr "菜单顺序重置成功"
-
-msgid "Minimal"
-msgstr "最小化"
-
-msgid "Monospace"
-msgstr "等宽"
-
-msgid "Moderate"
-msgstr "适中"
-
-msgid "Modern"
-msgstr "现代"
-
-msgid "No Icons"
-msgstr "无图标"
-
-msgid "Nonce verification failed."
-msgstr "Nonce 验证失败。"
-
-msgid "None"
-msgstr "无"
-
-msgid "Permission denied."
-msgstr "权限被拒绝。"
-
-msgid "Primary"
-msgstr "主要"
-
-msgid "Pronounced"
-msgstr "明显"
-
-msgid "Purple"
-msgstr "紫色"
-
-msgid "Quick Draft"
-msgstr "快速草稿"
-
-msgid "Read the official documentation."
-msgstr "阅读官方文档。"
-
-msgid "Register Link"
-msgstr "注册链接"
-
-msgid "Remember Me"
-msgstr "记住我"
-
-msgid "Report a Bug"
-msgstr "报告 Bug"
-
-msgid "Reset About Page"
-msgstr "重置关于页面"
-
-msgid "Reset General Settings"
-msgstr "重置通用设置"
-
-msgid "Reset Login Page"
-msgstr "重置登录页面"
-
-msgid "Reset Menu Order"
-msgstr "重置菜单顺序"
-
-msgid "Reset to Default Order"
-msgstr "重置为默认顺序"
-
-msgid "Reset to Defaults"
-msgstr "重置为默认值"
-
-msgid "Reset Visual Style"
-msgstr "重置视觉样式"
-
-msgid "Sans Serif"
-msgstr "无衬线"
-
-msgid "Secondary"
-msgstr "次要"
-
-msgid "Select a style for the WordPress login page."
-msgstr "为 WordPress 登录页面选择样式。"
-
-msgid "Select a theme style for the admin area."
-msgstr "为管理区域选择主题样式。"
-
-msgid "Select which admin bar items to hide."
-msgstr "选择要隐藏的管理栏项目。"
-
-msgid "Select which admin menu items to hide."
-msgstr "选择要隐藏的管理菜单项目。"
-
-msgid "Select which dashboard widgets to hide."
-msgstr "选择要隐藏的仪表盘小部件。"
-
-msgid "Select which elements to display on the login page."
-msgstr "选择要在登录页面上显示的元素。"
-
-msgid "Select the background color for the admin interface."
-msgstr "选择管理界面的背景颜色。"
-
-msgid "Select the base font size for the admin interface."
-msgstr "选择管理界面的基础字体大小。"
-
-msgid "Select the border radius style for elements."
-msgstr "选择元素的边框半径样式。"
-
-msgid "Select the font stack for the admin interface."
-msgstr "选择管理界面的字体堆栈。"
-
-msgid "Select the icon style for the admin interface."
-msgstr "选择管理界面的图标样式。"
-
-msgid "Select the layout density."
-msgstr "选择布局密度。"
-
-msgid "Select the primary color for links, buttons, and active states."
-msgstr "选择链接、按钮和活动状态的主颜色。"
-
-msgid "Select the shadow style for elements."
-msgstr "选择元素的阴影样式。"
-
-msgid "Select the text color for the admin interface."
-msgstr "选择管理界面的文本颜色。"
-
-msgid "Serif"
-msgstr "衬线"
-
-msgid "Settings reset successfully"
-msgstr "设置重置成功"
-
-msgid "Site Health Status"
-msgstr "站点健康状态"
-
-msgid "Small"
-msgstr "小"
-
-msgid "Spacious"
-msgstr "宽敞"
-
-msgid "Standard"
-msgstr "标准"
-
-msgid "Subtle"
-msgstr "细微"
-
-msgid "Support"
-msgstr "支持"
-
-msgid "Support the development of WP Clean Admin."
-msgstr "支持 WP Clean Admin 的开发。"
-
-msgid "System Default"
-msgstr "系统默认"
-
-msgid "Thank you for using WP Clean Admin!"
-msgstr "感谢您使用 WP Clean Admin！"
-
-msgid "This plugin helps you keep your WordPress admin area clean, fast, and secure."
-msgstr "此插件帮助您保持 WordPress 管理区域干净、快速和安全。"
-
-msgid "Upload a custom background image for the login page."
-msgstr "为登录页面上传自定义背景图片。"
-
-msgid "Upload a custom logo for the login page."
-msgstr "为登录页面上传自定义徽标。"
-
-msgid "Version"
-msgstr "版本"
-
-msgid "Visual Style"
-msgstr "视觉样式"
-
-msgid "Visual Style Settings"
-msgstr "视觉样式设置"
-
-msgid "Warning"
-msgstr "警告"
-
-msgid "Welcome"
-msgstr "欢迎"
-
-msgid "WordPress Dashicons"
-msgstr "WordPress Dashicons"
-
-msgid "WordPress Events and News"
-msgstr "WordPress 事件和新闻"
-
-
-msgid "Your support helps us continue to develop and improve WP Clean Admin."
-msgstr "您的支持帮助我们继续开发和改进 WP Clean Admin。"
-
-# ===========================================================
-# Diagnostics Module
-# ===========================================================
-msgid "PHP Version"
-msgstr "PHP 版本"
-
-msgid "WordPress Version"
-msgstr "WordPress 版本"
-
-msgid "MySQL Version"
-msgstr "MySQL 版本"
-
-msgid "Memory Limit"
-msgstr "内存限制"
-
-msgid "Debug Mode"
-msgstr "调试模式"
-
-msgid "Plugin Conflicts"
-msgstr "插件冲突"
-
-msgid "Theme Conflicts"
-msgstr "主题冲突"
-
-msgid "File Permissions"
-msgstr "文件权限"
-
-msgid "Database Tables"
-msgstr "数据库表"
-
-msgid "SSL Status"
-msgstr "SSL 状态"
-
-msgid "Cache Status"
-msgstr "缓存状态"
-
-msgid "REST API"
-msgstr "REST API"
-
-msgid "Check failed to execute"
-msgstr "检查执行失败"
-
-msgid "Check not found"
-msgstr "未找到检查项"
-
-msgid "PHP version %s is supported"
-msgstr "PHP 版本 %s 受支持"
-
-msgid "PHP version %s is outdated"
-msgstr "PHP 版本 %s 已过时"
-
-msgid "Please upgrade PHP to version 7.4 or higher"
-msgstr "请将 PHP 升级到 7.4 或更高版本"
-
-msgid "WordPress version %s is supported"
-msgstr "WordPress 版本 %s 受支持"
-
-msgid "WordPress version %s is outdated"
-msgstr "WordPress 版本 %s 已过时"
-
-msgid "Please upgrade WordPress to version 5.8 or higher"
-msgstr "请将 WordPress 升级到 5.8 或更高版本"
-
-msgid "MySQL version %s is supported"
-msgstr "MySQL 版本 %s 受支持"
-
-msgid "MySQL version %s is outdated"
-msgstr "MySQL 版本 %s 已过时"
-
-msgid "Please upgrade MySQL to version 5.6 or higher"
-msgstr "请将 MySQL 升级到 5.6 或更高版本"
-
-msgid "Memory limit %s is sufficient"
-msgstr "内存限制 %s 足够"
-
-msgid "Memory limit %s may be insufficient"
-msgstr "内存限制 %s 可能不足"
-
-msgid "Consider increasing PHP memory limit in php.ini or .htaccess"
-msgstr "考虑在 php.ini 或 .htaccess 中增加 PHP 内存限制"
-
-msgid "WP_DEBUG is enabled"
-msgstr "WP_DEBUG 已启用"
-
-msgid "Disable WP_DEBUG on production sites for better performance and security"
-msgstr "在生产站点上禁用 WP_DEBUG 以获得更好的性能和安全性"
-
-msgid "WP_DEBUG is disabled"
-msgstr "WP_DEBUG 已禁用"
-
-msgid "No known plugin conflicts detected"
-msgstr "未检测到已知的插件冲突"
-
-msgid "%d potential plugin conflicts detected"
-msgstr "检测到 %d 个潜在的插件冲突"
-
-msgid "Some plugins may conflict with performance optimizations. Test compatibility before production use."
-msgstr "某些插件可能与性能优化冲突。在生产使用前请测试兼容性。"
-
-msgid "Parent theme %s may be outdated"
-msgstr "父主题 %s 可能已过时"
-
-msgid "Theme %s may be outdated"
-msgstr "主题 %s 可能已过时"
-
-msgid "Theme %s is compatible"
-msgstr "主题 %s 兼容"
-
-msgid "Potential theme conflicts detected"
-msgstr "检测到潜在的主题冲突"
-
-msgid "Consider updating your theme to the latest version"
-msgstr "考虑将您的主题更新到最新版本"
-
-msgid "wp-content directory is not writable: %s"
-msgstr "wp-content 目录不可写：%s"
-
-msgid "uploads directory is not writable: %s"
-msgstr "uploads 目录不可写：%s"
-
-msgid "File permissions are correct"
-msgstr "文件权限正确"
-
-msgid "%d file permission issues detected"
-msgstr "检测到 %d 个文件权限问题"
-
-msgid "Fix file permissions to allow WordPress to write to necessary directories"
-msgstr "修复文件权限以允许 WordPress 写入必要的目录"
-
-msgid "All required database tables exist"
-msgstr "所有必需的数据库表都存在"
-
-msgid "%d database tables are missing"
-msgstr "缺少 %d 个数据库表"
-
-msgid "Restore missing database tables from backup or run WordPress repair"
-msgstr "从备份恢复缺失的数据库表或运行 WordPress 修复"
-
-msgid "SSL is enabled"
-msgstr "SSL 已启用"
-
-msgid "SSL is not enabled"
-msgstr "SSL 未启用"
-
-msgid "Enable SSL/TLS for better security"
-msgstr "启用 SSL/TLS 以获得更好的安全性"
-
-msgid "Caching plugin %s is active"
-msgstr "缓存插件 %s 处于活动状态"
-
-msgid "No caching plugin detected"
-msgstr "未检测到缓存插件"
-
-msgid "Consider installing a caching plugin for better performance"
-msgstr "考虑安装缓存插件以获得更好的性能"
-
-msgid "REST API is enabled"
-msgstr "REST API 已启用"
-
-msgid "REST API is disabled"
-msgstr "REST API 已禁用"
-
-msgid "Some plugins may require REST API to be enabled"
-msgstr "某些插件可能需要启用 REST API"
-
-msgid "Core"
-msgstr "核心"
-
-msgid "Server"
-msgstr "服务器"
-
-msgid "Security"
-msgstr "安全"
-
+#: includes/modules/admin/classes/class-wpca-dashboard-ajax-tasks.php:40
+msgid "Insufficient permissions"
+msgstr "权限不足"
+
+#: includes/modules/admin/classes/class-wpca-login-two-factor-auth-tasks.php:180
+msgid "Invalid authentication code."
+msgstr "验证码无效。"
+
+#: includes/modules/admin/classes/class-wpca-login-two-factor-auth-tasks.php:118
+msgid "Invalid authentication code. Please try again."
+msgstr "验证码无效，请重试。"
+
+#: includes/modules/admin/classes/class-wpca-login-captcha.php:140
+msgid "Invalid CAPTCHA code. Please try again."
+msgstr "验证码错误，请重试。"
+
+#: includes/modules/utilities/classes/class-wpca-helpers-error-tasks.php:101
+msgid "Invalid input provided. Please check your entries and try again."
+msgstr "输入无效，请检查后重试。"
+
+#: includes/modules/admin/classes/class-wpca-dashboard-ajax-tasks.php:35
+msgid "Invalid nonce"
+msgstr "安全令牌无效"
+
+#: includes/modules/admin/classes/class-wpca-login-two-factor-auth-tasks.php:154
+msgid "Invalid nonce."
+msgstr "安全令牌无效。"
+
+#: includes/modules/admin/classes/class-wpca-login-two-factor-auth-tasks.php:162
+msgid "Invalid username or password."
+msgstr "用户名或密码无效。"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:110
+msgid "Limit Login Attempts"
+msgstr "限制登录尝试"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:110
+msgid "Lock out an IP address after too many failed login attempts."
+msgstr "登录失败次数过多后锁定该 IP 地址。"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:112
+msgid "Lock-out window in seconds (60 - 86400)."
+msgstr "锁定时间（秒，60 - 86400）。"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:112
+msgid "Lockout Duration"
+msgstr "锁定时长"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:68
+msgid "Log Level"
+msgstr "日志级别"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:114
+msgid "Login Background URL"
+msgstr "登录页背景地址"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:118
+msgid "Login Body Class"
+msgstr "登录页 body 类名"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:109
+msgid "Login CAPTCHA"
+msgstr "登录验证码"
+
+#: includes/wpca-core-admin-functions.php:131
+msgid "Login Customization"
+msgstr "登录页定制"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:117
+msgid "Login Footer Content"
+msgstr "登录页页脚内容"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:116
+msgid "Login Header Title"
+msgstr "登录页头部标题"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:115
+msgid "Login Header URL"
+msgstr "登录页头部链接"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:113
+msgid "Login Logo URL"
+msgstr "登录页 Logo 地址"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:111
+msgid "Max Login Attempts"
+msgstr "最大登录尝试次数"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:135
+msgid "Medium and above"
+msgstr "中等及以上"
+
+#: includes/modules/admin/settings/class-wpca-settings-page.php:52
+msgid "Menu"
+msgstr "菜单"
+
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:33
+msgid "Menu customizer is not available."
+msgstr "菜单定制器不可用。"
+
+#: includes/modules/admin/classes/class-wpca-menu-customizer-ajax-tasks.php:119
+msgid "Menu customizer settings imported successfully"
+msgstr "菜单定制设置导入成功"
+
+#: includes/modules/admin/classes/class-wpca-menu-customizer-ajax-tasks.php:82
+msgid "Menu customizer settings reset to default"
+msgstr "菜单定制设置已重置为默认"
+
+#: includes/modules/admin/classes/class-wpca-menu-customizer-ajax-tasks.php:66
+msgid "Menu customizer settings saved successfully"
+msgstr "菜单定制设置保存成功"
+
+#: includes/modules/admin/classes/class-wpca-menu-manager-data.php:77
+msgid "Menu items saved successfully"
+msgstr "菜单项保存成功"
+
+#: includes/wpca-core-admin-functions.php:129
+msgid "Menu Management"
+msgstr "菜单管理"
+
+#: includes/modules/admin/settings/class-wpca-settings-enqueue-tasks.php:138
+msgid "Menu settings reset. Reloading..."
+msgstr "菜单设置已重置，正在刷新…"
+
+#: includes/modules/admin/settings/class-wpca-settings-enqueue-tasks.php:134
+msgid "Menu settings saved. Reloading..."
+msgstr "菜单设置已保存，正在刷新…"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:70
+msgid "Minimum level written to the plugin log."
+msgstr "写入插件日志的最低级别。"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:128
+msgid "Minimum severity shown in the admin notice."
+msgstr "后台通知中显示的最低严重程度。"
+
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:101
+msgid "Move down"
+msgstr "下移"
+
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:100
+msgid "Move up"
+msgstr "上移"
+
+#: includes/modules/admin/classes/class-wpca-user-roles-data-crud-tasks.php:107
+msgid "New role already exists"
+msgstr "新角色已存在"
+
+#: includes/modules/admin/classes/class-wpca-dashboard-data.php:84
+msgid "No"
+msgstr "否"
+
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:59
+msgid ""
+"No admin menu items were found. Open this page after the admin menu is "
+"initialized."
+msgstr "未找到后台菜单项，请在后台菜单初始化后打开此页面。"
+
+#: includes/modules/utilities/classes/class-wpca-helpers-error-tasks.php:98
+msgid "No error occurred."
+msgstr "未发生错误。"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:76
+msgid "Notice"
+msgstr "通知"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:100
+msgid ""
+"One admin page slug per line (for example: tools.php, options-general.php)."
+msgstr "每行一个后台页面 slug（例如 tools.php、options-general.php）。"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:117
+msgid "Optional text or basic HTML shown below the login form."
+msgstr "登录表单下方显示的可选文本或基础 HTML。"
+
+#: includes/modules/admin/classes/class-wpca-dashboard-widget-tasks.php:58
+msgid "Orphaned Postmeta"
+msgstr "孤立文章元数据"
+
+#: includes/modules/admin/classes/class-wpca-dashboard-widget-tasks.php:62
+msgid "Orphaned Termmeta"
+msgstr "孤立分类项元数据"
+
+#: includes/modules/admin/settings/class-wpca-settings-page.php:60
 msgid "Performance"
 msgstr "性能"
 
-msgid "Plugins"
-msgstr "插件"
+#: includes/wpca-core-admin-functions.php:128
+msgid "Performance Settings"
+msgstr "性能设置"
 
-msgid "Themes"
-msgstr "主题"
+#: includes/wpca-core-admin-functions.php:130
+msgid "Permissions"
+msgstr "权限"
 
+#: includes/modules/core/classes/class-wpca-diagnostics-health-checks-tasks.php:35
+msgid "PHP version is below the required 7.4."
+msgstr "PHP 版本低于要求的 7.4。"
 
+#: includes/modules/admin/classes/class-wpca-login-two-factor-auth-tasks.php:46
+msgid ""
+"Please enter the 6-digit code from your authenticator app, together with "
+"your username and password."
+msgstr "请输入身份验证器应用中的 6 位验证码，以及用户名和密码。"
+
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:94
+msgid "Protected"
+msgstr "受保护"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:99
+msgid "Redirect non-administrators away from the admin pages listed below."
+msgstr "将非管理员重定向离开下列后台页面。"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:98
+msgid ""
+"Redirect users without the manage_options capability away from wp-admin."
+msgstr "将没有 manage_options 权限的用户重定向离开后台。"
+
+#: includes/modules/admin/classes/class-wpca-login-captcha.php:117
+msgid "Refresh CAPTCHA"
+msgstr "刷新验证码"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:122
+msgid ""
+"Refresh the health report automatically on dashboard load (cached for 12 "
+"hours)."
+msgstr "仪表盘加载时自动刷新健康报告（缓存 12 小时）。"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:104
+msgid "Reject XML-RPC authentication and drop the XML-RPC method table."
+msgstr "拒绝 XML-RPC 认证并移除 XML-RPC 方法表。"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:89
+msgid "Remove oEmbed host scripts and discovery links from the front end."
+msgstr "移除前台的 oEmbed 宿主脚本和发现链接。"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:83
+msgid ""
+"Remove site name, comments, new content and similar nodes from the admin "
+"bar."
+msgstr "从管理工具栏移除站点名称、评论、新建内容等节点。"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:84
+msgid "Remove the default dashboard widgets and the welcome panel."
+msgstr "移除默认仪表盘小部件和欢迎面板。"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:103
+msgid "Remove the generator meta tag from the front end."
+msgstr "从前台移除 generator 元标签。"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:88
+msgid "Remove the WordPress emoji detection script and styles."
+msgstr "移除 WordPress Emoji 检测脚本和样式。"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:85
+msgid "Remove WP Logo"
+msgstr "移除 WordPress 标志"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:113
+msgid "Replace the WordPress login logo. Leave empty to keep the default."
+msgstr "替换 WordPress 登录页 Logo，留空保持默认。"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:106
+msgid ""
+"Require a TOTP code at login for accounts with two-factor enabled in their "
+"profile."
+msgstr "对已在个人资料中启用双重身份验证的账户，登录时要求 TOTP 验证码。"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:109
+msgid ""
+"Require an image CAPTCHA on the login form (requires the GD extension)."
+msgstr "登录表单要求图片验证码（需要 GD 扩展）。"
+
+#: includes/modules/admin/settings/class-wpca-settings-enqueue-tasks.php:136
+msgid "Reset all menu customizations? This cannot be undone."
+msgstr "确定重置所有菜单定制？此操作无法撤销。"
+
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:143
+msgid "Reset menu settings"
+msgstr "重置菜单设置"
+
+#: includes/wpca-core-admin-functions.php:134
+msgid "Reset Settings"
+msgstr "重置设置"
+
+#: includes/modules/admin/settings/class-wpca-settings-enqueue-tasks.php:137
+msgid "Resetting menu settings..."
+msgstr "正在重置菜单设置…"
+
+#: includes/wpca-core-admin-functions.php:133
+msgid "Resource Optimization"
+msgstr "资源优化"
+
+#: includes/modules/utilities/classes/class-wpca-resources-optimization-tasks.php:124
+msgid "REST API is disabled for non-authenticated users"
+msgstr "未登录用户无法访问 REST API"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:98
+msgid "Restrict Admin Access"
+msgstr "限制后台访问"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:105
+msgid "Restrict REST API"
+msgstr "限制 REST API"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:99
+msgid "Restrict Specific Pages"
+msgstr "限制指定页面"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:100
+msgid "Restricted Pages"
+msgstr "受限页面"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:105
+msgid ""
+"Return 403 for anonymous REST requests; authenticated users are unaffected."
+msgstr "匿名 REST 请求返回 403；已登录用户不受影响。"
+
+#: includes/modules/admin/classes/class-wpca-user-roles-data-crud-tasks.php:42
+msgid "Role already exists"
+msgstr "角色已存在"
+
+#: includes/modules/admin/classes/class-wpca-user-roles-data-crud-tasks.php:51
+msgid "Role created successfully"
+msgstr "角色创建成功"
+
+#: includes/modules/admin/classes/class-wpca-user-roles-data-crud-tasks.php:78
+msgid "Role deleted successfully"
+msgstr "角色删除成功"
+
+#: includes/modules/admin/classes/class-wpca-user-roles-data-crud-tasks.php:71
+msgid "Role does not exist"
+msgstr "角色不存在"
+
+#: includes/modules/admin/classes/class-wpca-user-roles-data-crud-tasks.php:116
+msgid "Role duplicated successfully"
+msgstr "角色复制成功"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:121
+msgid "Run the built-in site health checks."
+msgstr "运行内置站点健康检查。"
+
+#: includes/modules/admin/settings/class-wpca-settings-page.php:132
+msgid "Save Changes"
+msgstr "保存更改"
+
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:142
+msgid "Save menu settings"
+msgstr "保存菜单设置"
+
+#: includes/modules/admin/settings/class-wpca-settings-enqueue-tasks.php:133
+msgid "Saving menu settings..."
+msgstr "正在保存菜单设置…"
+
+#: includes/modules/admin/settings/class-wpca-settings-enqueue-tasks.php:79
+msgid "Saving..."
+msgstr "保存中…"
+
+#: includes/modules/admin/classes/class-wpca-login-two-factor-profile-tasks.php:75
+msgid "Secret:"
+msgstr "密钥："
+
+#: includes/modules/admin/settings/class-wpca-settings-page.php:64
+msgid "Security"
+msgstr "安全"
+
+#: includes/modules/admin/settings/class-wpca-settings-registration-tasks.php:61
+msgid "Security Settings"
+msgstr "安全设置"
+
+#: includes/modules/utilities/classes/class-wpca-helpers-validation-tasks.php:108
+msgid "Security verification failed. Please try again."
+msgstr "安全验证失败，请重试。"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:114
+msgid ""
+"Set a full background image for the login page. Leave empty to keep the "
+"default."
+msgstr "为登录页设置完整背景图，留空保持默认。"
+
+#: wp-clean-admin.php:144
+msgid "Settings"
+msgstr "设置"
+
+#: includes/modules/admin/settings/class-wpca-settings-enqueue-tasks.php:80
+msgid "Settings saved successfully."
+msgstr "设置保存成功。"
+
+#: includes/modules/utilities/classes/class-wpca-helpers-error-tasks.php:104
+msgid "Settings validation failed. Please check your entries."
+msgstr "设置验证失败，请检查输入。"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:126
+msgid "Severity Filter"
+msgstr "严重程度筛选"
+
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:89
+msgid "Show"
+msgstr "显示"
+
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:88
+msgid "Show %s"
+msgstr "显示 %s"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:123
+msgid "Show an admin notice when the health check finds problems."
+msgstr "健康检查发现问题时显示后台通知。"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:123
+msgid "Show Warnings"
+msgstr "显示警告"
+
+#: includes/modules/admin/classes/class-wpca-user-roles-data-crud-tasks.php:101
+msgid "Source role does not exist"
+msgstr "源角色不存在"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:115
+msgid "Target URL of the login page logo link."
+msgstr "登录页 Logo 链接的目标地址。"
+
+#: includes/modules/utilities/classes/class-wpca-helpers-validation-tasks.php:66
+msgid "The %s parameter is required."
+msgstr "参数 %s 为必填项。"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:116
+msgid "Title attribute of the login page logo link."
+msgstr "登录页 Logo 链接的 title 属性。"
+
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:80
+msgid "Toggle submenu"
+msgstr "展开/收起子菜单"
+
+#: includes/modules/admin/classes/class-wpca-login-attempts.php:78
+msgid "Too many login attempts. Please try again later."
+msgstr "登录尝试次数过多，请稍后再试。"
+
+#: includes/modules/admin/classes/class-wpca-dashboard-widget-tasks.php:54
+msgid "Transients"
+msgstr "临时数据"
+
+#: includes/modules/admin/classes/class-wpca-login-two-factor-auth-tasks.php:45
+msgid "Two-Factor Authentication"
+msgstr "双重身份验证"
+
+#: includes/modules/admin/classes/class-wpca-login-two-factor-auth-tasks.php:81
+msgid "Two-factor authentication is required for this account."
+msgstr "此账户需要双重身份验证。"
+
+#: includes/modules/utilities/classes/class-wpca-helpers-validation-tasks.php:151
+msgid "Validation failed. Please check your entries."
+msgstr "验证失败，请检查输入。"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:77
+msgid "Warning"
+msgstr "警告"
+
+#: includes/modules/core/classes/class-wpca-diagnostics-health-checks-tasks.php:41
+msgid "WordPress version is below the supported 5.0."
+msgstr "WordPress 版本低于支持的 5.0。"
+
+#: includes/wpca-core-admin-functions.php:125
+msgid "WP Clean Admin Dashboard"
+msgstr "WP Clean Admin 仪表盘"
+
+#: includes/modules/core/classes/class-wpca-diagnostics-health.php:126
+msgid "WP Clean Admin health check"
+msgstr "WP Clean Admin 健康检查"
+
+#: includes/wpca-core-admin-functions.php:126
+msgid "WP Clean Admin Settings"
+msgstr "WP Clean Admin 设置"
+
+#: includes/modules/core/classes/class-wpca-diagnostics-health-checks-tasks.php:55
+msgid ""
+"XML-RPC is enabled; disable it in Security settings unless a client depends "
+"on it."
+msgstr "XML-RPC 已启用；除非有客户端依赖，否则请在「安全」设置中关闭。"
+
+#: includes/modules/admin/classes/class-wpca-dashboard-data.php:84
+msgid "Yes"
+msgstr "是"
+
+#: includes/modules/utilities/classes/class-wpca-helpers-error-tasks.php:100
+msgid "You do not have permission to perform this action."
+msgstr "你没有权限执行此操作。"

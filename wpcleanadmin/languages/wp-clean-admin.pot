@@ -1,804 +1,831 @@
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Clean Admin 1.10.0\n"
+"Project-Id-Version: WP Clean Admin 1.10.1\n"
 "Report-Msgid-Bugs-To: https://github.com/Tanox/WP-Clean-Admin\n"
-"POT-Creation-Date: 2026-01-27 00:00+0000\n"
+"POT-Creation-Date: 2026-12-07 22:00+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.7\n"
-"X-Poedit-Basepath: ..\n"
-"X-Poedit-KeywordsList: __;_e;_x\n"
-"X-Poedit-SearchPath-0: .\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: polib 1.2.0\n"
+"X-Poedit-KeywordsList: __;_e;esc_html__;esc_html_e;esc_attr__;esc_attr_e;_x;_ex;_n:1,2;_nx:1,2;translate\n"
 
-# ===========================================================
-# Plugin Core Strings
-# ===========================================================
-msgid "WP Clean Admin"
+#: includes/modules/utilities/classes/class-wpca-helpers-format-tasks.php:59
+msgid "%d day"
+msgid_plural "%d days"
 msgstr ""
 
-msgid "WP Clean Admin Settings"
+#: includes/modules/utilities/classes/class-wpca-helpers-format-tasks.php:62
+msgid "%d hour"
+msgid_plural "%d hours"
 msgstr ""
 
-msgid "Settings"
+#: includes/modules/utilities/classes/class-wpca-helpers-format-tasks.php:65
+msgid "%d minute"
+msgid_plural "%d minutes"
 msgstr ""
 
-# ===========================================================
-# Database Optimization Module
-# ===========================================================
-msgid "Cleanup action completed successfully."
+#: includes/modules/utilities/classes/class-wpca-helpers-format-tasks.php:68
+msgid "%d second"
+msgid_plural "%d seconds"
 msgstr ""
 
-msgid "Cleanup action failed."
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:97
+msgid "%d submenus"
 msgstr ""
 
-msgid "Database cleanup error: %s"
+#: includes/modules/utilities/classes/class-wpca-helpers-error-tasks.php:99
+msgid "A database error occurred. Please check the logs for more details."
 msgstr ""
 
-msgid "Database cleanup error"
+#: includes/modules/utilities/classes/class-wpca-helpers-error-tasks.php:102
+msgid "A file operation failed. Please check file permissions and try again."
 msgstr ""
 
-msgid "Database optimization completed successfully."
+#: includes/modules/admin/classes/class-wpca-menu-manager-restrict.php:114
+msgid "Admin menu cleaned successfully"
 msgstr ""
 
-msgid "Database optimization failed."
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:47
+msgid "Admin Menu Manager"
 msgstr ""
 
-msgid "Optimize database tables"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:132
+msgid "All severities"
 msgstr ""
 
-msgid "Remove auto-saved drafts"
+#: includes/modules/utilities/classes/class-wpca-helpers-error-tasks.php:103
+msgid "An AJAX request failed. Please try again."
 msgstr ""
 
-msgid "Remove expired transients"
+#: includes/modules/utilities/classes/class-wpca-helpers-error-tasks.php:106
+msgid "An unknown error occurred. Please try again."
 msgstr ""
 
-msgid "Remove old post revisions"
+#: includes/modules/core/classes/class-wpca-diagnostics-health-checks-tasks.php:51
+msgid ""
+"Anonymous REST API requests are allowed; enable the REST restriction in "
+"Security settings."
 msgstr ""
 
-msgid "Remove orphan comment meta"
+#: includes/modules/admin/classes/class-wpca-login-two-factor-auth-tasks.php:48
+msgid "Authentication Code"
 msgstr ""
 
-msgid "Remove orphan post meta"
+#: includes/modules/utilities/classes/class-wpca-helpers-error-tasks.php:105
+msgid "Authentication failed. Please log in again."
 msgstr ""
 
-msgid "Remove orphan term meta"
+#: includes/modules/admin/classes/class-wpca-login-two-factor-auth-tasks.php:149
+msgid "Authentication request is incomplete."
 msgstr ""
 
-msgid "Remove orphan user meta"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:122
+msgid "Auto Run Diagnostics"
 msgstr ""
 
-msgid "Remove pingbacks and trackbacks"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:95
+msgid "Cache Expiration"
 msgstr ""
 
-msgid "Remove spam comments"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:95
+msgid "Cache lifetime in seconds (60 - 86400)."
 msgstr ""
 
-msgid "Remove trashed comments"
+#: includes/modules/admin/classes/class-wpca-login-captcha.php:111
+msgid "CAPTCHA"
 msgstr ""
 
-msgid "Remove trashed posts"
+#: includes/modules/admin/settings/class-wpca-settings-registration-tasks.php:31
+msgid "Clean Admin"
 msgstr ""
 
-msgid "Remove unapproved comments"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:83
+msgid "Clean Admin Bar"
 msgstr ""
 
-# ===========================================================
-# New Database Optimization Strings
-# ===========================================================
-msgid "Database Settings"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:84
+msgid "Clean Dashboard"
 msgstr ""
 
-msgid "Database"
+#: includes/wpca-core-admin-functions.php:132
+msgid "Cleanup"
 msgstr ""
 
-msgid "Database Cleanup Settings"
+#: includes/modules/admin/settings/class-wpca-settings-registration-tasks.php:51
+msgid "Cleanup Settings"
 msgstr ""
 
-msgid "Database Optimization Settings"
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:54
+msgid "Collapse all"
 msgstr ""
 
-msgid "Scheduled Cleanup Settings"
+#: includes/modules/admin/settings/class-wpca-settings-render-tasks.php:43
+msgid "Configure built-in site health diagnostics."
 msgstr ""
 
-msgid "Clean up post revisions"
+#: includes/modules/admin/settings/class-wpca-settings-render-tasks.php:31
+msgid "Configure cleanup settings for WP Clean Admin plugin."
 msgstr ""
 
-msgid "Clean up auto drafts"
+#: includes/modules/admin/settings/class-wpca-settings-render-tasks.php:27
+msgid "Configure general settings for WP Clean Admin plugin."
 msgstr ""
 
-msgid "Clean up trashed posts"
+#: includes/modules/admin/settings/class-wpca-settings-render-tasks.php:35
+msgid "Configure performance optimization settings for WP Clean Admin plugin."
 msgstr ""
 
-msgid "Clean up spam comments"
+#: includes/modules/admin/settings/class-wpca-settings-render-tasks.php:39
+msgid "Configure security settings for WP Clean Admin plugin."
 msgstr ""
 
-msgid "Clean up trashed comments"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:79
+msgid "Critical"
 msgstr ""
 
-msgid "Clean up orphaned data"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:134
+msgid "Critical and high"
 msgstr ""
 
-msgid "Clean up expired transients"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:133
+msgid "Critical only"
 msgstr ""
 
-msgid "Clean up oEmbed cache"
+#: includes/modules/admin/classes/class-wpca-dashboard-widget-tasks.php:47
+msgid "Dashboard Overview"
 msgstr ""
 
-msgid "Configure which types of data to clean up from your WordPress database."
+#: includes/wpca-core-admin-functions.php:127
+msgid "Database Optimization"
 msgstr ""
 
-msgid "Configure database table optimization settings."
+#: includes/modules/admin/classes/class-wpca-dashboard-widget-tasks.php:50
+msgid "Database Size"
 msgstr ""
 
-msgid "Configure automatic scheduled database cleanup."
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:74
+msgid "Debug"
 msgstr ""
 
-msgid "Remove old post revisions"
+#: includes/modules/core/classes/class-wpca-diagnostics-health-checks-tasks.php:46
+msgid ""
+"Debug mode is displaying errors on screen; disable WP_DEBUG_DISPLAY in "
+"production."
 msgstr ""
 
-msgid "Remove auto drafts"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:90
+msgid "Deregister the Heartbeat API polling script."
 msgstr ""
 
-msgid "Remove trashed posts"
+#: includes/modules/admin/settings/class-wpca-settings-page.php:68
+msgid "Diagnostics"
 msgstr ""
 
-msgid "Remove spam comments"
+#: includes/modules/admin/settings/class-wpca-settings-registration-tasks.php:66
+msgid "Diagnostics Settings"
 msgstr ""
 
-msgid "Remove trashed comments"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:89
+msgid "Disable Embeds"
 msgstr ""
 
-msgid "Remove orphaned data (postmeta, commentmeta, etc.)"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:88
+msgid "Disable Emojis"
 msgstr ""
 
-msgid "Remove expired transients"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:90
+msgid "Disable Heartbeat"
 msgstr ""
 
-msgid "Remove old oEmbed cache"
+#: includes/modules/admin/classes/class-wpca-login-two-factor-profile-tasks.php:57
+msgid ""
+"Disable two-factor authentication for this account (current code required)."
 msgstr ""
 
-msgid "Automatically optimize database tables after cleanup"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:104
+msgid "Disable XML-RPC"
 msgstr ""
 
-msgid "Disabled"
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:78
+msgid "Drag to reorder"
 msgstr ""
 
-msgid "Daily"
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:49
+msgid ""
+"Drag to reorder top-level menus, then uncheck items to hide them. Settings "
+"and this plugin page are protected from being hidden."
 msgstr ""
 
-msgid "Weekly"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:94
+msgid "Enable Cache"
 msgstr ""
 
-msgid "Monthly"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:121
+msgid "Enable Diagnostics"
 msgstr ""
 
-msgid "WP Clean Admin - Database Settings"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:94
+msgid "Enable the built-in API and file cache layer."
 msgstr ""
 
-msgid "Database Information"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:106
+msgid "Enable Two-Factor Auth"
 msgstr ""
 
-msgid "Loading database information..."
+#: includes/modules/admin/classes/class-wpca-login-two-factor-profile-tasks.php:62
+msgid "Enable two-factor authentication for this account."
 msgstr ""
 
-msgid "Database Actions"
+#: includes/modules/admin/classes/class-wpca-login-two-factor-profile-tasks.php:50
+msgid "Enabled"
 msgstr ""
 
-msgid "Run Database Cleanup"
+#: includes/modules/admin/classes/class-wpca-login-captcha.php:115
+msgid "Enter CAPTCHA code"
 msgstr ""
 
-msgid "Optimize Database Tables"
+#: includes/modules/admin/classes/class-wpca-login-two-factor-auth-tasks.php:91
+msgid "Enter your authentication code."
 msgstr ""
 
-msgid "Cleanup Statistics"
-msgstr ""
-
-msgid "Loading cleanup statistics..."
-msgstr ""
-
-msgid "Clean up post revisions"
-msgstr ""
-
-msgid "Clean up auto drafts"
-msgstr ""
-
-msgid "Clean up trashed posts"
-msgstr ""
-
-msgid "Clean up spam comments"
-msgstr ""
-
-msgid "Clean up trashed comments"
-msgstr ""
-
-msgid "Clean up orphan postmeta"
-msgstr ""
-
-msgid "Clean up orphan commentmeta"
-msgstr ""
-
-msgid "Clean up orphan term relationships"
-msgstr ""
-
-msgid "Clean up orphan usermeta"
-msgstr ""
-
-msgid "Clean up expired transients"
-msgstr ""
-
-msgid "Clean up oEmbed cache"
-msgstr ""
-
-msgid "Insufficient permissions"
-msgstr ""
-
-msgid "Database tables optimized successfully"
-msgstr ""
-
-msgid "Failed to optimize tables"
-msgstr ""
-
-msgid "Database cleanup completed successfully"
-msgstr ""
-
-msgid "Failed to run database cleanup"
-msgstr ""
-
-# ===========================================================
-# Settings Module
-# ===========================================================
-msgid "About"
-msgstr ""
-
-msgid "About WP Clean Admin"
-msgstr ""
-
-msgid "Accent"
-msgstr ""
-
-msgid "Activity"
-msgstr ""
-
-msgid "Add custom CSS to the login page."
-msgstr ""
-
-msgid "A powerful WordPress admin cleanup and optimization plugin."
-msgstr ""
-
-msgid "Are you sure you want to reset about page settings to default?"
-msgstr ""
-
-msgid "Are you sure you want to reset all settings to default?"
-msgstr ""
-
-msgid "Are you sure you want to reset general settings to default?"
-msgstr ""
-
-msgid "Are you sure you want to reset login page settings to default?"
-msgstr ""
-
-msgid "Are you sure you want to reset the menu order to default?"
-msgstr ""
-
-msgid "Are you sure you want to reset visual style settings to default?"
-msgstr ""
-
-msgid "At a Glance"
-msgstr ""
-
-msgid "Author"
-msgstr ""
-
-msgid "Blue"
-msgstr ""
-
-msgid "Compact"
-msgstr ""
-
-msgid "Dark"
-msgstr ""
-
-msgid "Default"
-msgstr ""
-
-msgid "Description"
-msgstr ""
-
-msgid "Donate"
-msgstr ""
-
-msgid "Documentation"
-msgstr ""
-
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:78
 msgid "Error"
 msgstr ""
 
-msgid "Failed to reset menu order"
+#: includes/modules/admin/settings/class-wpca-settings-enqueue-tasks.php:81
+msgid "Error saving settings."
 msgstr ""
 
-msgid "Failed to reset settings"
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:53
+msgid "Expand all"
 msgstr ""
 
-msgid "Feature Request"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:118
+msgid "Extra CSS class added to the login page body."
 msgstr ""
 
-msgid "Font Awesome"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:111
+msgid "Failed attempts allowed per IP before lock-out (1 - 20)."
 msgstr ""
 
-msgid "Found a bug? Please report it on GitHub."
+#: includes/modules/admin/classes/class-wpca-user-roles-data-crud-tasks.php:37
+msgid "Failed to create role"
 msgstr ""
 
+#: includes/modules/admin/classes/class-wpca-user-roles-data-crud-tasks.php:66
+msgid "Failed to delete role"
+msgstr ""
+
+#: includes/modules/admin/classes/class-wpca-user-roles-data-crud-tasks.php:95
+msgid "Failed to duplicate role"
+msgstr ""
+
+#: includes/modules/admin/classes/class-wpca-menu-customizer-ajax-tasks.php:123
+msgid "Failed to import menu customizer settings"
+msgstr ""
+
+#: includes/modules/admin/classes/class-wpca-menu-customizer-ajax-tasks.php:86
+msgid "Failed to reset menu customizer settings"
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-enqueue-tasks.php:139
+msgid "Failed to reset menu settings."
+msgstr ""
+
+#: includes/modules/admin/classes/class-wpca-menu-customizer-ajax-tasks.php:70
+msgid "Failed to save menu customizer settings"
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-enqueue-tasks.php:135
+msgid "Failed to save menu settings."
+msgstr ""
+
+#: includes/modules/admin/classes/class-wpca-login-two-factor-profile-tasks.php:65
+msgid ""
+"First save the profile to generate your secret, then add it to your "
+"authenticator app and enter the current 6-digit code to finish enabling."
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-page.php:48
 msgid "General"
 msgstr ""
 
+#: includes/modules/admin/settings/class-wpca-settings-registration-tasks.php:46
 msgid "General Settings"
 msgstr ""
 
-msgid "Get help and support for WP Clean Admin."
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:91
+msgid "Hide Admin Toolbar"
 msgstr ""
 
-msgid "Green"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:91
+msgid "Hide the admin toolbar on the front end."
 msgstr ""
 
-msgid "Have a feature idea? Suggest it on GitHub."
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:85
+msgid "Hide the WordPress logo node in the admin bar."
 msgstr ""
 
-msgid "Hide Admin Bar Items"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:103
+msgid "Hide WP Version"
 msgstr ""
 
-msgid "Hide Admin Menu Items"
-msgstr ""
-
-msgid "Hide Dashboard Widgets"
-msgstr ""
-
-msgid "Hide Frontend Admin Bar"
-msgstr ""
-
-msgid "Hide the admin bar on the frontend for all users."
-msgstr ""
-
-msgid "Hide the \"Thank you for creating with WordPress\" text in the admin footer."
-msgstr ""
-
-msgid "Hide the WordPress version number from the footer."
-msgstr ""
-
-msgid "Hide WordPress Footer"
-msgstr ""
-
-msgid "Hide WordPress Version"
-msgstr ""
-
-msgid "Home Link"
-msgstr ""
-
-msgid "If you enjoy using this plugin, please consider leaving a 5-star review on WordPress.org."
-msgstr ""
-
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:75
 msgid "Info"
 msgstr ""
 
-msgid "Invalid action."
+#: includes/modules/admin/classes/class-wpca-dashboard-ajax-tasks.php:40
+msgid "Insufficient permissions"
 msgstr ""
 
-msgid "Invalid request"
+#: includes/modules/admin/classes/class-wpca-login-two-factor-auth-tasks.php:180
+msgid "Invalid authentication code."
 msgstr ""
 
-msgid "Invalid tab specified"
+#: includes/modules/admin/classes/class-wpca-login-two-factor-auth-tasks.php:118
+msgid "Invalid authentication code. Please try again."
 msgstr ""
 
-msgid "Language Switcher"
+#: includes/modules/admin/classes/class-wpca-login-captcha.php:140
+msgid "Invalid CAPTCHA code. Please try again."
 msgstr ""
 
-msgid "Large"
+#: includes/modules/utilities/classes/class-wpca-helpers-error-tasks.php:101
+msgid "Invalid input provided. Please check your entries and try again."
 msgstr ""
 
-msgid "Login Background"
+#: includes/modules/admin/classes/class-wpca-dashboard-ajax-tasks.php:35
+msgid "Invalid nonce"
 msgstr ""
 
-msgid "Login Custom CSS"
+#: includes/modules/admin/classes/class-wpca-login-two-factor-auth-tasks.php:154
+msgid "Invalid nonce."
 msgstr ""
 
-msgid "Login Elements"
+#: includes/modules/admin/classes/class-wpca-login-two-factor-auth-tasks.php:162
+msgid "Invalid username or password."
 msgstr ""
 
-msgid "Login Logo"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:110
+msgid "Limit Login Attempts"
 msgstr ""
 
-msgid "Login Page"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:110
+msgid "Lock out an IP address after too many failed login attempts."
 msgstr ""
 
-msgid "Login Page Customization"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:112
+msgid "Lock-out window in seconds (60 - 86400)."
 msgstr ""
 
-msgid "Login Page Settings"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:112
+msgid "Lockout Duration"
 msgstr ""
 
-msgid "Login Style"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:68
+msgid "Log Level"
 msgstr ""
 
-msgid "Medium"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:114
+msgid "Login Background URL"
 msgstr ""
 
-msgid "Menu Customization"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:118
+msgid "Login Body Class"
 msgstr ""
 
-msgid "Menu Customization Settings"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:109
+msgid "Login CAPTCHA"
 msgstr ""
 
-msgid "Menu order reset successfully"
+#: includes/wpca-core-admin-functions.php:131
+msgid "Login Customization"
 msgstr ""
 
-msgid "Minimal"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:117
+msgid "Login Footer Content"
 msgstr ""
 
-msgid "Monospace"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:116
+msgid "Login Header Title"
 msgstr ""
 
-msgid "Moderate"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:115
+msgid "Login Header URL"
 msgstr ""
 
-msgid "Modern"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:113
+msgid "Login Logo URL"
 msgstr ""
 
-msgid "No Icons"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:111
+msgid "Max Login Attempts"
 msgstr ""
 
-msgid "Nonce verification failed."
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:135
+msgid "Medium and above"
 msgstr ""
 
-msgid "None"
+#: includes/modules/admin/settings/class-wpca-settings-page.php:52
+msgid "Menu"
 msgstr ""
 
-msgid "Permission denied."
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:33
+msgid "Menu customizer is not available."
 msgstr ""
 
-msgid "Primary"
+#: includes/modules/admin/classes/class-wpca-menu-customizer-ajax-tasks.php:119
+msgid "Menu customizer settings imported successfully"
 msgstr ""
 
-msgid "Pronounced"
+#: includes/modules/admin/classes/class-wpca-menu-customizer-ajax-tasks.php:82
+msgid "Menu customizer settings reset to default"
 msgstr ""
 
-msgid "Purple"
+#: includes/modules/admin/classes/class-wpca-menu-customizer-ajax-tasks.php:66
+msgid "Menu customizer settings saved successfully"
 msgstr ""
 
-msgid "Quick Draft"
+#: includes/modules/admin/classes/class-wpca-menu-manager-data.php:77
+msgid "Menu items saved successfully"
 msgstr ""
 
-msgid "Read the official documentation."
+#: includes/wpca-core-admin-functions.php:129
+msgid "Menu Management"
 msgstr ""
 
-msgid "Register Link"
+#: includes/modules/admin/settings/class-wpca-settings-enqueue-tasks.php:138
+msgid "Menu settings reset. Reloading..."
 msgstr ""
 
-msgid "Remember Me"
+#: includes/modules/admin/settings/class-wpca-settings-enqueue-tasks.php:134
+msgid "Menu settings saved. Reloading..."
 msgstr ""
 
-msgid "Report a Bug"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:70
+msgid "Minimum level written to the plugin log."
 msgstr ""
 
-msgid "Reset About Page"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:128
+msgid "Minimum severity shown in the admin notice."
 msgstr ""
 
-msgid "Reset General Settings"
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:101
+msgid "Move down"
 msgstr ""
 
-msgid "Reset Login Page"
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:100
+msgid "Move up"
 msgstr ""
 
-msgid "Reset Menu Order"
+#: includes/modules/admin/classes/class-wpca-user-roles-data-crud-tasks.php:107
+msgid "New role already exists"
 msgstr ""
 
-msgid "Reset to Default Order"
+#: includes/modules/admin/classes/class-wpca-dashboard-data.php:84
+msgid "No"
 msgstr ""
 
-msgid "Reset to Defaults"
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:59
+msgid ""
+"No admin menu items were found. Open this page after the admin menu is "
+"initialized."
 msgstr ""
 
-msgid "Reset Visual Style"
+#: includes/modules/utilities/classes/class-wpca-helpers-error-tasks.php:98
+msgid "No error occurred."
 msgstr ""
 
-msgid "Sans Serif"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:76
+msgid "Notice"
 msgstr ""
 
-msgid "Secondary"
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:100
+msgid ""
+"One admin page slug per line (for example: tools.php, options-general.php)."
 msgstr ""
 
-msgid "Select a style for the WordPress login page."
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:117
+msgid "Optional text or basic HTML shown below the login form."
 msgstr ""
 
-msgid "Select a theme style for the admin area."
+#: includes/modules/admin/classes/class-wpca-dashboard-widget-tasks.php:58
+msgid "Orphaned Postmeta"
 msgstr ""
 
-msgid "Select which admin bar items to hide."
+#: includes/modules/admin/classes/class-wpca-dashboard-widget-tasks.php:62
+msgid "Orphaned Termmeta"
 msgstr ""
 
-msgid "Select which admin menu items to hide."
-msgstr ""
-
-msgid "Select which dashboard widgets to hide."
-msgstr ""
-
-msgid "Select which elements to display on the login page."
-msgstr ""
-
-msgid "Select the background color for the admin interface."
-msgstr ""
-
-msgid "Select the base font size for the admin interface."
-msgstr ""
-
-msgid "Select the border radius style for elements."
-msgstr ""
-
-msgid "Select the font stack for the admin interface."
-msgstr ""
-
-msgid "Select the icon style for the admin interface."
-msgstr ""
-
-msgid "Select the layout density."
-msgstr ""
-
-msgid "Select the primary color for links, buttons, and active states."
-msgstr ""
-
-msgid "Select the shadow style for elements."
-msgstr ""
-
-msgid "Select the text color for the admin interface."
-msgstr ""
-
-msgid "Serif"
-msgstr ""
-
-msgid "Settings reset successfully"
-msgstr ""
-
-msgid "Site Health Status"
-msgstr ""
-
-msgid "Small"
-msgstr ""
-
-msgid "Spacious"
-msgstr ""
-
-msgid "Standard"
-msgstr ""
-
-msgid "Subtle"
-msgstr ""
-
-msgid "Support"
-msgstr ""
-
-msgid "Support the development of WP Clean Admin."
-msgstr ""
-
-msgid "System Default"
-msgstr ""
-
-msgid "Thank you for using WP Clean Admin!"
-msgstr ""
-
-msgid "This plugin helps you keep your WordPress admin area clean, fast, and secure."
-msgstr ""
-
-msgid "Upload a custom background image for the login page."
-msgstr ""
-
-msgid "Upload a custom logo for the login page."
-msgstr ""
-
-msgid "Version"
-msgstr ""
-
-msgid "Visual Style"
-msgstr ""
-
-msgid "Visual Style Settings"
-msgstr ""
-
-msgid "Warning"
-msgstr ""
-
-msgid "Welcome"
-msgstr ""
-
-msgid "WordPress Dashicons"
-msgstr ""
-
-msgid "WordPress Events and News"
-msgstr ""
-
-msgid "Your support helps us continue to develop and improve WP Clean Admin."
-msgstr ""
-
-# ===========================================================
-# Diagnostics Module
-# ===========================================================
-msgid "PHP Version"
-msgstr ""
-
-msgid "WordPress Version"
-msgstr ""
-
-msgid "MySQL Version"
-msgstr ""
-
-msgid "Memory Limit"
-msgstr ""
-
-msgid "Debug Mode"
-msgstr ""
-
-msgid "Plugin Conflicts"
-msgstr ""
-
-msgid "Theme Conflicts"
-msgstr ""
-
-msgid "File Permissions"
-msgstr ""
-
-msgid "Database Tables"
-msgstr ""
-
-msgid "SSL Status"
-msgstr ""
-
-msgid "Cache Status"
-msgstr ""
-
-msgid "REST API"
-msgstr ""
-
-msgid "Check failed to execute"
-msgstr ""
-
-msgid "Check not found"
-msgstr ""
-
-msgid "PHP version %s is supported"
-msgstr ""
-
-msgid "PHP version %s is outdated"
-msgstr ""
-
-msgid "Please upgrade PHP to version 7.4 or higher"
-msgstr ""
-
-msgid "WordPress version %s is supported"
-msgstr ""
-
-msgid "WordPress version %s is outdated"
-msgstr ""
-
-msgid "Please upgrade WordPress to version 5.8 or higher"
-msgstr ""
-
-msgid "MySQL version %s is supported"
-msgstr ""
-
-msgid "MySQL version %s is outdated"
-msgstr ""
-
-msgid "Please upgrade MySQL to version 5.6 or higher"
-msgstr ""
-
-msgid "Memory limit %s is sufficient"
-msgstr ""
-
-msgid "Memory limit %s may be insufficient"
-msgstr ""
-
-msgid "Consider increasing PHP memory limit in php.ini or .htaccess"
-msgstr ""
-
-msgid "WP_DEBUG is enabled"
-msgstr ""
-
-msgid "Disable WP_DEBUG on production sites for better performance and security"
-msgstr ""
-
-msgid "WP_DEBUG is disabled"
-msgstr ""
-
-msgid "No known plugin conflicts detected"
-msgstr ""
-
-msgid "%d potential plugin conflicts detected"
-msgstr ""
-
-msgid "Some plugins may conflict with performance optimizations. Test compatibility before production use."
-msgstr ""
-
-msgid "Parent theme %s may be outdated"
-msgstr ""
-
-msgid "Theme %s may be outdated"
-msgstr ""
-
-msgid "Theme %s is compatible"
-msgstr ""
-
-msgid "Potential theme conflicts detected"
-msgstr ""
-
-msgid "Consider updating your theme to the latest version"
-msgstr ""
-
-msgid "wp-content directory is not writable: %s"
-msgstr ""
-
-msgid "uploads directory is not writable: %s"
-msgstr ""
-
-msgid "File permissions are correct"
-msgstr ""
-
-msgid "%d file permission issues detected"
-msgstr ""
-
-msgid "Fix file permissions to allow WordPress to write to necessary directories"
-msgstr ""
-
-msgid "All required database tables exist"
-msgstr ""
-
-msgid "%d database tables are missing"
-msgstr ""
-
-msgid "Restore missing database tables from backup or run WordPress repair"
-msgstr ""
-
-msgid "SSL is enabled"
-msgstr ""
-
-msgid "SSL is not enabled"
-msgstr ""
-
-msgid "Enable SSL/TLS for better security"
-msgstr ""
-
-msgid "Caching plugin %s is active"
-msgstr ""
-
-msgid "No caching plugin detected"
-msgstr ""
-
-msgid "Consider installing a caching plugin for better performance"
-msgstr ""
-
-msgid "REST API is enabled"
-msgstr ""
-
-msgid "REST API is disabled"
-msgstr ""
-
-msgid "Some plugins may require REST API to be enabled"
-msgstr ""
-
-msgid "Core"
-msgstr ""
-
-msgid "Server"
-msgstr ""
-
-msgid "Security"
-msgstr ""
-
+#: includes/modules/admin/settings/class-wpca-settings-page.php:60
 msgid "Performance"
 msgstr ""
 
-msgid "Plugins"
+#: includes/wpca-core-admin-functions.php:128
+msgid "Performance Settings"
 msgstr ""
 
-msgid "Themes"
+#: includes/wpca-core-admin-functions.php:130
+msgid "Permissions"
+msgstr ""
+
+#: includes/modules/core/classes/class-wpca-diagnostics-health-checks-tasks.php:35
+msgid "PHP version is below the required 7.4."
+msgstr ""
+
+#: includes/modules/admin/classes/class-wpca-login-two-factor-auth-tasks.php:46
+msgid ""
+"Please enter the 6-digit code from your authenticator app, together with "
+"your username and password."
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:94
+msgid "Protected"
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:99
+msgid "Redirect non-administrators away from the admin pages listed below."
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:98
+msgid ""
+"Redirect users without the manage_options capability away from wp-admin."
+msgstr ""
+
+#: includes/modules/admin/classes/class-wpca-login-captcha.php:117
+msgid "Refresh CAPTCHA"
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:122
+msgid ""
+"Refresh the health report automatically on dashboard load (cached for 12 "
+"hours)."
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:104
+msgid "Reject XML-RPC authentication and drop the XML-RPC method table."
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:89
+msgid "Remove oEmbed host scripts and discovery links from the front end."
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:83
+msgid ""
+"Remove site name, comments, new content and similar nodes from the admin "
+"bar."
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:84
+msgid "Remove the default dashboard widgets and the welcome panel."
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:103
+msgid "Remove the generator meta tag from the front end."
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:88
+msgid "Remove the WordPress emoji detection script and styles."
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:85
+msgid "Remove WP Logo"
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:113
+msgid "Replace the WordPress login logo. Leave empty to keep the default."
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:106
+msgid ""
+"Require a TOTP code at login for accounts with two-factor enabled in their "
+"profile."
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:109
+msgid ""
+"Require an image CAPTCHA on the login form (requires the GD extension)."
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-enqueue-tasks.php:136
+msgid "Reset all menu customizations? This cannot be undone."
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:143
+msgid "Reset menu settings"
+msgstr ""
+
+#: includes/wpca-core-admin-functions.php:134
+msgid "Reset Settings"
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-enqueue-tasks.php:137
+msgid "Resetting menu settings..."
+msgstr ""
+
+#: includes/wpca-core-admin-functions.php:133
+msgid "Resource Optimization"
+msgstr ""
+
+#: includes/modules/utilities/classes/class-wpca-resources-optimization-tasks.php:124
+msgid "REST API is disabled for non-authenticated users"
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:98
+msgid "Restrict Admin Access"
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:105
+msgid "Restrict REST API"
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:99
+msgid "Restrict Specific Pages"
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:100
+msgid "Restricted Pages"
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:105
+msgid ""
+"Return 403 for anonymous REST requests; authenticated users are unaffected."
+msgstr ""
+
+#: includes/modules/admin/classes/class-wpca-user-roles-data-crud-tasks.php:42
+msgid "Role already exists"
+msgstr ""
+
+#: includes/modules/admin/classes/class-wpca-user-roles-data-crud-tasks.php:51
+msgid "Role created successfully"
+msgstr ""
+
+#: includes/modules/admin/classes/class-wpca-user-roles-data-crud-tasks.php:78
+msgid "Role deleted successfully"
+msgstr ""
+
+#: includes/modules/admin/classes/class-wpca-user-roles-data-crud-tasks.php:71
+msgid "Role does not exist"
+msgstr ""
+
+#: includes/modules/admin/classes/class-wpca-user-roles-data-crud-tasks.php:116
+msgid "Role duplicated successfully"
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:121
+msgid "Run the built-in site health checks."
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-page.php:132
+msgid "Save Changes"
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:142
+msgid "Save menu settings"
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-enqueue-tasks.php:133
+msgid "Saving menu settings..."
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-enqueue-tasks.php:79
+msgid "Saving..."
+msgstr ""
+
+#: includes/modules/admin/classes/class-wpca-login-two-factor-profile-tasks.php:75
+msgid "Secret:"
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-page.php:64
+msgid "Security"
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-registration-tasks.php:61
+msgid "Security Settings"
+msgstr ""
+
+#: includes/modules/utilities/classes/class-wpca-helpers-validation-tasks.php:108
+msgid "Security verification failed. Please try again."
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:114
+msgid ""
+"Set a full background image for the login page. Leave empty to keep the "
+"default."
+msgstr ""
+
+#: wp-clean-admin.php:144
+msgid "Settings"
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-enqueue-tasks.php:80
+msgid "Settings saved successfully."
+msgstr ""
+
+#: includes/modules/utilities/classes/class-wpca-helpers-error-tasks.php:104
+msgid "Settings validation failed. Please check your entries."
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:126
+msgid "Severity Filter"
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:89
+msgid "Show"
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:88
+msgid "Show %s"
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:123
+msgid "Show an admin notice when the health check finds problems."
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:123
+msgid "Show Warnings"
+msgstr ""
+
+#: includes/modules/admin/classes/class-wpca-user-roles-data-crud-tasks.php:101
+msgid "Source role does not exist"
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:115
+msgid "Target URL of the login page logo link."
+msgstr ""
+
+#: includes/modules/utilities/classes/class-wpca-helpers-validation-tasks.php:66
+msgid "The %s parameter is required."
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:116
+msgid "Title attribute of the login page logo link."
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:80
+msgid "Toggle submenu"
+msgstr ""
+
+#: includes/modules/admin/classes/class-wpca-login-attempts.php:78
+msgid "Too many login attempts. Please try again later."
+msgstr ""
+
+#: includes/modules/admin/classes/class-wpca-dashboard-widget-tasks.php:54
+msgid "Transients"
+msgstr ""
+
+#: includes/modules/admin/classes/class-wpca-login-two-factor-auth-tasks.php:45
+msgid "Two-Factor Authentication"
+msgstr ""
+
+#: includes/modules/admin/classes/class-wpca-login-two-factor-auth-tasks.php:81
+msgid "Two-factor authentication is required for this account."
+msgstr ""
+
+#: includes/modules/utilities/classes/class-wpca-helpers-validation-tasks.php:151
+msgid "Validation failed. Please check your entries."
+msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:77
+msgid "Warning"
+msgstr ""
+
+#: includes/modules/core/classes/class-wpca-diagnostics-health-checks-tasks.php:41
+msgid "WordPress version is below the supported 5.0."
+msgstr ""
+
+#: includes/wpca-core-admin-functions.php:137
+msgid "WP Clean Admin"
+msgstr ""
+
+#: includes/wpca-core-admin-functions.php:125
+msgid "WP Clean Admin Dashboard"
+msgstr ""
+
+#: includes/modules/core/classes/class-wpca-diagnostics-health.php:126
+msgid "WP Clean Admin health check"
+msgstr ""
+
+#: includes/wpca-core-admin-functions.php:126
+msgid "WP Clean Admin Settings"
+msgstr ""
+
+#: includes/modules/core/classes/class-wpca-diagnostics-health-checks-tasks.php:55
+msgid ""
+"XML-RPC is enabled; disable it in Security settings unless a client depends "
+"on it."
+msgstr ""
+
+#: includes/modules/admin/classes/class-wpca-dashboard-data.php:84
+msgid "Yes"
+msgstr ""
+
+#: includes/modules/utilities/classes/class-wpca-helpers-error-tasks.php:100
+msgid "You do not have permission to perform this action."
 msgstr ""

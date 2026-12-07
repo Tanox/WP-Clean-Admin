@@ -1,15 +1,34 @@
 # WP Clean Admin - Translation Guide
 
-> **适用基线**：1.9.17　|　**更新日期**：2026-11-22
-> 本文说明翻译文件结构与编译方式；开发规范以根 [`CONTRIBUTING.md`](../../CONTRIBUTING.md) 为准。
+> **适用基线**：1.10.1　|　**更新日期**：2026-12-07
+> 本文说明翻译文件结构、维护口径与编译方式；开发规范以根 [`CONTRIBUTING.md`](../../CONTRIBUTING.md) 为准。
+
+## 当前语言包状态（2026-12-07）
+
+| 文件 | 条目 | 状态 |
+|------|------|------|
+| `wp-clean-admin.pot` | 196 | 当前源码提取模板，覆盖全部 gettext 包装函数 |
+| `wp-clean-admin-zh_CN.po` / `.mo` | 195 / 195 | 100% 已翻译，0 未翻译、0 obsolete |
+| `wp-clean-admin-en_US.po` / `.mo` | 196 / 196 | 英文镜像与模板同步 |
+
+> 品牌名 `WP Clean Admin` 只保留在 `.pot` 模板中，**不写入任何 `.po/.mo` 的翻译条目**。WordPress 会回退到插件头原文，避免历史上空 `msgstr` 导致插件列表名称空白。
 
 ## 翻译文件结构
 
 本目录包含 WP Clean Admin 插件的国际化翻译文件：
 
 - `wp-clean-admin.pot` - 翻译模板文件，包含所有可翻译字符串
-- `wp-clean-admin-en_US.po` - 英文翻译文件
-- `wp-clean-admin-zh_CN.po` - 简体中文翻译文件
+- `wp-clean-admin-en_US.po` / `.mo` - 英文翻译文件与编译产物
+- `wp-clean-admin-zh_CN.po` / `.mo` - 简体中文翻译文件与编译产物
+
+## 维护口径与约束
+
+1. **模板先行**：新增或修改源码文案后，先重建 `.pot`，再从模板更新各语言 `.po`，最后编译 `.mo`；不要只改 `.mo`。
+2. **提取函数完整**：模板必须覆盖 `__`、`_e`、`esc_html__`、`esc_html_e`、`esc_attr__`、`esc_attr_e`、`_x`、`_ex`、`_n`、`_nx`，以及 `wpca_get_admin_page_title()` 中的 `$translate()` 调用。
+3. **占位符一致**：`%s`、`%d`、`%1$s` 等占位符与 HTML 标签必须与原文逐一对应；复数条目必须提供 `msgid_plural`。
+4. **品牌名不翻译**：`WP Clean Admin` 不进入 `.po/.mo` 条目，保持插件列表与插件头原文。
+5. **版本头同步**：`.po/.pot` 的 `Project-Id-Version` 由根 `VERSION` 经 `php tools/version-sync.php --write` 统一维护，不手动改版本号。
+6. **提交前校验**：确认 `.po` 100% translated、0 obsolete，`.mo` 条目数与 `.po` 一致，占位符校验 0 差异。
 
 ## 为什么翻译未生效？
 
@@ -48,6 +67,8 @@ brew install gettext
 msgfmt wp-clean-admin-zh_CN.po -o wp-clean-admin-zh_CN.mo
 msgfmt wp-clean-admin-en_US.po -o wp-clean-admin-en_US.mo
 ```
+
+> 若维护环境没有 GNU gettext，可用 Python `polib` 读取、写入和编译 `.po/.mo`；提交前仍须完成条目数与占位符校验。
 
 ## 验证翻译是否生效
 

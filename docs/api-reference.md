@@ -1,6 +1,6 @@
 # WP Clean Admin API 参考（T014）
 
-> **适用基线**：1.10.0　|　**更新日期**：2026-12-02　|　**状态**：快速参考
+> **适用基线**：1.10.1　|　**更新日期**：2026-12-02　|　**状态**：快速参考
 > **HTTP 接口权威契约**见 [`API接口文档.md`](API接口文档.md) 与 [`openapi.yaml`](openapi.yaml)；本文为全局函数/选项/核心类速查。扩展能力规范见 [`extension-api/spec.md`](../openspec/changes/规范改进与功能增强计划/specs/extension-api/spec.md)，不做前瞻性承诺。
 
 ## 全局函数库（`wpca_*` 前缀）

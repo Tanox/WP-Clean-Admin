@@ -5,7 +5,7 @@
  * 承载插件选项的读取、写入与递归消毒，从 wpca-core-functions.php 按职责抽取。
  *
  * @package WPCleanAdmin
- * @version 1.10.0
+ * @version 1.10.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.10

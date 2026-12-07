@@ -5,7 +5,7 @@
  * 本文件仅提供跨页面统一的 AJAX 失败提示，避免各模块重复 alert。
  *
  * @package WPCA
- * @version 1.10.0
+ * @version 1.10.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -28,6 +28,6 @@
                 .addClass('wpca-inline-message wpca-inline-error');
             $('body').append($notice);
         }
-        $notice.text(l10n.ajax_error || 'An AJAX error occurred. Please try again.').show();
+        $notice.text(l10n.ajax_error || 'An AJAX request failed. Please try again.').show();
     });
 })(jQuery);

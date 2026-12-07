@@ -3,7 +3,7 @@
  * wpca-wordpress-stubs.php —— 模块加载入口（原单体文件按 §4.5 拆分）。
  *
  * @package WPCleanAdmin
- * @version 1.10.0
+ * @version 1.10.1
  */
 
 require_once __DIR__ . '/wpca-wordpress-stubs-core.php';

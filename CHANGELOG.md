@@ -3,6 +3,26 @@
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `WPCA_VERSION` 为派生声明。
 > 变更格式见 `CONTRIBUTING.md` §5；版本更新与同步流程见 `CONTRIBUTING.md` §9 与 `docs/版本管理规范.md`。纯文档变更不提升插件版本，记录于 `[Unreleased]`。
 
+## [1.10.1] - 2026-12-07
+
+### 修复（Fixed）
+
+- fix(i18n): 重建 `wp-clean-admin.pot` 与 `wp-clean-admin-zh_CN.po/.mo`，覆盖当前源码提取出的 **196 条可翻译文案**（运行时 195 条，品牌名 `WP Clean Admin` 按历史约定保留原文），补齐设置页字段、菜单管理、登录验证码/2FA、诊断健康检查、角色 CRUD、通用错误与时间复数等缺失中文翻译
+- fix(i18n): POT 提取关键字扩展至 `esc_html__` / `esc_html_e` / `esc_attr__` / `esc_attr_e` / `_n` / `_nx` 及 `$translate()` 调用，避免后续重建模板漏词
+- fix(i18n): 同步 `wp-clean-admin-en_US.po/.mo` 至当前 196 条，消除模板与英文镜像漂移
+- fix(i18n): 将 `wpca-main.js` 的 AJAX 兜底提示接入 `wpcaSettingsLocalize.ajax_error`，中文界面不再回退英文提示
+- docs(i18n): 更新 `languages/README.md`，补充当前条目统计、品牌名不翻译约定、提取函数范围、占位符与版本头维护口径
+
+### 变更（Changed）
+
+- build: 根 `VERSION` 提升至 `1.10.1`，`php tools/version-sync.php --write` 同步 145 个受管声明
+
+### 验证
+
+- polib：zh_CN **195/195 已翻译**，0 未翻译、0 obsolete；POT 196 条；占位符与 HTML 标签校验 **0 差异**
+- 便携 PHP 8.3.37：全量 PHP lint **127 文件 0 失败**；PHPUnit 9.6.39 **72 tests / 329 assertions 全绿**
+- JS `node --check` **7 文件 0 失败**；`php tools/version-sync.php` 只读校验通过
+
 ## [1.10.0] - 2026-12-07
 
 ### 新增（Added）

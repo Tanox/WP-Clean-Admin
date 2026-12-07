@@ -4,7 +4,7 @@
  * 拖拽排序、上下移动、子菜单展开、显示状态与设置表单联动。
  *
  * @package WPCleanAdmin
- * @version 1.10.0
+ * @version 1.10.1
  * @author Tanox
  * @since 1.10.0
  */

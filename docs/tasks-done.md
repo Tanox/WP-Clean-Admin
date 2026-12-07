@@ -1,6 +1,6 @@
 # WP Clean Admin 已完成任务归档
 
-> **适用基线**：1.10.0　|　**更新日期**：2026-12-07　|　**状态**：历史归档
+> **适用基线**：1.10.1　|　**更新日期**：2026-12-07　|　**状态**：历史归档
 > 归档日期：2026-11-05 · 最近补充：2026-12-07 · 维护：Tanox
 > 本文件收录已从 `docs/tasks.md` 移出的**已完成**任务，保持主清单精简。
 > 版本号变更见根 `CHANGELOG.md`；开发规范见根 `CONTRIBUTING.md`；文档索引见 `docs/README.md`。
@@ -287,10 +287,28 @@
 - **样式**：`wpca-menu-manager.css` + `wpca-menu-manager-parts.css`，均 ≤200 行。
 - **验证**：新增 `MenuCustomizerTreeTest`（隐藏/受保护、分隔符排序含未知菜单尾部、分组保留、空配置重置）；PHPUnit 72 tests / 329 assertions 全绿；新增 JS `node --check` 通过。
 
-### 10.5 归档说明
+### 10.6 归档说明
 
 - 本批次完成后 `docs/tasks.md` 剩余 **11 项** 仍为真机验证/覆盖率/PHPCS 门禁类任务；本机已用便携 PHP 8.3.37 与 PHPUnit PHAR 实跑 67 tests / 285 assertions 全绿。
 - 本归档时间为 **2026-12-07 20:10 +08:00**。
+
+---
+
+## 十一、2026-12-07 中文语言包完善批次
+
+### 11.1 TASK-I18N-001 — 当前源码文案全量中文化（P1，已完成）
+
+- **审计**：旧 `wp-clean-admin-zh_CN.po` 虽有 257 条且表面 100% translated，但只覆盖旧版文案；当前源码提取出 196 条唯一文案，其中仅 10 条命中旧翻译。旧 POT 的 `X-Poedit-KeywordsList` 也未覆盖 `esc_html__` / `_n` 等包装函数。
+- **重建**：按当前源码重建 POT 196 条；zh_CN 写入 195 条运行时翻译（品牌名 `WP Clean Admin` 不入 `.po/.mo`，由 WordPress 回退原文）；en_US 同步 196 条并重新编译 `.mo`。
+- **覆盖范围**：设置页 General/Menu/Cleanup/Performance/Security/Diagnostics 字段名与说明、菜单管理交互与 AJAX 提示、登录验证码/2FA/失败锁定、诊断健康检查、角色 CRUD、通用错误与 `%d day/hour/minute/second` 复数。
+- **一致性**：占位符与 HTML 标签校验 0 差异；zh_CN 195/195 已翻译、0 未翻译、0 obsolete；POT 196 条。
+- **文档/版本**：`languages/README.md` 补充统计与维护口径；根 `VERSION` 1.10.0→1.10.1，`php tools/version-sync.php --write` 同步 145 个受管声明。
+- **验证**：便携 PHP 8.3.37 全量 lint 127 文件 0 失败；PHPUnit 72 tests / 329 assertions 全绿；JS `node --check` 7 文件 0 失败；版本只读校验通过。
+
+### 11.2 归档说明
+
+- 本批次完成后 `docs/tasks.md` 剩余 **11 项** 仍为真机验证/覆盖率/PHPCS 门禁类任务。
+- 本归档时间为 **2026-12-07 22:00 +08:00**，与 `docs/tasks.md` 本次更新时间戳一致。
 
 ---
 

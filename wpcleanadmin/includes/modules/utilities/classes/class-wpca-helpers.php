@@ -3,7 +3,7 @@
  * WPCleanAdmin Helpers Class
  *
  * @package WPCleanAdmin
- * @version  1.10.0
+ * @version  1.10.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15

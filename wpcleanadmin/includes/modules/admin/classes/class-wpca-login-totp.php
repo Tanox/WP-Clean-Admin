@@ -6,7 +6,7 @@
  * 从 Login_TwoFactor 主类抽取，保持单一职责。
  *
  * @package WPCleanAdmin
- * @version  1.10.0
+ * @version  1.10.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15

@@ -5,7 +5,7 @@
  * 按 `Settings_Field_Definitions` 的声明，把字段注册到对应 Tab 的 settings page。
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
- * @version 1.10.0
+ * @version 1.10.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15

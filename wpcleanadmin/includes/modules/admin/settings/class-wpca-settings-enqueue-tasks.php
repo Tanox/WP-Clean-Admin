@@ -6,7 +6,7 @@
  * 主类 `Settings` 通过 `use SettingsEnqueueTasks;` 组合。
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
- * @version 1.10.0
+ * @version 1.10.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -79,6 +79,7 @@ trait SettingsEnqueueTasks {
                     'savingText' => \__( 'Saving...', $text_domain ),
                     'successText' => \__( 'Settings saved successfully.', $text_domain ),
                     'errorText' => \__( 'Error saving settings.', $text_domain ),
+                    'ajax_error' => \__( 'An AJAX request failed. Please try again.', $text_domain ),
                 ) );
             }
 
