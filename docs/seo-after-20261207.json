@@ -1,0 +1,93 @@
+{
+  "repository": "Tanox/WP-Clean-Admin",
+  "generated_at_utc": "2026-12-07T16:35:35.147379+00:00",
+  "passed": 17,
+  "total": 17,
+  "checks": [
+    {
+      "id": "public_repository",
+      "ok": true,
+      "detail": "repository is public"
+    },
+    {
+      "id": "description_keywords",
+      "ok": true,
+      "detail": "221 chars; WordPress/cleanup/menu/performance/security"
+    },
+    {
+      "id": "topics_count",
+      "ok": true,
+      "detail": "20 topics"
+    },
+    {
+      "id": "required_topics",
+      "ok": true,
+      "detail": "missing: none"
+    },
+    {
+      "id": "homepage_live",
+      "ok": true,
+      "detail": "https://github.com/Tanox/WP-Clean-Admin#readme"
+    },
+    {
+      "id": "license",
+      "ok": true,
+      "detail": "GPL-2.0"
+    },
+    {
+      "id": "wiki_enabled",
+      "ok": true,
+      "detail": "has_wiki=True"
+    },
+    {
+      "id": "readme_structure",
+      "ok": true,
+      "detail": "missing: none"
+    },
+    {
+      "id": "readme_keywords",
+      "ok": true,
+      "detail": "missing: none"
+    },
+    {
+      "id": "release_notes",
+      "ok": true,
+      "detail": "release v1.10.1; 948 chars"
+    },
+    {
+      "id": "community_file:.github/CODE_OF_CONDUCT.md",
+      "ok": true,
+      "detail": ".github/CODE_OF_CONDUCT.md"
+    },
+    {
+      "id": "community_file:.github/CONTRIBUTING.md",
+      "ok": true,
+      "detail": ".github/CONTRIBUTING.md"
+    },
+    {
+      "id": "community_file:.github/SECURITY.md",
+      "ok": true,
+      "detail": ".github/SECURITY.md"
+    },
+    {
+      "id": "community_file:.github/SUPPORT.md",
+      "ok": true,
+      "detail": ".github/SUPPORT.md"
+    },
+    {
+      "id": "community_file:.github/PULL_REQUEST_TEMPLATE.md",
+      "ok": true,
+      "detail": ".github/PULL_REQUEST_TEMPLATE.md"
+    },
+    {
+      "id": "geo_file:llms.txt",
+      "ok": true,
+      "detail": "llms.txt"
+    },
+    {
+      "id": "geo_file:CITATION.cff",
+      "ok": true,
+      "detail": "CITATION.cff"
+    }
+  ]
+}

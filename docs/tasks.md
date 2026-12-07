@@ -16,7 +16,7 @@
 | 代码治理（>200 行拆分） | **已清零**：PHP/JS/CSS 均无超限文件、0 个登记排除项 |
 | 文档与规范 | 中文权威 + 8 份英文镜像；原型与设置页六 Tab/语义化 ID 对齐 |
 | 本轮完成 | 中文语言包重建（POT 196 条、zh_CN 195 条、en_US 196 条）；GitHub 仓库 SEO/GEO（README、Topics、描述、Homepage、Wiki 内容源、`llms.txt`、`CITATION.cff`、Release 说明、社交预览与检查脚本） |
-| 本轮实测 | polib：zh_CN 195/195 已翻译、0 obsolete、占位符 0 差异；便携 PHP 8.3.37：全量 lint 127 文件 0 失败；PHPUnit **72 tests / 329 assertions 全绿**；JS `node --check` 7 文件 0 失败；`repo_seo_check.py` 静态编译检查（远端检查待推送后执行） |
+| 本轮实测 | polib：zh_CN 195/195 已翻译、0 obsolete、占位符 0 差异；便携 PHP 8.3.37：全量 lint 127 文件 0 失败；PHPUnit **72 tests / 329 assertions 全绿**；`repo_seo_check.py` 远端检查 **17/17 通过**（退出码 0，报告 `docs/seo-after-20261207.json`）；`py_compile` 通过；YAML 解析通过；JS `node --check` 4 文件 0 失败 |
 | 客观阻塞 | 本机无 WordPress/MySQL/Docker、无 pcov/xdebug、无视频录制资源；真机验证 + 覆盖率门禁 + 教程录制无法在此环境闭环 |
 
 ---

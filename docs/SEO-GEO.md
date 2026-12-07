@@ -132,6 +132,8 @@ python tools/repo_seo_check.py --owner Tanox --repo WP-Clean-Admin \
 
 退出码 0 表示全部检查项通过。检查项包括：公开状态、描述关键词、Topics 数量与必需词、Homepage 可访问性、许可证、Wiki 状态、README 章节与关键词、Release 说明长度、社区健康文件、`llms.txt` 与 `CITATION.cff`。
 
+2026-12-07 实跑：`17/17` 通过，退出码 `0`，报告见 [`docs/seo-after-20261207.json`](seo-after-20261207.json)。
+
 ### 7.2 搜索可见性对比
 
 在优化前后使用同一组查询、同一地区、同一登录状态，记录 GitHub 搜索结果首页是否出现仓库：

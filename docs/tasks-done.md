@@ -322,7 +322,7 @@
 - **Release**：v1.10.1 Release 正文补全安装、变更、升级与验证信息（948 字符）；`.github/workflows/release.yml` 改为从 `CHANGELOG.md` 提取当前版本段落生成结构化说明。
 - **社区文件**：`.github/CONTRIBUTING.md`、`.github/SECURITY.md`、`.github/SUPPORT.md` 基线同步至 1.10.1，安全支持表更新为 1.10.x。
 - **Wiki 内容源**：新增 `docs/wiki/` 首页、安装、配置、FAQ、故障排除页面源文件。
-- **验证**：`tools/repo_seo_check.py` 检查仓库元数据、README 结构、社区文件、Release 说明与 GEO 文件；推送后执行远端检查并记录退出码。
+- **验证**：`tools/repo_seo_check.py` 检查仓库元数据、README 结构、社区文件、Release 说明与 GEO 文件；远端检查 17/17 通过（退出码 0），报告见 `docs/seo-after-20261207.json`。
 
 ### 12.2 归档说明
 
