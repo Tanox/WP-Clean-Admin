@@ -7,7 +7,7 @@
  * 与模块实际读取的 `resources.disable_emojis` 不一致）。
  *
  * @package WPCleanAdmin
- * @version 1.9.21
+ * @version 1.10.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18

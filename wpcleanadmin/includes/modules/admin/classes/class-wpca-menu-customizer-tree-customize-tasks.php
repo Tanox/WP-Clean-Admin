@@ -6,7 +6,7 @@
  * 主类 `Menu_Customizer_Tree` 通过 `use MenuCustomizerTreeCustomizeTasks;` 组合。
  *
  * @package WPCleanAdmin
- * @version 1.9.21
+ * @version 1.10.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -32,13 +32,19 @@ trait MenuCustomizerTreeCustomizeTasks {
     public function customize_admin_menu(): void {
         global $menu, $submenu;
 
+        if ( ! is_array( $menu ) ) {
+            return;
+        }
+
         $settings = $this->options->get_settings();
 
         // Customize menu items based on settings
-        if ( isset( $settings['menu_items'] ) ) {
+        if ( isset( $settings['menu_items'] ) && is_array( $settings['menu_items'] ) ) {
             foreach ( $settings['menu_items'] as $menu_slug => $menu_settings ) {
-                // Hide menu item
-                if ( isset( $menu_settings['hidden'] ) && $menu_settings['hidden'] ) {
+                $is_protected = in_array( $menu_slug, self::PROTECTED_MENU_SLUGS, true );
+
+                // Hide menu item（受保护菜单跳过，避免锁死设置入口）
+                if ( ! $is_protected && isset( $menu_settings['hidden'] ) && $menu_settings['hidden'] ) {
                     foreach ( $menu as $key => $menu_item ) {
                         if ( isset( $menu_item[2] ) && $menu_item[2] === $menu_slug ) {
                             unset( $menu[ $key ] );
@@ -80,12 +86,14 @@ trait MenuCustomizerTreeCustomizeTasks {
         }
 
         // Customize submenu items
-        if ( isset( $settings['submenu_items'] ) ) {
+        if ( isset( $settings['submenu_items'] ) && is_array( $settings['submenu_items'] ) ) {
             foreach ( $settings['submenu_items'] as $parent_slug => $submenu_items ) {
-                if ( isset( $submenu[ $parent_slug ] ) ) {
+                if ( isset( $submenu[ $parent_slug ] ) && is_array( $submenu_items ) ) {
                     foreach ( $submenu_items as $submenu_slug => $submenu_settings ) {
-                        // Hide submenu item
-                        if ( isset( $submenu_settings['hidden'] ) && $submenu_settings['hidden'] ) {
+                        $is_protected = in_array( $submenu_slug, self::PROTECTED_SUBMENU_SLUGS, true );
+
+                        // Hide submenu item（插件设置页受保护）
+                        if ( ! $is_protected && isset( $submenu_settings['hidden'] ) && $submenu_settings['hidden'] ) {
                             foreach ( $submenu[ $parent_slug ] as $key => $submenu_item ) {
                                 if ( isset( $submenu_item[2] ) && $submenu_item[2] === $submenu_slug ) {
                                     unset( $submenu[ $parent_slug ][ $key ] );
@@ -104,6 +112,16 @@ trait MenuCustomizerTreeCustomizeTasks {
                             }
                         }
                     }
+                }
+            }
+        }
+
+        // 重新索引，避免隐藏菜单后留下空洞键
+        $menu = array_values( $menu );
+        if ( is_array( $submenu ) ) {
+            foreach ( $submenu as $parent_slug => $submenu_items ) {
+                if ( is_array( $submenu_items ) ) {
+                    $submenu[ $parent_slug ] = array_values( $submenu_items );
                 }
             }
         }

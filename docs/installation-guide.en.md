@@ -1,6 +1,6 @@
 # WP Clean Admin Installation and Deployment Guide (English)
 
-> **Applies to**: 1.9.21  |  **Last updated**: 2026-12-02  |  **Status**: Current document
+> **Applies to**: 1.10.0  |  **Last updated**: 2026-12-02  |  **Status**: Current document
 > Audience: site administrators, operations staff and developers. Read [§1 Environment Requirements](#1-environment-requirements) before installing; feature details live in [`功能模块说明.md`](功能模块说明.md).
 > The Simplified Chinese original is [`安装部署指南.md`](安装部署指南.md); when the two diverge, the Chinese original wins.
 
@@ -64,7 +64,7 @@ Admin → Plugins → Add New → Upload Plugin → choose wp-clean-admin.zip �
 
 ### 4.1 Entry point and tabs
 
-Admin → **WP Clean Admin → Settings**. The page contains five tabs: General / Cleanup / Performance / Security / Diagnostics. Containers and buttons carry semantic IDs (`wpca-settings-wrap`, `wpca-settings-tabs`, `wpca-tab-diagnostics`, and so on) for automation and troubleshooting.
+Admin → **WP Clean Admin → Settings**. The page contains six tabs: General / Menu / Cleanup / Performance / Security / Diagnostics. Containers and buttons carry semantic IDs (`wpca-settings-wrap`, `wpca-settings-tabs`, `wpca-menu-manager`, `wpca-tab-diagnostics`, and so on) for automation and troubleshooting.
 
 ### 4.2 Defaults written on activation (`wp-clean-admin.php:142-169`)
 
@@ -111,7 +111,7 @@ sequenceDiagram
 
 | Environment | Installation method | Configuration differences | Verification focus |
 |-------------|---------------------|---------------------------|---------------------|
-| Local development | Source checkout + `composer install`; symlink or copy the plugin directory into `wp-content/plugins/` | `WP_DEBUG=true`; use the file/memory cache backend; disable enforced 2FA to ease debugging | No plugin exceptions in `wpca_init()`; all five tabs visible; AJAX nonce valid |
+| Local development | Source checkout + `composer install`; symlink or copy the plugin directory into `wp-content/plugins/` | `WP_DEBUG=true`; use the file/memory cache backend; disable enforced 2FA to ease debugging | No plugin exceptions in `wpca_init()`; all six tabs visible; AJAX nonce valid |
 | Staging | Same-version Release zip as production | Copy production configuration with sensitive data redacted; enable diagnostics `show_warnings` | Same PHP/WP version as production; cache/database cleanup does not delete anything unintended |
 | Production (single site) | Release zip uploaded through the admin | Enable only verified switches; `WP_DEBUG=false` | First-screen performance, login flow, REST/captcha behaviour, backup restore drill |
 | Production (multisite) | Network activation or per-site activation | `Helpers::is_network_activated()` provides network-activation detection; settings are stored per site | Each site's `wpca_settings` is independent; verify roles and menu customization per site |
@@ -142,6 +142,7 @@ sequenceDiagram
 
 | Document version | Applies to plugin version | Date | Maintainer | Summary |
 |------------------|---------------------------|------|------------|---------|
+| 1.4 | 1.10.0 | 2026-12-07 | Tanox | Settings page updated to six tabs including the Menu manager; semantic ID list extended |
 | 1.3 | 1.9.19 | 2026-12-02 | Tanox | Settings page corrected to five tabs (General/Cleanup/Performance/Security/Diagnostics); semantic ID list updated |
 | 1.2 | 1.9.18 | 2026-12-01 | Tanox | Corrected the settings page to four tabs (General/Cleanup/Performance/Security) |
 | 1.1 | 1.9.18 | 2026-11-25 | Tanox | Aligned the CI row with the two non-blocking gates; confirmed the cache directory as `uploads/wpca-cache/` |

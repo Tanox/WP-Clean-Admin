@@ -6,7 +6,7 @@
  * 主类 `Settings` 通过 `use SettingsEnqueueTasks;` 组合。
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
- * @version 1.9.21
+ * @version 1.10.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -80,6 +80,66 @@ trait SettingsEnqueueTasks {
                     'successText' => \__( 'Settings saved successfully.', $text_domain ),
                     'errorText' => \__( 'Error saving settings.', $text_domain ),
                 ) );
+            }
+
+            // 菜单管理 Tab：拖拽排序 + 显示/隐藏，独立于设置表单走 AJAX
+            $menu_js_path = ( defined( 'WPCA_PLUGIN_DIR' ) ? WPCA_PLUGIN_DIR : '' ) . 'assets/js/wpca-menu-manager.js';
+            if ( defined( 'WPCA_PLUGIN_DIR' ) && file_exists( $menu_js_path ) ) {
+                \wp_enqueue_style(
+                    'wpca-menu-manager',
+                    $plugin_url . 'assets/css/wpca-menu-manager.css',
+                    array( 'wpca-components' ),
+                    $plugin_version
+                );
+                \wp_enqueue_style(
+                    'wpca-menu-manager-parts',
+                    $plugin_url . 'assets/css/wpca-menu-manager-parts.css',
+                    array( 'wpca-menu-manager' ),
+                    $plugin_version
+                );
+                \wp_enqueue_script(
+                    'wpca-menu-manager',
+                    $plugin_url . 'assets/js/wpca-menu-manager.js',
+                    array( 'jquery', 'wpca-main', 'wpca-settings' ),
+                    $plugin_version,
+                    true
+                );
+                \wp_enqueue_script(
+                    'wpca-menu-manager-ui',
+                    $plugin_url . 'assets/js/wpca-menu-manager-ui.js',
+                    array( 'jquery', 'wpca-menu-manager' ),
+                    $plugin_version,
+                    true
+                );
+
+                if ( function_exists( 'wp_localize_script' ) ) {
+                    $customizer_class = '\WPCleanAdmin\Modules\Admin\Classes\Menu_Customizer';
+                    $menu_settings    = array();
+
+                    if ( class_exists( $customizer_class ) ) {
+                        $customizer    = $customizer_class::getInstance();
+                        $menu_settings = $customizer->get_settings();
+                    }
+
+                    \wp_localize_script(
+                        'wpca-menu-manager',
+                        'wpcaMenuManager',
+                        array(
+                            'settings' => $menu_settings,
+                            'nonce'    => function_exists( 'wp_create_nonce' ) ? \wp_create_nonce( 'wpca_ajax_nonce' ) : '',
+                            'ajaxUrl'  => function_exists( 'admin_url' ) ? \admin_url( 'admin-ajax.php' ) : '',
+                            'messages' => array(
+                                'saving'      => \__( 'Saving menu settings...', $text_domain ),
+                                'saved'       => \__( 'Menu settings saved. Reloading...', $text_domain ),
+                                'error'       => \__( 'Failed to save menu settings.', $text_domain ),
+                                'confirmReset' => \__( 'Reset all menu customizations? This cannot be undone.', $text_domain ),
+                                'resetting'   => \__( 'Resetting menu settings...', $text_domain ),
+                                'reset'       => \__( 'Menu settings reset. Reloading...', $text_domain ),
+                                'resetError'  => \__( 'Failed to reset menu settings.', $text_domain ),
+                            ),
+                        )
+                    );
+                }
             }
         }
     }

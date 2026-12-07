@@ -5,7 +5,7 @@
  * 承载 admin bar 定制与结构导出/导入逻辑，从 Menu_Customizer 主类抽取。
  *
  * @package WPCleanAdmin
- * @version  1.9.21
+ * @version  1.10.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -18,11 +18,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once __DIR__ . '/class-wpca-menu-customizer-options.php';
+require_once __DIR__ . '/class-wpca-menu-customizer-structure-tasks.php';
 
 /**
  * 菜单渲染/导出类
  */
 class Menu_Customizer_Render {
+
+    use MenuCustomizerStructureTasks;
 
     /**
      * 设置操作处理器
@@ -75,55 +78,6 @@ class Menu_Customizer_Render {
                 }
             }
         }
-    }
-
-    /**
-     * Get admin menu structure
-     *
-     * @return array
-     * @global array $menu
-     * @global array $submenu
-     */
-    public function get_admin_menu_structure(): array {
-        global $menu, $submenu;
-
-        $structure = array();
-
-        if ( ! isset( $menu ) ) {
-            return $structure;
-        }
-
-        foreach ( $menu as $menu_item ) {
-            if ( empty( $menu_item[0] ) || $menu_item[0] === '-' ) {
-                continue;
-            }
-
-            $menu_slug = isset( $menu_item[2] ) ? $menu_item[2] : '';
-            if ( '' === $menu_slug ) {
-                continue;
-            }
-
-            $sub_items = array();
-
-            if ( isset( $submenu[ $menu_slug ] ) ) {
-                foreach ( $submenu[ $menu_slug ] as $submenu_item ) {
-                    $sub_items[] = array(
-                        'title' => isset( $submenu_item[0] ) ? $submenu_item[0] : '',
-                        'slug'  => isset( $submenu_item[2] ) ? $submenu_item[2] : ''
-                    );
-                }
-            }
-
-            $structure[] = array(
-                'title'    => $menu_item[0],
-                'slug'     => $menu_slug,
-                'icon'     => isset( $menu_item[6] ) ? $menu_item[6] : '',
-                'position' => isset( $menu_item[5] ) ? $menu_item[5] : '',
-                'submenu'  => $sub_items
-            );
-        }
-
-        return $structure;
     }
 
     /**

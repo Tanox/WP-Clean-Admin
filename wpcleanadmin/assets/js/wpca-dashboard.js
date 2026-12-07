@@ -2,7 +2,7 @@
  * WP Clean Admin Dashboard JS
  *
  * @package WPCA
- * @version 1.9.21
+ * @version 1.10.0
  */
 jQuery(document).ready(function($) {
     /**

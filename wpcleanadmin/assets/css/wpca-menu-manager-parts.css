@@ -1,0 +1,73 @@
+/**
+ * WP Clean Admin — 菜单管理 Tab（子菜单/提示/响应式）
+ *
+ * 子菜单行、保存状态、空状态与窄屏布局。
+ *
+ * @package WPCleanAdmin
+ * @version 1.10.0
+ * @author Tanox
+ * @since 1.10.0
+ */
+
+.wpca-menu-sublist {
+    padding: 0 12px 8px 56px;
+    background: #fbfbfc;
+}
+
+.wpca-menu-subitem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    border-top: 1px dashed #e5e5e5;
+    font-size: 12px;
+}
+
+.wpca-menu-subitem:first-child {
+    border-top: 0;
+}
+
+.wpca-menu-manager-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+}
+
+.wpca-menu-message {
+    font-size: 13px;
+}
+
+.wpca-menu-message.is-error {
+    color: #b32d2e;
+}
+
+.wpca-menu-message.is-success {
+    color: #1d6b3a;
+}
+
+.wpca-menu-empty {
+    padding: 16px;
+    border: 1px dashed #c3c4c7;
+    border-radius: 4px;
+    color: #646970;
+}
+
+@media screen and (max-width: 782px) {
+    .wpca-menu-manager-header {
+        flex-direction: column;
+    }
+
+    .wpca-menu-item-main {
+        flex-wrap: wrap;
+    }
+
+    .wpca-menu-move {
+        margin-left: 0;
+    }
+
+    .wpca-menu-sublist {
+        padding-left: 24px;
+    }
+}

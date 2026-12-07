@@ -1,6 +1,6 @@
 # WP Clean Admin FAQ and Troubleshooting Guide (English)
 
-> **Applies to**: 1.9.21  |  **Last updated**: 2026-12-02  |  **Status**: User documentation
+> **Applies to**: 1.10.0  |  **Last updated**: 2026-12-02  |  **Status**: User documentation
 > Read first: [`installation-guide.en.md`](installation-guide.en.md), [`user-guide.en.md`](user-guide.en.md). This document lists **known behaviours of the current version**; defect tracking lives in [`优化建议.md`](优化建议.md) and [`tasks.md`](tasks.md).
 > The Simplified Chinese original is [`FAQ与故障排除.md`](FAQ与故障排除.md); when the two diverge, the Chinese original wins.
 
@@ -18,10 +18,10 @@
 ## 1. Frequently Asked Questions
 
 **Q1: Where do I configure the plugin after activation?**
-Admin → WP Clean Admin → Settings, with five tabs: General / Cleanup / Performance / Security / Diagnostics. The plugin list also shows a Settings shortcut link (`wp-clean-admin.php:174-182`) pointing to `options-general.php?page=wp-clean-admin`.
+Admin → WP Clean Admin → Settings, with six tabs: General / Menu / Cleanup / Performance / Security / Diagnostics. The plugin list also shows a Settings shortcut link (`wp-clean-admin.php:174-182`) pointing to `options-general.php?page=wp-clean-admin`.
 
 **Q2: Why do I see no change after enabling menu customization?**
-This defect was fixed in 1.9.18: the menu customizer now uses `wpca_menu_customizer_settings` as its **single data source** (`Menu_Customizer_Options` owns the reads and writes; Tree/Render receive the same instance through constructor injection), and all four AJAX actions are **registered unconditionally** (they are no longer guarded by the disabled-by-default `settings.menu_customizer` switch). Data from the older `wpca_settings.menu_customizer` key is migrated idempotently on the first read. If nothing still changes, confirm that the `admin-ajax.php` request in your browser's Network panel returns `success:true`, then flush your object cache and retry.
+First open **Settings → Clean Admin → Menu** and confirm the target menu's "Show" checkbox is ticked and the order was saved. The Settings top-level menu and the plugin's own page are protected and cannot be hidden. Since 1.9.18 the menu customizer uses `wpca_menu_customizer_settings` as its **single data source** (`Menu_Customizer_Options` owns the reads and writes; Tree/Render receive the same instance through constructor injection), and all four AJAX actions are **registered unconditionally** (they are no longer guarded by the disabled-by-default `settings.menu_customizer` switch). Data from the older `wpca_settings.menu_customizer` key is migrated idempotently on the first read. If nothing still changes, confirm that the `admin-ajax.php` request in your browser's Network panel returns `success:true`, then flush your object cache and retry.
 
 **Q3: Why do saved settings not take effect immediately?**
 Settings are written to `wpca_settings` and read on the next request through `wpca_get_settings()` (request-level memoization since 1.9.18; write paths invalidate the cache automatically). If your site uses an object-cache plugin, flush its cache. Field echo was also fixed in 1.9.18: rendering now reads the nested `wpca_settings[group][id]` first and falls back to the standalone option, and the form `name` attribute matches (OPT-003).
@@ -102,6 +102,7 @@ Legacy menu customization data is migrated **idempotently** from `wpca_settings.
 
 | Document version | Applies to plugin version | Date | Maintainer | Summary |
 |------------------|---------------------------|------|------------|---------|
+| 1.4 | 1.10.0 | 2026-12-07 | Tanox | Documented the Menu tab, hidden-item recovery and protected menus; aligned with `FAQ与故障排除.md` v1.5 |
 | 1.3 | 1.9.19 | 2026-12-02 | Tanox | Diagnostics tab delivered (switch, 12-hour report cache, `#wpca-health-notice`); settings entry corrected to `options-general.php?page=wp-clean-admin` |
 | 1.2 | 1.9.18 | 2026-12-01 | Tanox | Synced the login protection wording: Q4/Q5 and the matrix now reflect switches that are off by default and 2FA binding on the profile page; aligned with `FAQ与故障排除.md` v1.3 |
 | 1.1 | 1.9.18 | 2026-11-25 | Tanox | Added the post-upgrade data migration entry (Q13); corrected the 2FA recovery-code statement; aligned with `FAQ与故障排除.md` v1.2 |

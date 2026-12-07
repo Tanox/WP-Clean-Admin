@@ -1,0 +1,133 @@
+/**
+ * WP Clean Admin — 后台菜单管理核心
+ *
+ * 收集表单状态并通过 AJAX 保存/重置；界面交互见 wpca-menu-manager-ui.js。
+ *
+ * @package WPCleanAdmin
+ * @version 1.10.0
+ * @author Tanox
+ * @since 1.10.0
+ */
+
+(function ($) {
+    'use strict';
+
+    window.WPCleanAdmin = window.WPCleanAdmin || {};
+
+    var Menu = window.WPCleanAdmin.Menu = window.WPCleanAdmin.Menu || {};
+    var data = window.wpcaMenuManager || {};
+    var messages = data.messages || {};
+    var saving = false;
+
+    function showMessage(text, isError) {
+        var $box = $('#wpca-menu-message');
+
+        if (!$box.length) {
+            return;
+        }
+
+        $box.removeClass('is-error is-success')
+            .addClass(isError ? 'is-error' : 'is-success')
+            .text(text || '');
+    }
+
+    Menu.collect = function () {
+        var settings = $.extend(true, {}, data.settings || {});
+        var items = settings.menu_items || {};
+        var subItems = settings.submenu_items || {};
+        var cleanItems = {};
+
+        settings.enabled = true;
+        settings.menu_order = [];
+
+        $('#wpca-menu-list .wpca-menu-item').each(function () {
+            var $item = $(this);
+            var slug = $item.attr('data-slug');
+
+            if (!slug) {
+                return;
+            }
+
+            settings.menu_order.push(slug);
+
+            cleanItems[slug] = $.extend({}, items[slug] || {});
+            cleanItems[slug].hidden = $item.find('.wpca-menu-visible').is(':checked') ? 0 : 1;
+
+            $item.find('.wpca-menu-subitem').each(function () {
+                var $sub = $(this);
+                var parent = $sub.attr('data-parent');
+                var childSlug = $sub.attr('data-slug');
+
+                if (!parent || !childSlug) {
+                    return;
+                }
+
+                subItems[parent] = subItems[parent] || {};
+                subItems[parent][childSlug] = $.extend({}, subItems[parent][childSlug] || {});
+                subItems[parent][childSlug].hidden = $sub.find('.wpca-menu-sub-visible').is(':checked') ? 0 : 1;
+            });
+        });
+
+        settings.menu_items = cleanItems;
+        settings.submenu_items = subItems;
+
+        return settings;
+    };
+
+    function request(action, extraData, onSuccess, errorText) {
+        if (saving || !data.ajaxUrl) {
+            return;
+        }
+
+        saving = true;
+        $('#wpca-menu-save, #wpca-menu-reset').prop('disabled', true);
+
+        $.ajax({
+            url: data.ajaxUrl,
+            type: 'POST',
+            dataType: 'json',
+            data: $.extend({
+                action: action,
+                _wpnonce: data.nonce
+            }, extraData || {})
+        }).done(function (response) {
+            if (response && response.success) {
+                onSuccess(response);
+                return;
+            }
+
+            showMessage((response && response.message) || errorText || messages.error, true);
+        }).fail(function () {
+            showMessage(errorText || messages.error, true);
+        }).always(function () {
+            saving = false;
+            $('#wpca-menu-save, #wpca-menu-reset').prop('disabled', false);
+        });
+    }
+
+    Menu.save = function () {
+        showMessage(messages.saving, false);
+
+        request('wpca_save_menu_customizer', { settings: Menu.collect() }, function () {
+            showMessage(messages.saved, false);
+            window.setTimeout(function () {
+                window.location.reload();
+            }, 700);
+        });
+    };
+
+    Menu.reset = function () {
+        if (!window.confirm(messages.confirmReset)) {
+            return;
+        }
+
+        showMessage(messages.resetting, false);
+
+        request('wpca_reset_menu_customizer', {}, function () {
+            showMessage(messages.reset, false);
+            window.setTimeout(function () {
+                window.location.reload();
+            }, 700);
+        }, messages.resetError);
+    };
+})(jQuery);

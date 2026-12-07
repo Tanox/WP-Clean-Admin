@@ -5,7 +5,7 @@
  * 承载菜单定制设置的读写与分组 CRUD，从 Menu_Customizer 主类抽取。
  *
  * @package WPCleanAdmin
- * @version  1.9.21
+ * @version  1.10.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -43,10 +43,12 @@ class Menu_Customizer_Options {
         $settings = ( function_exists( '\get_option' ) ? \get_option( self::OPTION_KEY, array() ) : array() );
 
         $default_settings = array(
-            'enabled'        => false,
-            'menu_items'     => array(),
-            'submenu_items'  => array(),
-            'admin_bar_items' => array()
+            'enabled'         => false,
+            'menu_items'      => array(),
+            'submenu_items'   => array(),
+            'admin_bar_items' => array(),
+            'menu_order'      => array(),
+            'menu_groups'     => array()
         );
 
         return ( function_exists( '\wp_parse_args' ) ? \wp_parse_args( $settings, $default_settings ) : array_merge( $default_settings, $settings ) );
@@ -68,7 +70,16 @@ class Menu_Customizer_Options {
      * @return bool
      */
     public function reset_settings(): bool {
-        return ( function_exists( '\delete_option' ) ? \delete_option( self::OPTION_KEY ) : false );
+        if ( ! function_exists( '\delete_option' ) ) {
+            return false;
+        }
+
+        // 选项本来就不存在时视为重置成功，避免首次点击“重置”返回失败。
+        if ( function_exists( '\get_option' ) && false === \get_option( self::OPTION_KEY, false ) ) {
+            return true;
+        }
+
+        return \delete_option( self::OPTION_KEY );
     }
 
     /**

@@ -1,0 +1,136 @@
+<?php
+/**
+ * 菜单定制树逻辑测试
+ *
+ * 覆盖隐藏/受保护菜单、排序分隔符与分组保留。
+ *
+ * @package WPCleanAdmin
+ * @version 1.10.0
+ */
+
+namespace WPCleanAdmin\Tests;
+
+use PHPUnit\Framework\TestCase;
+use WPCleanAdmin\Modules\Admin\Classes\Menu_Customizer_Options;
+use WPCleanAdmin\Modules\Admin\Classes\Menu_Customizer_Tree;
+
+require_once __DIR__ . '/bootstrap.php';
+
+class MenuCustomizerTreeTest extends TestCase {
+
+    protected function setUp(): void {
+        $GLOBALS['wpca_test_options'] = array();
+        $GLOBALS['menu']              = array();
+        $GLOBALS['submenu']           = array();
+    }
+
+    protected function tearDown(): void {
+        unset( $GLOBALS['menu'], $GLOBALS['submenu'] );
+        $GLOBALS['wpca_test_options'] = array();
+    }
+
+    public function test_hidden_items_are_removed_but_protected_items_remain(): void {
+        $options = new Menu_Customizer_Options();
+        $options->save_settings(
+            array(
+                'menu_items' => array(
+                    'index.php'            => array( 'hidden' => true ),
+                    'options-general.php'  => array( 'hidden' => true ),
+                    'edit.php'             => array( 'hidden' => true ),
+                ),
+                'submenu_items' => array(
+                    'options-general.php' => array(
+                        'wp-clean-admin'    => array( 'hidden' => true ),
+                        'options-writing.php' => array( 'hidden' => true ),
+                    ),
+                ),
+            )
+        );
+
+        $GLOBALS['menu'] = array(
+            array( 'Dashboard', 'read', 'index.php', '', 'menu-top', 2 ),
+            array( 'Settings', 'manage_options', 'options-general.php', '', 'menu-top', 80 ),
+            array( 'Posts', 'edit_posts', 'edit.php', '', 'menu-top', 5 ),
+        );
+        $GLOBALS['submenu'] = array(
+            'options-general.php' => array(
+                array( 'Settings', 'manage_options', 'options-general.php' ),
+                array( 'Clean Admin', 'manage_options', 'wp-clean-admin' ),
+                array( 'Writing', 'manage_options', 'options-writing.php' ),
+            ),
+        );
+
+        ( new Menu_Customizer_Tree( $options ) )->customize_admin_menu();
+
+        $this->assertSame(
+            array( 'options-general.php' ),
+            array_values( array_column( $GLOBALS['menu'], 2 ) )
+        );
+        $this->assertSame(
+            array( 'options-general.php', 'wp-clean-admin' ),
+            array_values( array_column( $GLOBALS['submenu']['options-general.php'], 2 ) )
+        );
+    }
+
+    public function test_menu_order_keeps_separator_with_previous_item(): void {
+        $menu = array(
+            array( 'Dashboard', 'read', 'index.php', '', 'menu-top', 2 ),
+            array( '', 'read', 'separator1', '', 'separator', 3 ),
+            array( 'Settings', 'manage_options', 'options-general.php', '', 'menu-top', 80 ),
+            array( 'Posts', 'edit_posts', 'edit.php', '', 'menu-top', 5 ),
+        );
+
+        $tree = new Menu_Customizer_Tree( new Menu_Customizer_Options() );
+        $tree->apply_menu_order( $menu, array( 'edit.php', 'options-general.php', 'index.php' ) );
+
+        $this->assertSame(
+            array( 'edit.php', 'options-general.php', 'index.php', 'separator1' ),
+            array_column( $menu, 2 )
+        );
+    }
+
+    public function test_separator_after_unknown_item_stays_at_end(): void {
+        $menu = array(
+            array( 'Dashboard', 'read', 'index.php', '', 'menu-top', 2 ),
+            array( 'New Plugin', 'read', 'new-plugin.php', '', 'menu-top', 50 ),
+            array( '', 'read', 'separator-new', '', 'separator', 51 ),
+            array( 'Settings', 'manage_options', 'options-general.php', '', 'menu-top', 80 ),
+        );
+
+        $tree = new Menu_Customizer_Tree( new Menu_Customizer_Options() );
+        $tree->apply_menu_order( $menu, array( 'index.php', 'options-general.php' ) );
+
+        $this->assertSame(
+            array( 'index.php', 'options-general.php', 'new-plugin.php', 'separator-new' ),
+            array_column( $menu, 2 )
+        );
+    }
+
+    public function test_reset_without_existing_option_is_successful(): void {
+        $options = new Menu_Customizer_Options();
+
+        $this->assertTrue( $options->reset_settings() );
+    }
+
+    public function test_menu_groups_keep_grouped_items(): void {        $menu = array(
+            array( 'Dashboard', 'read', 'index.php', '', 'menu-top', 2 ),
+            array( 'Posts', 'edit_posts', 'edit.php', '', 'menu-top', 5 ),
+            array( 'Settings', 'manage_options', 'options-general.php', '', 'menu-top', 80 ),
+        );
+
+        $tree = new Menu_Customizer_Tree( new Menu_Customizer_Options() );
+        $tree->apply_menu_groups(
+            $menu,
+            array(
+                'main' => array(
+                    'enabled'    => true,
+                    'menu_items' => array( 'edit.php' ),
+                ),
+            )
+        );
+
+        $this->assertCount( 4, $menu );
+        $this->assertSame( 'separator-main', $menu[1][2] );
+        $this->assertSame( 'edit.php', $menu[2][2] );
+    }
+}

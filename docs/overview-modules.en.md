@@ -1,6 +1,6 @@
 # WP Clean Admin — Functional Module Reference
 
-> **Applies to baseline**: 1.9.21 | **Updated**: 2026-12-03 | **Status**: current
+> **Applies to baseline**: 1.10.0 | **Updated**: 2026-12-03 | **Status**: current
 > Authoritative implementation: `wpcleanadmin/includes/modules/**` (legacy root classes are archived and are not an implementation reference). Terminology: `CONTRIBUTING.md` §10. Optimizations: [`optimizations.en.md`](optimizations.en.md).
 
 ## Contents
@@ -49,14 +49,17 @@
 `Menu_Customizer` provides, through task traits:
 
 - Menu items: hide, rename, icon replacement, reorder.
+- Menu structure: `MenuCustomizerStructureTasks` captures the pre-customization snapshot on `admin_menu` priority 998, filters by current user capabilities and sorts by the saved order; the settings page can therefore show and restore hidden items.
+- Protected menus: `Menu_Customizer_Tree::PROTECTED_MENU_SLUGS` / `PROTECTED_SUBMENU_SLUGS` protect the Settings top-level menu and the plugin's own page in both the UI and backend.
+- Menu manager UI: the settings page Menu tab (`Settings_Menu_Tab`) supports drag reorder, move up/down, top-level/submenu visibility, expand/collapse, save and reset. `wpca-menu-manager.js` handles data/AJAX; `wpca-menu-manager-ui.js` handles drag and controls.
 - Admin bar nodes: hide and rename.
 - Menu groups: create/update/delete/list.
 - Import/export: `export_settings()` / `import_settings()`.
 - Four AJAX actions (save/reset/export/import), all verifying `_wpnonce` (`wpca_ajax_nonce`) and `manage_options`.
 
-**Data flow**: customizer UI → `verify_ajax_request` → `Helpers::sanitize_settings` → `wpca_menu_customizer_settings` → Tree/Render unified read → menu/admin-bar output.
+**Data flow**: settings Menu tab / customizer UI → `verify_ajax_request` → `Helpers::sanitize_settings` → `wpca_menu_customizer_settings` → Tree/Render unified read → menu/admin-bar output.
 
-**Implementation status**: `wpca_menu_customizer_settings` is the single source of truth; the four AJAX actions are registered unconditionally; legacy data is migrated idempotently on first read (OPT-001). The unimplemented tree/ordering sketch was formally removed from the prototype (TASK-FEAT-007 closed in 1.9.20).
+**Implementation status**: `wpca_menu_customizer_settings` is the single source of truth; the four AJAX actions are registered unconditionally; legacy data is migrated idempotently on first read (OPT-001). Since 1.10.0 the settings page exposes a real Menu tab, including hidden-item recovery and protected menus.
 
 ## 4. Permissions and roles
 

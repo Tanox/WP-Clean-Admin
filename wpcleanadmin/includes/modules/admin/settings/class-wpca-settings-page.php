@@ -5,7 +5,7 @@
  * 承载设置页面（Tab 布局 HTML）的渲染，从 Settings 主类抽取。
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
- * @version  1.9.21
+ * @version  1.10.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -16,6 +16,8 @@ namespace WPCleanAdmin\Modules\Admin\Settings;
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
+
+require_once __DIR__ . '/class-wpca-settings-menu-tab.php';
 
 /**
  * 设置页面渲染类
@@ -45,6 +47,10 @@ class Settings_Page {
                             <span class="dashicons dashicons-admin-generic"></span>
                             <?php echo \esc_html( \__( 'General', $text_domain ) ); ?>
                         </button>
+                        <button type="button" class="wpca-tab-button" id="wpca-tab-btn-menu" role="tab" aria-selected="false" aria-controls="wpca-tab-menu" data-tab="menu">
+                            <span class="dashicons dashicons-menu-alt"></span>
+                            <?php echo \esc_html( \__( 'Menu', $text_domain ) ); ?>
+                        </button>
                         <button type="button" class="wpca-tab-button" id="wpca-tab-btn-cleanup" role="tab" aria-selected="false" aria-controls="wpca-tab-cleanup" data-tab="cleanup">
                             <span class="dashicons dashicons-clipboard"></span>
                             <?php echo \esc_html( \__( 'Cleanup', $text_domain ) ); ?>
@@ -70,6 +76,14 @@ class Settings_Page {
                             if ( function_exists( 'do_settings_sections' ) ) {
                                 \do_settings_sections( 'wp-clean-admin-general' );
                             }
+                            ?>
+                        </div>
+
+                        <!-- Menu Tab -->
+                        <div class="wpca-tab-content" id="wpca-tab-menu" role="tabpanel" aria-labelledby="wpca-tab-btn-menu">
+                            <?php
+                            $menu_tab = new Settings_Menu_Tab();
+                            $menu_tab->render();
                             ?>
                         </div>
 

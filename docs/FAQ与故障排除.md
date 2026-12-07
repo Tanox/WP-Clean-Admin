@@ -1,6 +1,6 @@
 # WP Clean Admin FAQ 与故障排除指南
 
-> **适用基线**：1.9.21　|　**更新日期**：2026-12-02　|　**状态**：用户文档
+> **适用基线**：1.10.0　|　**更新日期**：2026-12-02　|　**状态**：用户文档
 > 前置阅读：[`安装部署指南.md`](安装部署指南.md)、[`user-guide.md`](user-guide.md)。本文列出**当前版本已知现象**；缺陷跟踪见 [`优化建议.md`](优化建议.md) 与 [`tasks.md`](tasks.md)。
 
 ## 目录
@@ -17,10 +17,10 @@
 ## 1. 常见问题（FAQ）
 
 **Q1：插件激活后在哪里配置？**
-后台 → WP Clean Admin → 设置，包含 General / Cleanup / Performance / Security / Diagnostics 五个选项卡。插件列表也有 Settings 快捷链接（`wp-clean-admin.php:218-233`）。
+后台 → WP Clean Admin → 设置，包含 General / Menu / Cleanup / Performance / Security / Diagnostics 六个选项卡。插件列表也有 Settings 快捷链接（`wp-clean-admin.php:218-233`）。
 
 **Q2：为什么开启菜单定制后看不到变化？**
-1.9.18 起该缺陷已修复：菜单定制统一以 `wpca_menu_customizer_settings` 为**唯一数据源**（`Menu_Customizer_Options` 负责读写，Tree/Render 通过构造器注入同一实例），4 个 AJAX action **无条件注册**（不再受默认未启用的 `settings.menu_customizer` 守卫限制），旧版 `wpca_settings.menu_customizer` 数据会在首次读取时幂等迁移。若仍无变化，请先确认浏览器 Network 中 `admin-ajax.php` 返回 `success:true`，并清空对象缓存后重试。
+先在「设置 → Clean Admin → Menu」确认目标菜单的「显示」已勾选、排序已保存；「设置」顶级菜单与插件设置页是受保护项，无法隐藏。1.9.18 起菜单定制统一以 `wpca_menu_customizer_settings` 为**唯一数据源**（`Menu_Customizer_Options` 负责读写，Tree/Render 通过构造器注入同一实例），4 个 AJAX action **无条件注册**（不再受默认未启用的 `settings.menu_customizer` 守卫限制），旧版 `wpca_settings.menu_customizer` 数据会在首次读取时幂等迁移。若仍无变化，请先确认浏览器 Network 中 `admin-ajax.php` 返回 `success:true`，并清空对象缓存后重试。
 
 **Q3：设置保存后没有立即生效？**
 设置写入 `wpca_settings`，由下一次请求通过 `wpca_get_settings()` 读取（1.9.18 起请求级记忆化，写路径自动失效缓存）。若站点使用对象缓存插件，请刷新其缓存。字段回显已在 1.9.18 修复：渲染优先读取嵌套 `wpca_settings[group][id]`，缺失时回退独立 option，表单 `name` 亦同步为 `wpca_settings[group][id]`（OPT-003）。
@@ -63,6 +63,7 @@
 | 保存 AJAX 返回 `Invalid nonce` | nonce 过期或未传 `_wpnonce` | Network 查看请求载荷 | 刷新设置页重新获取 nonce | API 文档 §2 |
 | 保存 AJAX 返回 `Insufficient permissions` | 当前用户无 `manage_options` | 检查用户角色 | 使用管理员账号 | 用户指南 §1 |
 | 菜单定制保存成功但无效 | 对象缓存未刷新 / 迁移期数据未写入 | 对比 `wpca_menu_customizer_settings` 与 `wpca_settings`；查看 Network 响应 | 1.9.18 已统一数据源并无条件注册 action；清空对象缓存后重试 | OPT-001 |
+| 隐藏菜单后找不到恢复入口 | 设置页使用定制前结构快照 | 打开 Menu Tab，被隐藏项仍在列表中，只是「显示」未勾选 | 勾选后保存；1.10.0 已提供快照与恢复能力 | 用户指南 §5 |
 | 验证码不显示且无法登录 | 开关未开启 / GD 缺失 | Security 页确认「Login CAPTCHA」；`php -m | grep gd`（需 PHP 环境）或主机面板 | 勾选开关；安装 GD；紧急时取消勾选验证码 | FAQ Q4 |
 | 文件缓存反复失效 | 目录不可写 / 旧序列化文件 | 检查 `uploads/wpca-cache/` 权限与文件内容是否 JSON | 赋写权限或切换缓存后端；旧 `wpcleanadmin/cache/` 可删除 | FAQ Q6 |
 | REST 限制无效 | 开关未开启 / 服务器层另有放行 | 直接请求 `/wp-json` 观察状态码 | 1.9.18 起匿名请求返回 403；仍建议服务器层额外限制 | OPT-005 |
@@ -101,6 +102,7 @@
 
 | 文档版本 | 适用插件版本 | 日期 | 维护人 | 变更摘要 |
 |----------|--------------|------|--------|----------|
+| 1.5 | 1.10.0 | 2026-12-07 | Tanox | 补充 Menu 菜单管理 Tab、隐藏后恢复与受保护菜单说明 |
 | 1.4 | 1.9.19 | 2026-12-02 | Tanox | 设置页第五 Tab「Diagnostics」落地：诊断开关、12h 报告缓存与 `#wpca-health-notice` 告警；设置页入口修正为 `options-general.php?page=wp-clean-admin` |
 | 1.3 | 1.9.18 | 2026-12-01 | Tanox | 同步登录防护口径：Q4/Q5 与故障矩阵改为「开关默认关闭 + 资料页绑定 2FA」；验证码缺失原因补充未开启开关 |
 | 1.2 | 1.9.18 | 2026-11-25 | Tanox | 新增升级后数据迁移问答（Q13）；修正 Q5 中错误的 OPT-004 交叉引用；补充「当前版本不提供 2FA 恢复码」事实 |

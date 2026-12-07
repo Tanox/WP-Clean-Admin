@@ -3,6 +3,33 @@
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `WPCA_VERSION` 为派生声明。
 > 变更格式见 `CONTRIBUTING.md` §5；版本更新与同步流程见 `CONTRIBUTING.md` §9 与 `docs/版本管理规范.md`。纯文档变更不提升插件版本，记录于 `[Unreleased]`。
 
+## [1.10.0] - 2026-12-07
+
+### 新增（Added）
+
+- feat: 设置页新增「Menu（菜单管理）」Tab，可视化展示后台顶级菜单与子菜单，支持拖拽排序、上/下移动、显示/隐藏、子菜单展开/收起、全部展开/收起、保存与重置；使用 `wpca-menu-*` 语义化 ID，保存走 `wpca_save_menu_customizer` AJAX
+- feat: 菜单结构快照——`Menu_Customizer` 在 `admin_menu` 优先级 998 抓取定制前的菜单树，设置页可看到并恢复已被隐藏的菜单项，解决“隐藏后从界面消失、无法再启用”的闭环缺口
+- feat: 受保护菜单——「设置」顶级菜单与插件自身设置页（`wp-clean-admin`）禁止隐藏，界面标记 Protected，后端同时兜底，避免误操作锁死管理入口
+
+### 修复（Fixed）
+
+- fix: 首次点击「重置菜单设置」且尚无保存数据时视为成功，不再返回失败提示
+- fix: `apply_menu_order()` 改为按顺序排名并让分隔符跟随前一个菜单项，修复排序后分隔符被推到菜单末尾的问题；未知菜单项也会更新前序排名，避免其后的分隔符跳回顶部
+- fix: `apply_menu_groups()` 补回被分组的菜单项，修复分组后菜单项从后台消失的问题；同时补齐 `menu_groups` 非数组守卫
+- fix: 隐藏菜单/子菜单后重新索引数组，避免留下空洞键；菜单结构按当前用户能力过滤，避免展示无权访问的菜单项
+- fix: `wpca_menu_customizer_settings` 默认结构补齐 `menu_order` / `menu_groups`，减少调用方对缺失键的判断分支
+
+### 变更（Changed）
+
+- refactor: `Menu_Customizer_Render` 的结构构建/排序逻辑抽为 `MenuCustomizerStructureTasks`；菜单管理前端拆为 `wpca-menu-manager.js`（数据/AJAX）与 `wpca-menu-manager-ui.js`（拖拽/控件）；样式拆为 `wpca-menu-manager.css` + `wpca-menu-manager-parts.css`，全部 ≤200 行
+- build: 根 `VERSION` 提升至 1.10.0，`php tools/version-sync.php --write` 同步 148 个受管声明
+- docs: 同步使用说明、功能模块说明、FAQ、安装部署、测试计划、视频脚本与英文镜像为六 Tab 口径；`docs/tasks.md` 记录菜单任务，`docs/tasks-done.md` 归档 1.10.0 菜单管理；`prototype/` 新增菜单管理高保真页签与拖拽/保存/重置演示
+
+### 验证
+
+- 便携 PHP 8.3.37：修改文件 `php -l` 通过；PHPUnit 9.6.39 **72 tests / 329 assertions 全绿**；新增 `MenuCustomizerTreeTest` 覆盖隐藏/受保护菜单、分隔符排序（含未知菜单后的分隔符）、分组保留与空配置重置；新增 JS 文件 `node --check` 通过
+- 真机项（菜单 Tab 拖拽保存、隐藏后恢复、AJAX nonce 四态）仍需在 WordPress 站点复核
+
 ## [1.9.21] - 2026-12-07
 
 ### 修复（Fixed）

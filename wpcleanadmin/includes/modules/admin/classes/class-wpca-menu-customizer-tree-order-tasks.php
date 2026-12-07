@@ -6,7 +6,7 @@
  * 主类 `Menu_Customizer_Tree` 通过 `use MenuCustomizerTreeOrderTasks;` 组合。
  *
  * @package WPCleanAdmin
- * @version 1.9.21
+ * @version 1.10.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -30,24 +30,52 @@ trait MenuCustomizerTreeOrderTasks {
      * @param array $menu_order
      */
     public function apply_menu_order( array &$menu, array $menu_order ): void {
-        $new_menu         = array();
-        $remaining_menu   = $menu;
+        if ( empty( $menu ) || empty( $menu_order ) ) {
+            return;
+        }
 
-        foreach ( $menu_order as $menu_slug ) {
-            foreach ( $remaining_menu as $key => $menu_item ) {
-                if ( isset( $menu_item[2] ) && $menu_item[2] === $menu_slug ) {
-                    $new_menu[] = $menu_item;
-                    unset( $remaining_menu[ $key ] );
-                    break;
-                }
+        $order_index = array_flip( array_values( $menu_order ) );
+        $base_rank   = count( $order_index );
+        $ranked      = array();
+        $last_rank   = 0;
+
+        foreach ( $menu as $index => $menu_item ) {
+            $slug = isset( $menu_item[2] ) ? $menu_item[2] : '';
+            $is_separator = ( '' === $slug || 0 === strpos( $slug, 'separator' ) );
+
+            if ( $is_separator ) {
+                // 分隔符跟随前一个菜单项，避免排序后被推到菜单末尾
+                $rank = $last_rank;
+            } elseif ( isset( $order_index[ $slug ] ) ) {
+                $rank      = $order_index[ $slug ];
+                $last_rank = $rank;
+            } else {
+                $rank      = $base_rank + $index;
+                $last_rank = $rank;
             }
+
+            $ranked[] = array(
+                'rank'  => $rank,
+                'index' => $index,
+                'item'  => $menu_item,
+            );
         }
 
-        foreach ( $remaining_menu as $menu_item ) {
-            $new_menu[] = $menu_item;
-        }
+        usort(
+            $ranked,
+            static function ( $a, $b ) {
+                if ( $a['rank'] === $b['rank'] ) {
+                    return $a['index'] <=> $b['index'];
+                }
 
-        $menu = $new_menu;
+                return $a['rank'] <=> $b['rank'];
+            }
+        );
+
+        $menu = array();
+        foreach ( $ranked as $entry ) {
+            $menu[] = $entry['item'];
+        }
     }
 
     /**
@@ -62,24 +90,29 @@ trait MenuCustomizerTreeOrderTasks {
         }
 
         foreach ( $menu_groups as $group_id => $group_settings ) {
-            if ( ! isset( $group_settings['enabled'] ) || ! $group_settings['enabled'] ) {
+            if ( ! is_array( $group_settings ) || ! isset( $group_settings['enabled'] ) || ! $group_settings['enabled'] ) {
                 continue;
             }
 
-            $group_name      = isset( $group_settings['name'] ) ? $group_settings['name'] : __( 'Custom Group', WPCA_TEXT_DOMAIN );
             $group_menu_items = isset( $group_settings['menu_items'] ) ? $group_settings['menu_items'] : array();
 
             if ( empty( $group_menu_items ) ) {
                 continue;
             }
 
-            $grouped_items    = array();
-            $remaining_items  = array();
+            $grouped_items   = array();
+            $remaining_items = array();
+            $insert_position = 0;
+            $first_grouped   = true;
 
             foreach ( $menu as $menu_item ) {
                 $menu_slug = isset( $menu_item[2] ) ? $menu_item[2] : '';
 
                 if ( in_array( $menu_slug, $group_menu_items, true ) ) {
+                    if ( $first_grouped ) {
+                        $insert_position = count( $remaining_items );
+                        $first_grouped   = false;
+                    }
                     $grouped_items[] = $menu_item;
                 } else {
                     $remaining_items[] = $menu_item;
@@ -87,15 +120,6 @@ trait MenuCustomizerTreeOrderTasks {
             }
 
             if ( ! empty( $grouped_items ) ) {
-                $insert_position = count( $remaining_items );
-                foreach ( $remaining_items as $index => $item ) {
-                    $item_slug = isset( $item[2] ) ? $item[2] : '';
-                    if ( in_array( $item_slug, $group_menu_items, true ) ) {
-                        $insert_position = $index;
-                        break;
-                    }
-                }
-
                 $separator_item = array(
                     '',
                     'read',
@@ -107,7 +131,7 @@ trait MenuCustomizerTreeOrderTasks {
 
                 $new_menu   = array_slice( $remaining_items, 0, $insert_position );
                 $new_menu[] = $separator_item;
-                $new_menu   = array_merge( $new_menu, array_slice( $remaining_items, $insert_position ) );
+                $new_menu   = array_merge( $new_menu, $grouped_items, array_slice( $remaining_items, $insert_position ) );
                 $menu       = $new_menu;
             }
         }

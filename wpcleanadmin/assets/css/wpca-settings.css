@@ -5,7 +5,7 @@
  * 由 class-wpca-settings-styles.php::render() 经 include 注入（§4.5）。
  * 源为 1.9.12 抽离的 wpca-settings-page.css（1.9.13 误删，1.9.17 恢复并更名）。
  *
- * @version 1.9.21
+ * @version 1.10.0
  */
 
 .wpca-settings-wrap {

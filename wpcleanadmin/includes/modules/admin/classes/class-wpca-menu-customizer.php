@@ -3,7 +3,7 @@
  * WPCleanAdmin Menu Customizer Class
  *
  * @package WPCleanAdmin
- * @version 1.9.21
+ * @version 1.10.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -90,6 +90,8 @@ class Menu_Customizer {
         }
 
         // 设置缺省为空数组时定制方法天然 no-op，无需旧版 menu_customizer 门禁
+        // 在隐藏菜单前抓取原始结构，设置页据此展示全部菜单项（含已隐藏项）
+        \add_action( 'admin_menu', array( $this, 'capture_admin_menu_structure' ), 998 );
         \add_action( 'admin_menu', array( $this, 'customize_admin_menu' ), 999 );
         \add_action( 'admin_bar_menu', array( $this, 'customize_admin_bar' ), 999 );
 

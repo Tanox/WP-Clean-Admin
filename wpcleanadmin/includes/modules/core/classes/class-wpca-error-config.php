@@ -5,7 +5,7 @@
  * 承载错误日志级别的管理与判定，从 Error_Handler 主类抽取。
  *
  * @package WPCleanAdmin\Modules\Core\Classes
- * @version 1.9.21
+ * @version 1.10.0
  * @author Tanox
  * @since 1.8.0
  */

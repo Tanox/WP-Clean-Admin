@@ -1,0 +1,167 @@
+/**
+ * WP Clean Admin — 菜单管理 Tab（基础布局）
+ *
+ * 列表、行布局、拖拽状态与操作按钮。
+ *
+ * @package WPCleanAdmin
+ * @version 1.10.0
+ * @author Tanox
+ * @since 1.10.0
+ */
+
+.wpca-menu-manager {
+    margin: 16px 0;
+}
+
+.wpca-menu-manager-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.wpca-menu-manager-header h2 {
+    margin: 0 0 4px;
+    font-size: 18px;
+}
+
+.wpca-menu-manager-tools {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.wpca-menu-list,
+.wpca-menu-sublist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.wpca-menu-list {
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.wpca-menu-item {
+    border-bottom: 1px solid #f0f0f1;
+    background: #fff;
+}
+
+.wpca-menu-item:last-child {
+    border-bottom: 0;
+}
+
+.wpca-menu-item.is-hidden,
+.wpca-menu-subitem.is-hidden {
+    background: #f6f7f7;
+    opacity: 0.72;
+}
+
+.wpca-menu-item.dragging {
+    opacity: 0.45;
+}
+
+.wpca-menu-item.drag-over-top {
+    box-shadow: inset 0 3px 0 #2271b1;
+}
+
+.wpca-menu-item.drag-over-bottom {
+    box-shadow: inset 0 -3px 0 #2271b1;
+}
+
+.wpca-menu-item-main {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+}
+
+.wpca-menu-drag {
+    color: #8c8f94;
+    cursor: grab;
+    user-select: none;
+    letter-spacing: -2px;
+}
+
+.wpca-menu-drag:active {
+    cursor: grabbing;
+}
+
+.wpca-menu-toggle-submenu,
+.wpca-menu-toggle-placeholder {
+    width: 24px;
+    min-width: 24px;
+    height: 24px;
+    padding: 0;
+}
+
+.wpca-menu-toggle-submenu {
+    border: 0;
+    background: transparent;
+    color: #2271b1;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.wpca-menu-toggle-submenu[aria-expanded="true"] {
+    transform: rotate(90deg);
+}
+
+.wpca-menu-visibility {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    font-size: 12px;
+    color: #50575e;
+}
+
+.wpca-menu-title {
+    font-weight: 600;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.wpca-menu-slug {
+    font-size: 11px;
+    color: #646970;
+    background: #f6f7f7;
+}
+
+.wpca-menu-protected,
+.wpca-menu-count {
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 10px;
+    white-space: nowrap;
+}
+
+.wpca-menu-protected {
+    color: #8a4b00;
+    background: #fcf9e8;
+}
+
+.wpca-menu-count {
+    color: #50575e;
+    background: #f0f0f1;
+}
+
+.wpca-menu-move {
+    margin-left: auto;
+    display: inline-flex;
+    gap: 4px;
+}
+
+.wpca-menu-move .button-link {
+    min-width: 24px;
+    height: 24px;
+    line-height: 24px;
+    text-align: center;
+    text-decoration: none;
+}

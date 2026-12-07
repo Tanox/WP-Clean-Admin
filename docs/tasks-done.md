@@ -1,6 +1,6 @@
 # WP Clean Admin 已完成任务归档
 
-> **适用基线**：1.9.21　|　**更新日期**：2026-12-07　|　**状态**：历史归档
+> **适用基线**：1.10.0　|　**更新日期**：2026-12-07　|　**状态**：历史归档
 > 归档日期：2026-11-05 · 最近补充：2026-12-07 · 维护：Tanox
 > 本文件收录已从 `docs/tasks.md` 移出的**已完成**任务，保持主清单精简。
 > 版本号变更见根 `CHANGELOG.md`；开发规范见根 `CONTRIBUTING.md`；文档索引见 `docs/README.md`。
@@ -278,6 +278,14 @@
 - **登录页定制**：补齐 Logo/背景/头部链接/标题/页脚/body class 六个设置字段，接入 `login_head` / `login_headerurl` / `login_headertext` / `login_footer` / `login_body_class`；删除未使用的登录页 JS。
 - **设置读取**：`wpca_get_settings()` 以默认设置递归补齐，升级站点无需重新激活即可获得新增默认键；资源状态改读 `security.restrict_rest_api`，移除假成功的资源管理空实现。
 - **验证**：全仓 PHP lint 通过；PHPUnit 67 tests / 285 assertions 全绿；`dist/wp-clean-admin-v1.9.21.zip` 构建成功（120 文件、175,406 字节、顶层 `wp-clean-admin/`、无 `\\` 路径）。
+
+### 10.5 TASK-FEAT-009 — 后台菜单管理 Tab（P1，已完成）
+
+- **界面**：设置页新增第六个 Tab「Menu」——`Settings_Menu_Tab` 渲染当前用户可访问的顶级/子菜单，提供拖拽手柄、上/下移动、显示复选框、子菜单展开/收起、全部展开/收起、保存与重置；使用 `wpca-menu-manager` / `wpca-menu-list` / `wpca-menu-item-*` / `wpca-menu-save` / `wpca-menu-reset` 等语义化 ID。
+- **数据**：`wpca-menu-manager.js` 收集 `menu_order`、`menu_items.*.hidden`、`submenu_items.*.*.hidden`，保留既有标题/图标/位置；`wpca-menu-manager-ui.js` 负责拖拽与控件，两个文件均 ≤200 行。
+- **后端**：`Menu_Customizer` 在 `admin_menu` 优先级 998 抓取定制前结构快照，设置页可恢复已隐藏项；`Menu_Customizer_Tree` 定义受保护的「设置」与 `wp-clean-admin`，界面禁用 + 后端兜底；修复排序时分隔符被推到末尾、分组项被移除、隐藏后数组空洞与无权限菜单展示。
+- **样式**：`wpca-menu-manager.css` + `wpca-menu-manager-parts.css`，均 ≤200 行。
+- **验证**：新增 `MenuCustomizerTreeTest`（隐藏/受保护、分隔符排序含未知菜单尾部、分组保留、空配置重置）；PHPUnit 72 tests / 329 assertions 全绿；新增 JS `node --check` 通过。
 
 ### 10.5 归档说明
 

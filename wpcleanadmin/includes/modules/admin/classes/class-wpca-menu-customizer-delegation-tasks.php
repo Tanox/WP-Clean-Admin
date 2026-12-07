@@ -6,7 +6,7 @@
  * 主类 `Menu_Customizer` 通过 `use MenuCustomizerDelegationTasks;` 组合。
  *
  * @package WPCleanAdmin
- * @version 1.9.21
+ * @version 1.10.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -22,6 +22,13 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Menu customizer delegation tasks
  */
 trait MenuCustomizerDelegationTasks {
+
+    /**
+     * Capture the original admin menu structure before customizations (delegated).
+     */
+    public function capture_admin_menu_structure(): void {
+        $this->render->capture_admin_menu_structure();
+    }
 
     /**
      * Customize admin menu (delegated)

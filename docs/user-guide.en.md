@@ -1,6 +1,6 @@
 # WP Clean Admin User Guide (English)
 
-> **Applies to**: 1.9.21  |  **Last updated**: 2026-12-02  |  **Status**: User documentation
+> **Applies to**: 1.10.0  |  **Last updated**: 2026-12-02  |  **Status**: User documentation
 > This document is aimed at site administrators and editors. See [`installation-guide.en.md`](installation-guide.en.md) for installation and [`faq-troubleshooting.en.md`](faq-troubleshooting.en.md) for common questions.
 > The Simplified Chinese original is [`user-guide.md`](user-guide.md); when the two diverge, the Chinese original wins.
 
@@ -36,7 +36,7 @@
 ## 2. Quick Start
 
 1. Install and activate the plugin (see [`installation-guide.en.md`](installation-guide.en.md) §3).
-2. Go to **WP Clean Admin → Settings** in the admin area; the page has five tabs: General / Cleanup / Performance / Security / Diagnostics.
+2. Go to **WP Clean Admin → Settings** in the admin area; the page has six tabs: General / Menu / Cleanup / Performance / Security / Diagnostics.
 3. Keep the defaults, enable features one by one, and verify the effect on both the front end and the admin area.
 4. For 2FA: complete the TOTP binding with a test account first, then enforce the policy on other accounts.
 5. For Chinese-language sites, use the bundled `wp-clean-admin-zh_CN.mo` translation file.
@@ -97,23 +97,25 @@ sequenceDiagram
 | Tab | Steps | Key settings | Effect scope |
 |-----|-------|--------------|--------------|
 | General | Pick the log level → Save | `general.log_level` | Plugin error log |
+| Menu | Drag top-level menus into order → tick/un-tick "Show" for menus and submenus → click "Save menu settings" | `wpca_menu_customizer_settings.menu_order` / `menu_items.*.hidden` / `submenu_items.*.*.hidden` | Admin menu, applied immediately |
 | Cleanup | Tick the admin-cleaning switches → Save | `general.clean_admin_bar` / `clean_dashboard` / `remove_wp_logo` / `resources.remove_admin_toolbar` | Admin interface and front-end toolbar |
 | Performance | Enable emoji/oEmbed/heartbeat switches one by one → set the cache switch and TTL → Save | `resources.disable_emojis` / `disable_embed` / `disable_heartbeat`; `performance.cache_enabled` / `cache_expiration` (seconds; values ≤ 0 fall back to 3600) | Front-end requests and cache |
 | Security | Enable version hiding / XML-RPC / REST / admin access restriction and login protection → Save; 2FA requires binding on the user profile first | `security.hide_wp_version` / `disable_xmlrpc` / `restrict_rest_api` / `two_factor_auth`; `permissions.restrict_admin_access`; `login.login_captcha` / `restrict_login_attempts` / `max_login_attempts` / `lockout_duration` | Login and HTTP layer |
 
 | Diagnostics | Enable diagnostics → optionally enable auto-run/warnings → pick a severity → Save | `diagnostics.enable_diagnostics` / `auto_run_diagnostics` / `show_warnings` / `severity_filter` | Admin notices and health report |
 
-- The settings page has five tabs (General / Cleanup / Performance / Security / Diagnostics) with 23 fields in total. `diagnostics.*` became a real feature in 1.9.19: `Diagnostics_Health` refreshes a 12-hour report cache (`wpca_health_report` transient) on `admin_init` and renders `#wpca-health-notice` according to `show_warnings` / `severity_filter`.
-- Container IDs: `wpca-settings-wrap`, `wpca-settings-tabs`, `wpca-tabs-nav`, `wpca-tabs-content`; tab button IDs `wpca-tab-btn-general` / `-cleanup` / `-performance` / `-security` / `-diagnostics` (panels use `wpca-tab-{tab}`); save area `wpca-settings-submit` / `wpca-save-button` / `wpca-save-message`. These are useful for browser automation and troubleshooting.
+- The settings page has six tabs (General / Menu / Cleanup / Performance / Security / Diagnostics); the five settings tabs contain 23 fields in total. `diagnostics.*` became a real feature in 1.9.19: `Diagnostics_Health` refreshes a 12-hour report cache (`wpca_health_report` transient) on `admin_init` and renders `#wpca-health-notice` according to `show_warnings` / `severity_filter`.
+- Container IDs: `wpca-settings-wrap`, `wpca-settings-tabs`, `wpca-tabs-nav`, `wpca-tabs-content`; tab button IDs `wpca-tab-btn-general` / `-menu` / `-cleanup` / `-performance` / `-security` / `-diagnostics` (panels use `wpca-tab-{tab}`); save area `wpca-settings-submit` / `wpca-save-button` / `wpca-save-message`. The menu manager also exposes `wpca-menu-manager`, `wpca-menu-list`, `wpca-menu-save`, `wpca-menu-reset` and `wpca-menu-message` for browser automation and troubleshooting.
 - Note: settings are read on the next request through `wpca_get_settings()`. No manual cache flush is required, but if you use an object-cache plugin, flush its cache so the updated option becomes visible.
 
-## 5. Menu Customizer
+## 5. Menu manager
 
-1. Open the menu customizer and review the menu tree and admin bar nodes.
-2. Select a menu item → set hidden, title, icon or order; items can be grouped.
-3. Click Save (AJAX action `wpca_save_menu_customizer`); the message area shows success or failure.
-4. Export: click Export to get JSON. Import: paste JSON and submit.
-5. **Limitations**: since 1.9.18 the menu customizer uses a single `wpca_menu_customizer_settings` data source and all four endpoints are registered unconditionally, so saved changes take effect immediately. Sites carrying data from an older version are migrated automatically the first time the page is opened; no manual action is needed.
+1. Open **Settings → Clean Admin → Menu**. The tab lists the admin menus and submenus available to the current user.
+2. Drag the `⋮⋮` handle to reorder top-level menus, or use the `↑` / `↓` buttons for fine adjustment. The order is stored in `menu_order`.
+3. Untick "Show" to hide a menu. Expand a top-level row with `▸` to manage its submenus. Hiding only affects the admin menu display; registrations and capabilities are untouched.
+4. Click "Save menu settings" (AJAX action `wpca_save_menu_customizer`); the page reloads after success. "Reset menu settings" deletes all menu customization data.
+5. **Protected items**: the Settings top-level menu and the plugin's own `wp-clean-admin` page are marked Protected and cannot be hidden, preventing lock-out.
+6. **Limitations**: top-level reordering plus top-level/submenu visibility are supported; submenus can be hidden but do not have independent sorting yet. All data uses the single `wpca_menu_customizer_settings` source, with legacy data migrated on first read.
 
 ## 6. Database and Security Operations
 
@@ -161,13 +163,14 @@ sequenceDiagram
 |-----------|--------|-----------|
 | Save settings | Writes `wpca_settings`; recursive sanitization plus the `wpca_update_settings` filter | Nothing happens without a valid nonce and capability |
 | Reset settings | Deletes the corresponding option and falls back to defaults | Existing configuration is lost — export a backup first |
-| Reset menus | Clears `wpca_menu_items` / `wpca_menu_customizer_settings` | Irreversible |
+| Reset menus | Deletes `wpca_menu_customizer_settings` and restores default order/visibility | Irreversible; export first |
 | Import menu configuration | Writes JSON into `wpca_menu_customizer_settings` | Since 1.9.18 the read key matches, so imports take effect immediately (OPT-001) |
 
 ## 8. Document Version Control
 
 | Document version | Applies to plugin version | Date | Maintainer | Summary |
 |------------------|---------------------------|------|------------|---------|
+| 1.4 | 1.10.0 | 2026-12-07 | Tanox | Added the Menu tab: drag reorder, show/hide, submenu expansion, protected items and reset; settings page is now six tabs |
 | 1.3 | 1.9.19 | 2026-12-02 | Tanox | Five tabs / 23 fields; Diagnostics delivered as health checks plus notices; semantic ID list; settings URL corrected to `options-general.php?page=wp-clean-admin` |
 | 1.2 | 1.9.18 | 2026-12-01 | Tanox | Four-tab wording; documented the login protection switches (captcha/attempt limit/2FA off by default), lockout thresholds and the profile-page 2FA binding flow; aligned with `user-guide.md` v1.3 |
 | 1.1 | 1.9.18 | 2026-11-25 | Tanox | Expanded database backup/restore/delete steps, added cache backend and diagnostics sections; aligned with `user-guide.md` v1.2 |

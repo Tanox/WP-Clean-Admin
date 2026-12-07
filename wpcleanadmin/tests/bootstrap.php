@@ -53,6 +53,17 @@ if ( ! function_exists( 'update_option' ) ) {
     }
 }
 
+if ( ! function_exists( 'delete_option' ) ) {
+    function delete_option( $key = '' ) {
+        if ( ! array_key_exists( $key, $GLOBALS['wpca_test_options'] ) ) {
+            return false;
+        }
+
+        unset( $GLOBALS['wpca_test_options'][ $key ] );
+        return true;
+    }
+}
+
 if ( ! isset( $GLOBALS['wpca_test_options'] ) ) {
     $GLOBALS['wpca_test_options'] = array();
 }
