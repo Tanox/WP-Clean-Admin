@@ -3,7 +3,7 @@
  * WPCleanAdmin I18n Class
  *
  * @package WPCleanAdmin
- * @version  1.9.20
+ * @version  1.9.21
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -52,9 +52,10 @@ class i18n {
      * Initialize the i18n module
      */
     public function init(): void {
-        // Add i18n hooks
+        // 本类实例化时 plugins_loaded 已经触发，挂 plugins_loaded 永远不会执行；
+        // 改挂 init 0，确保后台/前台都能在输出前加载语言包。
         if ( function_exists( 'add_action' ) ) {
-            \add_action( 'plugins_loaded', array( $this, 'load_textdomain' ) );
+            \add_action( 'init', array( $this, 'load_textdomain' ), 0 );
         }
     }
 
@@ -62,12 +63,12 @@ class i18n {
      * Load plugin textdomain
      */
     public function load_textdomain() {
-        // Load plugin textdomain
-        if ( function_exists( 'load_plugin_textdomain' ) && function_exists( 'plugin_basename' ) ) {
+        if ( function_exists( 'load_plugin_textdomain' ) ) {
+            $plugin_dir = defined( 'WPCA_PLUGIN_DIR' ) ? \WPCA_PLUGIN_DIR : \dirname( __FILE__, 5 );
             \load_plugin_textdomain(
                 \WPCA_TEXT_DOMAIN,
                 false,
-                \dirname( \plugin_basename( __FILE__ ) ) . '/../languages/'
+                \basename( $plugin_dir ) . '/languages/'
             );
         }
     }

@@ -5,13 +5,15 @@
  * 承载仪表盘统计与系统信息的数据获取逻辑，从 Dashboard 主类抽取。
  *
  * @package WPCleanAdmin
- * @version  1.9.20
+ * @version  1.9.21
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
 namespace WPCleanAdmin\Modules\Admin\Classes;
+
+use WPCleanAdmin\Modules\Utilities\Classes\Cache;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -31,8 +33,10 @@ class Dashboard_Data {
     public function get_dashboard_stats(): array {
         global $wpdb;
 
-        // 15 分钟 transient 缓存，避免每次访问后台都执行重型统计查询
-        $cached = function_exists( '\get_transient' ) ? \get_transient( 'wpca_dashboard_stats' ) : false;
+        // 使用插件统一缓存层（performance.cache_enabled / cache_expiration）。
+        // 缓存关闭时会直接查询，保证「Enable Cache」设置真实生效。
+        $cache  = Cache::getInstance();
+        $cached = $cache->get( 'dashboard_stats', null, 'file' );
         if ( is_array( $cached ) && ! empty( $cached ) ) {
             return $cached;
         }
@@ -44,7 +48,8 @@ class Dashboard_Data {
             $wpdb->prepare( 'SELECT SUM(data_length + index_length) AS size FROM information_schema.TABLES WHERE table_schema = %s', $wpdb->dbname ),
             ARRAY_A
         );
-        $stats['database_size'] = ( function_exists( '\size_format' ) ? \size_format( $result['size'], 2 ) : $result['size'] );
+        $database_size = ( is_array( $result ) && isset( $result['size'] ) ) ? (float) $result['size'] : 0;
+        $stats['database_size'] = ( function_exists( '\size_format' ) ? \size_format( $database_size, 2 ) : $database_size );
 
         // Get transients count（前缀匹配，可命中索引）
         $stats['transients'] = $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->options} WHERE option_name LIKE '\_transient\_%' OR option_name LIKE '\_transient\_timeout\_%'" );
@@ -55,9 +60,7 @@ class Dashboard_Data {
         // Get orphaned termmeta count
         $stats['orphaned_termmeta'] = $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->termmeta} WHERE NOT EXISTS (SELECT 1 FROM {$wpdb->terms} WHERE {$wpdb->terms}.term_id = {$wpdb->termmeta}.term_id)" );
 
-        if ( function_exists( '\set_transient' ) ) {
-            \set_transient( 'wpca_dashboard_stats', $stats, 900 );
-        }
+        $cache->set( 'dashboard_stats', $stats, 0, 'file' );
 
         return $stats;
     }

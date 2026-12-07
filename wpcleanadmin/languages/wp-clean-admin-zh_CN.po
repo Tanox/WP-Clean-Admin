@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Clean Admin 1.9.20\n"
+"Project-Id-Version: WP Clean Admin 1.9.21\n"
 "Report-Msgid-Bugs-To: https://github.com/Tanox/WP-Clean-Admin\n"
 "POT-Creation-Date: 2026-01-27 00:00+0000\n"
 "PO-Revision-Date: 2026-01-27 00:00+0000\n"
@@ -15,9 +15,7 @@ msgstr ""
 # ===========================================================
 # Plugin Core Strings
 # ===========================================================
-msgid "WP Clean Admin"
-msgstr "WP Clean Admin"
-
+# 品牌名不翻译：移除 `WP Clean Admin` 条目，避免任何 .mo 中的空翻译覆盖插件名。
 msgid "WP Clean Admin Settings"
 msgstr "WP Clean Admin 设置"
 
@@ -360,8 +358,8 @@ msgstr "隐藏前端管理栏"
 msgid "Hide the admin bar on the frontend for all users."
 msgstr "为所有用户隐藏前端的管理栏。"
 
-msgid "Hide the "Thank you for creating with WordPress" text in the admin footer."
-msgstr "隐藏管理页脚中的"感谢使用 WordPress 创建"文本。"
+msgid "Hide the \"Thank you for creating with WordPress\" text in the admin footer."
+msgstr "隐藏管理页脚中的\"感谢使用 WordPress 创建\"文本。"
 
 msgid "Hide the WordPress version number from the footer."
 msgstr "从页脚隐藏 WordPress 版本号。"

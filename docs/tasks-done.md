@@ -1,6 +1,6 @@
 # WP Clean Admin 已完成任务归档
 
-> **适用基线**：1.9.20　|　**更新日期**：2026-12-07　|　**状态**：历史归档
+> **适用基线**：1.9.21　|　**更新日期**：2026-12-07　|　**状态**：历史归档
 > 归档日期：2026-11-05 · 最近补充：2026-12-07 · 维护：Tanox
 > 本文件收录已从 `docs/tasks.md` 移出的**已完成**任务，保持主清单精简。
 > 版本号变更见根 `CHANGELOG.md`；开发规范见根 `CONTRIBUTING.md`；文档索引见 `docs/README.md`。
@@ -247,6 +247,40 @@
 
 - 本批次完成后 `docs/tasks.md` 剩余 **11 项**（P0×4 / P1×4 / P2×3），阻塞 8 项。
 - 本归档时间为 **2026-12-07 18:00 +08:00**，与 `docs/tasks.md` 本次更新时间戳一致。
+
+---
+
+## 十、2026-12-07 代码审查与插件名修复批次
+
+### 10.1 TASK-REVIEW-001 — 插件列表名称空白修复（P0，已完成）
+
+- **根因**：旧版 `wp-clean-admin-zh_CN.mo` 中 `WP Clean Admin` 条目 msgstr 长度为 0；WordPress 翻译插件头名称时返回空字符串，插件列表名称列因此显示空白。
+- **修复**：从 `.po` 中移除品牌名条目（品牌名不翻译），重新编译 en_US / zh_CN `.mo`；修复 PO 内未转义引号，确保语言包可持续编译。现 `.mo` 不再包含 `WP Clean Admin` 覆盖项，`translate()` 返回插件头原值。
+- **验证**：Python/polib 重编译成功，两个 `.mo` 均无该 msgid；PHP lint 通过。
+
+### 10.2 TASK-REVIEW-002 — 安全与功能缺陷修复（P0/P1，已完成）
+
+- **安全**：移除会破坏后台内联脚本的严格 CSP；日志目录补 `.htaccess`/`index.php` 保护并从异常堆栈剔除 `args`；REST 限制与 CAPTCHA 请求按设置门控；管理员能力判断改用 `manage_options`（原 `administrator` cap 不存在）。
+- **功能**：移除仪表盘两个无 PHP 后端的快捷按钮及死 AJAX；修复 `show_admin_bar` 钩子位置（改在 `plugins_loaded` 注册）；修复后台 Heartbeat/Emoji 关闭时序；修复数据库大小查询失败的空值警告；修复额外字段渲染器 `name` 错误；修复资源统计读取错误设置键；修复 `i18n` 文本域路径与加载时机。
+- **性能/健壮性**：文件缓存与数据库缓存处理损坏数据；缓存目录保护补写；仪表盘统计接入统一缓存层，使性能 Tab 的缓存开关真实生效；文件缓存清理识别缺失 `value` 的损坏条目。
+
+### 10.3 TASK-REVIEW-003 — 规范与资产治理（P1，已完成）
+
+- **拆分 >200 行**：`wpca-admin.css` 拆为布局 + `wpca-components.css`；`wpca-settings.css` 拆为设置基础 + `wpca-settings-responsive.css`；同步 enqueue 与内联渲染。
+- **规范对齐**：移除设置样式文件 BOM（首个 `.wpca-settings-wrap` 规则此前被 CSS 解析器丢弃）；`composer.lock` 恢复入库；`archive/**` 标记 `linguist-vendored`；`.workbuddy/` 加入 `.gitignore`。
+- **版本**：根 `VERSION` 1.9.20→1.9.21，`php tools/version-sync.php --write` 同步 142 个受管声明；只读校验通过。
+
+### 10.4 TASK-REVIEW-004 — 二次回归补修（P1，已完成）
+
+- **设置页**：嵌套字段回退选择器改为 `input[name$="[field]"]`，恢复无独立 ID 的复选框联动；`password` 字段输出 `value` 修复回显；首次保存时若 `option_page` 未注册，自动创建默认分组，避免被 `settings_fields` 白名单拦截。
+- **常量/保存**：`Secret_Key` 改回类常量 `self::SECRET_KEY`，避免 PHP 8 未定义常量错误；保存时只接受已知分组并递归清洗，防止任意数组写入 options。
+- **资源与工具栏**：后台 CSS/JS 版本改用 `filemtime()`；前台 `show_admin_bar` 过滤仅在非后台注册，保留管理员后台工具栏。
+- **验证**：全仓 PHP lint 通过；PHPUnit 67 tests / 285 assertions 全绿；`dist/wp-clean-admin-v1.9.21.zip` 构建成功（120 文件、175,406 字节、顶层 `wp-clean-admin/`、无 `\\` 路径）。
+
+### 10.5 归档说明
+
+- 本批次完成后 `docs/tasks.md` 剩余 **11 项** 仍为真机验证/覆盖率/PHPCS 门禁类任务；本机已用便携 PHP 8.3.37 与 PHPUnit PHAR 实跑 67 tests / 285 assertions 全绿。
+- 本归档时间为 **2026-12-07 20:10 +08:00**。
 
 ---
 

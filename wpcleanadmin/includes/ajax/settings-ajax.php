@@ -6,7 +6,7 @@
  * 供既有调用方使用。统一响应见 WPCleanAdmin\AJAX\Response。
  *
  * @package WPCleanAdmin
- * @version 1.9.20
+ * @version 1.9.21
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15

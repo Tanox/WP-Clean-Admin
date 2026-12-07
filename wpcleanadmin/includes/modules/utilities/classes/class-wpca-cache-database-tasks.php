@@ -5,7 +5,7 @@
  * 承载数据库（options 表）缓存后端的读写删清逻辑，从 Cache 主类抽取。
  *
  * @package WPCleanAdmin
- * @version  1.9.20
+ * @version  1.9.21
  * @author Tanox
  * @since 1.9.14
  */
@@ -37,8 +37,8 @@ trait CacheDatabaseTasks {
         $cache = \get_option( $cache_key, false );
 
         if ( $cache !== false ) {
-            // Check if cache has expired
-            if ( isset( $cache['expiration'] ) && $cache['expiration'] < \time() ) {
+            // Check if cache has expired / malformed
+            if ( ! is_array( $cache ) || ! isset( $cache['value'] ) || ( isset( $cache['expiration'] ) && $cache['expiration'] < \time() ) ) {
                 \delete_option( $cache_key );
                 return $default;
             }

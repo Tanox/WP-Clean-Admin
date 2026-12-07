@@ -6,7 +6,7 @@
  * 主类 `Login_Style` 通过 `use LoginStyleEnqueueTasks;` 组合。
  *
  * @package WPCleanAdmin
- * @version 1.9.20
+ * @version 1.9.21
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -32,8 +32,8 @@ trait LoginStyleEnqueueTasks {
 
         // Enqueue custom login styles if enabled
         if ( isset( $settings['login'] ) && isset( $settings['login']['custom_login_styles'] ) && $settings['login']['custom_login_styles'] ) {
-            // Enqueue login CSS
-            if ( function_exists( '\wp_enqueue_style' ) ) {
+            // Enqueue login CSS（文件不存在时跳过，避免 404）
+            if ( function_exists( '\wp_enqueue_style' ) && defined( 'WPCA_PLUGIN_DIR' ) && \file_exists( WPCA_PLUGIN_DIR . 'assets/css/wpca-login.css' ) ) {
                 \wp_enqueue_style(
                     'wpca-login',
                     WPCA_PLUGIN_URL . 'assets/css/wpca-login.css',

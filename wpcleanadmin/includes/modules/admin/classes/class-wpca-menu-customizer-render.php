@@ -5,7 +5,7 @@
  * 承载 admin bar 定制与结构导出/导入逻辑，从 Menu_Customizer 主类抽取。
  *
  * @package WPCleanAdmin
- * @version  1.9.20
+ * @version  1.9.21
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -98,14 +98,18 @@ class Menu_Customizer_Render {
                 continue;
             }
 
-            $menu_slug = $menu_item[2];
+            $menu_slug = isset( $menu_item[2] ) ? $menu_item[2] : '';
+            if ( '' === $menu_slug ) {
+                continue;
+            }
+
             $sub_items = array();
 
             if ( isset( $submenu[ $menu_slug ] ) ) {
                 foreach ( $submenu[ $menu_slug ] as $submenu_item ) {
                     $sub_items[] = array(
-                        'title' => $submenu_item[0],
-                        'slug'  => $submenu_item[2]
+                        'title' => isset( $submenu_item[0] ) ? $submenu_item[0] : '',
+                        'slug'  => isset( $submenu_item[2] ) ? $submenu_item[2] : ''
                     );
                 }
             }
@@ -113,8 +117,8 @@ class Menu_Customizer_Render {
             $structure[] = array(
                 'title'    => $menu_item[0],
                 'slug'     => $menu_slug,
-                'icon'     => $menu_item[6],
-                'position' => $menu_item[5],
+                'icon'     => isset( $menu_item[6] ) ? $menu_item[6] : '',
+                'position' => isset( $menu_item[5] ) ? $menu_item[5] : '',
                 'submenu'  => $sub_items
             );
         }

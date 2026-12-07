@@ -5,7 +5,7 @@
  * 承载安全 HTTP 头发送逻辑，从 Core 主类抽取。
  *
  * @package WPCleanAdmin\Modules\Core\Classes
- * @version  1.9.20
+ * @version  1.9.21
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -51,8 +51,9 @@ class Security_Headers {
         // Referrer-Policy: Control referrer information
         \header( 'Referrer-Policy: strict-origin-when-cross-origin' );
 
-        // Content-Security-Policy: Restrict resource loading (basic configuration)
-        \header( "Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self';" );
+        // 不发送 Content-Security-Policy：WordPress 后台大量使用内联脚本与第三方
+        // 资源（Gravatar、插件/主题预览等），强制 CSP 会破坏后台功能。安全头只保留
+        // 不会改变后台正常渲染的 X-Content-Type-Options / X-Frame-Options 等。
     }
 
     /**

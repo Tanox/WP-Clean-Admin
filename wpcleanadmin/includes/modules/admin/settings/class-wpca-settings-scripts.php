@@ -3,7 +3,7 @@
  * WPCleanAdmin Settings Scripts Class
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
- * @version 1.9.20
+ * @version 1.9.21
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15

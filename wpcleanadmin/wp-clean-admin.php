@@ -3,7 +3,7 @@
  * Plugin Name: WP Clean Admin
  * Plugin URI: https://github.com/Tanox/WP-Clean-Admin
  * Description: A comprehensive WordPress admin cleanup and optimization plugin
- * Version: 1.9.20
+ * Version: 1.9.21
  * Author: Tanox
  * Author URI: https://github.com/Tanox
  * License: GPL v2 or later
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants
-define( 'WPCA_VERSION', '1.9.20' );
+define( 'WPCA_VERSION', '1.9.21' );
 define( 'WPCA_PLUGIN_DIR', ( \function_exists( '\plugin_dir_path' ) ? \plugin_dir_path( __FILE__ ) : \dirname( __FILE__ ) . '/' ) );
 define( 'WPCA_PLUGIN_URL', ( \function_exists( '\plugin_dir_url' ) ? \plugin_dir_url( __FILE__ ) : '' ) );
 define( 'WPCA_TEXT_DOMAIN', 'wp-clean-admin' );
@@ -70,7 +70,7 @@ function wpca_init() {
                 \error_log( 'WP Clean Admin Error: Core class not found - ' . $core_class );
             }
         }
-    } catch ( \Exception $e ) {
+    } catch ( \Throwable $e ) {
         // Log any exceptions during initialization
         if ( \function_exists( '\error_log' ) ) {
             \error_log( 'WP Clean Admin Error during initialization: ' . $e->getMessage() );
@@ -103,7 +103,7 @@ if ( \function_exists( '\register_activation_hook' ) ) {
             if ( \function_exists( '\flush_rewrite_rules' ) ) {
                 \flush_rewrite_rules();
             }
-        } catch ( \Exception $e ) {
+        } catch ( \Throwable $e ) {
             // Log error if activation fails
             if ( \function_exists( '\error_log' ) ) {
                 \error_log( 'WP Clean Admin Activation Error: ' . $e->getMessage() );
@@ -121,7 +121,7 @@ if ( \function_exists( '\register_deactivation_hook' ) ) {
             if ( \function_exists( '\flush_rewrite_rules' ) ) {
                 \flush_rewrite_rules();
             }
-        } catch ( \Exception $e ) {
+        } catch ( \Throwable $e ) {
             // Log error if deactivation fails
             if ( \function_exists( '\error_log' ) ) {
                 \error_log( 'WP Clean Admin Deactivation Error: ' . $e->getMessage() );

@@ -6,7 +6,7 @@
  * 过期回收与临时文件清理由 CacheFileCleanupTasks 承担。
  *
  * @package WPCleanAdmin
- * @version  1.9.20
+ * @version  1.9.21
  * @author Tanox
  * @since 1.9.14
  */
@@ -43,7 +43,7 @@ trait CacheFileTasks {
             }
 
             // Check if cache has expired
-            if ( isset( $cache['expiration'] ) && $cache['expiration'] < \time() ) {
+            if ( ! isset( $cache['value'] ) || ( isset( $cache['expiration'] ) && $cache['expiration'] < \time() ) ) {
                 \unlink( $cache_file );
                 return $default;
             }
@@ -118,6 +118,9 @@ trait CacheFileTasks {
 
         if ( \is_dir( $cache_dir ) ) {
             $files = \glob( $cache_dir . '/*' );
+            if ( false === $files ) {
+                return true;
+            }
 
             foreach ( $files as $file ) {
                 if ( \is_file( $file ) ) {
@@ -160,23 +163,23 @@ trait CacheFileTasks {
         }
 
         if ( empty( $cache_dir ) ) {
-            $cache_dir = WPCA_PLUGIN_DIR . 'cache';
+            $cache_dir = ( defined( 'WPCA_PLUGIN_DIR' ) ? WPCA_PLUGIN_DIR : \dirname( __DIR__, 4 ) . '/' ) . 'cache';
         }
 
         // Create cache directory if it doesn't exist
         if ( ! \is_dir( $cache_dir ) ) {
             \wp_mkdir_p( $cache_dir );
+        }
 
-            // 目录保护：阻止目录列举与直接访问
-            $index_file = $cache_dir . '/index.php';
-            if ( ! \file_exists( $index_file ) ) {
-                \file_put_contents( $index_file, "<?php\n// Silence is golden.\n" );
-            }
+        // 目录保护：即使目录已存在也补写保护文件，阻止目录列举与直接访问
+        $index_file = $cache_dir . '/index.php';
+        if ( ! \file_exists( $index_file ) ) {
+            \file_put_contents( $index_file, "<?php\n// Silence is golden.\n" );
+        }
 
-            $htaccess_file = $cache_dir . '/.htaccess';
-            if ( ! \file_exists( $htaccess_file ) ) {
-                \file_put_contents( $htaccess_file, "Deny from all\n" );
-            }
+        $htaccess_file = $cache_dir . '/.htaccess';
+        if ( ! \file_exists( $htaccess_file ) ) {
+            \file_put_contents( $htaccess_file, "Deny from all\n" );
         }
 
         return $cache_dir;

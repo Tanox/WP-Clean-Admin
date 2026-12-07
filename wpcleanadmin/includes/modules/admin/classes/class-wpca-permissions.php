@@ -3,7 +3,7 @@
  * WPCleanAdmin Permissions Class
  *
  * @package WPCleanAdmin
- * @version 1.9.20
+ * @version 1.9.21
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -117,8 +117,9 @@ class Permissions {
                     'export'
                 );
 
-                // Remove restricted capabilities for non-administrators
-                if ( ! isset( $allcaps['administrator'] ) || ! $allcaps['administrator'] ) {
+                // Remove restricted capabilities for non-administrators.
+                // WordPress 能力数组没有 `administrator` 这个 cap；管理员以 manage_options 识别。
+                if ( empty( $allcaps['manage_options'] ) ) {
                     foreach ( $restricted_caps as $cap ) {
                         if ( isset( $allcaps[ $cap ] ) ) {
                             unset( $allcaps[ $cap ] );

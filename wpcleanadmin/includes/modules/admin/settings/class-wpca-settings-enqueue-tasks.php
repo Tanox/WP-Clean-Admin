@@ -6,7 +6,7 @@
  * 主类 `Settings` 通过 `use SettingsEnqueueTasks;` 组合。
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
- * @version 1.9.20
+ * @version 1.9.21
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -33,9 +33,15 @@ trait SettingsEnqueueTasks {
 
         if ( function_exists( 'wp_enqueue_style' ) ) {
             \wp_enqueue_style(
+                'wpca-components',
+                $plugin_url . 'assets/css/wpca-components.css',
+                array(),
+                $plugin_version
+            );
+            \wp_enqueue_style(
                 'wpca-admin',
                 $plugin_url . 'assets/css/wpca-admin.css',
-                array(),
+                array( 'wpca-components' ),
                 $plugin_version
             );
         }

@@ -5,10 +5,10 @@
  * 由 class-wpca-settings-styles.php::render() 经 include 注入（§4.5）。
  * 源为 1.9.12 抽离的 wpca-settings-page.css（1.9.13 误删，1.9.17 恢复并更名）。
  *
- * @version 1.9.20
+ * @version 1.9.21
  */
 
-﻿.wpca-settings-wrap {
+.wpca-settings-wrap {
     max-width: 1200px;
     margin: 0 auto;
 }
@@ -173,79 +173,3 @@
     color: #007cba;
     font-weight: 500;
 }
-
-/* Responsive Design */
-@media screen and (max-width: 782px) {
-    .wpca-settings-wrap {
-        padding: 0 10px;
-    }
-
-    .wpca-tabs-nav {
-        flex-direction: column;
-    }
-
-    .wpca-tab-button {
-        justify-content: flex-start;
-        border-bottom: 1px solid #e1e1e1;
-    }
-
-    .wpca-tab-button.active {
-        border-bottom: 1px solid #e1e1e1;
-        border-left: 3px solid #007cba;
-    }
-
-    .wpca-settings-section .form-table {
-        display: block;
-    }
-
-    .wpca-settings-section .form-table tr {
-        display: block;
-        border-bottom: 1px solid #f0f0f0;
-    }
-
-    .wpca-settings-section .form-table th,
-    .wpca-settings-section .form-table td {
-        display: block;
-        width: 100%;
-        border-right: none;
-        border-bottom: 1px solid #f0f0f0;
-    }
-
-    .wpca-settings-section .form-table th {
-        background: #fafafa;
-        padding-bottom: 8px;
-    }
-
-    .wpca-settings-section .form-table td {
-        padding-top: 8px;
-        padding-bottom: 12px;
-    }
-
-    .wpca-settings-submit {
-        flex-direction: column;
-        gap: 15px;
-        align-items: stretch;
-    }
-
-    #wpca-save-button {
-        width: 100%;
-        text-align: center;
-    }
-}
-
-/* Animation */
-@keyframes wpca-fade-in {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Save message states (moved from inline <style> injection, OPT-011) */
-.wpca-saving { color: #007cba; font-weight: 500; }
-.wpca-success { color: #46b450; font-weight: 500; }
-.wpca-error { color: #dc3232; font-weight: 500; }

@@ -1,6 +1,6 @@
 # Documentation Index and Writing Conventions (English)
 
-> **Applies to**: 1.9.20  |  **Last updated**: 2026-12-02  |  **Status**: Meta standard
+> **Applies to**: 1.9.21  |  **Last updated**: 2026-12-02  |  **Status**: Meta standard
 > This is the English mirror of [`README.md`](README.md), the index and metadata standard for the `docs/` directory. Development standards (coding, naming, commits, branching, review) live **solely** in the root [`CONTRIBUTING.md`](../CONTRIBUTING.md); this document does not duplicate them.
 > Every current document carries a table of contents, an applicable baseline, a status label and a version-control table at the end; historical snapshots are the only exception.
 > The Simplified Chinese originals remain the **authoritative** source. When the two diverge, the Chinese version wins; English mirrors must be updated in the same change that touches the Chinese original.

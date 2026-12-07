@@ -27,6 +27,9 @@
 *.mo   binary
 *.zip  binary
 
+# 只读归档目录不计入语言统计
+archive/** linguist-vendored
+
 # 发布打包排除项（git archive / GitHub 自动归档），见 CONTRIBUTING.md §9.4
 .github/            export-ignore
 docs/               export-ignore

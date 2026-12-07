@@ -6,7 +6,7 @@
  * 从 Error_Handler 中抽取，保持单一职责。
  *
  * @package WPCleanAdmin\Modules\Core\Classes
- * @version  1.9.20
+ * @version  1.9.21
  * @author Tanox
  * @since 1.8.0
  */
@@ -42,22 +42,65 @@ class File_Logger {
             }
         }
 
+        // 日志目录禁止 Web 直接访问，并放置 index.php 防止目录列表。
+        $this->protect_log_dir( $log_dir );
+
         $log_file = $log_dir . '/wpca-' . \date( 'Y-m-d' ) . '.log';
         $message  = sprintf(
             "[%s] [%s] %s: %s in %s:%d\n",
             \date( 'Y-m-d H:i:s' ),
-            $error['type'],
-            strtoupper( $error['level'] ),
-            $error['message'],
-            $error['file'],
-            $error['line']
+            isset( $error['type'] ) ? $error['type'] : 'error',
+            strtoupper( isset( $error['level'] ) ? $error['level'] : 'error' ),
+            isset( $error['message'] ) ? substr( (string) $error['message'], 0, 2000 ) : '',
+            isset( $error['file'] ) ? $error['file'] : '',
+            isset( $error['line'] ) ? (int) $error['line'] : 0
         );
 
-        // 追加异常堆栈信息
-        if ( isset( $error['trace'] ) ) {
-            $message .= 'Trace: ' . \print_r( $error['trace'], true ) . "\n";
+        // 追加异常堆栈信息（剔除 args，避免日志泄露请求参数/对象内容）
+        if ( isset( $error['trace'] ) && is_array( $error['trace'] ) ) {
+            $trace = array();
+            foreach ( $error['trace'] as $frame ) {
+                if ( ! is_array( $frame ) ) {
+                    continue;
+                }
+                unset( $frame['args'] );
+                $trace[] = $frame;
+            }
+            if ( $trace ) {
+                $encoded = function_exists( 'wp_json_encode' )
+                    ? \wp_json_encode( $trace, JSON_UNESCAPED_SLASHES )
+                    : \json_encode( $trace, JSON_UNESCAPED_SLASHES );
+                if ( false !== $encoded ) {
+                    $message .= 'Trace: ' . $encoded . "\n";
+                }
+            }
         }
 
-        \file_put_contents( $log_file, $message, FILE_APPEND );
+        \file_put_contents( $log_file, $message, FILE_APPEND | LOCK_EX );
+    }
+
+    /**
+     * 为日志目录写入 Web 访问保护文件
+     *
+     * @param string $log_dir 日志目录
+     */
+    private function protect_log_dir( string $log_dir ): void {
+        if ( ! \is_dir( $log_dir ) ) {
+            return;
+        }
+
+        $htaccess = $log_dir . '/.htaccess';
+        if ( ! \file_exists( $htaccess ) ) {
+            \file_put_contents(
+                $htaccess,
+                "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n"
+                . "<IfModule !mod_authz_core.c>\nOrder deny,allow\nDeny from all\n</IfModule>\n"
+            );
+        }
+
+        $index = $log_dir . '/index.php';
+        if ( ! \file_exists( $index ) ) {
+            \file_put_contents( $index, "<?php\n// Silence is golden.\n" );
+        }
     }
 }

@@ -1,6 +1,6 @@
 # MEMORY.md — WPCleanAdmin 项目长期记忆
 
-> **整理日期**：2026-12-07　|　**适用基线**：1.9.20
+> **整理日期**：2026-12-07　|　**适用基线**：1.9.21
 > **用途**：跨会话快速检索架构、决策、限制与待办。标注「已证实」的条目均有代码 / 提交 / CI 旁证；历史日期文件仅作过程记录，不作为当前事实依据。
 > **权威来源**：开发规范 `CONTRIBUTING.md`；版本历史 `CHANGELOG.md`；未完成任务 **唯一来源** `docs/tasks.md`。
 
@@ -14,7 +14,7 @@
 | 目录边界 | 插件运行文件仅放 `wpcleanadmin/`；原型（4 个静态文件）、文档、OpenSpec、CI 模板放仓库根对应目录 | `AGENTS.md` §2 |
 | 设置数据源 | `wpca_settings`（按 group 嵌套，如 `wpca_settings[security][restrict_rest_api]`）；菜单定制独立且唯一键 `wpca_menu_customizer_settings`，旧键 `wpca_settings.menu_customizer` 首次读取时幂等迁移、不删旧数据 | OPT-001 / OPT-003 |
 | 设置读取 | `wpca_get_settings()` 请求级记忆化（`$GLOBALS['wpca_settings_cache']`），`wpca_update_settings()` 写后失效；测试改选项后须显式 `wpca_flush_settings_cache()` | OPT-008 |
-| 缓存 | `Cache` 统一分发 memory / database / file 三后端；file 目录 `wp-content/uploads/wpca-cache/`（防护文件 + 原子写入），过期项由 hourly cron `wpca_cache_cleanup` 回收 | OPT-006 / OPT-007 |
+| 缓存 | `Cache` 统一分发 memory / database / file 三后端；file 目录 `wp-content/uploads/wpca-cache/`（防护文件 + 原子写入），过期项由 hourly cron `wpca_cache_cleanup` 回收；仪表盘统计已接入该缓存层，`performance.cache_enabled` / `cache_expiration` 真实生效 | OPT-006 / OPT-007 / 1.9.21 |
 | 对外接口 | 仅 AJAX（4 个菜单定制 action 无条件注册，统一 `WPCleanAdmin\AJAX\Response` DTO）；**无 `wpca/v1` REST 路由** | OPT-001 / OPT-002 |
 | 发布 | CI workflow 成功 → `release.yml` 读取根 `VERSION` 并校验插件头/常量 → 打 tag 并上传 `wp-clean-admin-v<版本>.zip` | `release.yml` / `docs/版本管理规范.md` |
 
@@ -34,14 +34,16 @@
 | 质量门禁策略 | 覆盖率与 PHPCS 门禁先 `continue-on-error: true` 取基线，达标并清零后再转阻塞；避免阻塞自动发布 | 2026-11-25 / 1.9.18 | 已证实（CI 结果） |
 | 版本源 | 根 `VERSION` 是唯一人工编辑入口；插件头 `Version:`、`WPCA_VERSION`、`readme.txt`、`@version`、文档基线均为派生声明；只改 `VERSION` 后运行 `php tools/version-sync.php --write`，只读校验失败即阻断 CI | 2026-12-03 / 1.9.19 | 权威规范 |
 | 冗余清理 | 删除废弃 `update_versions.*`、未实现菜单树 JS、`Core_Settings`、legacy 加载器与无调用方法；`wpca-main.js` 仅保留全局 AJAX 错误提示；`tmp/` 与 PHPUnit 缓存随用随清 | 2026-12-07 / 1.9.20 | 已证实（代码 + lint） |
+| 插件名空白根因 | 旧 zh_CN `.mo` 将 `WP Clean Admin` 翻译为空；品牌名不翻译，PO 删除该条目并重编译 en_US / zh_CN `.mo`，`translate()` 回退插件头原值 | 2026-12-07 / 1.9.21 | 已证实（MO 解析 + polib） |
+| CSS 治理 | `wpca-admin.css` 拆布局 + `wpca-components.css`；`wpca-settings.css` 拆基础 + `wpca-settings-responsive.css`；设置样式 BOM 已移除 | 2026-12-07 / 1.9.21 | 已证实（行数 + 解析） |
 
 ## 3. 关键事实速查（时效敏感）
 
 | 事实 | 当前值 | 核实时效 | 来源 |
 |------|--------|----------|------|
-| 插件版本 | **1.9.20** | 2026-12-07 | 根 `VERSION` |
-| 已发布 tag | `v1.9.19`；`v1.9.20` 尚未创建 | 2026-12-07 | `git ls-remote --tags` |
-| CI 状态 | 上一轮全绿；本轮版本同步后待 CI 复核 | 2026-12-07 | 待推送 |
+| 插件版本 | **1.9.21** | 2026-12-07 | 根 `VERSION` |
+| 已发布 tag | `v1.9.19`；`v1.9.21` 尚未创建 | 2026-12-07 | `git ls-remote --tags` |
+| CI 状态 | 上一轮全绿；本轮修复后待 CI 复核 | 2026-12-07 | 待推送 |
 | 最低 PHP / WordPress | 7.4 / 5.0 | 2026-11-25 | 插件头 / `composer.json` |
 | 运行时入口 | `wp-clean-admin.php` → `plugins_loaded` → `Core` | 2026-11-25 | 引导主文件 |
 | 长期分支 | 仅 `main`（无 `develop`） | 2026-11-25 | `CONTRIBUTING.md` §6 |
@@ -56,7 +58,7 @@
 1. **2FA 无恢复码**：丢失绑定只能通过数据库清除 user meta 或由管理员恢复（FAQ Q5）。
 2. **REST 限制不是安全边界**：仅拦截 REST API；彻底关闭仍需在服务器层限制（FAQ Q7）。
 3. **验证码依赖 GD**：缺失时图片生成被安全跳过，登录校验会拒绝无验证码请求（FAQ Q4）。
-4. **卸载不清理备份与日志**：`uninstall.php` 清 options / transients / usermeta / cron / 缓存目录，但 `backups/` 与日志目录需手动删除（FAQ Q8）。
+4. **卸载不清理备份**：`uninstall.php` 清 options / transients / usermeta / cron / 缓存与日志目录，但 `backups/` 需手动删除（FAQ Q8）。
 5. **多站点未做统一配置验证**：设置按站点存各自 `wpca_settings`，需逐站验证（FAQ Q9）。
 6. **两个 CI 门禁非阻塞失败**：PHPCS 存量告警、覆盖率低于 70%；不影响 workflow 成功与自动发布，但需完成 `TASK-DOC-012A/012B` 才能转阻塞。
 7. **对外接口仍是 AJAX**：没有新增 REST 路由，`docs/openapi.yaml` 描述的是契约而非已暴露端点。

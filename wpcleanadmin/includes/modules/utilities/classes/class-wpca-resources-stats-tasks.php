@@ -6,7 +6,7 @@
  * 组合，公开 API 不变。
  *
  * @package WPCleanAdmin
- * @version 1.9.20
+ * @version 1.9.21
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -69,7 +69,7 @@ trait ResourcesStatsTasks {
             'rest_api_disabled' => isset( $settings['resources']['disable_rest_api'] ) ? $settings['resources']['disable_rest_api'] : false,
             'heartbeat_disabled' => isset( $settings['resources']['disable_heartbeat'] ) ? $settings['resources']['disable_heartbeat'] : false,
             'admin_toolbar_removed' => isset( $settings['resources']['remove_admin_toolbar'] ) ? $settings['resources']['remove_admin_toolbar'] : false,
-            'dashboard_widgets_removed' => isset( $settings['resources']['remove_dashboard_widgets'] ) ? $settings['resources']['remove_dashboard_widgets'] : false,
+            'dashboard_widgets_removed' => ! empty( $settings['menu']['remove_dashboard_widgets'] ) || ! empty( $settings['general']['clean_dashboard'] ),
         );
     }
 

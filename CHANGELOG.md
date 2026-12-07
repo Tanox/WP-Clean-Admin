@@ -3,6 +3,33 @@
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `WPCA_VERSION` 为派生声明。
 > 变更格式见 `CONTRIBUTING.md` §5；版本更新与同步流程见 `CONTRIBUTING.md` §9 与 `docs/版本管理规范.md`。纯文档变更不提升插件版本，记录于 `[Unreleased]`。
 
+## [1.9.21] - 2026-12-07
+
+### 修复（Fixed）
+
+- fix: **插件列表名称空白**——旧版 `wp-clean-admin-zh_CN.mo` 将品牌名 `WP Clean Admin` 翻译为空字符串，WordPress 在插件列表翻译插件头名称时显示空白；从 `.po` 移除品牌名条目并重新编译 en_US / zh_CN `.mo`，修复 PO 未转义引号，品牌名不再被任何语言包覆盖
+- security: 移除会拦截 WordPress 后台内联脚本的严格 `Content-Security-Policy`，避免后台功能被破坏；日志目录补 `.htaccess` / `index.php` 保护，异常堆栈写入前剔除 `args`，防止请求参数泄露
+- security: CAPTCHA 图片接口按 `login.login_captcha` 设置门控，关闭时不再响应并写 transient；管理员能力判断由不存在的 `administrator` cap 改为 `manage_options`，避免启用权限限制时误伤管理员
+- fix: 移除仪表盘两个无 PHP 后端注册的快捷按钮（`wpca_run_quick_action` / `wpca_run_diagnostics`）及对应 JS，消除可见死功能；仪表盘统计改用统一缓存层，性能 Tab 的缓存开关与有效期真实生效
+- fix: `show_admin_bar` 过滤器从仅后台触发的 `admin_enqueue_scripts` 移到 `plugins_loaded`；后台 Heartbeat/Emoji 改在 core 入队前移除；数据库大小查询失败时使用 0 回退，避免空值警告；额外字段渲染器使用 `$args['name']`，修复嵌套设置无法保存
+- fix: 资源统计读取 `menu.remove_dashboard_widgets` / `general.clean_dashboard` 实际键；`i18n` 文本域改挂 `init` 并使用正确 `/languages/` 路径；缓存/文件缓存对损坏数据与缺失 `value` 做防御；缓存与日志目录即使已存在也补写保护文件
+- fix: 设置页 JS 的表单嵌套回退选择器由 `input[name="field"]` 修正为 `input[name$="[field]"]`，`mobile_menu` / `clean_emoji` / `security_headers` 等无独立 ID 的复选框切换恢复联动
+- fix: `password` 类型设置字段由 `checked` 改为输出 `value`，密码字段可正常回显；“保存更改”在设置不存在时自动创建默认分组，避免首次保存被 `settings_fields` 的 `option_page` 白名单拦截
+- fix: `Secret_Key` 伪常量改回类常量 `self::SECRET_KEY`，避免未定义常量在 PHP 8 抛出 `Error`；设置保存时对未知分组做递归清洗，避免任意数组写入 options
+- fix: 后台资源版本改用 `filemtime()`，CSS/JS 更新不再依赖静态版本号而导致浏览器缓存旧文件；前台 `show_admin_bar` 过滤仅在非后台注册，避免管理员后台工具栏被隐藏
+
+### 变更（Changed）
+
+- refactor: `wpca-admin.css`（327 行）拆为布局样式 + `wpca-components.css`；`wpca-settings.css`（252 行）拆为基础样式 + `wpca-settings-responsive.css`；设置页与仪表盘按新资产入队
+- fix: 移除 `wpca-settings.css` 文件头 BOM，恢复首个 `.wpca-settings-wrap` 规则被 CSS 解析器识别
+- build: `composer.lock` 恢复纳入版本管理；`.gitattributes` 为 `archive/**` 标记 `linguist-vendored`；`.gitignore` 补 `.workbuddy/`
+- build: 根 `VERSION` 由 1.9.20 提升至 1.9.21，`php tools/version-sync.php --write` 同步 142 个受管声明
+
+### 验证
+
+- 便携 PHP 8.3.37：全仓 `php -l` 通过；PHPUnit 9.6.39 **67 tests / 285 assertions 全绿**；`node --check` 全部 JS 通过；`version-sync` 只读校验通过
+- 真机项（WordPress 安装/启用、AJAX nonce 四态、五 Tab 保存回显、验证码/2FA、REST 匿名拦截）仍需在站点环境复核
+
 ## [1.9.20] - 2026-12-07
 
 ### 代码变更

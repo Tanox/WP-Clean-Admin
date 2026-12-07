@@ -6,7 +6,7 @@
  * is deleted through the WordPress admin. Triggered by WordPress core only.
  *
  * @package WPCleanAdmin
- * @version 1.9.20
+ * @version 1.9.21
  */
 
 // Exit if not uninstalling from WordPress admin.
@@ -48,6 +48,7 @@ if ( function_exists( 'wp_clear_scheduled_hook' ) ) {
 $wpca_cache_dirs = array(
 	WP_CONTENT_DIR . '/uploads/wpca-cache',
 	dirname( __FILE__ ) . '/cache',
+	dirname( __FILE__ ) . '/logs',
 );
 
 foreach ( $wpca_cache_dirs as $wpca_cache_dir ) {

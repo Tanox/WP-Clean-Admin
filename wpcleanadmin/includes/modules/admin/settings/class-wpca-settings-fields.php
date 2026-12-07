@@ -5,7 +5,7 @@
  * 按 `Settings_Field_Definitions` 的声明，把字段注册到对应 Tab 的 settings page。
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
- * @version 1.9.20
+ * @version 1.9.21
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -118,7 +118,8 @@ class Settings_Fields {
             ? $settings[ $group ][ $id ]
             : null;
 
-        // 嵌套值优先；未保存时回退到独立 option 键（array_key_exists 保证 0/false 正确回显）
+        // 嵌套值优先；未保存时回退到独立 option 键，兼容旧版单独存储的设置。
+        // array_key_exists 保证 0/false 正确回显。
         $args['value'] = null !== $nested ? $nested : \get_option( $id, $default );
         $args['name']  = 'wpca_settings[' . $group . '][' . $id . ']';
 

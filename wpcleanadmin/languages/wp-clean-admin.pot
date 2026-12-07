@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Clean Admin 1.9.20\n"
+"Project-Id-Version: WP Clean Admin 1.9.21\n"
 "Report-Msgid-Bugs-To: https://github.com/Tanox/WP-Clean-Admin\n"
 "POT-Creation-Date: 2026-01-27 00:00+0000\n"
 "PO-Revision-Date: \n"
@@ -362,7 +362,7 @@ msgstr ""
 msgid "Hide the admin bar on the frontend for all users."
 msgstr ""
 
-msgid "Hide the "Thank you for creating with WordPress" text in the admin footer."
+msgid "Hide the \"Thank you for creating with WordPress\" text in the admin footer."
 msgstr ""
 
 msgid "Hide the WordPress version number from the footer."

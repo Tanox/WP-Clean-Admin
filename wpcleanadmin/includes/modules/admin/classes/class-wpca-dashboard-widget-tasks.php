@@ -6,7 +6,7 @@
  * 主类 `Dashboard` 通过 `use DashboardWidgetTasks;` 组合。
  *
  * @package WPCleanAdmin
- * @version 1.9.20
+ * @version 1.9.21
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -63,14 +63,6 @@ trait DashboardWidgetTasks {
                     <span class="wpca-stat-value" data-stat="orphaned_termmeta">&hellip;</span>
                 </div>
             </div>
-            <div class="wpca-dashboard-actions">
-                <button class="button button-primary wpca-quick-action" data-action="cleanup_database">
-                    <?php \esc_html_e( 'Quick Database Cleanup', WPCA_TEXT_DOMAIN ); ?>
-                </button>
-                <button class="button button-secondary wpca-quick-action" data-action="optimize_database">
-                    <?php \esc_html_e( 'Optimize Database', WPCA_TEXT_DOMAIN ); ?>
-                </button>
-            </div>
         </div>
         <?php
     }
@@ -84,6 +76,22 @@ trait DashboardWidgetTasks {
         // Only enqueue on dashboard page
         if ( $hook !== 'index.php' ) {
             return;
+        }
+
+        // Enqueue dashboard CSS（组件令牌 + 统计卡片样式）
+        if ( function_exists( '\wp_enqueue_style' ) ) {
+            \wp_enqueue_style(
+                'wpca-components',
+                WPCA_PLUGIN_URL . 'assets/css/wpca-components.css',
+                array(),
+                WPCA_VERSION
+            );
+            \wp_enqueue_style(
+                'wpca-dashboard-ui',
+                WPCA_PLUGIN_URL . 'assets/css/wpca-admin.css',
+                array( 'wpca-components' ),
+                WPCA_VERSION
+            );
         }
 
         // Enqueue dashboard JS

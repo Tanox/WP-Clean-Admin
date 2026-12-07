@@ -5,7 +5,7 @@
  * 承载文件缓存的过期回收与临时文件清理逻辑，从 CacheFileTasks 抽取。
  *
  * @package WPCleanAdmin
- * @version  1.9.20
+ * @version  1.9.21
  * @author Tanox
  * @since 1.9.18
  */
@@ -69,7 +69,7 @@ trait CacheFileCleanupTasks {
             $cache = \json_decode( $cache_data, true );
 
             // 无效（含旧序列化格式）文件直接清理
-            if ( ! \is_array( $cache ) ) {
+            if ( ! \is_array( $cache ) || ! isset( $cache['value'] ) ) {
                 \unlink( $path );
                 continue;
             }
