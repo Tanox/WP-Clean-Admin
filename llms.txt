@@ -61,4 +61,5 @@ wp plugin install wp-clean-admin.zip --activate
 - Security policy: https://github.com/Tanox/WP-Clean-Admin/blob/main/.github/SECURITY.md
 - Issues: https://github.com/Tanox/WP-Clean-Admin/issues
 - Releases: https://github.com/Tanox/WP-Clean-Admin/releases
+- Wiki: https://github.com/Tanox/WP-Clean-Admin/wiki
 - SEO/GEO notes: https://github.com/Tanox/WP-Clean-Admin/blob/main/docs/SEO-GEO.md

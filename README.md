@@ -206,6 +206,7 @@ add_filter( 'wpca_update_settings', function ( array $settings ): array {
 - GitHub 仓库：https://github.com/Tanox/WP-Clean-Admin
 - 问题反馈：https://github.com/Tanox/WP-Clean-Admin/issues
 - 版本发布：https://github.com/Tanox/WP-Clean-Admin/releases
+- Wiki：https://github.com/Tanox/WP-Clean-Admin/wiki
 - 变更记录：[`CHANGELOG.md`](CHANGELOG.md)
 - 贡献指南：[`CONTRIBUTING.md`](CONTRIBUTING.md)
 - 行为准则：[`.github/CODE_OF_CONDUCT.md`](.github/CODE_OF_CONDUCT.md)

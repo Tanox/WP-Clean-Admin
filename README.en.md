@@ -206,6 +206,7 @@ The entry is registered under Settings as **Clean Admin** (page title **WP Clean
 - Repository: https://github.com/Tanox/WP-Clean-Admin
 - Issues: https://github.com/Tanox/WP-Clean-Admin/issues
 - Releases: https://github.com/Tanox/WP-Clean-Admin/releases
+- Wiki: https://github.com/Tanox/WP-Clean-Admin/wiki
 - Changelog: [`CHANGELOG.md`](CHANGELOG.md)
 - Contributing: [`CONTRIBUTING.md`](CONTRIBUTING.md)
 - Code of Conduct: [`.github/CODE_OF_CONDUCT.md`](.github/CODE_OF_CONDUCT.md)
