@@ -9,34 +9,28 @@
  * @since 1.7.15
  */
 
-
 namespace WPCleanAdmin\Modules\Admin\Settings;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
-
 require_once __DIR__ . '/class-wpca-settings-styles.php';
-
 /**
  * Settings Scripts class (renders JS + delegates CSS to Settings_Styles)
  */
 class Settings_Scripts {
-
     /**
      * 内联样式渲染器
      *
      * @var Settings_Styles
      */
     private $styles;
-
     /**
      * 成员说明。
      *
      * @var mixed
      */
     private static $instance = null;
-
     /**
      * 执行 getInstance。
      *
@@ -48,7 +42,6 @@ class Settings_Scripts {
         }
         return self::$instance;
     }
-
     /**
      * 执行 __construct。
      *
@@ -57,7 +50,6 @@ class Settings_Scripts {
     private function __construct() {
         $this->styles = new Settings_Styles();
     }
-
     /**
      * Render settings page scripts and styles
      *
@@ -69,7 +61,6 @@ class Settings_Scripts {
         // 标准加载（含 wp_localize_script 本地化），此处不再内联/重复输出 JS
         $this->styles->render();
     }
-
     /**
      * Render styles (delegated to Settings_Styles)
      *

@@ -29,8 +29,8 @@ trait LoginTwoFactorAuthTasks {
      * @return void
      */
     public function render_two_factor_form(): void {
-        $flag = ( isset( $_REQUEST['wpca_two_factor'] ) && is_scalar( $_REQUEST['wpca_two_factor'] ) )
-            ? \sanitize_text_field( \wp_unslash( $_REQUEST['wpca_two_factor'] ) )
+        $flag = ( isset( $_REQUEST['wpca_two_factor'] ) && is_scalar( $_REQUEST['wpca_two_factor'] ) ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
+            ? \sanitize_text_field( \wp_unslash( $_REQUEST['wpca_two_factor'] ) ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
             : '';
 
         if ( '1' !== $flag ) {
@@ -38,8 +38,8 @@ trait LoginTwoFactorAuthTasks {
         }
 
         // 仅用于回填隐藏字段；真正的身份校验在 check_two_factor_auth() 中完成
-        $raw_user_id = ( isset( $_REQUEST['wpca_user_id'] ) && is_scalar( $_REQUEST['wpca_user_id'] ) )
-            ? \wp_unslash( $_REQUEST['wpca_user_id'] )
+        $raw_user_id = ( isset( $_REQUEST['wpca_user_id'] ) && is_scalar( $_REQUEST['wpca_user_id'] ) ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
+            ? \wp_unslash( $_REQUEST['wpca_user_id'] ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
             : 0;
         $user_id     = function_exists( '\absint' ) ? (int) \absint( $raw_user_id ) : (int) $raw_user_id;
         ?>
@@ -68,7 +68,7 @@ trait LoginTwoFactorAuthTasks {
      * @return object
      */
     public function check_two_factor_auth( $user, $password ) {
-        if ( isset( $_POST['wpca_two_factor_code'] ) ) {
+        if ( isset( $_POST['wpca_two_factor_code'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
             return $this->verify_submitted_code( $user );
         }
 
@@ -132,7 +132,7 @@ trait LoginTwoFactorAuthTasks {
             return new \WP_Error( 'invalid_nonce', \__( 'Invalid nonce.', WPCA_TEXT_DOMAIN ) );
         }
 
-        $raw_user_id = is_scalar( $_POST['wpca_user_id'] ) ? \wp_unslash( $_POST['wpca_user_id'] ) : 0;
+        $raw_user_id = is_scalar( $_POST['wpca_user_id'] ) ? \wp_unslash( $_POST['wpca_user_id'] ) : 0; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- 已 wp_unslash 并按类型 sanitize/absint/filter_var 校验
         $user_id     = function_exists( '\absint' ) ? (int) \absint( $raw_user_id ) : (int) $raw_user_id;
 
         // 身份一致性校验：验证码必须属于本次通过用户名/密码校验的账号

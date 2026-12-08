@@ -24,6 +24,7 @@ trait Error_Levels {
 
     /**
      * 日志级别
+     *
      * @var mixed
      */
     public static $LOG_LEVELS = array(

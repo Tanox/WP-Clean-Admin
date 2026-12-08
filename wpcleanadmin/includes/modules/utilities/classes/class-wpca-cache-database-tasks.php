@@ -106,7 +106,7 @@ trait CacheDatabaseTasks {
         $like = $wpdb->esc_like( 'wpca_cache_' ) . '%';
 
         do {
-            $cache_keys = $wpdb->get_col(
+            $cache_keys = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- 使用 $wpdb->prepare，缓存由上层生命周期管理
                 $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s LIMIT 500", $like )
             );
             $cache_keys = is_array( $cache_keys ) ? $cache_keys : array();
@@ -134,7 +134,7 @@ trait CacheDatabaseTasks {
         $removed = 0;
 
         do {
-            $rows          = $wpdb->get_results(
+            $rows          = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- 使用 $wpdb->prepare，缓存由上层生命周期管理
                 $wpdb->prepare( "SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name LIKE %s LIMIT 500", $like )
             );
             $rows          = is_array( $rows ) ? $rows : array();

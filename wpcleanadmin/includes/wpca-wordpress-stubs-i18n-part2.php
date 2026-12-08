@@ -64,7 +64,7 @@ if ( ! function_exists( 'wp_parse_args' ) ) {
     /**
      * 执行 wp_parse_args。
      *
-     * @param mixed ...$args 参数说明.
+     * @param mixed $args 参数说明.
      * @param mixed $defaults 参数说明.
      * @return mixed
      */

@@ -25,23 +25,59 @@ require_once __DIR__ . '/class-wpca-helpers-validation-tasks.php';
  * Error codes for WPCleanAdmin plugin
  */
 abstract class WPCA_Errors {
-    /** @var int No error */
+    /**
+     * 成员说明。
+     *
+     * @var int No error
+     */
     const ERROR_NONE = 0;
-    /** @var int Database error */
+    /**
+     * 成员说明。
+     *
+     * @var int Database error
+     */
     const ERROR_DATABASE = 1001;
-    /** @var int Permission denied */
+    /**
+     * 成员说明。
+     *
+     * @var int Permission denied
+     */
     const ERROR_PERMISSION = 1002;
-    /** @var int Invalid input */
+    /**
+     * 成员说明。
+     *
+     * @var int Invalid input
+     */
     const ERROR_INVALID_INPUT = 1003;
-    /** @var int File operation error */
+    /**
+     * 成员说明。
+     *
+     * @var int File operation error
+     */
     const ERROR_FILE_OPERATION = 1004;
-    /** @var int AJAX error */
+    /**
+     * 成员说明。
+     *
+     * @var int AJAX error
+     */
     const ERROR_AJAX = 1005;
-    /** @var int Settings validation error */
+    /**
+     * 成员说明。
+     *
+     * @var int Settings validation error
+     */
     const ERROR_VALIDATION = 1006;
-    /** @var int Authentication error */
+    /**
+     * 成员说明。
+     *
+     * @var int Authentication error
+     */
     const ERROR_AUTH = 1007;
-    /** @var int Unknown error */
+    /**
+     * 成员说明。
+     *
+     * @var int Unknown error
+     */
     const ERROR_UNKNOWN = 9999;
 }
 

@@ -28,8 +28,8 @@ class MenuCustomizerTreeTest extends TestCase {
      */
     protected function setUp(): void {
         $GLOBALS['wpca_test_options'] = array();
-        $GLOBALS['menu']              = array();
-        $GLOBALS['submenu']           = array();
+        $GLOBALS['menu']              = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具
+        $GLOBALS['submenu']           = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具
     }
 
     /**
@@ -65,12 +65,12 @@ class MenuCustomizerTreeTest extends TestCase {
             )
         );
 
-        $GLOBALS['menu']    = array(
+        $GLOBALS['menu']    = array( // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具
             array( 'Dashboard', 'read', 'index.php', '', 'menu-top', 2 ),
             array( 'Settings', 'manage_options', 'options-general.php', '', 'menu-top', 80 ),
             array( 'Posts', 'edit_posts', 'edit.php', '', 'menu-top', 5 ),
         );
-        $GLOBALS['submenu'] = array(
+        $GLOBALS['submenu'] = array( // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具
             'options-general.php' => array(
                 array( 'Settings', 'manage_options', 'options-general.php' ),
                 array( 'Clean Admin', 'manage_options', 'wp-clean-admin' ),

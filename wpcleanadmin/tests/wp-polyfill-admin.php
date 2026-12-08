@@ -105,4 +105,3 @@ if ( ! function_exists( 'is_wp_error' ) ) {
         return $thing instanceof WP_Error;
     }
 }
-

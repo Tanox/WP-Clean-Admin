@@ -1,10 +1,14 @@
 <?php
 /**
- * Wpca-wordpress-stubs.php —— 模块加载入口（原单体文件按 §4.5 拆分）。
+ * WPCleanAdmin 加载入口。
  *
  * @package WPCleanAdmin
  * @version 1.10.2
+ * @author Tanox
+ * @author URI: https://github.com/Tanox
+ * @since 1.9.17
  */
+
 
 require_once __DIR__ . '/wpca-wordpress-stubs-core.php';
 require_once __DIR__ . '/wpca-wordpress-stubs-core-part2.php';

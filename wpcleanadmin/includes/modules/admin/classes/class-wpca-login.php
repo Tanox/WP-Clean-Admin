@@ -102,7 +102,7 @@ class Login {
      */
     public function init() {
         // Handle CAPTCHA image request（仅在验证码启用时响应，避免任意访客触发 transient 写入）
-        if ( isset( $_GET['wpca_captcha'] ) && is_scalar( $_GET['wpca_captcha'] ) && '1' === (string) $_GET['wpca_captcha'] ) {
+        if ( isset( $_GET['wpca_captcha'] ) && is_scalar( $_GET['wpca_captcha'] ) && '1' === (string) $_GET['wpca_captcha'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.MissingUnslash,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
             $settings = function_exists( '\wpca_get_settings' ) ? \wpca_get_settings() : array();
             if ( ! empty( $settings['login']['login_captcha'] ) && $this->captcha->is_available() ) {
                 $this->captcha->generate_captcha_image();

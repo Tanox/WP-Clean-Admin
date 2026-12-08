@@ -54,7 +54,7 @@ trait UserRolesCapabilitiesTasks {
         global $wp_roles;
 
         if ( ! isset( $wp_roles ) ) {
-            $wp_roles = new \WP_Roles();
+            $wp_roles = new \WP_Roles(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具
         }
 
         return $wp_roles->roles;

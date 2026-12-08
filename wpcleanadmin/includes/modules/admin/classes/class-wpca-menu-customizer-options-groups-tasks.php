@@ -46,7 +46,7 @@ trait MenuCustomizerOptionsGroupsTasks {
             'name'       => $group_name,
             'menu_items' => $menu_items,
             'enabled'    => true,
-            'created_at' => date( 'Y-m-d H:i:s' ),
+            'created_at' => gmdate( 'Y-m-d H:i:s' ),
         );
 
         return $this->save_settings( $settings );

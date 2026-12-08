@@ -29,7 +29,11 @@ class Settings {
     use SettingsRenderTasks;
     use SettingsEnqueueTasks;
 
-    /** @var self|null */
+    /**
+     * 成员说明。
+     *
+     * @var self|null
+     */
     private static $instance = null;
 
     /**

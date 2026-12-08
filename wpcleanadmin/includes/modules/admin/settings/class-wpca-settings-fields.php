@@ -11,22 +11,18 @@
  * @since 1.7.15
  */
 
-
 namespace WPCleanAdmin\Modules\Admin\Settings;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
-
 require_once __DIR__ . '/class-wpca-settings-field-renderers.php';
 require_once __DIR__ . '/class-wpca-settings-field-definitions.php';
 require_once __DIR__ . '/class-wpca-settings-fields-render-tasks.php';
-
 /**
  * Settings Fields class
  */
 class Settings_Fields {
-
     use SettingsFieldsRenderTasks;
 
     /**
@@ -35,14 +31,12 @@ class Settings_Fields {
      * @var Settings_Fields|null
      */
     private static $instance = null;
-
     /**
      * 字段渲染器
      *
      * @var Settings_Field_Renderers
      */
     private $renderers;
-
     /**
      * 获取单例
      *
@@ -52,10 +46,8 @@ class Settings_Fields {
         if ( null === self::$instance ) {
             self::$instance = new self();
         }
-
         return self::$instance;
     }
-
     /**
      * Constructor
      *
@@ -64,7 +56,6 @@ class Settings_Fields {
     public function __construct() {
         $this->renderers = new Settings_Field_Renderers();
     }
-
     /**
      * Register all settings fields
      *
@@ -77,15 +68,12 @@ class Settings_Fields {
         if ( ! function_exists( '\add_settings_field' ) ) {
             return;
         }
-
         foreach ( Settings_Field_Definitions::groups() as $group => $group_config ) {
             foreach ( Settings_Field_Definitions::group_fields( $group ) as $field ) {
-                $tab     = isset( $field['tab'] ) ? $field['tab'] : $group_config['tab'];
-                $section = 'wpca_' . $tab . '_settings';
-
+                $tab              = isset( $field['tab'] ) ? $field['tab'] : $group_config['tab'];
+                $section          = 'wpca_' . $tab . '_settings';
                 $field['group']   = $group;
                 $field['section'] = $section;
-
                 \add_settings_field(
                     $field['id'],
                     $field['title'],
@@ -97,7 +85,6 @@ class Settings_Fields {
             }
         }
     }
-
     /**
      * Render a single field
      *
@@ -109,25 +96,20 @@ class Settings_Fields {
         if ( ! method_exists( $this->renderers, $callback ) ) {
             return;
         }
-
-        $id      = isset( $args['id'] ) ? $args['id'] : '';
-        $group   = isset( $args['group'] ) ? $args['group'] : 'general';
-        $default = isset( $args['value'] ) ? $args['value'] : '';
-
+        $id       = isset( $args['id'] ) ? $args['id'] : '';
+        $group    = isset( $args['group'] ) ? $args['group'] : 'general';
+        $default  = isset( $args['value'] ) ? $args['value'] : '';
         $settings = function_exists( '\wpca_get_settings' )
             ? \wpca_get_settings()
             : \get_option( 'wpca_settings', array() );
-
-        $nested = ( is_array( $settings ) && isset( $settings[ $group ] )
+        $nested   = ( is_array( $settings ) && isset( $settings[ $group ] )
             && is_array( $settings[ $group ] ) && array_key_exists( $id, $settings[ $group ] ) )
             ? $settings[ $group ][ $id ]
             : null;
-
         // 嵌套值优先；未保存时回退到独立 option 键，兼容旧版单独存储的设置。
         // array_key_exists 保证 0/false 正确回显。
         $args['value'] = null !== $nested ? $nested : \get_option( $id, $default );
         $args['name']  = 'wpca_settings[' . $group . '][' . $id . ']';
-
         $this->renderers->{$callback}( $args );
     }
 }

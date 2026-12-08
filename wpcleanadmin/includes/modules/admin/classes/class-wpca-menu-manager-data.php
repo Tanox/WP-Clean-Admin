@@ -90,7 +90,6 @@ class Menu_Manager_Data {
      *
      * @param array &$menu Menu array reference.
      * @param array $menu_order Desired menu order.
-     * @param array $menu 参数说明.
      * @return void
      */
     public function reorder_menu( array &$menu, array $menu_order ): void {

@@ -100,7 +100,7 @@ class Login_Captcha {
             return '';
         }
 
-        $raw = function_exists( '\wp_unslash' ) ? \wp_unslash( $_SERVER['REMOTE_ADDR'] ) : $_SERVER['REMOTE_ADDR'];
+        $raw = function_exists( '\wp_unslash' ) ? \wp_unslash( $_SERVER['REMOTE_ADDR'] ) : $_SERVER['REMOTE_ADDR']; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- 已 wp_unslash 并按类型 sanitize/absint/filter_var 校验
         $ip  = filter_var( $raw, FILTER_VALIDATE_IP );
 
         // 非法 IP 不参与存储，避免任意字符串污染 transient 键
@@ -160,12 +160,12 @@ class Login_Captcha {
 
         // 该过滤器仅在验证码启用时注册，因此此处必须校验验证码：
         // 若请求未携带 wpca_captcha 字段，直接拒绝，避免“不提交字段即绕过验证码”。
-        if ( ! isset( $_POST['wpca_captcha'] ) ) {
+        if ( ! isset( $_POST['wpca_captcha'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
             return new \WP_Error( 'invalid_captcha', \__( 'Invalid CAPTCHA code. Please try again.', \WPCA_TEXT_DOMAIN ) );
         }
 
-        $raw_code       = ( function_exists( '\wp_unslash' ) && is_scalar( $_POST['wpca_captcha'] ) )
-            ? \wp_unslash( $_POST['wpca_captcha'] )
+        $raw_code       = ( function_exists( '\wp_unslash' ) && is_scalar( $_POST['wpca_captcha'] ) ) // phpcs:ignore WordPress.Security.NonceVerification.Missing -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
+            ? \wp_unslash( $_POST['wpca_captcha'] ) // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
             : '';
         $submitted_code = function_exists( '\sanitize_text_field' ) ? \sanitize_text_field( $raw_code ) : $raw_code;
 

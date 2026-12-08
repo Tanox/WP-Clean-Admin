@@ -66,7 +66,7 @@ class Permissions_Restrict {
         // Check if specific admin page restriction is enabled
         if ( ! empty( $settings['permissions']['restrict_specific_pages'] ) ) {
             // Plugin pages use ?page=slug; core pages are exposed via $pagenow.
-            $page_raw = ( isset( $_GET['page'] ) && is_string( $_GET['page'] ) ) ? \wp_unslash( $_GET['page'] ) : '';
+            $page_raw = ( isset( $_GET['page'] ) && is_string( $_GET['page'] ) ) ? \wp_unslash( $_GET['page'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
             if ( '' === $page_raw && isset( $GLOBALS['pagenow'] ) && is_string( $GLOBALS['pagenow'] ) ) {
                 $page_raw = $GLOBALS['pagenow'];
             }

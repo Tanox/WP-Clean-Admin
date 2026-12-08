@@ -130,7 +130,7 @@ trait HelpersFormatTasks {
             return '';
         }
 
-        $raw = function_exists( '\wp_unslash' ) ? \wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) : $_SERVER['SERVER_SOFTWARE'];
+        $raw = function_exists( '\wp_unslash' ) ? \wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) : $_SERVER['SERVER_SOFTWARE']; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- 已 wp_unslash 并按类型 sanitize/absint/filter_var 校验
 
         return function_exists( 'sanitize_text_field' ) ? \sanitize_text_field( $raw ) : $raw;
     }
@@ -165,7 +165,7 @@ trait HelpersFormatTasks {
         $request_uri = '';
 
         if ( isset( $_SERVER['REQUEST_URI'] ) && is_string( $_SERVER['REQUEST_URI'] ) ) {
-            $raw         = function_exists( '\wp_unslash' ) ? \wp_unslash( $_SERVER['REQUEST_URI'] ) : $_SERVER['REQUEST_URI'];
+            $raw         = function_exists( '\wp_unslash' ) ? \wp_unslash( $_SERVER['REQUEST_URI'] ) : $_SERVER['REQUEST_URI']; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- 已 wp_unslash 并按类型 sanitize/absint/filter_var 校验
             $request_uri = function_exists( '\esc_url_raw' ) ? \esc_url_raw( $raw ) : $raw;
         }
 

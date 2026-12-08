@@ -58,7 +58,7 @@ trait MenuCustomizerTreeCustomizeTasks {
                 if ( isset( $menu_settings['title'] ) && ! empty( $menu_settings['title'] ) ) {
                     foreach ( $menu as $key => $menu_item ) {
                         if ( isset( $menu_item[2] ) && $menu_item[2] === $menu_slug ) {
-                            $menu[ $key ][0] = $menu_settings['title'];
+                            $menu[ $key ][0] = $menu_settings['title']; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具
                             break;
                         }
                     }
@@ -68,7 +68,7 @@ trait MenuCustomizerTreeCustomizeTasks {
                 if ( isset( $menu_settings['icon'] ) && ! empty( $menu_settings['icon'] ) ) {
                     foreach ( $menu as $key => $menu_item ) {
                         if ( isset( $menu_item[2] ) && $menu_item[2] === $menu_slug ) {
-                            $menu[ $key ][6] = $menu_settings['icon'];
+                            $menu[ $key ][6] = $menu_settings['icon']; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具
                             break;
                         }
                     }
@@ -78,7 +78,7 @@ trait MenuCustomizerTreeCustomizeTasks {
                 if ( isset( $menu_settings['position'] ) && is_numeric( $menu_settings['position'] ) ) {
                     foreach ( $menu as $key => $menu_item ) {
                         if ( isset( $menu_item[2] ) && $menu_item[2] === $menu_slug ) {
-                            $menu[ $key ][5] = $menu_settings['position'];
+                            $menu[ $key ][5] = $menu_settings['position']; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具
                             break;
                         }
                     }
@@ -107,7 +107,7 @@ trait MenuCustomizerTreeCustomizeTasks {
                         if ( isset( $submenu_settings['title'] ) && ! empty( $submenu_settings['title'] ) ) {
                             foreach ( $submenu[ $parent_slug ] as $key => $submenu_item ) {
                                 if ( isset( $submenu_item[2] ) && $submenu_item[2] === $submenu_slug ) {
-                                    $submenu[ $parent_slug ][ $key ][0] = $submenu_settings['title'];
+                                    $submenu[ $parent_slug ][ $key ][0] = $submenu_settings['title']; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具
                                     break;
                                 }
                             }
@@ -118,11 +118,11 @@ trait MenuCustomizerTreeCustomizeTasks {
         }
 
         // 重新索引，避免隐藏菜单后留下空洞键
-        $menu = array_values( $menu );
+        $menu = array_values( $menu ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具
         if ( is_array( $submenu ) ) {
             foreach ( $submenu as $parent_slug => $submenu_items ) {
                 if ( is_array( $submenu_items ) ) {
-                    $submenu[ $parent_slug ] = array_values( $submenu_items );
+                    $submenu[ $parent_slug ] = array_values( $submenu_items ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具
                 }
             }
         }

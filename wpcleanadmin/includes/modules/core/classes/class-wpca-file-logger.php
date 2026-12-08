@@ -46,10 +46,10 @@ class File_Logger {
         // 日志目录禁止 Web 直接访问，并放置 index.php 防止目录列表。
         $this->protect_log_dir( $log_dir );
 
-        $log_file = $log_dir . '/wpca-' . \date( 'Y-m-d' ) . '.log';
+        $log_file = $log_dir . '/wpca-' . \gmdate( 'Y-m-d' ) . '.log';
         $message  = sprintf(
             "[%s] [%s] %s: %s in %s:%d\n",
-            \date( 'Y-m-d H:i:s' ),
+            \gmdate( 'Y-m-d H:i:s' ),
             isset( $error['type'] ) ? $error['type'] : 'error',
             strtoupper( isset( $error['level'] ) ? $error['level'] : 'error' ),
             isset( $error['message'] ) ? substr( (string) $error['message'], 0, 2000 ) : '',

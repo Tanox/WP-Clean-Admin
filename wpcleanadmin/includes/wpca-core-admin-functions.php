@@ -48,11 +48,11 @@ function wpca_admin_notice( $message, $type = 'info' ) {
  * @return string Current tab
  */
 function wpca_get_current_tab( $default = 'dashboard' ) {
-    if ( ! isset( $_GET['tab'] ) || ! is_string( $_GET['tab'] ) ) {
+    if ( ! isset( $_GET['tab'] ) || ! is_string( $_GET['tab'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
         return $default;
     }
 
-    $raw = function_exists( '\wp_unslash' ) ? \wp_unslash( $_GET['tab'] ) : $_GET['tab'];
+    $raw = function_exists( '\wp_unslash' ) ? \wp_unslash( $_GET['tab'] ) : $_GET['tab']; // phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
 
     return function_exists( 'sanitize_key' ) ? \sanitize_key( $raw ) : preg_replace( '/[^a-z0-9_\-]/', '', strtolower( $raw ) );
 }
@@ -85,11 +85,11 @@ function wpca_get_settings_url( $tab = '' ) {
  * @return bool True if current page is WPCA settings page, false otherwise
  */
 function wpca_is_settings_page() {
-    if ( ! isset( $_GET['page'] ) || ! is_string( $_GET['page'] ) ) {
+    if ( ! isset( $_GET['page'] ) || ! is_string( $_GET['page'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
         return false;
     }
 
-    $raw  = function_exists( '\wp_unslash' ) ? \wp_unslash( $_GET['page'] ) : $_GET['page'];
+    $raw  = function_exists( '\wp_unslash' ) ? \wp_unslash( $_GET['page'] ) : $_GET['page']; // phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
     $page = function_exists( 'sanitize_key' ) ? \sanitize_key( $raw ) : preg_replace( '/[^a-z0-9_\-]/', '', strtolower( $raw ) );
 
     return 'wp-clean-admin' === $page;

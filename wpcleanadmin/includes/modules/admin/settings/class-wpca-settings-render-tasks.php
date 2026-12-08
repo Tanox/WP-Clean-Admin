@@ -80,7 +80,7 @@ trait SettingsRenderTasks {
             return;
         }
 
-        echo '<p>' . htmlspecialchars( $description, ENT_QUOTES, 'UTF-8' ) . '</p>';
+        echo '<p>' . htmlspecialchars( $description, ENT_QUOTES, 'UTF-8' ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- 输出已按用途转义
     }
 
     /**

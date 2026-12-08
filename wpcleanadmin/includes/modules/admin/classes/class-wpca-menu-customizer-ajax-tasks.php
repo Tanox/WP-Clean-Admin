@@ -58,7 +58,7 @@ trait MenuCustomizerAjaxTasks {
             return;
         }
 
-        $settings = isset( $_POST['settings'] ) ? \wp_unslash( $_POST['settings'] ) : array();
+        $settings = isset( $_POST['settings'] ) ? \wp_unslash( $_POST['settings'] ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
         if ( ! is_array( $settings ) ) {
             $settings = array();
         }
@@ -113,7 +113,7 @@ trait MenuCustomizerAjaxTasks {
             return;
         }
 
-        $import_data = isset( $_POST['import_data'] ) ? \wp_unslash( $_POST['import_data'] ) : array();
+        $import_data = isset( $_POST['import_data'] ) ? \wp_unslash( $_POST['import_data'] ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
         if ( is_string( $import_data ) ) {
             $decoded     = function_exists( '\json_decode' ) ? \json_decode( $import_data, true ) : null;
             $import_data = is_array( $decoded ) ? $decoded : array();
