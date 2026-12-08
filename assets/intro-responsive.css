@@ -1,0 +1,106 @@
+/* assets/intro-responsive.css v1.10.2 · 响应式规则 */
+@media (max-width: 960px) {
+  .hero-grid,
+  .problem-grid,
+  .feature-list,
+  .step-list {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-panel {
+    max-width: 560px;
+  }
+
+  .tech-grid,
+  .resource-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .header-action {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-inner {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 18px;
+  }
+
+  .primary-nav {
+    order: 3;
+    width: 100%;
+    gap: 16px;
+    margin-left: 0;
+    overflow-x: auto;
+  }
+
+  .hero,
+  .section {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .hero {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-lead {
+    font-size: 16px;
+  }
+
+  .hero-actions .button {
+    width: 100%;
+  }
+
+  .section {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  .feature-list li {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .architecture-flow {
+    flex-wrap: wrap;
+  }
+
+  .flow-step {
+    flex-basis: 100%;
+  }
+
+  .flow-connector {
+    display: none;
+  }
+
+  .tech-grid,
+  .resource-grid,
+  .problem-grid,
+  .step-list {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .resource-card {
+    transition: none;
+  }
+}

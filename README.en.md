@@ -11,7 +11,7 @@
 [![CI](https://github.com/Tanox/WP-Clean-Admin/actions/workflows/ci.yml/badge.svg)](https://github.com/Tanox/WP-Clean-Admin/actions/workflows/ci.yml)
 
 <p align="center">
-  <img src="assets/social-preview.jpg" alt="WP Clean Admin — WordPress admin cleanup and optimization plugin" width="100%">
+  <img src="assets/readme-banner.svg" alt="WP Clean Admin — WordPress admin cleanup and optimization plugin banner" width="100%">
 </p>
 
 Development rules: [`CONTRIBUTING.md`](CONTRIBUTING.md) · Documentation index: [`docs/README.md`](docs/README.md) · Changelog: [`CHANGELOG.md`](CHANGELOG.md).

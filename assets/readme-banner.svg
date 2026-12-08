@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-labelledby="banner-title banner-desc">
+  <title id="banner-title">WP Clean Admin 项目横幅</title>
+  <desc id="banner-desc">极简清新风格横幅，展示产品名称、定位与菜单管理、性能选项、安全加固三项能力。</desc>
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .eyebrow { font-size: 18px; font-weight: 600; fill: #2a8f73; }
+      .title { font-size: 64px; font-weight: 700; fill: #17342e; letter-spacing: -1px; }
+      .subtitle { font-size: 25px; font-weight: 400; fill: #5b7a70; }
+      .chip { fill: #eaf6f0; stroke: #cfe9dd; stroke-width: 1.5; }
+      .chip-text { font-size: 16px; font-weight: 600; fill: #2a8f73; text-anchor: middle; }
+      .card-label { font-size: 16px; font-weight: 600; fill: #5b7a70; }
+      .row-title { font-size: 15px; font-weight: 600; fill: #24473c; }
+      .row-sub { font-size: 13px; font-weight: 400; fill: #89a39a; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="360" fill="#f7fbf8"/>
+  <circle cx="1090" cy="66" r="132" fill="#e9f4ee"/>
+  <circle cx="1230" cy="320" r="92" fill="#edf4fb"/>
+  <path d="M710 312 C840 276 964 304 1090 268" fill="none" stroke="#d9ebe2" stroke-width="2"/>
+
+  <g transform="translate(72 74)">
+    <text class="eyebrow" x="0" y="0">WordPress 后台治理插件</text>
+    <text class="title" x="0" y="78">WP Clean Admin</text>
+    <text class="subtitle" x="2" y="126">让后台更清晰、更快、更可控</text>
+
+    <g transform="translate(0 166)">
+      <rect class="chip" x="0" y="0" width="108" height="38" rx="19"/>
+      <text class="chip-text" x="54" y="25">菜单管理</text>
+      <rect class="chip" x="120" y="0" width="108" height="38" rx="19"/>
+      <text class="chip-text" x="174" y="25">性能选项</text>
+      <rect class="chip" x="240" y="0" width="108" height="38" rx="19"/>
+      <text class="chip-text" x="294" y="25">安全加固</text>
+    </g>
+  </g>
+
+  <g transform="translate(758 54)">
+    <rect width="452" height="252" rx="20" fill="#ffffff" stroke="#d9ebe2" stroke-width="2"/>
+
+    <text class="card-label" x="28" y="42">设置 → Clean Admin</text>
+    <line x1="28" y1="60" x2="424" y2="60" stroke="#e7f0eb" stroke-width="1.5"/>
+
+    <g transform="translate(28 78)">
+      <circle cx="8" cy="8" r="8" fill="#2a8f73"/>
+      <text class="row-title" x="26" y="12">菜单管理</text>
+      <text class="row-sub" x="26" y="32">排序与显示控制</text>
+      <rect x="352" y="-2" width="44" height="22" rx="11" fill="#2a8f73"/>
+      <circle cx="384" cy="9" r="8" fill="#ffffff"/>
+    </g>
+
+    <line x1="28" y1="134" x2="424" y2="134" stroke="#e7f0eb" stroke-width="1.5"/>
+
+    <g transform="translate(28 152)">
+      <circle cx="8" cy="8" r="8" fill="#5b8def"/>
+      <text class="row-title" x="26" y="12">性能选项</text>
+      <text class="row-sub" x="26" y="32">按需减少默认开销</text>
+      <rect x="352" y="-2" width="44" height="22" rx="11" fill="#dbe7f7"/>
+      <circle cx="364" cy="9" r="8" fill="#ffffff"/>
+    </g>
+
+    <line x1="28" y1="208" x2="424" y2="208" stroke="#e7f0eb" stroke-width="1.5"/>
+
+    <g transform="translate(28 226)">
+      <circle cx="8" cy="8" r="8" fill="#e0a458"/>
+      <text class="row-title" x="26" y="12">安全加固</text>
+      <text class="row-sub" x="26" y="32">收敛后台暴露面</text>
+      <rect x="352" y="-2" width="44" height="22" rx="11" fill="#dbe7f7"/>
+      <circle cx="364" cy="9" r="8" fill="#ffffff"/>
+    </g>
+  </g>
+</svg>

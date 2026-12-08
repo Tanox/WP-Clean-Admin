@@ -1,0 +1,160 @@
+/* assets/intro-hero.css v1.10.2 · 首屏、速览面板与背景目标 */
+.hero {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 84px 24px 76px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 410px);
+  align-items: center;
+  gap: 64px;
+}
+
+.hero-kicker {
+  margin: 0 0 18px;
+  color: var(--teal);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.hero h1 {
+  margin: 0 0 24px;
+  font-size: clamp(2.7rem, 5.2vw, 4.4rem);
+  font-weight: 760;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.hero-lead {
+  max-width: 640px;
+  margin: 0 0 32px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-note {
+  margin: 24px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.hero-panel {
+  position: relative;
+  overflow: hidden;
+  padding: 28px;
+  border-radius: 20px;
+  background: var(--ink);
+  color: #e9f0fa;
+  box-shadow: var(--shadow);
+}
+
+.hero-panel::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal), var(--accent));
+  content: "";
+}
+
+.panel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.panel-status {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(22, 168, 148, 0.18);
+  color: #7ee0cf;
+  font-size: 12px;
+}
+
+.fact-list div {
+  padding: 14px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.fact-list dt {
+  margin-bottom: 4px;
+  color: #92a4bd;
+  font-size: 12px;
+}
+
+.fact-list dd {
+  margin: 0;
+  font-size: 14px;
+}
+
+.panel-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: #7ee0cf;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.section {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 76px 24px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 88px;
+}
+
+.section-intro {
+  max-width: 760px;
+  margin-bottom: 36px;
+}
+
+.section-intro h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.section-intro p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.problem-card {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.problem-card h3 {
+  margin: 0 0 16px;
+  font-size: 17px;
+}
+
+.problem-card ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.problem-card li + li {
+  margin-top: 10px;
+}

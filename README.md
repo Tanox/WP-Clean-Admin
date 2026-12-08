@@ -11,7 +11,7 @@
 [![CI](https://github.com/Tanox/WP-Clean-Admin/actions/workflows/ci.yml/badge.svg)](https://github.com/Tanox/WP-Clean-Admin/actions/workflows/ci.yml)
 
 <p align="center">
-  <img src="assets/social-preview.jpg" alt="WP Clean Admin — WordPress 后台清理与优化插件" width="100%">
+  <img src="assets/readme-banner.svg" alt="WP Clean Admin — WordPress 后台清理与优化插件横幅" width="100%">
 </p>
 
 开发规范见 [`CONTRIBUTING.md`](CONTRIBUTING.md)，文档索引见 [`docs/README.md`](docs/README.md)，变更记录见 [`CHANGELOG.md`](CHANGELOG.md)。

@@ -1,0 +1,191 @@
+/* assets/intro-content.css v1.10.2 · 功能、实现、预览、上手与资源 */
+.feature-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature-list li {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 18px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.feature-tag {
+  padding-top: 4px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.feature-list h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.feature-list p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.architecture-flow {
+  display: flex;
+  align-items: center;
+  margin-bottom: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.flow-step {
+  flex: 1;
+  padding: 20px;
+}
+
+.flow-step span,
+.resource-card span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.flow-step strong {
+  display: block;
+  font-size: 14px;
+}
+
+.flow-connector {
+  color: #9fb0c5;
+}
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.tech-grid article {
+  padding-left: 20px;
+  border-left: 3px solid var(--teal);
+}
+
+.tech-grid h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.tech-grid p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.preview-frame {
+  margin: 0;
+  padding: 14px;
+  border-radius: 20px;
+  background: var(--ink);
+}
+
+.preview-frame img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.preview-frame figcaption {
+  padding: 14px 6px 4px;
+  color: #b7c6da;
+  font-size: 13px;
+}
+
+.preview-frame figcaption a {
+  color: #7ee0cf;
+  text-decoration: underline;
+}
+
+.step-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-list li {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 16px;
+}
+
+.step-number {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.step-list h3 {
+  margin: 8px 0 6px;
+  font-size: 16px;
+}
+
+.step-list p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.quick-links {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 36px;
+}
+
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.resource-card {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.resource-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.resource-card strong {
+  display: block;
+  font-size: 16px;
+}
+
+.resource-card small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}

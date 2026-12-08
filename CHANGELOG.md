@@ -50,6 +50,8 @@
 - docs(community): 同步 `.github/CONTRIBUTING.md`、`.github/SECURITY.md`、`.github/SUPPORT.md` 的适用基线与安全支持版本表至 1.10.1。
 - docs(wiki): 新增 `docs/wiki/` 首页、安装、配置、FAQ、故障排除页面源文件；GitHub Wiki 首页待网页端初始化。
 - build(version): `version-sync` 覆盖 `CITATION.cff` 与 `llms.txt` 的版本声明。
+- docs(intro): 新增仓库根 `index.html` 项目介绍页与 `assets/intro-*.css` 响应式样式，集中呈现项目定位、功能边界、实现路径、界面预览占位、快速上手与贡献入口；功能描述以当前 README 为准。
+- docs(banner): 中英文 README 横幅改用 `assets/readme-banner.svg`，以浅色留白、细线卡片与薄荷绿点缀替换暗色复杂插画，风格更极简清新。
 
 ## [1.10.1] - 2026-12-07
 

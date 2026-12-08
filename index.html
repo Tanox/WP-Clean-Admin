@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<!-- index.html v1.10.2 · 项目介绍页（文档型页面，不参与插件版本同步） -->
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="WP Clean Admin：WordPress 后台清理、菜单管理与安全加固插件。用更少的后台干扰，换更清晰、更快、更可控的管理体验。">
+  <meta property="og:title" content="WP Clean Admin — WordPress 后台清理与优化插件">
+  <meta property="og:description" content="后台清理、菜单管理、性能选项、安全加固与站点诊断，全部按需开启。">
+  <meta property="og:image" content="assets/social-preview.jpg">
+  <title>WP Clean Admin — WordPress 后台清理与优化插件</title>
+  <link rel="stylesheet" href="assets/intro.css">
+  <link rel="stylesheet" href="assets/intro-hero.css">
+  <link rel="stylesheet" href="assets/intro-content.css">
+  <link rel="stylesheet" href="assets/intro-responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <header id="site-header" class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="返回 WP Clean Admin 页面顶部">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">WP Clean Admin</span>
+      </a>
+      <nav id="primary-navigation" class="primary-nav" aria-label="页面导航">
+        <a href="#section-background">背景</a>
+        <a href="#section-features">功能</a>
+        <a href="#section-architecture">实现</a>
+        <a href="#section-preview">预览</a>
+        <a href="#section-quickstart">上手</a>
+        <a href="#section-resources">资源</a>
+      </nav>
+      <a class="header-action" href="README.md#安装">查看安装说明</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="top" class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">WordPress 后台治理插件</p>
+          <h1 id="hero-title">把后台还给内容本身。</h1>
+          <p class="hero-lead">WP Clean Admin 是 WordPress 后台清理、菜单管理与安全加固插件。用更少的后台干扰，换更清晰、更快、更可控的 WordPress 管理体验。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#section-quickstart">开始使用</a>
+            <a class="button button-secondary" href="prototype/index.html">查看交互原型</a>
+          </div>
+          <p class="hero-note">V1.10.2 · WordPress 5.0+ / PHP 7.4+ / MySQL 5.6+ · GPL-2.0-or-later</p>
+        </div>
+
+        <aside class="hero-panel" aria-label="项目速览">
+          <div class="panel-top">
+            <span>项目速览</span>
+            <span class="panel-status">按需开启</span>
+          </div>
+          <dl class="fact-list">
+            <div><dt>定位</dt><dd>后台清理 · 菜单管理 · 安全加固</dd></div>
+            <div><dt>配置入口</dt><dd>设置 → Clean Admin</dd></div>
+            <div><dt>运行方式</dt><dd>WordPress 钩子与选项，不修改核心文件</dd></div>
+            <div><dt>数据策略</dt><dd>设置与诊断保存在本地，不发送站点数据</dd></div>
+          </dl>
+          <a class="panel-link" href="README.md#项目速览">查看完整速览</a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="section-background" class="section section-background" aria-labelledby="background-title">
+      <div class="section-intro">
+        <h2 id="background-title">后台越用越重，治理应该可控。</h2>
+        <p>面向内容创作者、站长、设计师和开发者，解决后台菜单杂乱、默认组件过多、登录入口缺乏防护、站点健康状态不透明等问题。</p>
+      </div>
+      <div class="problem-grid">
+        <article class="problem-card">
+          <h3>常见现状</h3>
+          <ul>
+            <li>菜单层级和默认小工具挤占操作路径</li>
+            <li>表情符号、oEmbed、Heartbeat 等默认行为持续消耗资源</li>
+            <li>版本号、XML-RPC 与匿名 REST 接口暴露面不清晰</li>
+            <li>缺少本地可查的站点健康概览</li>
+          </ul>
+        </article>
+        <article class="problem-card">
+          <h3>设计回应</h3>
+          <ul>
+            <li>只启用明确勾选的选项，保持默认行为保守</li>
+            <li>清理、菜单、性能、安全按页签独立配置</li>
+            <li>设置与插件入口受保护，避免误操作锁死后台</li>
+            <li>诊断与日志本地生成，卸载时按清单清理数据</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="section-features" class="section section-features" aria-labelledby="features-title">
+      <div class="section-intro">
+        <h2 id="features-title">核心能力</h2>
+        <p>覆盖后台呈现、性能选项、安全加固与诊断概览；前台行为仅在相应选项开启后改变。</p>
+      </div>
+      <ul class="feature-list">
+        <li><span class="feature-tag">菜单管理</span><div><h3>拖拽排序与显示控制</h3><p>调整顶级菜单顺序，显示或隐藏顶级菜单与子菜单；“设置”和插件入口受保护。</p></div></li>
+        <li><span class="feature-tag">后台清理</span><div><h3>精简工作台</h3><p>管理工具栏节点、默认仪表盘小工具、欢迎面板与 WordPress 标志。</p></div></li>
+        <li><span class="feature-tag">性能选项</span><div><h3>减少默认开销</h3><p>按需禁用表情符号脚本、oEmbed 前端脚本与发现链接、Heartbeat 轮询，并提供内置缓存层。</p></div></li>
+        <li><span class="feature-tag">安全加固</span><div><h3>收敛暴露面</h3><p>隐藏版本号、禁用 XML-RPC、限制匿名 REST 请求、按权限限制后台访问。</p></div></li>
+        <li><span class="feature-tag">登录防护</span><div><h3>多层登录保护</h3><p>图形验证码、失败尝试锁定、TOTP 两步验证与登录页外观定制。</p></div></li>
+        <li><span class="feature-tag">站点诊断</span><div><h3>本地健康检查</h3><p>检查 PHP/WordPress 版本、调试显示、REST 与 XML-RPC 状态，支持严重级别过滤。</p></div></li>
+        <li><span class="feature-tag">仪表盘概览</span><div><h3>关键数据一眼可见</h3><p>展示数据库体积、临时数据与孤立元数据数量；不承担备份、恢复或表优化。</p></div></li>
+        <li><span class="feature-tag">多语言</span><div><h3>中文与英文界面</h3><p>提供简体中文与英文语言包，遵循 WordPress i18n 规范。</p></div></li>
+      </ul>
+    </section>
+
+    <section id="section-architecture" class="section section-architecture" aria-labelledby="architecture-title">
+      <div class="section-intro">
+        <h2 id="architecture-title">实现概览</h2>
+        <p>插件以 WordPress 原生机制为基础，运行期代码统一位于 <code>WPCleanAdmin\Modules\*</code>。</p>
+      </div>
+      <div class="architecture-flow" aria-label="配置生效路径">
+        <div class="flow-step"><span>配置入口</span><strong>设置 → Clean Admin</strong></div>
+        <span class="flow-connector" aria-hidden="true">→</span>
+        <div class="flow-step"><span>执行层</span><strong>WordPress 钩子与过滤器</strong></div>
+        <span class="flow-connector" aria-hidden="true">→</span>
+        <div class="flow-step"><span>管理层</span><strong>Modules 功能域</strong></div>
+        <span class="flow-connector" aria-hidden="true">→</span>
+        <div class="flow-step"><span>落地</span><strong>选项、缓存与诊断</strong></div>
+      </div>
+      <div class="tech-grid">
+        <article><h3>技术栈</h3><p>WordPress 5.0+、PHP 7.4+、MySQL 5.6+；遵循 WordPress 插件与 i18n 规范。</p></article>
+        <article><h3>代码组织</h3><p>按 admin、core、utilities 功能域拆分模块；超长类通过任务 trait 组合保持单一职责。</p></article>
+        <article><h3>数据边界</h3><p>设置写入 WordPress 选项；卸载清单负责清理插件数据；诊断结果不上传外部服务。</p></article>
+      </div>
+    </section>
+
+    <section id="section-preview" class="section section-preview" aria-labelledby="preview-title">
+      <div class="section-intro">
+        <h2 id="preview-title">界面预览</h2>
+        <p>下方为项目预览图与界面截图占位；需要查看页面结构与组件样式时，可打开静态交互原型。</p>
+      </div>
+      <figure class="preview-frame">
+        <img src="assets/social-preview.jpg" alt="WP Clean Admin 品牌预览图，展示菜单管理、性能、安全与诊断四个方向" loading="lazy" width="1280" height="640">
+        <figcaption>项目预览图 / 界面截图占位 · <a href="prototype/index.html">打开交互原型</a></figcaption>
+      </figure>
+    </section>
+
+    <section id="section-quickstart" class="section section-quickstart" aria-labelledby="quickstart-title">
+      <div class="section-intro">
+        <h2 id="quickstart-title">从安装到第一次配置</h2>
+        <p>安装后进入“设置 → Clean Admin”，按顺序完成四项检查即可开始使用。</p>
+      </div>
+      <ol class="step-list">
+        <li><span class="step-number">01</span><div><h3>安装并启用</h3><p>从 Releases 下载 ZIP，在后台上传安装；或把插件目录放入 <code>wp-content/plugins/</code> 后启用。</p></div></li>
+        <li><span class="step-number">02</span><div><h3>确认常规设置</h3><p>先浏览“常规”页签，确认日志级别与基础选项。</p></div></li>
+        <li><span class="step-number">03</span><div><h3>调整菜单</h3><p>在“菜单”页签拖拽排序，取消勾选需要隐藏的菜单并保存。</p></div></li>
+        <li><span class="step-number">04</span><div><h3>按需开启能力</h3><p>逐项配置“清理”“性能”“安全”“诊断”，保存后回到仪表盘查看概览。</p></div></li>
+      </ol>
+      <div class="quick-links">
+        <a class="text-link" href="README.md#快速上手">完整快速上手</a>
+        <a class="text-link" href="docs/user-guide.md">用户指南</a>
+        <a class="text-link" href="README.md#兼容性与边界">兼容性与边界</a>
+      </div>
+    </section>
+
+    <section id="section-resources" class="section section-resources" aria-labelledby="resources-title">
+      <div class="section-intro">
+        <h2 id="resources-title">继续探索</h2>
+        <p>文档、开发规范与反馈入口集中在这里，便于按角色继续阅读。</p>
+      </div>
+      <div class="resource-grid">
+        <a class="resource-card" href="docs/README.md"><span>文档</span><strong>文档索引</strong><small>安装、配置、FAQ 与开发资料</small></a>
+        <a class="resource-card" href="docs/api-reference.md"><span>接口</span><strong>API 参考</strong><small>面向扩展与集成的说明</small></a>
+        <a class="resource-card" href="CONTRIBUTING.md"><span>贡献</span><strong>贡献指南</strong><small>分支、提交与代码规范</small></a>
+        <a class="resource-card" href="https://github.com/Tanox/WP-Clean-Admin/issues"><span>反馈</span><strong>GitHub Issues</strong><small>报告问题与提出建议</small></a>
+        <a class="resource-card" href=".github/SECURITY.md"><span>安全</span><strong>安全政策</strong><small>私下报告漏洞的渠道</small></a>
+        <a class="resource-card" href="CHANGELOG.md"><span>发布</span><strong>变更记录</strong><small>查看版本演进与修复明细</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>WP Clean Admin</strong>
+        <p id="app-version">V1.10.2 · GPL-2.0-or-later</p>
+      </div>
+      <nav aria-label="页脚导航">
+        <a href="README.md">README</a>
+        <a href="prototype/index.html">原型</a>
+        <a href="https://github.com/Tanox/WP-Clean-Admin">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
