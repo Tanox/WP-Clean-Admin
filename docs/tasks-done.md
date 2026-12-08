@@ -1,7 +1,7 @@
 # WP Clean Admin 已完成任务归档
 
-> **适用基线**：1.10.3　|　**更新日期**：2026-12-08　|　**状态**：历史归档
-> 归档日期：2026-11-05 · 最近补充：2026-12-08 · 维护：Tanox
+> **适用基线**：1.10.3　|　**更新日期**：2026-12-09　|　**状态**：历史归档
+> 归档日期：2026-11-05 · 最近补充：2026-12-09 · 维护：Tanox
 > 本文件收录已从 `docs/tasks.md` 移出的**已完成**任务，保持主清单精简。
 > 版本号变更见根 `CHANGELOG.md`；开发规范见根 `CONTRIBUTING.md`；文档索引见 `docs/README.md`。
 
@@ -377,6 +377,65 @@
 
 - 本批次为质量门禁整改，不提升插件版本；变更记录见 `CHANGELOG.md` 的 `[Unreleased]` 段。
 - 覆盖率门禁仍未达标（本地 22.79% < 70%），继续保留在 `docs/tasks.md`，未随本批次归档。
+
+---
+
+## 十六、2026-12-09 00:00 +08:00 真机验证批次
+
+> 本轮以 WordPress 7.1.5 + SQLite 运行时补齐 AJAX、菜单、REST 与设置页真机实证；以下任务均带完整字段从 `docs/tasks.md` 移入。
+
+### 16.1 VERIFY-001 — AJAX nonce/权限四态与响应载荷实测（P0，已完成）
+
+- **编号**：VERIFY-001　|　**类型**：验证　|　**优先级**：P0　|　**责任人**：Tanox / CI
+- **原计划完成时间**：2026-12-14　|　**实际完成时间**：2026-12-09 00:00 +08:00
+- **验证环境**：真实 WordPress 7.1.5 + SQLite，`http://127.0.0.1:8090/wp-admin/admin-ajax.php`，管理员会话与匿名会话分离。
+- **覆盖动作**：`wpca_dashboard_stats`、`wpca_save_menu_customizer`、`wpca_reset_menu_customizer`、`wpca_export_menu_customizer`、`wpca_import_menu_customizer`（共 5 个，超出原任务要求的 4 个）。
+- **四态结果**：无 nonce / 错 nonce 均返回 `{"success":false,"error_code":1007,"message":"Invalid nonce","data":[]}`；匿名无权限返回 `0`（WordPress `admin-ajax.php` 默认未登录响应）；有效管理员 nonce 下 dashboard/save/reset/export 均成功，export 载荷再导入返回 `success:true`。
+- **边界说明**：`import_data={}` 返回 `error_code:1005` 属空输入校验，真实导出载荷的成功路径已单独复验，不作为缺陷保留。
+- **状态变更**：从 `docs/tasks.md` 移出并归档。
+
+### 16.2 VERIFY-002 — 菜单 Tab 全流程闭环（P0，已完成）
+
+- **编号**：VERIFY-002　|　**类型**：验证　|　**优先级**：P0　|　**责任人**：Tanox
+- **原计划完成时间**：2026-12-07　|　**实际完成时间**：2026-12-09 00:00 +08:00
+- **真机操作**：在设置页 Menu Tab 用浏览器拖拽将 Media 移到 Dashboard 之前；取消 Comments 顶级菜单与「All Comments」子菜单勾选；点击保存后自动刷新。
+- **数据库回读**：`wpca_menu_customizer_settings` 中 `enabled=1`、`menu_order` 首项为 `upload.php`、`menu_items[edit-comments.php][hidden]=1`、`submenu_items[edit-comments.php][edit-comments.php][hidden]=1`。
+- **刷新回显**：重载后页面顺序、顶级隐藏状态与子菜单隐藏状态均与数据库一致；点击重置后独立 option 被删除，顺序恢复 `index.php` 起始且所有菜单显示。
+- **附带缺陷**：验证中发现子菜单隐藏值未入库，根因与修复见本文 §16.5。
+- **状态变更**：从 `docs/tasks.md` 移出并归档。
+
+### 16.3 VERIFY-003 — 匿名 REST 限制开关实效（P1，已完成）
+
+- **编号**：VERIFY-003　|　**类型**：验证　|　**优先级**：P1　|　**责任人**：Tanox / CI
+- **原计划完成时间**：2026-12-14　|　**实际完成时间**：2026-12-09 00:00 +08:00
+- **验证路径**：本机未配置固定链接，使用 WordPress 官方查询参数路由 `index.php?rest_route=/`。
+- **结果**：限制开启时匿名 GET 返回 **403**；关闭时返回 **200**；再次开启恢复 **403**，开关幂等。
+- **边界说明**：`/wp-json/` 在无固定链接环境返回前台 HTML 属 WordPress 路由形态，不作为限制失败证据。
+- **状态变更**：从 `docs/tasks.md` 移出并归档。
+
+### 16.4 VERIFY-004 — 六 Tab 保存/回显与数据库逐字段比对（P1，已完成）
+
+- **编号**：VERIFY-004　|　**类型**：验证　|　**优先级**：P1　|　**责任人**：Tanox
+- **原计划完成时间**：2026-12-14　|　**实际完成时间**：2026-12-09 00:00 +08:00
+- **提交字段**：`general.log_level=warning`、`general.clean_admin_bar=0`、`performance.cache_expiration=1200`、`security.hide_wp_version=0`、`login.login_header_title=WPCA Local`、`diagnostics.severity_filter=high`；Menu Tab 由 §16.2 的独立 option 验证。
+- **数据库比对**：上述 6 项从 `get_option('wpca_settings')` 回读，全部逐字段 PASS（类型一致）。
+- **页面回显**：保存后重载设置页，下拉、复选框、数字与文本值均与提交值一致；验证后已将临时值恢复为默认，避免污染运行时。
+- **状态变更**：从 `docs/tasks.md` 移出并归档。
+
+### 16.5 FIX-MENU-SUBMIT-001 — 子菜单隐藏值无法提交（P1，已完成）
+
+- **编号**：FIX-MENU-SUBMIT-001　|　**类型**：修复　|　**优先级**：P1　|　**责任人**：Tanox
+- **发现与根因**：真机验证子菜单隐藏时，数据库 `submenu_items` 始终为空。`Menu.collect()` 直接复用 `wpcaMenuManager.settings.submenu_items`，该值在默认状态下是 PHP 空数组经 JSON 序列化得到的 `[]`；以字符串 slug 为键写入数组后，jQuery `$.param()` 会忽略数组的字符串属性，导致子菜单设置未进入 POST 载荷。
+- **修复**：`wpcleanadmin/assets/js/wpca-menu-manager.js` 改为 `var subItems = $.extend(true, {}, settings.submenu_items || {});`，以普通对象承载 slug 键；公开 API 与界面行为不变。
+- **验证**：修复前 `jQuery.param()` 中不出现 `submenu_items[...]`；修复后载荷包含 `settings[submenu_items][edit-comments.php][edit-comments.php][hidden]=1`，保存后数据库回读为 1，刷新正确回显；`node --check` 7 个 JS 文件 0 失败。
+- **版本**：根 `VERSION` 提升至 `1.10.3`，`php tools/version-sync.php --write` 同步 159 个受管声明。
+
+### 16.6 归档说明
+
+- 本轮从 `docs/tasks.md` 移出 **4 项**验证任务（VERIFY-001/002/003/004），并登记 1 项真机发现的已修复缺陷；剩余 **6 项**未完成（P0×2 / P1×1 / P2×3）。
+- 本地门禁复跑：JS 语法 7 文件 0 失败、运行时 PHP lint 139 文件 0 失败（归档层不参与）、PHPUnit 78 tests / 344 assertions 全绿、PHPCS 132 文件 0 违规、版本一致性通过、`git diff --check` 通过。
+- 覆盖率仍为 22.79%（862/3783 statements），低于 70% 阈值，继续保留在 `docs/tasks.md`。
+- 变更记录见根 `CHANGELOG.md` 的 `1.10.3` 小节。
 
 ---
 

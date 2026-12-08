@@ -3,6 +3,23 @@
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `WPCA_VERSION` 为派生声明。
 > 变更格式见 `CONTRIBUTING.md` §5；版本更新与同步流程见 `CONTRIBUTING.md` §9 与 [`docs/版本管理规范.md`](docs/版本管理规范.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。
 
+## [1.10.3] - 2026-12-09
+
+### 修复（Fixed）
+
+- fix(menu): 修复 Menu Tab 隐藏子菜单后无法保存的问题。`Menu.collect()` 原先以数组承载 slug 字符串键，jQuery `$.param()` 会丢弃数组的字符串属性，导致 `submenu_items` 不进入 AJAX 载荷；改为以普通对象承载后，子菜单显示/隐藏可正确保存、刷新回显与重置
+
+### 变更（Changed）
+
+- build: 根 `VERSION` 提升至 `1.10.3`，运行 `php tools/version-sync.php --write` 同步 159 个受管版本声明
+- docs(tasks): VERIFY-001/002/003/004 依据真机实证归档；真机发现的子菜单提交缺陷登记为 FIX-MENU-SUBMIT-001；剩余 6 项未完成任务（P0×2 / P1×1 / P2×3）
+
+### 验证（Verification）
+
+- 真实 WordPress 7.1.5 + SQLite：5 个 AJAX action 的 nonce/权限四态、菜单拖拽排序→显示隐藏→保存→刷新回显→重置闭环、REST 限制开关 403/200/403、六个 Tab 逐字段保存/回显与数据库比对均通过
+- 本地门禁复跑：JS 语法 **7 文件 0 失败**、运行时 PHP lint **139 文件 0 失败**（归档层不参与）、PHPUnit **78 tests / 344 assertions 全绿**、PHPCS **132 文件 0 违规**、`version-sync` 与 `git diff --check` 通过
+- 覆盖率仍为 **22.79%（862/3783 statements）**，低于 70% 阈值，继续作为非阻塞基线保留
+
 ## [1.10.2] - 2026-12-08
 
 ### 修复（Fixed）
