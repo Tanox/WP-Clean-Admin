@@ -52,9 +52,6 @@ jobs:
   phpcs:
     name: PHP_CodeSniffer
     runs-on: ubuntu-latest
-    # Mark non-blocking until the ruleset is tuned against the codebase.
-    # Remove `continue-on-error` once the reported issues are triaged.
-    continue-on-error: true
     steps:
       - name: Checkout
         uses: actions/checkout@v4

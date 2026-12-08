@@ -280,7 +280,7 @@ class Dashboard {
 1. 从 `main` 创建短分支，按 §5 提交。
 2. 推送分支并创建 PR，**标题遵循 `<type>: <描述>`**，填写 `.github/PULL_REQUEST_TEMPLATE.md`（变更总结、动机、类型、测试说明）。
 3. CI 自动运行 `.github/workflows/ci.yml`：`php-lint`（PHP 8.1）、`phpcs`、`phpunit`（PHP 7.4/8.0/8.1/8.2/8.3 矩阵）；`main` 上全部 job 成功后由 `.github/workflows/release.yml` 自动发布 Release（见 §9.4）。
-   > 当前 `phpcs` 步骤为 `continue-on-error: true`（非阻塞）；该状态属技术债，已在 `docs/tasks.md` 登记整改，整改前**审查者必须手动确认 phpcs 输出**。
+   > `phpcs` 步骤已转为阻塞门禁（本地 132 文件 0 违规）；`coverage` 仍为非阻塞基线，达标后再转阻塞。
 4. 审查者核对 §7.1 清单，重点关注：公开 API 兼容性、安全基线、与 `openspec/specs/` 对应功能规范的一致性、文档同步。
 5. 至少一名维护者批准后合并到 `main`；合并后删除来源分支并 `git push origin main`（若为直推则跳过 PR 步骤）。
 6. 功能变更需在 `CHANGELOG.md` 追加条目；破坏性变更须同步 `openspec/` 规范并提升 MAJOR。
@@ -352,7 +352,7 @@ class Dashboard {
 
 1. 只修改根 `VERSION`，运行 `php tools/version-sync.php --write`，更新 `CHANGELOG.md`（将 `[Unreleased]` 归入新版本小节）。
 2. 运行 `php tools/version-sync.php` 与 §7.1 全部自检项，确认零漂移。
-3. 推送 `main`，等待 CI 全绿——其中 `version-consistency` job 为阻断门禁，**CI 失败则不会发布**（`phpcs` 当前非阻塞，不影响发布门禁；整改后应纳入）。
+3. 推送 `main`，等待 CI 全绿——其中 `version-consistency` 与 `phpcs` job 为阻断门禁，**CI 失败则不会发布**；`coverage` 仍为非阻塞基线。
 4. 生成翻译模板（`wp i18n make-pot`）并补齐 `zh_CN` 翻译（在 bump 同一提交内完成）。
 5. 在 GitHub Release 页面核对自动生成的发布说明与资产，必要时编辑补充。
 

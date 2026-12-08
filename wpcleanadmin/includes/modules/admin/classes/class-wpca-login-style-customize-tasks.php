@@ -60,6 +60,7 @@ trait LoginStyleCustomizeTasks {
             $logo_width  = isset( $settings['login']['login_logo_width'] ) ? ( function_exists( 'esc_attr' ) ? \esc_attr( $settings['login']['login_logo_width'] ) : $settings['login']['login_logo_width'] ) : '200px';
             $logo_height = isset( $settings['login']['login_logo_height'] ) ? ( function_exists( 'esc_attr' ) ? \esc_attr( $settings['login']['login_logo_height'] ) : $settings['login']['login_logo_height'] ) : '80px';
 
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS 模板动态值已 esc_url/esc_attr 转义
             echo "<style type='text/css'>
                 #login h1 a {
                     background-image: url('{$logo_url}');
@@ -86,6 +87,7 @@ trait LoginStyleCustomizeTasks {
             $background_position = isset( $settings['login']['login_background_position'] ) ? ( function_exists( 'esc_attr' ) ? \esc_attr( $settings['login']['login_background_position'] ) : $settings['login']['login_background_position'] ) : 'center center';
             $background_size     = isset( $settings['login']['login_background_size'] ) ? ( function_exists( 'esc_attr' ) ? \esc_attr( $settings['login']['login_background_size'] ) : $settings['login']['login_background_size'] ) : 'cover';
 
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS 模板动态值已 esc_url/esc_attr 转义
             echo "<style type='text/css'>
                 body.login {
                     background-image: url('{$background_url}');

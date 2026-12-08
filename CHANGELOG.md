@@ -54,6 +54,8 @@
 - docs(banner): 中英文 README 横幅改用 `assets/readme-banner.svg`，以浅色留白、细线卡片与薄荷绿点缀替换暗色复杂插画，风格更极简清新。
 - docs(repo): 项目仓库地址统一更新为 `https://github.com/sutchan/WP-Clean-Admin`，覆盖中英文 README、项目介绍页、文档、OpenSpec、插件元数据、语言包与 SEO 检查配置；本地 `origin` 同步指向新地址。作者署名、归档层与历史变更记录保持不变。
 - docs(tasks): 按状态字段复核任务清单，已完成 0 项、迁移 0 项；依据当前 HEAD CI 重评 11 项状态并同步 `tasks-done.md` 归档说明，纯文档变更不提升插件版本。
+- build(ci): PHPCS 清理至 132 文件 0 违规并移除 `continue-on-error`，转为阻塞门禁；覆盖率仍为非阻塞基线。
+- refactor(quality): 补齐 PHPDoc 与安全注释，修复 CAPTCHA 随机数、受限页安全重定向、输出回退转义与严格比较；按职责拆分超限 stub/测试文件，保持 0 个 >200 行 PHP 文件。
 
 ## [1.10.1] - 2026-12-07
 

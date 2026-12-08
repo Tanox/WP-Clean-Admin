@@ -67,7 +67,7 @@
 
 ## 8. Engineering governance and docs
 
-- **OPT-012 (P2, partially closed)**: coverage gate tool `tools/check-coverage.php` and CI `coverage` job (pcov, `continue-on-error: true` baseline only); `docs/openapi.yaml` (OpenAPI 3.1) added; `uninstall.php` clears cron and cache directories. PHPCS remains non-blocking (measured baseline 827 errors / 178 warnings, 191 auto-fixable). No `wpca/v1` REST routes — the plugin intentionally exposes AJAX only.
+- **OPT-012 (P2, partially closed)**: coverage gate tool `tools/check-coverage.php` and CI `coverage` job (pcov, `continue-on-error: true` baseline only); `docs/openapi.yaml` (OpenAPI 3.1) added; `uninstall.php` clears cron and cache directories. PHPCS was cleaned to 0 violations (132 files) and its CI job is now blocking. No `wpca/v1` REST routes — the plugin intentionally exposes AJAX only.
 
 ## 9. Roadmap
 

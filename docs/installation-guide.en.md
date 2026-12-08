@@ -115,7 +115,7 @@ sequenceDiagram
 | Staging | Same-version Release zip as production | Copy production configuration with sensitive data redacted; enable diagnostics `show_warnings` | Same PHP/WP version as production; cache/database cleanup does not delete anything unintended |
 | Production (single site) | Release zip uploaded through the admin | Enable only verified switches; `WP_DEBUG=false` | First-screen performance, login flow, REST/captcha behaviour, backup restore drill |
 | Production (multisite) | Network activation or per-site activation | `Helpers::is_network_activated()` provides network-activation detection; settings are stored per site | Each site's `wpca_settings` is independent; verify roles and menu customization per site |
-| CI | `composer install` + `composer test/phpstan/phpcs` | Uses `phpunit.xml.dist` / `phpstan.neon.dist` / `phpcs.xml.dist` | The workflow must succeed before `release.yml` publishes automatically; `PHP_CodeSniffer` and `Coverage Gate` are currently non-blocking (`continue-on-error: true`), see [`tasks.md`](tasks.md) |
+| CI | `composer install` + `composer test/phpstan/phpcs` | Uses `phpunit.xml.dist` / `phpstan.neon.dist` / `phpcs.xml.dist` | The workflow must succeed before `release.yml` publishes automatically; `PHP_CodeSniffer` is blocking, `Coverage Gate` remains a non-blocking baseline (`continue-on-error: true`), see [`tasks.md`](tasks.md) |
 
 > Always use the same package version across environments; configuration differences are managed through WordPress options rather than environment-variable branches in code.
 

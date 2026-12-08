@@ -22,7 +22,7 @@
 
 - 唯一长期分支为 `main`；不存在 `develop`。短生命周期分支用 `feature/<简述>`、`fix/<简述>`、`docs/<简述>`、`refactor/<简述>`、`chore/<简述>`。
 - PR 标题遵循 `CONTRIBUTING.md` §5；描述填写 [`.github/PULL_REQUEST_TEMPLATE.md`](PULL_REQUEST_TEMPLATE.md)。
-- CI 由 `.github/workflows/ci.yml` 执行 `php-lint` / `phpcs` / `phpunit`；`main` 全绿后由 `release.yml` 自动发布（见 `CONTRIBUTING.md` §9.4）。`phpcs` 当前非阻塞，审查者须手动确认其输出。
+- CI 由 `.github/workflows/ci.yml` 执行 `php-lint` / `phpcs` / `phpunit`；`main` 全绿后由 `release.yml` 自动发布（见 `CONTRIBUTING.md` §9.4）。`phpcs` 已转为阻塞门禁，`coverage` 仍为非阻塞基线。
 - 安全要求见 `CONTRIBUTING.md` §4.4「安全基线（强制）」；漏洞报告见 [`.github/SECURITY.md`](SECURITY.md)。
 - Community Health Files 驻 `.github/`；**禁止创建 `.github/readme.md`**。
 

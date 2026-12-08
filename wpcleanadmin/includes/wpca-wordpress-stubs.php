@@ -1,6 +1,6 @@
 <?php
 /**
- * WPCleanAdmin 加载入口。
+ * WPCleanAdmin Stub Loader
  *
  * @package WPCleanAdmin
  * @version 1.10.2
@@ -9,7 +9,7 @@
  * @since 1.9.17
  */
 
-
+// 按依赖顺序加载拆分后的函数桩声明块。
 require_once __DIR__ . '/wpca-wordpress-stubs-core.php';
 require_once __DIR__ . '/wpca-wordpress-stubs-core-part2.php';
 require_once __DIR__ . '/wpca-wordpress-stubs-i18n.php';
