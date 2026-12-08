@@ -48,7 +48,8 @@ class Menu_Customizer_Tree {
     private $options;
 
     /**
-     * @param Menu_Customizer_Options|null $options 设置操作处理器
+     * @param Menu_Customizer_Options|null $options 设置操作处理器.
+     * @return new
      */
     public function __construct( Menu_Customizer_Options $options = null ) {
         $this->options = $options ?: new Menu_Customizer_Options();

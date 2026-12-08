@@ -71,6 +71,8 @@ class Menu_Customizer {
 
     /**
      * Constructor
+     *
+     * @return mixed
      */
     private function __construct() {
         $this->options = new Menu_Customizer_Options();
@@ -81,6 +83,8 @@ class Menu_Customizer {
 
     /**
      * Initialize the menu customizer module
+     *
+     * @return mixed
      */
     public function init() {
         $this->options->get_settings();

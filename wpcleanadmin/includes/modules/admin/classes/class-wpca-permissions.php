@@ -11,6 +11,7 @@
 
 
 namespace WPCleanAdmin\Modules\Admin\Classes;
+
 require_once __DIR__ . '/class-wpca-permissions-checker.php';
 require_once __DIR__ . '/class-wpca-permissions-restrict.php';
 
@@ -60,6 +61,8 @@ class Permissions {
 
     /**
      * Constructor
+     *
+     * @return mixed
      */
     private function __construct() {
         $this->checker  = new Permissions_Checker();
@@ -69,6 +72,8 @@ class Permissions {
 
     /**
      * Initialize the permissions module
+     *
+     * @return mixed
      */
     public function init() {
         // Add permissions hooks
@@ -91,7 +96,7 @@ class Permissions {
     /**
      * Filter user capabilities
      *
-     * @param array $allcaps All capabilities assigned to the user
+     * @param array $allcaps All capabilities assigned to the user.
      * @return array Modified capabilities
      * @uses wpca_get_settings() To retrieve plugin settings
      */
@@ -114,7 +119,7 @@ class Permissions {
                     'update_themes',
                     'delete_themes',
                     'import',
-                    'export'
+                    'export',
                 );
 
                 // Remove restricted capabilities for non-administrators.
@@ -135,8 +140,8 @@ class Permissions {
     /**
      * Check if user has permission to access a feature (delegated)
      *
-     * @param string $feature
-     * @param int    $user_id
+     * @param string $feature 参数说明.
+     * @param int    $user_id 参数说明.
      * @return bool
      */
     public function has_feature_permission( string $feature, ?int $user_id = null ): bool {
@@ -146,7 +151,7 @@ class Permissions {
     /**
      * Get user permissions (delegated)
      *
-     * @param int $user_id
+     * @param int $user_id 参数说明.
      * @return array
      */
     public function get_user_permissions( $user_id = null ) {
@@ -155,6 +160,8 @@ class Permissions {
 
     /**
      * Restrict access to admin pages (delegated)
+     *
+     * @return void
      */
     public function restrict_admin_access(): void {
         $this->restrict->restrict_admin_access();
@@ -162,6 +169,8 @@ class Permissions {
 
     /**
      * Restrict access to specific admin pages (delegated)
+     *
+     * @return void
      */
     public function restrict_specific_admin_pages(): void {
         $this->restrict->restrict_specific_admin_pages();

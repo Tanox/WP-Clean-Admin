@@ -25,6 +25,7 @@ class Settings_Menu_Tab {
 
     /**
      * 渲染菜单管理 Tab。
+     * @return void
      */
     public function render(): void {
         $customizer = '\WPCleanAdmin\Modules\Admin\Classes\Menu_Customizer';
@@ -61,13 +62,13 @@ class Settings_Menu_Tab {
                 <ul class="wpca-menu-list" id="wpca-menu-list">
                     <?php foreach ( $structure as $index => $item ) : ?>
                         <?php
-                        $slug        = isset( $item['slug'] ) ? (string) $item['slug'] : '';
-                        $title       = isset( $item['title'] ) ? (string) $item['title'] : $slug;
-                        $children    = isset( $item['submenu'] ) && is_array( $item['submenu'] ) ? $item['submenu'] : array();
-                        $is_protected = in_array( $slug, $protected['menu'], true );
-                        $is_hidden   = ! $is_protected && ! empty( $menu_items[ $slug ]['hidden'] );
-                        $item_id     = $this->dom_id( 'wpca-menu-item', $slug, $index );
-                        $sub_id      = $item_id . '-submenu';
+                        $slug          = isset( $item['slug'] ) ? (string) $item['slug'] : '';
+                        $title         = isset( $item['title'] ) ? (string) $item['title'] : $slug;
+                        $children      = isset( $item['submenu'] ) && is_array( $item['submenu'] ) ? $item['submenu'] : array();
+                        $is_protected  = in_array( $slug, $protected['menu'], true );
+                        $is_hidden     = ! $is_protected && ! empty( $menu_items[ $slug ]['hidden'] );
+                        $item_id       = $this->dom_id( 'wpca-menu-item', $slug, $index );
+                        $sub_id        = $item_id . '-submenu';
                         $display_title = function_exists( '\wp_strip_all_tags' ) ? \wp_strip_all_tags( $title ) : strip_tags( $title );
                         ?>
                         <li class="wpca-menu-item<?php echo $is_hidden ? ' is-hidden' : ''; ?>"
@@ -106,8 +107,8 @@ class Settings_Menu_Tab {
                                 <ul class="wpca-menu-sublist" id="<?php echo \esc_attr( $sub_id ); ?>" hidden>
                                     <?php foreach ( $children as $child_index => $child ) : ?>
                                         <?php
-                                        $child_slug  = isset( $child['slug'] ) ? (string) $child['slug'] : '';
-                                        $child_title = isset( $child['title'] ) ? (string) $child['title'] : $child_slug;
+                                        $child_slug      = isset( $child['slug'] ) ? (string) $child['slug'] : '';
+                                        $child_title     = isset( $child['title'] ) ? (string) $child['title'] : $child_slug;
                                         $child_protected = in_array( $child_slug, $protected['submenu'], true );
                                         $child_hidden    = ! $child_protected && ! empty( $sub_items[ $slug ][ $child_slug ]['hidden'] );
                                         $child_id        = $this->dom_id( $item_id . '-sub', $child_slug, $child_index );
@@ -164,9 +165,9 @@ class Settings_Menu_Tab {
     /**
      * 生成稳定的语义化 DOM ID。
      *
-     * @param string $prefix 前缀
-     * @param string $slug   菜单 slug
-     * @param int    $index  序号，避免重复 slug 冲突
+     * @param string $prefix 前缀.
+     * @param string $slug 菜单 slug.
+     * @param int $index 序号，避免重复 slug 冲突.
      * @return string
      */
     private function dom_id( string $prefix, string $slug, int $index ): string {

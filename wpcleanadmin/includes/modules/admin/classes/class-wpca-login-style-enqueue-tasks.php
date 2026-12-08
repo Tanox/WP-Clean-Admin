@@ -26,7 +26,7 @@ trait LoginStyleEnqueueTasks {
     /**
      * Filter login header URL
      *
-     * @param string $url
+     * @param string $url 参数说明.
      * @return string
      */
     public function filter_login_header_url( $url ): string {
@@ -44,7 +44,7 @@ trait LoginStyleEnqueueTasks {
     /**
      * Filter login header title
      *
-     * @param string $title
+     * @param string $title 参数说明.
      * @return string
      */
     public function filter_login_header_title( string $title ): string {
@@ -61,6 +61,8 @@ trait LoginStyleEnqueueTasks {
 
     /**
      * Add login footer content
+     *
+     * @return void
      */
     public function add_login_footer_content(): void {
         // Load settings
@@ -75,7 +77,7 @@ trait LoginStyleEnqueueTasks {
     /**
      * Filter login body class
      *
-     * @param array $classes
+     * @param array $classes 参数说明.
      * @return array
      */
     public function filter_login_body_class( $classes ): array {

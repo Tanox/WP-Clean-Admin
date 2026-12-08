@@ -24,9 +24,9 @@ trait CacheApiTasks {
     /**
      * Get cache
      *
-     * @param string $key Cache key
-     * @param mixed $default Default value if cache not found
-     * @param string $type Cache type (memory, database, file)
+     * @param string $key Cache key.
+     * @param mixed $default Default value if cache not found.
+     * @param string $type Cache type (memory, database, file).
      * @return mixed
      */
     public function get( string $key, $default = null, string $type = 'memory' ) {
@@ -49,10 +49,10 @@ trait CacheApiTasks {
     /**
      * Set cache
      *
-     * @param string $key Cache key
-     * @param mixed $value Cache value
-     * @param int $expiration Expiration time in seconds
-     * @param string $type Cache type (memory, database, file)
+     * @param string $key Cache key.
+     * @param mixed $value Cache value.
+     * @param int $expiration Expiration time in seconds.
+     * @param string $type Cache type (memory, database, file).
      * @return bool
      */
     public function set( string $key, $value, int $expiration = 0, string $type = 'memory' ): bool {
@@ -79,8 +79,8 @@ trait CacheApiTasks {
     /**
      * Delete cache
      *
-     * @param string $key Cache key
-     * @param string $type Cache type (memory, database, file)
+     * @param string $key Cache key.
+     * @param string $type Cache type (memory, database, file).
      * @return bool
      */
     public function delete( string $key, string $type = 'memory' ): bool {
@@ -99,7 +99,7 @@ trait CacheApiTasks {
     /**
      * Clear all cache
      *
-     * @param string $type Cache type (memory, database, file, all)
+     * @param string $type Cache type (memory, database, file, all).
      * @return bool
      */
     public function clear( string $type = 'all' ): bool {

@@ -20,6 +20,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once __DIR__ . '/class-wpca-settings-field-definitions.php';
 
+/**
+ * Settings_Validation 类。
+ */
 class Settings_Validation {
 
     private static $instance = null;
@@ -37,12 +40,17 @@ class Settings_Validation {
         return self::$instance;
     }
 
+    /**
+     * 执行 __construct。
+     *
+     * @return mixed
+     */
     private function __construct() {}
 
     /**
      * 校验设置输入
      *
-     * @param array|mixed $input 表单提交的设置数据
+     * @param array|mixed $input 表单提交的设置数据.
      * @return array
      */
     public function validate( $input ) {
@@ -74,9 +82,9 @@ class Settings_Validation {
     /**
      * 按字段类型规范化单个值
      *
-     * @param array  $field 字段声明
-     * @param array  $input 表单输入
-     * @param string $group 分组名
+     * @param array $field 字段声明.
+     * @param array $input 表单输入.
+     * @param string $group 分组名.
      * @return mixed
      */
     private function sanitize_field( array $field, array $input, string $group ) {

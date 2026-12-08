@@ -23,6 +23,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 trait SettingsRegistrationTasks {
 
+    /**
+     * 执行 register_settings_page。
+     *
+     * @return mixed
+     */
     public function register_settings_page() {
         $text_domain = defined( 'WPCA_TEXT_DOMAIN' ) ? WPCA_TEXT_DOMAIN : 'wp-clean-admin';
         if ( function_exists( 'add_options_page' ) ) {
@@ -36,6 +41,11 @@ trait SettingsRegistrationTasks {
         }
     }
 
+    /**
+     * 执行 register_settings。
+     *
+     * @return mixed
+     */
     public function register_settings() {
         $text_domain = defined( 'WPCA_TEXT_DOMAIN' ) ? WPCA_TEXT_DOMAIN : 'wp-clean-admin';
 
@@ -44,28 +54,28 @@ trait SettingsRegistrationTasks {
             'general' => array(
                 'id' => 'wpca_general_settings',
                 'title' => \__( 'General Settings', $text_domain ),
-                'callback' => array( $this, 'render_general_settings_section' )
+                'callback' => array( $this, 'render_general_settings_section' ),
             ),
             'cleanup' => array(
                 'id' => 'wpca_cleanup_settings',
                 'title' => \__( 'Cleanup Settings', $text_domain ),
-                'callback' => array( $this, 'render_cleanup_settings_section' )
+                'callback' => array( $this, 'render_cleanup_settings_section' ),
             ),
             'performance' => array(
                 'id' => 'wpca_performance_settings',
                 'title' => \__( 'Performance Settings', $text_domain ),
-                'callback' => array( $this, 'render_performance_settings_section' )
+                'callback' => array( $this, 'render_performance_settings_section' ),
             ),
             'security' => array(
                 'id' => 'wpca_security_settings',
                 'title' => \__( 'Security Settings', $text_domain ),
-                'callback' => array( $this, 'render_security_settings_section' )
+                'callback' => array( $this, 'render_security_settings_section' ),
             ),
             'diagnostics' => array(
                 'id' => 'wpca_diagnostics_settings',
                 'title' => \__( 'Diagnostics Settings', $text_domain ),
-                'callback' => array( $this, 'render_diagnostics_settings_section' )
-            )
+                'callback' => array( $this, 'render_diagnostics_settings_section' ),
+            ),
         );
 
         foreach ( $sections as $tab => $section ) {
@@ -88,10 +98,15 @@ trait SettingsRegistrationTasks {
         }
     }
 
+    /**
+     * 执行 register_settings_fields。
+     *
+     * @return mixed
+     */
     private function register_settings_fields() {
         // Include settings fields
-        if ( file_exists( dirname( __FILE__ ) . '/class-wpca-settings-fields.php' ) ) {
-            require_once dirname( __FILE__ ) . '/class-wpca-settings-fields.php';
+        if ( file_exists( __DIR__ . '/class-wpca-settings-fields.php' ) ) {
+            require_once __DIR__ . '/class-wpca-settings-fields.php';
         }
 
         // Register fields using the fields class
@@ -104,13 +119,13 @@ trait SettingsRegistrationTasks {
     /**
      * 验证设置
      *
-     * @param array|mixed $input 输入的设置数据
+     * @param array|mixed $input 输入的设置数据.
      * @return array|mixed 验证后的设置数据
      */
     public function validate_settings( $input ) {
         // Include validation
-        if ( file_exists( dirname( __FILE__ ) . '/class-wpca-settings-validation.php' ) ) {
-            require_once dirname( __FILE__ ) . '/class-wpca-settings-validation.php';
+        if ( file_exists( __DIR__ . '/class-wpca-settings-validation.php' ) ) {
+            require_once __DIR__ . '/class-wpca-settings-validation.php';
         }
 
         // Validate using the validation class

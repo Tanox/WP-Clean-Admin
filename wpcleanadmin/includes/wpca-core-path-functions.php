@@ -10,6 +10,7 @@
  * @author URI: https://github.com/Tanox
  * @since 1.9.10
  */
+
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
@@ -17,31 +18,31 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Get plugin URL
  *
- * @param string $path Path relative to plugin directory
+ * @param string $path Path relative to plugin directory.
  * @return string Full plugin URL
  */
 function wpca_get_plugin_url( $path = '' ) {
     $base_url = defined( 'WPCA_PLUGIN_URL' ) ? WPCA_PLUGIN_URL : '';
-    $url = rtrim( $base_url, '/' );
+    $url      = rtrim( $base_url, '/' );
     return $url . '/' . ltrim( $path, '/' );
 }
 
 /**
  * Get plugin directory path
  *
- * @param string $path Path relative to plugin directory
+ * @param string $path Path relative to plugin directory.
  * @return string Full plugin directory path
  */
 function wpca_get_plugin_dir( $path = '' ) {
-    $base_dir = defined( 'WPCA_PLUGIN_DIR' ) ? WPCA_PLUGIN_DIR : dirname( dirname( __FILE__ ) ) . '/';
-    $dir = rtrim( $base_dir, '/' );
+    $base_dir = defined( 'WPCA_PLUGIN_DIR' ) ? WPCA_PLUGIN_DIR : dirname( __DIR__ ) . '/';
+    $dir      = rtrim( $base_dir, '/' );
     return $dir . '/' . ltrim( $path, '/' );
 }
 
 /**
  * Get assets URL
  *
- * @param string $asset_path Asset path relative to assets directory
+ * @param string $asset_path Asset path relative to assets directory.
  * @return string Full asset URL
  */
 function wpca_get_asset_url( $asset_path = '' ) {
@@ -51,7 +52,7 @@ function wpca_get_asset_url( $asset_path = '' ) {
 /**
  * Get template path
  *
- * @param string $template_name Template name
+ * @param string $template_name Template name.
  * @return string Full template path
  */
 function wpca_get_template_path( $template_name ) {
@@ -61,8 +62,9 @@ function wpca_get_template_path( $template_name ) {
 /**
  * Load template
  *
- * @param string $template_name Template name
- * @param array $args Arguments to pass to template
+ * @param string $template_name Template name.
+ * @param array $args Arguments to pass to template.
+ * @return mixed
  */
 function wpca_load_template( $template_name, $args = array() ) {
     $template_path = wpca_get_template_path( $template_name );

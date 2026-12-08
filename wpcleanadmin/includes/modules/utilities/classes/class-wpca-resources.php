@@ -47,6 +47,7 @@ class Resources {
 
     /**
      * Constructor
+     * @return mixed
      */
     private function __construct() {
         $this->init();
@@ -54,6 +55,7 @@ class Resources {
 
     /**
      * Initialize the resources module
+     * @return void
      */
     public function init(): void {
         // Add resources hooks

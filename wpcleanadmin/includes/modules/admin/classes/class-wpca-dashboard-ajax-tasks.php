@@ -21,6 +21,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 use WPCleanAdmin\AJAX\Response;
 use WPCleanAdmin\Modules\Utilities\Classes\WPCA_Errors;
 
+/**
+ * DashboardAjaxTasks 类。
+ */
 trait DashboardAjaxTasks {
 
     /**

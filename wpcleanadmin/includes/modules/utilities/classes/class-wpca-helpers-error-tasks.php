@@ -25,9 +25,9 @@ trait HelpersErrorTasks {
     /**
      * Create standardized error response
      *
-     * @param int $error_code Error code from WPCA_Errors class
-     * @param string $message Error message
-     * @param array $additional_data Additional data to include
+     * @param int $error_code Error code from WPCA_Errors class.
+     * @param string $message Error message.
+     * @param array $additional_data Additional data to include.
      * @return array Error response array
      */
     public function create_error_response( $error_code, $message = '', $additional_data = array() ) {
@@ -47,8 +47,8 @@ trait HelpersErrorTasks {
     /**
      * Create standardized success response
      *
-     * @param string $message Success message
-     * @param array $additional_data Additional data to include
+     * @param string $message Success message.
+     * @param array $additional_data Additional data to include.
      * @return array Success response array
      */
     public function create_success_response( $message = '', $additional_data = array() ) {
@@ -64,13 +64,13 @@ trait HelpersErrorTasks {
     /**
      * Handle exception and create error response
      *
-     * @param Exception $exception Exception to handle
-     * @param int $default_error_code Default error code to use
+     * @param Exception $exception Exception to handle.
+     * @param int $default_error_code Default error code to use.
      * @return array Error response array
      */
     public function handle_exception( $exception, $default_error_code = WPCA_Errors::ERROR_UNKNOWN ) {
         $error_code = $default_error_code;
-        $message = $exception->getMessage();
+        $message    = $exception->getMessage();
 
         // Determine error code from exception type
         if ( strpos( $message, 'SQLSTATE' ) !== false ) {
@@ -90,7 +90,7 @@ trait HelpersErrorTasks {
     /**
      * Get error message by error code
      *
-     * @param int $error_code Error code
+     * @param int $error_code Error code.
      * @return string Error message
      */
     public function get_error_message( $error_code ) {
@@ -124,10 +124,10 @@ trait HelpersErrorTasks {
     /**
      * Custom error handler
      *
-     * @param int $errno Error level
-     * @param string $errstr Error message
-     * @param string $errfile Error file
-     * @param int $errline Error line
+     * @param int $errno Error level.
+     * @param string $errstr Error message.
+     * @param string $errfile Error file.
+     * @param int $errline Error line.
      * @return bool True if error was handled
      */
     public function custom_error_handler( $errno, $errstr, $errfile, $errline ) {
@@ -172,7 +172,7 @@ trait HelpersErrorTasks {
     /**
      * Custom exception handler
      *
-     * @param Throwable $exception Uncaught exception
+     * @param Throwable $exception Uncaught exception.
      * @return void
      */
     public function custom_exception_handler( $exception ) {

@@ -44,14 +44,14 @@ class Dashboard_Data {
         $stats = array();
 
         // Get database size（SQLite 等非 MySQL 环境没有 information_schema）
-        $result = $wpdb->get_row(
+        $result                 = $wpdb->get_row(
             $wpdb->prepare( 'SELECT SUM(data_length + index_length) AS size FROM information_schema.TABLES WHERE table_schema = %s', $wpdb->dbname ),
             ARRAY_A
         );
-        $database_bytes = ( is_array( $result ) && isset( $result['size'] ) && is_numeric( $result['size'] ) )
+        $database_bytes         = ( is_array( $result ) && isset( $result['size'] ) && is_numeric( $result['size'] ) )
             ? (float) $result['size']
             : null;
-        $database_size = ( null === $database_bytes )
+        $database_size          = ( null === $database_bytes )
             ? \__( 'Not available', 'wp-clean-admin' )
             : ( function_exists( '\size_format' ) ? \size_format( $database_bytes, 2 ) : (string) $database_bytes );
         $stats['database_size'] = ( false === $database_size || '' === $database_size ) ? '0 B' : $database_size;

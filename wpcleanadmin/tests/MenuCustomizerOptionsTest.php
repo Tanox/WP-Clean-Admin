@@ -1,4 +1,13 @@
 <?php
+/**
+ * WPCleanAdmin 文件说明。
+ *
+ * @package WPCleanAdmin
+ * @version 1.10.2
+ * @author Tanox
+ * @author URI: https://github.com/Tanox
+ * @since 1.9.17
+ */
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -16,8 +25,16 @@ use WPCleanAdmin\Modules\Admin\Classes\Menu_Customizer;
 use WPCleanAdmin\Modules\Admin\Classes\Menu_Customizer_Options;
 use WPCleanAdmin\Modules\Admin\Classes\Menu_Customizer_Render;
 
+/**
+ * MenuCustomizerOptionsTest 类。
+ */
 class MenuCustomizerOptionsTest extends TestCase {
 
+    /**
+     * 执行 setUp。
+     *
+     * @return void
+     */
     protected function setUp(): void {
         $GLOBALS['wpca_test_options'] = array();
         $GLOBALS['wpca_test_actions'] = array();
@@ -29,10 +46,20 @@ class MenuCustomizerOptionsTest extends TestCase {
         $property->setValue( null, false );
     }
 
+    /**
+     * 执行 test_single_option_key。
+     *
+     * @return void
+     */
     public function test_single_option_key(): void {
         $this->assertSame( 'wpca_menu_customizer_settings', Menu_Customizer_Options::OPTION_KEY );
     }
 
+    /**
+     * 执行 test_save_and_get_use_only_own_key。
+     *
+     * @return void
+     */
     public function test_save_and_get_use_only_own_key(): void {
         $options = new Menu_Customizer_Options();
         $options->save_settings(
@@ -48,6 +75,11 @@ class MenuCustomizerOptionsTest extends TestCase {
         $this->assertTrue( $settings['menu_items']['x']['hidden'] );
     }
 
+    /**
+     * 执行 test_ajax_actions_registered_without_legacy_flag。
+     *
+     * @return void
+     */
     public function test_ajax_actions_registered_without_legacy_flag(): void {
         $customizer = Menu_Customizer::getInstance();
         $customizer->init();
@@ -60,6 +92,11 @@ class MenuCustomizerOptionsTest extends TestCase {
         }
     }
 
+    /**
+     * 执行 test_legacy_menu_customizer_migrated。
+     *
+     * @return void
+     */
     public function test_legacy_menu_customizer_migrated(): void {
         $GLOBALS['wpca_test_options']['wpca_settings'] = array(
             'menu_customizer' => 1,
@@ -73,8 +110,13 @@ class MenuCustomizerOptionsTest extends TestCase {
         $this->assertArrayHasKey( 'wpca_settings', $GLOBALS['wpca_test_options'] );
     }
 
+    /**
+     * 执行 test_save_is_successful_when_value_is_unchanged。
+     *
+     * @return void
+     */
     public function test_save_is_successful_when_value_is_unchanged(): void {
-        $options = new Menu_Customizer_Options();
+        $options  = new Menu_Customizer_Options();
         $settings = array(
             'enabled'    => true,
             'menu_items' => array( 'x' => array( 'hidden' => true ) ),
@@ -85,6 +127,11 @@ class MenuCustomizerOptionsTest extends TestCase {
         $this->assertTrue( $options->save_settings( $settings ) );
     }
 
+    /**
+     * 执行 test_save_preserves_unspecified_keys。
+     *
+     * @return void
+     */
     public function test_save_preserves_unspecified_keys(): void {
         $options = new Menu_Customizer_Options();
         $options->save_settings(
@@ -102,6 +149,11 @@ class MenuCustomizerOptionsTest extends TestCase {
         $this->assertSame( array( 'index.php' ), $saved['menu_order'] );
     }
 
+    /**
+     * 执行 test_export_import_go_through_options。
+     *
+     * @return void
+     */
     public function test_export_import_go_through_options(): void {
         $render = new Menu_Customizer_Render( new Menu_Customizer_Options() );
         $result = $render->import_settings(

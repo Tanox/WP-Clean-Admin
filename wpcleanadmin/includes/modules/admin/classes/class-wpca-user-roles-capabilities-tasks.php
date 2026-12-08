@@ -27,6 +27,7 @@ trait UserRolesCapabilitiesTasks {
      * Register custom roles
      *
      * @uses wpca_get_settings() To retrieve plugin settings
+     * @return mixed
      */
     public function register_custom_roles() {
         // Load settings
@@ -62,8 +63,8 @@ trait UserRolesCapabilitiesTasks {
     /**
      * Update role capabilities
      *
-     * @param string $role_slug    Role slug
-     * @param array  $capabilities Capabilities to update
+     * @param string $role_slug Role slug.
+     * @param array  $capabilities Capabilities to update.
      * @return bool Update result
      */
     public function update_role_capabilities( string $role_slug, array $capabilities ): bool {
@@ -80,10 +81,8 @@ trait UserRolesCapabilitiesTasks {
                 if ( method_exists( $role, 'add_cap' ) ) {
                     $role->add_cap( $capability );
                 }
-            } else {
-                if ( method_exists( $role, 'remove_cap' ) ) {
+            } elseif ( method_exists( $role, 'remove_cap' ) ) {
                     $role->remove_cap( $capability );
-                }
             }
         }
 
@@ -93,7 +92,7 @@ trait UserRolesCapabilitiesTasks {
     /**
      * Get role capabilities
      *
-     * @param string $role_slug Role slug
+     * @param string $role_slug Role slug.
      * @return array Role capabilities
      */
     public function get_role_capabilities( $role_slug ) {
@@ -110,7 +109,7 @@ trait UserRolesCapabilitiesTasks {
     /**
      * Reset role capabilities to default
      *
-     * @param string $role_slug Role slug
+     * @param string $role_slug Role slug.
      * @return bool Reset result
      */
     public function reset_role_capabilities( $role_slug ) {

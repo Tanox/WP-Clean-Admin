@@ -50,6 +50,8 @@ trait MenuCustomizerAjaxTasks {
 
     /**
      * AJAX handler: save menu customizer settings.
+     *
+     * @return void
      */
     public function ajax_save_settings(): void {
         if ( ! $this->verify_ajax_request() ) {
@@ -72,6 +74,8 @@ trait MenuCustomizerAjaxTasks {
 
     /**
      * AJAX handler: reset menu customizer settings.
+     *
+     * @return void
      */
     public function ajax_reset_settings(): void {
         if ( ! $this->verify_ajax_request() ) {
@@ -88,6 +92,8 @@ trait MenuCustomizerAjaxTasks {
 
     /**
      * AJAX handler: export menu customizer settings.
+     *
+     * @return void
      */
     public function ajax_export_settings(): void {
         if ( ! $this->verify_ajax_request() ) {
@@ -99,6 +105,8 @@ trait MenuCustomizerAjaxTasks {
 
     /**
      * AJAX handler: import menu customizer settings.
+     *
+     * @return void
      */
     public function ajax_import_settings(): void {
         if ( ! $this->verify_ajax_request() ) {
@@ -107,7 +115,7 @@ trait MenuCustomizerAjaxTasks {
 
         $import_data = isset( $_POST['import_data'] ) ? \wp_unslash( $_POST['import_data'] ) : array();
         if ( is_string( $import_data ) ) {
-            $decoded = function_exists( '\json_decode' ) ? \json_decode( $import_data, true ) : null;
+            $decoded     = function_exists( '\json_decode' ) ? \json_decode( $import_data, true ) : null;
             $import_data = is_array( $decoded ) ? $decoded : array();
         }
         if ( ! is_array( $import_data ) ) {

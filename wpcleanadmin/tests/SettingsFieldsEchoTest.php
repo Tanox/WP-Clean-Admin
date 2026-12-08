@@ -1,4 +1,13 @@
 <?php
+/**
+ * WPCleanAdmin 文件说明。
+ *
+ * @package WPCleanAdmin
+ * @version 1.10.2
+ * @author Tanox
+ * @author URI: https://github.com/Tanox
+ * @since 1.9.17
+ */
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -14,15 +23,28 @@ if ( ! defined( 'ABSPATH' ) ) {
 use PHPUnit\Framework\TestCase;
 use WPCleanAdmin\Modules\Admin\Settings\Settings_Fields;
 
+/**
+ * SettingsFieldsEchoTest 类。
+ */
 class SettingsFieldsEchoTest extends TestCase {
 
+    /**
+     * 执行 setUp。
+     *
+     * @return void
+     */
     protected function setUp(): void {
         $GLOBALS['wpca_test_options'] = array();
         wpca_flush_settings_cache();
     }
 
+    /**
+     * 执行 test_echo_prefers_nested_wpca_settings_value。
+     *
+     * @return void
+     */
     public function test_echo_prefers_nested_wpca_settings_value(): void {
-        $GLOBALS['wpca_test_options']['wpca_settings'] = array(
+        $GLOBALS['wpca_test_options']['wpca_settings']   = array(
             'general' => array( 'clean_admin_bar' => 0 ),
         );
         $GLOBALS['wpca_test_options']['clean_admin_bar'] = 1;
@@ -40,6 +62,11 @@ class SettingsFieldsEchoTest extends TestCase {
         $this->assertStringNotContainsString( 'checked="checked"', $html );
     }
 
+    /**
+     * 执行 test_echo_falls_back_to_standalone_option。
+     *
+     * @return void
+     */
     public function test_echo_falls_back_to_standalone_option(): void {
         $GLOBALS['wpca_test_options']['clean_dashboard'] = 1;
 
@@ -55,6 +82,12 @@ class SettingsFieldsEchoTest extends TestCase {
         $this->assertStringContainsString( 'checked="checked"', $html );
     }
 
+    /**
+     * 执行 render。
+     *
+     * @param array $args 参数说明.
+     * @return string
+     */
     private function render( array $args ): string {
         ob_start();
         ( new Settings_Fields() )->render_field( $args );

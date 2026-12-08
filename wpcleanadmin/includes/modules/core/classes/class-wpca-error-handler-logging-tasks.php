@@ -32,7 +32,8 @@ trait ErrorLoggingTasks {
     /**
      * Log error
      *
-     * @param array $error Error data
+     * @param array $error Error data.
+     * @return mixed
      */
     public function log( array $error ) {
         if ( $this->is_logging ) {
@@ -67,10 +68,11 @@ trait ErrorLoggingTasks {
     /**
      * Log message
      *
-     * @param string $message Message
-     * @param string $level   Log level
-     * @param string $file    File name
-     * @param int    $line    Line number
+     * @param string $message Message.
+     * @param string $level Log level.
+     * @param string $file File name.
+     * @param int $line Line number.
+     * @return mixed
      */
     public function log_message( string $message, string $level = 'info', string $file = '', int $line = 0 ) {
         if ( empty( $file ) || $line === 0 ) {
@@ -87,7 +89,7 @@ trait ErrorLoggingTasks {
             'message' => $message,
             'file'    => $file,
             'line'    => $line,
-            'time'    => \time()
+            'time'    => \time(),
         );
 
         $this->log( $error );
@@ -96,7 +98,8 @@ trait ErrorLoggingTasks {
     /**
      * Set log level
      *
-     * @param string $log_level
+     * @param string $log_level 参数说明.
+     * @return mixed
      */
     public function set_log_level( string $log_level ) {
         $this->config->set_log_level( $log_level );

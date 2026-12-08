@@ -46,7 +46,7 @@ class Settings_Field_Definitions {
     /**
      * 获取指定分组的字段声明
      *
-     * @param string $group 分组名
+     * @param string $group 分组名.
      * @return array
      */
     public static function group_fields( string $group ): array {
@@ -92,7 +92,18 @@ class Settings_Field_Definitions {
             ),
             'performance' => array(
                 self::field( 'cache_enabled', \__( 'Enable Cache', 'wp-clean-admin' ), 'checkbox', \__( 'Enable the built-in API and file cache layer.', 'wp-clean-admin' ), array( 'value' => 1 ) ),
-                self::field( 'cache_expiration', \__( 'Cache Expiration', 'wp-clean-admin' ), 'number', \__( 'Cache lifetime in seconds (60 - 86400).', 'wp-clean-admin' ), array( 'value' => 3600, 'min' => 60, 'max' => 86400, 'step' => 60 ) ),
+                self::field(
+                    'cache_expiration',
+                    \__( 'Cache Expiration', 'wp-clean-admin' ),
+                    'number',
+                    \__( 'Cache lifetime in seconds (60 - 86400).', 'wp-clean-admin' ),
+                    array(
+                    'value' => 3600,
+                    'min' => 60,
+                    'max' => 86400,
+                    'step' => 60,
+                    )
+                ),
             ),
             'permissions' => array(
                 self::field( 'restrict_admin_access', \__( 'Restrict Admin Access', 'wp-clean-admin' ), 'checkbox', \__( 'Redirect users without the manage_options capability away from wp-admin.', 'wp-clean-admin' ) ),
@@ -108,8 +119,30 @@ class Settings_Field_Definitions {
             'login'       => array(
                 self::field( 'login_captcha', \__( 'Login CAPTCHA', 'wp-clean-admin' ), 'checkbox', \__( 'Require an image CAPTCHA on the login form (requires the GD extension).', 'wp-clean-admin' ) ),
                 self::field( 'restrict_login_attempts', \__( 'Limit Login Attempts', 'wp-clean-admin' ), 'checkbox', \__( 'Lock out an IP address after too many failed login attempts.', 'wp-clean-admin' ) ),
-                self::field( 'max_login_attempts', \__( 'Max Login Attempts', 'wp-clean-admin' ), 'number', \__( 'Failed attempts allowed per IP before lock-out (1 - 20).', 'wp-clean-admin' ), array( 'value' => 5, 'min' => 1, 'max' => 20, 'step' => 1 ) ),
-                self::field( 'lockout_duration', \__( 'Lockout Duration', 'wp-clean-admin' ), 'number', \__( 'Lock-out window in seconds (60 - 86400).', 'wp-clean-admin' ), array( 'value' => 300, 'min' => 60, 'max' => 86400, 'step' => 60 ) ),
+                self::field(
+                    'max_login_attempts',
+                    \__( 'Max Login Attempts', 'wp-clean-admin' ),
+                    'number',
+                    \__( 'Failed attempts allowed per IP before lock-out (1 - 20).', 'wp-clean-admin' ),
+                    array(
+                    'value' => 5,
+                    'min' => 1,
+                    'max' => 20,
+                    'step' => 1,
+                    )
+                ),
+                self::field(
+                    'lockout_duration',
+                    \__( 'Lockout Duration', 'wp-clean-admin' ),
+                    'number',
+                    \__( 'Lock-out window in seconds (60 - 86400).', 'wp-clean-admin' ),
+                    array(
+                    'value' => 300,
+                    'min' => 60,
+                    'max' => 86400,
+                    'step' => 60,
+                    )
+                ),
                 self::field( 'login_logo_url', \__( 'Login Logo URL', 'wp-clean-admin' ), 'url', \__( 'Replace the WordPress login logo. Leave empty to keep the default.', 'wp-clean-admin' ) ),
                 self::field( 'login_background_url', \__( 'Login Background URL', 'wp-clean-admin' ), 'url', \__( 'Set a full background image for the login page. Leave empty to keep the default.', 'wp-clean-admin' ) ),
                 self::field( 'login_header_url', \__( 'Login Header URL', 'wp-clean-admin' ), 'url', \__( 'Target URL of the login page logo link.', 'wp-clean-admin' ) ),
@@ -143,11 +176,11 @@ class Settings_Field_Definitions {
     /**
      * 构造单条字段声明
      *
-     * @param string $id          字段 id（对应 `wpca_settings[group][id]`）
-     * @param string $title       字段标题
-     * @param string $type        字段类型（checkbox / select / number / text / textarea / url）
-     * @param string $description 字段说明
-     * @param array  $extra       额外属性（tab / options / min / max / step / value）
+     * @param string $id 字段 id（对应 `wpca_settings[group][id]`）.
+     * @param string $title 字段标题.
+     * @param string $type 字段类型（checkbox / select / number / text / textarea / url）.
+     * @param string $description 字段说明.
+     * @param array  $extra 额外属性（tab / options / min / max / step / value）.
      * @return array
      */
     private static function field( string $id, string $title, string $type, string $description, array $extra = array() ): array {

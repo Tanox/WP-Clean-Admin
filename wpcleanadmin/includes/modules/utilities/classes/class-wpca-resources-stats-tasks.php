@@ -35,7 +35,7 @@ trait ResourcesStatsTasks {
         $usage['memory'] = array(
             'current' => \size_format( \memory_get_usage() ),
             'peak' => \size_format( \memory_get_peak_usage() ),
-            'limit' => \ini_get( 'memory_limit' )
+            'limit' => \ini_get( 'memory_limit' ),
         );
 
         // Get PHP version
@@ -48,7 +48,7 @@ trait ResourcesStatsTasks {
 
         // Get active plugins count
         if ( function_exists( 'get_option' ) ) {
-            $active_plugins = \get_option( 'active_plugins', array() );
+            $active_plugins                = \get_option( 'active_plugins', array() );
             $usage['active_plugins_count'] = count( $active_plugins );
         }
 
@@ -81,14 +81,14 @@ trait ResourcesStatsTasks {
     public function get_resources_stats(): array {
         return array(
             'usage' => $this->get_resource_usage(),
-            'optimization' => $this->get_optimization_status()
+            'optimization' => $this->get_optimization_status(),
         );
     }
 
     /**
      * Get resource details
      *
-     * @param string $type Resource type
+     * @param string $type Resource type.
      * @return array Resource details
      */
     public function get_resource_details( string $type ): array {
@@ -102,7 +102,7 @@ trait ResourcesStatsTasks {
                 $details = $this->get_styles_details();
                 break;
             default:
-                $details = array('message' => 'Invalid resource type');
+                $details = array( 'message' => 'Invalid resource type' );
         }
 
         return $details;
@@ -121,12 +121,12 @@ trait ResourcesStatsTasks {
         if ( isset( $wp_scripts ) && is_object( $wp_scripts ) ) {
             foreach ( $wp_scripts->queue as $handle ) {
                 if ( isset( $wp_scripts->registered[ $handle ] ) ) {
-                    $script = $wp_scripts->registered[ $handle ];
+                    $script    = $wp_scripts->registered[ $handle ];
                     $scripts[] = array(
                         'handle' => $handle,
                         'src' => $script->src ?? '',
                         'deps' => $script->deps ?? array(),
-                        'ver' => $script->ver ?? false
+                        'ver' => $script->ver ?? false,
                     );
                 }
             }
@@ -148,12 +148,12 @@ trait ResourcesStatsTasks {
         if ( isset( $wp_styles ) && is_object( $wp_styles ) ) {
             foreach ( $wp_styles->queue as $handle ) {
                 if ( isset( $wp_styles->registered[ $handle ] ) ) {
-                    $style = $wp_styles->registered[ $handle ];
+                    $style    = $wp_styles->registered[ $handle ];
                     $styles[] = array(
                         'handle' => $handle,
                         'src' => $style->src ?? '',
                         'deps' => $style->deps ?? array(),
-                        'ver' => $style->ver ?? false
+                        'ver' => $style->ver ?? false,
                     );
                 }
             }

@@ -25,6 +25,8 @@ trait LoginTwoFactorAuthTasks {
 
     /**
      * Render two-factor authentication form
+     *
+     * @return void
      */
     public function render_two_factor_form(): void {
         $flag = ( isset( $_REQUEST['wpca_two_factor'] ) && is_scalar( $_REQUEST['wpca_two_factor'] ) )
@@ -61,8 +63,8 @@ trait LoginTwoFactorAuthTasks {
      * 提交验证码时必须与本次通过密码校验的用户是同一账号，否则拒绝，
      * 避免“用 A 账号的密码 + B 账号的验证码”登录成功。
      *
-     * @param object $user
-     * @param string $password
+     * @param object $user 参数说明.
+     * @param string $password 参数说明.
      * @return object
      */
     public function check_two_factor_auth( $user, $password ) {
@@ -97,7 +99,7 @@ trait LoginTwoFactorAuthTasks {
     /**
      * 用户是否已启用两步验证且持有密钥
      *
-     * @param int $user_id 用户 ID
+     * @param int $user_id 用户 ID.
      * @return bool
      */
     private function is_two_factor_active( int $user_id ): bool {
@@ -117,7 +119,7 @@ trait LoginTwoFactorAuthTasks {
     /**
      * 校验本次请求携带的验证码
      *
-     * @param mixed $user 已通过密码校验的用户对象
+     * @param mixed $user 已通过密码校验的用户对象.
      * @return object
      */
     private function verify_submitted_code( $user ) {

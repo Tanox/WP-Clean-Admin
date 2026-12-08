@@ -25,8 +25,9 @@ trait HelpersLoggingTasks {
     /**
      * Log message to debug log
      *
-     * @param mixed $message Message to log
-     * @param string $context Context of the log
+     * @param mixed $message Message to log.
+     * @param string $context Context of the log.
+     * @return mixed
      */
     public function log( $message, $context = 'general' ) {
         if ( ! defined( 'WP_DEBUG' ) || ! WP_DEBUG ) {
@@ -45,9 +46,9 @@ trait HelpersLoggingTasks {
     /**
      * Log error with context
      *
-     * @param string $message Error message
-     * @param array $context Context data
-     * @param int $error_code Error code
+     * @param string $message Error message.
+     * @param array $context Context data.
+     * @param int $error_code Error code.
      * @return void
      */
     public function log_error( $message, $context = array(), $error_code = WPCA_Errors::ERROR_UNKNOWN ) {
@@ -58,8 +59,8 @@ trait HelpersLoggingTasks {
     /**
      * Log success action
      *
-     * @param string $message Success message
-     * @param array $context Context data
+     * @param string $message Success message.
+     * @param array $context Context data.
      * @return void
      */
     public function log_success( $message, $context = array() ) {
@@ -70,7 +71,7 @@ trait HelpersLoggingTasks {
     /**
      * Get error statistics
      *
-     * @param int $days Number of days to analyze
+     * @param int $days Number of days to analyze.
      * @return array Error statistics
      */
     public function get_error_stats( $days = 7 ) {

@@ -11,6 +11,7 @@
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
+
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }

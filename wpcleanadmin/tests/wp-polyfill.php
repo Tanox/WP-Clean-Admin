@@ -7,4 +7,5 @@
  */
 
 require_once __DIR__ . '/wp-polyfill-core.php';
+require_once __DIR__ . '/wp-polyfill-core-part2.php';
 require_once __DIR__ . '/wp-polyfill-admin.php';

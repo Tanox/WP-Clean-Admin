@@ -25,6 +25,8 @@ trait LoginStyleCustomizeTasks {
 
     /**
      * Customize login page (register logo/background hooks)
+     *
+     * @return void
      */
     public function customize_login_page(): void {
         // Load settings
@@ -46,6 +48,8 @@ trait LoginStyleCustomizeTasks {
 
     /**
      * Add custom login logo
+     *
+     * @return void
      */
     public function add_custom_login_logo(): void {
         // Load settings
@@ -69,16 +73,18 @@ trait LoginStyleCustomizeTasks {
 
     /**
      * Add custom login background
+     *
+     * @return void
      */
     public function add_custom_login_background(): void {
         // Load settings
         $settings = \wpca_get_settings();
 
         if ( isset( $settings['login'] ) && isset( $settings['login']['login_background_url'] ) && ! empty( $settings['login']['login_background_url'] ) ) {
-            $background_url       = ( function_exists( 'esc_url' ) ? \esc_url( $settings['login']['login_background_url'] ) : $settings['login']['login_background_url'] );
-            $background_repeat    = isset( $settings['login']['login_background_repeat'] ) ? ( function_exists( 'esc_attr' ) ? \esc_attr( $settings['login']['login_background_repeat'] ) : $settings['login']['login_background_repeat'] ) : 'no-repeat';
-            $background_position  = isset( $settings['login']['login_background_position'] ) ? ( function_exists( 'esc_attr' ) ? \esc_attr( $settings['login']['login_background_position'] ) : $settings['login']['login_background_position'] ) : 'center center';
-            $background_size      = isset( $settings['login']['login_background_size'] ) ? ( function_exists( 'esc_attr' ) ? \esc_attr( $settings['login']['login_background_size'] ) : $settings['login']['login_background_size'] ) : 'cover';
+            $background_url      = ( function_exists( 'esc_url' ) ? \esc_url( $settings['login']['login_background_url'] ) : $settings['login']['login_background_url'] );
+            $background_repeat   = isset( $settings['login']['login_background_repeat'] ) ? ( function_exists( 'esc_attr' ) ? \esc_attr( $settings['login']['login_background_repeat'] ) : $settings['login']['login_background_repeat'] ) : 'no-repeat';
+            $background_position = isset( $settings['login']['login_background_position'] ) ? ( function_exists( 'esc_attr' ) ? \esc_attr( $settings['login']['login_background_position'] ) : $settings['login']['login_background_position'] ) : 'center center';
+            $background_size     = isset( $settings['login']['login_background_size'] ) ? ( function_exists( 'esc_attr' ) ? \esc_attr( $settings['login']['login_background_size'] ) : $settings['login']['login_background_size'] ) : 'cover';
 
             echo "<style type='text/css'>
                 body.login {

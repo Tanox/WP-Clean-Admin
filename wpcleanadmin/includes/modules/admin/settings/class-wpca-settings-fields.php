@@ -58,6 +58,7 @@ class Settings_Fields {
 
     /**
      * Constructor
+     * @return mixed
      */
     public function __construct() {
         $this->renderers = new Settings_Field_Renderers();
@@ -68,6 +69,7 @@ class Settings_Fields {
      *
      * 区段由 `Settings::register_settings()` 注册，这里只把字段挂到区段上，
      * 避免同一 Tab 出现两个同名区段。
+     * @return mixed
      */
     public function register_fields() {
         if ( ! function_exists( '\add_settings_field' ) ) {
@@ -98,6 +100,7 @@ class Settings_Fields {
      * Render a single field
      *
      * @param array $args Field declaration plus group/section.
+     * @return mixed
      */
     public function render_field( $args ) {
         $callback = 'render_' . ( isset( $args['type'] ) ? $args['type'] : '' ) . '_field';

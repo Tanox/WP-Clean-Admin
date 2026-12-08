@@ -26,9 +26,9 @@ trait MenuCustomizerOptionsGroupsTasks {
     /**
      * Create a new menu group
      *
-     * @param string $group_id
-     * @param string $group_name
-     * @param array  $menu_items
+     * @param string $group_id 参数说明.
+     * @param string $group_name 参数说明.
+     * @param array  $menu_items 参数说明.
      * @return bool
      */
     public function create_menu_group( $group_id, $group_name, $menu_items = array() ): bool {
@@ -46,7 +46,7 @@ trait MenuCustomizerOptionsGroupsTasks {
             'name'       => $group_name,
             'menu_items' => $menu_items,
             'enabled'    => true,
-            'created_at' => date( 'Y-m-d H:i:s' )
+            'created_at' => date( 'Y-m-d H:i:s' ),
         );
 
         return $this->save_settings( $settings );
@@ -55,7 +55,7 @@ trait MenuCustomizerOptionsGroupsTasks {
     /**
      * Delete a menu group
      *
-     * @param string $group_id
+     * @param string $group_id 参数说明.
      * @return bool
      */
     public function delete_menu_group( $group_id ): bool {
@@ -76,8 +76,8 @@ trait MenuCustomizerOptionsGroupsTasks {
     /**
      * Update menu group settings
      *
-     * @param string $group_id
-     * @param array  $group_settings
+     * @param string $group_id 参数说明.
+     * @param array  $group_settings 参数说明.
      * @return bool
      */
     public function update_menu_group( $group_id, $group_settings ): bool {

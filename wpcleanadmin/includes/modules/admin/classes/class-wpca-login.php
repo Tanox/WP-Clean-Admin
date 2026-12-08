@@ -84,17 +84,21 @@ class Login {
 
     /**
      * Constructor
+     *
+     * @return mixed
      */
     private function __construct() {
-        $this->captcha     = new Login_Captcha();
-        $this->two_factor  = new Login_TwoFactor();
-        $this->style       = new Login_Style();
-        $this->attempts    = new Login_Attempts();
+        $this->captcha    = new Login_Captcha();
+        $this->two_factor = new Login_TwoFactor();
+        $this->style      = new Login_Style();
+        $this->attempts   = new Login_Attempts();
         $this->init();
     }
 
     /**
      * Initialize the login module
+     *
+     * @return mixed
      */
     public function init() {
         // Handle CAPTCHA image request（仅在验证码启用时响应，避免任意访客触发 transient 写入）

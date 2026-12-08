@@ -25,16 +25,16 @@ trait HelpersFormatTasks {
     /**
      * Format bytes to human readable size
      *
-     * @param int $bytes Bytes to format
-     * @param int $precision Precision of the result
+     * @param int $bytes Bytes to format.
+     * @param int $precision Precision of the result.
      * @return string Human readable size
      */
     public function format_bytes( $bytes, $precision = 2 ) {
         $units = array( 'B', 'KB', 'MB', 'GB', 'TB' );
 
         $bytes = max( $bytes, 0 );
-        $pow = floor( ( $bytes ? log( $bytes ) : 0 ) / log( 1024 ) );
-        $pow = min( $pow, count( $units ) - 1 );
+        $pow   = floor( ( $bytes ? log( $bytes ) : 0 ) / log( 1024 ) );
+        $pow   = min( $pow, count( $units ) - 1 );
 
         $bytes /= pow( 1024, $pow );
 
@@ -44,12 +44,12 @@ trait HelpersFormatTasks {
     /**
      * Format seconds to human readable time
      *
-     * @param int $seconds Seconds to format
+     * @param int $seconds Seconds to format.
      * @return string Human readable time
      */
     public function format_seconds( int $seconds ): string {
-        $days = floor( $seconds / 86400 );
-        $hours = floor( ( $seconds % 86400 ) / 3600 );
+        $days    = floor( $seconds / 86400 );
+        $hours   = floor( ( $seconds % 86400 ) / 3600 );
         $minutes = floor( ( $seconds % 3600 ) / 60 );
         $seconds = $seconds % 60;
 
@@ -74,7 +74,7 @@ trait HelpersFormatTasks {
     /**
      * Get plugin information
      *
-     * @param string $field Field to get
+     * @param string $field Field to get.
      * @return mixed Plugin information
      */
     public function get_plugin_info( $field = '' ) {
@@ -179,7 +179,7 @@ trait HelpersFormatTasks {
     /**
      * Get plugin settings page URL
      *
-     * @param string $tab Tab to open
+     * @param string $tab Tab to open.
      * @return string Settings page URL
      */
     public function get_settings_url( $tab = '' ) {

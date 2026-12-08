@@ -74,6 +74,7 @@ class Cache {
 
     /**
      * Constructor
+     * @return mixed
      */
     private function __construct() {
         $this->init();
@@ -81,6 +82,7 @@ class Cache {
 
     /**
      * Initialize cache manager
+     * @return mixed
      */
     public function init() {
         // Load cache settings
@@ -118,6 +120,7 @@ class Cache {
 
     /**
      * Load cache settings
+     * @return array
      */
     private function load_cache_settings() {
         $settings = ( function_exists( 'get_option' ) ? \get_option( 'wpca_settings', array() ) : array() );
@@ -141,7 +144,8 @@ class Cache {
     /**
      * Set cache enabled status
      *
-     * @param bool $enabled Enabled status
+     * @param bool $enabled Enabled status.
+     * @return mixed
      */
     public function set_cache_enabled( bool $enabled ) {
         $this->cache_enabled = $enabled;
@@ -159,7 +163,8 @@ class Cache {
     /**
      * Set cache expiration time
      *
-     * @param int $expiration Expiration time in seconds
+     * @param int $expiration Expiration time in seconds.
+     * @return mixed
      */
     public function set_cache_expiration( int $expiration ) {
         $this->cache_expiration = $expiration;

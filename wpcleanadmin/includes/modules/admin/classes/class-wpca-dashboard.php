@@ -57,6 +57,8 @@ class Dashboard {
 
     /**
      * Constructor
+     *
+     * @return mixed
      */
     private function __construct() {
         $this->data = new Dashboard_Data();
@@ -65,6 +67,8 @@ class Dashboard {
 
     /**
      * Initialize the dashboard module
+     *
+     * @return mixed
      */
     public function init() {
         // Register dashboard widgets

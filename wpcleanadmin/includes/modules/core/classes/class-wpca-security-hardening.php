@@ -69,7 +69,7 @@ class Security_Hardening {
     /**
      * 过滤生成器字符串
      *
-     * @param string $generator 生成器信息
+     * @param string $generator 生成器信息.
      * @return string
      */
     public function filter_generator( $generator ): string {
@@ -79,7 +79,7 @@ class Security_Hardening {
     /**
      * 清空 XML-RPC 方法表，彻底关闭 XML-RPC 接口
      *
-     * @param array $methods 已注册方法
+     * @param array $methods 已注册方法.
      * @return array
      */
     public function filter_xmlrpc_methods( $methods ): array {

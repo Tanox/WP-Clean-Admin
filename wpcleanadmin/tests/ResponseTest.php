@@ -1,4 +1,13 @@
 <?php
+/**
+ * WPCleanAdmin 文件说明。
+ *
+ * @package WPCleanAdmin
+ * @version 1.10.2
+ * @author Tanox
+ * @author URI: https://github.com/Tanox
+ * @since 1.9.17
+ */
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -15,12 +24,25 @@ use PHPUnit\Framework\TestCase;
 use WPCleanAdmin\AJAX\Response;
 use WPCleanAdmin\Modules\Utilities\Classes\WPCA_Errors;
 
+/**
+ * ResponseTest 类。
+ */
 class ResponseTest extends TestCase {
 
+    /**
+     * 执行 setUp。
+     *
+     * @return void
+     */
     protected function setUp(): void {
         $GLOBALS['wpca_test_json'] = null;
     }
 
+    /**
+     * 执行 test_success_payload。
+     *
+     * @return void
+     */
     public function test_success_payload(): void {
         Response::success( array( 'settings' => array( 'enabled' => true ) ), 'Saved' );
 
@@ -30,6 +52,11 @@ class ResponseTest extends TestCase {
         $this->assertArrayNotHasKey( 'error_code', $GLOBALS['wpca_test_json'] );
     }
 
+    /**
+     * 执行 test_error_payload_with_error_code。
+     *
+     * @return void
+     */
     public function test_error_payload_with_error_code(): void {
         Response::error( WPCA_Errors::ERROR_PERMISSION, 'Denied' );
 

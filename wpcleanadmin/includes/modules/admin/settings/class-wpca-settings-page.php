@@ -26,6 +26,7 @@ class Settings_Page {
 
     /**
      * Render the full settings page (tab layout + submit + scripts).
+     * @return void
      */
     public function render(): void {
         $text_domain = defined( 'WPCA_TEXT_DOMAIN' ) ? WPCA_TEXT_DOMAIN : 'wp-clean-admin';
@@ -139,8 +140,8 @@ class Settings_Page {
 
         <?php
         // Include scripts
-        if ( file_exists( dirname( __FILE__ ) . '/class-wpca-settings-scripts.php' ) ) {
-            require_once dirname( __FILE__ ) . '/class-wpca-settings-scripts.php';
+        if ( file_exists( __DIR__ . '/class-wpca-settings-scripts.php' ) ) {
+            require_once __DIR__ . '/class-wpca-settings-scripts.php';
         }
 
         // Render scripts using the scripts class

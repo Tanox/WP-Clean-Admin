@@ -11,6 +11,7 @@
  * @function get_available_languages(string $plugin_path) WordPress core function to get available languages
  * @function is_rtl() WordPress core function to check if current language is RTL
  */
+
 namespace WPCleanAdmin\Modules\Utilities\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -43,6 +44,7 @@ class i18n {
 
     /**
      * Constructor
+     * @return mixed
      */
     private function __construct() {
         $this->init();
@@ -50,6 +52,7 @@ class i18n {
 
     /**
      * Initialize the i18n module
+     * @return void
      */
     public function init(): void {
         // 本类实例化时 plugins_loaded 已经触发，挂 plugins_loaded 永远不会执行；
@@ -61,10 +64,11 @@ class i18n {
 
     /**
      * Load plugin textdomain
+     * @return \dirname
      */
     public function load_textdomain() {
         if ( function_exists( 'load_plugin_textdomain' ) ) {
-            $plugin_dir = defined( 'WPCA_PLUGIN_DIR' ) ? \WPCA_PLUGIN_DIR : \dirname( __FILE__, 5 );
+            $plugin_dir = defined( 'WPCA_PLUGIN_DIR' ) ? \WPCA_PLUGIN_DIR : \dirname( __DIR__, 4 );
             \load_plugin_textdomain(
                 \WPCA_TEXT_DOMAIN,
                 false,
@@ -76,8 +80,8 @@ class i18n {
     /**
      * Get translated string
      *
-     * @param string $string String to translate
-     * @param string $context Translation context
+     * @param string $string String to translate.
+     * @param string $context Translation context.
      * @return string Translated string
      */
     public function translate( $string, $context = '' ) {
@@ -90,9 +94,9 @@ class i18n {
     /**
      * Get translated plural string
      *
-     * @param string $single Singular string
-     * @param string $plural Plural string
-     * @param int $number Number
+     * @param string $single Singular string.
+     * @param string $plural Plural string.
+     * @param int $number Number.
      * @return string Translated string
      */
     public function translate_plural( string $single, string $plural, int $number ): string {
@@ -102,10 +106,10 @@ class i18n {
     /**
      * Get translated string with context and plural
      *
-     * @param string $single Singular string
-     * @param string $plural Plural string
-     * @param int $number Number
-     * @param string $context Translation context
+     * @param string $single Singular string.
+     * @param string $plural Plural string.
+     * @param int $number Number.
+     * @param string $context Translation context.
      * @return string Translated string
      */
     public function translate_plural_with_context( $single, $plural, $number, $context ) {
@@ -153,4 +157,3 @@ class i18n {
         return ( function_exists( $func ) ? $func() : false );
     }
 }
-

@@ -8,6 +8,7 @@
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
+
 namespace WPCleanAdmin\Modules\Utilities\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -75,6 +76,7 @@ class Helpers {
 
     /**
      * Constructor
+     * @return mixed
      */
     private function __construct() {
         // Empty constructor
@@ -83,7 +85,7 @@ class Helpers {
     /**
      * Sanitize array of data
      *
-     * @param array $data Data to sanitize
+     * @param array $data Data to sanitize.
      * @return array Sanitized data
      */
     public function sanitize_array( $data ): array {

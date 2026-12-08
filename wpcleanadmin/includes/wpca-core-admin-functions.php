@@ -11,6 +11,7 @@
  * @author URI: https://github.com/Tanox
  * @since 1.9.10
  */
+
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
@@ -27,12 +28,13 @@ function wpca_current_user_can() {
 /**
  * Show admin notice
  *
- * @param string $message Notice message
- * @param string $type Notice type (success, error, warning, info)
+ * @param string $message Notice message.
+ * @param string $type Notice type (success, error, warning, info).
+ * @return mixed
  */
 function wpca_admin_notice( $message, $type = 'info' ) {
     $allowed_types = array( 'success', 'error', 'warning', 'info' );
-    $type = in_array( $type, $allowed_types ) ? $type : 'info';
+    $type          = in_array( $type, $allowed_types ) ? $type : 'info';
 
     echo '<div class="notice notice-' . ( function_exists( 'esc_attr' ) ? \esc_attr( $type ) : htmlspecialchars( $type, ENT_QUOTES, 'UTF-8' ) ) . ' is-dismissible">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- 已通过 esc_attr/htmlspecialchars 转义
     echo '<p>' . ( function_exists( 'esc_html' ) ? \esc_html( $message ) : htmlspecialchars( $message, ENT_QUOTES, 'UTF-8' ) ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- 已通过 esc_html/htmlspecialchars 转义
@@ -42,7 +44,7 @@ function wpca_admin_notice( $message, $type = 'info' ) {
 /**
  * Get current tab from URL
  *
- * @param string $default Default tab if no tab is specified
+ * @param string $default Default tab if no tab is specified.
  * @return string Current tab
  */
 function wpca_get_current_tab( $default = 'dashboard' ) {
@@ -58,7 +60,7 @@ function wpca_get_current_tab( $default = 'dashboard' ) {
 /**
  * Get settings page URL
  *
- * @param string $tab Tab to open
+ * @param string $tab Tab to open.
  * @return string Settings page URL
  */
 function wpca_get_settings_url( $tab = '' ) {
@@ -87,7 +89,7 @@ function wpca_is_settings_page() {
         return false;
     }
 
-    $raw = function_exists( '\wp_unslash' ) ? \wp_unslash( $_GET['page'] ) : $_GET['page'];
+    $raw  = function_exists( '\wp_unslash' ) ? \wp_unslash( $_GET['page'] ) : $_GET['page'];
     $page = function_exists( 'sanitize_key' ) ? \sanitize_key( $raw ) : preg_replace( '/[^a-z0-9_\-]/', '', strtolower( $raw ) );
 
     return 'wp-clean-admin' === $page;
@@ -114,14 +116,18 @@ function wpca_get_text_domain() {
 /**
  * Get admin page title
  *
- * @param string $tab Current tab
+ * @param string $tab Current tab.
  * @return string Admin page title
  */
 function wpca_get_admin_page_title( $tab = '' ) {
-    $translate = function_exists( '__' ) ? function( $text, $domain ) { return __( $text, $domain ); } : function( $text, $domain ) { return $text; };
+    $translate = function_exists( '__' ) ? function ( $text, $domain ) {
+		return __( $text, $domain );
+	} : function ( $text, $domain ) {
+		return $text;
+	};
 
     $text_domain = defined( 'WPCA_TEXT_DOMAIN' ) ? WPCA_TEXT_DOMAIN : 'wp-clean-admin';
-    $titles = array(
+    $titles      = array(
         'dashboard' => $translate( 'WP Clean Admin Dashboard', $text_domain ),
         'settings' => $translate( 'WP Clean Admin Settings', $text_domain ),
         'database' => $translate( 'Database Optimization', $text_domain ),
@@ -131,7 +137,7 @@ function wpca_get_admin_page_title( $tab = '' ) {
         'login' => $translate( 'Login Customization', $text_domain ),
         'cleanup' => $translate( 'Cleanup', $text_domain ),
         'resources' => $translate( 'Resource Optimization', $text_domain ),
-        'reset' => $translate( 'Reset Settings', $text_domain )
+        'reset' => $translate( 'Reset Settings', $text_domain ),
     );
 
     return isset( $titles[ $tab ] ) ? $titles[ $tab ] : $translate( 'WP Clean Admin', $text_domain );

@@ -26,9 +26,9 @@ trait UserRolesDelegationTasks {
     /**
      * Create new role (delegated)
      *
-     * @param string $role_slug
-     * @param string $role_name
-     * @param array  $capabilities
+     * @param string $role_slug 参数说明.
+     * @param string $role_name 参数说明.
+     * @param array  $capabilities 参数说明.
      * @return array
      */
     public function create_role( string $role_slug, string $role_name, array $capabilities = array() ): array {
@@ -38,7 +38,7 @@ trait UserRolesDelegationTasks {
     /**
      * Delete role (delegated)
      *
-     * @param string $role_slug
+     * @param string $role_slug 参数说明.
      * @return array
      */
     public function delete_role( $role_slug ) {
@@ -48,9 +48,9 @@ trait UserRolesDelegationTasks {
     /**
      * Duplicate role (delegated)
      *
-     * @param string $role_slug
-     * @param string $new_role_name
-     * @param string $new_role_slug
+     * @param string $role_slug 参数说明.
+     * @param string $new_role_name 参数说明.
+     * @param string $new_role_slug 参数说明.
      * @return array
      */
     public function duplicate_role( $role_slug, $new_role_name, $new_role_slug ) {

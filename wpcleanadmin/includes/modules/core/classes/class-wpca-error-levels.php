@@ -37,7 +37,7 @@ trait Error_Levels {
     /**
      * 将 PHP 错误号转换为日志级别
      *
-     * @param int $errno 错误号
+     * @param int $errno 错误号.
      * @return string 日志级别
      */
     private function get_log_level_from_errorno( int $errno ): string {

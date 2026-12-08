@@ -25,6 +25,8 @@ trait LoginCaptchaImageTasks {
 
     /**
      * Generate CAPTCHA image
+     *
+     * @return void
      */
     public function generate_captcha_image(): void {
         // GD 扩展缺失时直接返回 500，避免调用未定义函数导致致命错误

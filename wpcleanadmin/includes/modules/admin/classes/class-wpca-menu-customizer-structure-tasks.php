@@ -32,6 +32,8 @@ trait MenuCustomizerStructureTasks {
 
     /**
      * 在菜单定制前保存后台菜单快照。
+     *
+     * @return void
      */
     public function capture_admin_menu_structure(): void {
         $this->menu_snapshot = $this->build_admin_menu_structure();
@@ -96,7 +98,7 @@ trait MenuCustomizerStructureTasks {
                     $sub_items[] = array(
                         'title'      => isset( $submenu_item[0] ) ? $submenu_item[0] : '',
                         'slug'       => isset( $submenu_item[2] ) ? $submenu_item[2] : '',
-                        'capability' => $sub_capability
+                        'capability' => $sub_capability,
                     );
                 }
             }
@@ -107,7 +109,7 @@ trait MenuCustomizerStructureTasks {
                 'icon'       => isset( $menu_item[6] ) ? $menu_item[6] : '',
                 'position'   => isset( $menu_item[5] ) ? $menu_item[5] : '',
                 'capability' => $capability,
-                'submenu'    => $sub_items
+                'submenu'    => $sub_items,
             );
         }
 
@@ -117,8 +119,8 @@ trait MenuCustomizerStructureTasks {
     /**
      * 按已保存的顺序排列菜单结构，未知项保持原相对顺序排在末尾。
      *
-     * @param array $structure  菜单结构
-     * @param array $menu_order 已保存的菜单顺序
+     * @param array $structure 菜单结构.
+     * @param array $menu_order 已保存的菜单顺序.
      * @return array
      */
     private function sort_admin_menu_structure( array $structure, array $menu_order ): array {

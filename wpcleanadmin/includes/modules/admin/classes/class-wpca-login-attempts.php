@@ -37,6 +37,8 @@ class Login_Attempts {
      * Register login attempt restriction hooks
      *
      * 仅在设置中启用「限制登录尝试」时注册，避免默认就锁死登录入口。
+     *
+     * @return void
      */
     public function init(): void {
         if ( ! function_exists( 'add_filter' ) || ! function_exists( 'add_action' ) ) {
@@ -56,9 +58,9 @@ class Login_Attempts {
     /**
      * Check login attempts
      *
-     * @param object $user
-     * @param string $username
-     * @param string $password
+     * @param object $user 参数说明.
+     * @param string $username 参数说明.
+     * @param string $password 参数说明.
      * @return object
      */
     public function check_login_attempts( $user, $username, $password ) {
@@ -84,7 +86,8 @@ class Login_Attempts {
     /**
      * Log failed login attempts
      *
-     * @param string $username
+     * @param string $username 参数说明.
+     * @return void
      */
     public function log_failed_login( $username ): void {
         $user_ip = $this->get_client_ip();
@@ -108,8 +111,9 @@ class Login_Attempts {
     /**
      * 登录成功后清空计数，避免同一 IP 的正常用户被历史失败次数连带锁定
      *
-     * @param string $user_login
-     * @param object $user
+     * @param string $user_login 参数说明.
+     * @param object $user 参数说明.
+     * @return void
      */
     public function clear_login_attempts( $user_login, $user = null ): void {
         $user_ip = $this->get_client_ip();
@@ -125,8 +129,8 @@ class Login_Attempts {
     /**
      * 读取 login 分组的整型设置
      *
-     * @param string $key     设置键
-     * @param int    $default 默认值
+     * @param string $key 设置键.
+     * @param int    $default 默认值.
      * @return int
      */
     private function get_setting_int( string $key, int $default ): int {
@@ -155,7 +159,7 @@ class Login_Attempts {
     /**
      * transient 键
      *
-     * @param string $user_ip
+     * @param string $user_ip 参数说明.
      * @return string
      */
     private function get_key( string $user_ip ): string {

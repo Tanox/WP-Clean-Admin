@@ -26,7 +26,7 @@ trait UserRolesDataCapabilitiesTasks {
     /**
      * Get default role capabilities
      *
-     * @param string $role_slug Role slug
+     * @param string $role_slug Role slug.
      * @return array Default capabilities
      */
     public function get_default_role_capabilities( string $role_slug ): array {

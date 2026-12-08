@@ -79,9 +79,9 @@ trait DiagnosticsHealthChecksTasks {
     /**
      * 构造单条检查结果
      *
-     * @param string $id       检查标识
-     * @param string $severity 严重级别
-     * @param string $message  说明
+     * @param string $id 检查标识.
+     * @param string $severity 严重级别.
+     * @param string $message 说明.
      * @return array
      */
     private function issue( string $id, string $severity, string $message ): array {
@@ -95,8 +95,8 @@ trait DiagnosticsHealthChecksTasks {
     /**
      * 按严重级别筛选（critical / high 兼容为阈值语义）
      *
-     * @param array  $issues 检查结果
-     * @param string $filter all|critical|high|medium
+     * @param array $issues 检查结果.
+     * @param string $filter all|critical|high|medium.
      * @return array
      */
     public function filter_by_severity( array $issues, string $filter ): array {

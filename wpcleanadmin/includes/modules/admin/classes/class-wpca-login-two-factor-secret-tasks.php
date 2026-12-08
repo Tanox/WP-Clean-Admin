@@ -29,7 +29,8 @@ trait LoginTwoFactorSecretTasks {
      * 仅写入密钥，不自动启用两步验证：用户在个人资料页确认验证码后才置
      * `wpca_two_factor_enabled`，避免“有密钥但用户从未扫码”导致登录锁死。
      *
-     * @param int $user_id
+     * @param int $user_id 参数说明.
+     * @return void
      */
     public function generate_two_factor_secret( $user_id ): void {
         $secret = $this->create_random_secret();
@@ -42,8 +43,9 @@ trait LoginTwoFactorSecretTasks {
     /**
      * 设置用户的两步验证启用状态
      *
-     * @param int  $user_id 用户 ID
-     * @param bool $enabled 是否启用
+     * @param int  $user_id 用户 ID.
+     * @param bool $enabled 是否启用.
+     * @return void
      */
     public function set_two_factor_enabled( $user_id, bool $enabled ): void {
         if ( function_exists( '\update_user_meta' ) ) {
@@ -54,7 +56,7 @@ trait LoginTwoFactorSecretTasks {
     /**
      * 读取用户密钥
      *
-     * @param int $user_id 用户 ID
+     * @param int $user_id 用户 ID.
      * @return string
      */
     public function get_two_factor_secret( $user_id ): string {
@@ -70,7 +72,8 @@ trait LoginTwoFactorSecretTasks {
     /**
      * Update two-factor authentication secret
      *
-     * @param int $user_id
+     * @param int $user_id 参数说明.
+     * @return void
      */
     public function update_two_factor_secret( $user_id ): void {
         // Check if secret already exists
@@ -103,7 +106,7 @@ trait LoginTwoFactorSecretTasks {
      * @deprecated 1.9.18 chart.googleapis.com 已停止服务，二维码地址大概率不可用；
      *             资料页改用 {@see get_otpauth_uri()} 展示 otpauth 串与密钥。
      *
-     * @param int $user_id
+     * @param int $user_id 参数说明.
      * @return string
      */
     public function get_qr_code_url( $user_id ): string {
@@ -119,7 +122,7 @@ trait LoginTwoFactorSecretTasks {
     /**
      * 生成 otpauth:// 校验串（可交给本地二维码工具或手动录入密钥）
      *
-     * @param int $user_id 用户 ID
+     * @param int $user_id 用户 ID.
      * @return string
      */
     public function get_otpauth_uri( $user_id ): string {

@@ -24,6 +24,8 @@ class Permissions_Restrict {
 
     /**
      * Restrict access to admin pages
+     *
+     * @return void
      */
     public function restrict_admin_access(): void {
         // AJAX / REST / Cron 请求不参与重定向，避免破坏后台异步请求
@@ -49,6 +51,8 @@ class Permissions_Restrict {
 
     /**
      * Restrict access to specific admin pages
+     *
+     * @return void
      */
     public function restrict_specific_admin_pages(): void {
         // AJAX / REST / Cron 请求不参与页面重定向，避免破坏后台异步请求。

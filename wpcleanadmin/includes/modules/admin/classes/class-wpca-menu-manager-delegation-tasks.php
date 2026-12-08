@@ -35,7 +35,7 @@ trait MenuManagerDelegationTasks {
     /**
      * Save menu items (delegated to data handler)
      *
-     * @param array $menu_items
+     * @param array $menu_items 参数说明.
      * @return array
      */
     public function save_menu_items( $menu_items ) {
@@ -44,6 +44,8 @@ trait MenuManagerDelegationTasks {
 
     /**
      * Remove dashboard widgets based on settings (delegated)
+     *
+     * @return void
      */
     public function remove_dashboard_widgets_by_settings(): void {
         $this->restrict->remove_dashboard_widgets_by_settings();
@@ -51,6 +53,8 @@ trait MenuManagerDelegationTasks {
 
     /**
      * Apply role-based menu restrictions (delegated)
+     *
+     * @return mixed
      */
     public function apply_role_based_menu_restrictions() {
         $this->restrict->apply_role_based_menu_restrictions();
@@ -58,6 +62,8 @@ trait MenuManagerDelegationTasks {
 
     /**
      * Clean up admin menu (delegated to restrict handler)
+     *
+     * @return void
      */
     public function cleanup_admin_menu(): void {
         $this->restrict->cleanup();

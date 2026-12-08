@@ -1,6 +1,6 @@
 <?php
 /**
- * wpca-wordpress-stubs-misc.php —— 自动按声明块拆分的 WordPress 函数桩/测试填充（第 4 部分）。
+ * wpca-wordpress-stubs-misc.php —— 自动按声明块拆分的 WordPress 函数桩/测试填充（第 1 部分）。
  *
  * @package WPCleanAdmin
  * @version 1.10.2
@@ -11,170 +11,164 @@ if ( defined( 'ABSPATH' ) ) {
 }
 
 if ( ! function_exists( 'wp_schedule_event' ) ) {
+    /**
+     * 执行 wp_schedule_event。
+     *
+     * @param mixed $timestamp 参数说明.
+     * @return mixed
+     */
     function wp_schedule_event( $timestamp, $recurrence, $hook, $args = array() ) {
         return false;
     }
 }
-
 if ( ! function_exists( 'wp_cache_flush' ) ) {
+    /**
+     * 执行 wp_cache_flush。
+     *
+     * @return mixed
+     */
     function wp_cache_flush() {
         return false;
     }
 }
-
 if ( ! function_exists( 'get_num_queries' ) ) {
+    /**
+     * 执行 get_num_queries。
+     *
+     * @return mixed
+     */
     function get_num_queries() {
         return 0;
     }
 }
-
 if ( ! function_exists( 'timer_stop' ) ) {
+    /**
+     * 执行 timer_stop。
+     *
+     * @param mixed $echo 参数说明.
+     * @return mixed
+     */
     function timer_stop( $echo = 0, $precision = 3 ) {
         return 0.0;
     }
 }
-
 if ( ! function_exists( 'wp_remote_get' ) ) {
+    /**
+     * 执行 wp_remote_get。
+     *
+     * @param mixed $url 参数说明.
+     * @return mixed
+     */
     function wp_remote_get( $url, $args = array() ) {
         return array();
     }
 }
-
 if ( ! function_exists( 'is_wp_error' ) ) {
+    /**
+     * 执行 is_wp_error。
+     *
+     * @param mixed $thing 参数说明.
+     * @return mixed
+     */
     function is_wp_error( $thing ) {
         return false;
     }
 }
-
 if ( ! function_exists( 'wp_remote_retrieve_response_code' ) ) {
+    /**
+     * 执行 wp_remote_retrieve_response_code。
+     *
+     * @param mixed $response 参数说明.
+     * @return mixed
+     */
     function wp_remote_retrieve_response_code( $response ) {
         return 200;
     }
 }
-
 if ( ! function_exists( 'wp_remote_retrieve_body' ) ) {
+    /**
+     * 执行 wp_remote_retrieve_body。
+     *
+     * @param mixed $response 参数说明.
+     * @return mixed
+     */
     function wp_remote_retrieve_body( $response ) {
         return '';
     }
 }
-
 if ( ! function_exists( 'wp_upload_dir' ) ) {
+    /**
+     * 执行 wp_upload_dir。
+     *
+     * @param mixed $time 参数说明.
+     * @return mixed
+     */
     function wp_upload_dir( $time = null, $create = true ) {
         return array();
     }
 }
-
 if ( ! function_exists( 'includes_url' ) ) {
+    /**
+     * 执行 includes_url。
+     *
+     * @param mixed $path 参数说明.
+     * @return mixed
+     */
     function includes_url( $path = '' ) {
         return '';
     }
 }
-
 if ( ! function_exists( 'wp_cache_get' ) ) {
+    /**
+     * 执行 wp_cache_get。
+     *
+     * @param mixed $key 参数说明.
+     * @return mixed
+     */
     function wp_cache_get( $key, $group = '', $force = false, &$found = null ) {
         return false;
     }
 }
-
 if ( ! function_exists( 'opcache_get_status' ) ) {
+    /**
+     * 执行 opcache_get_status。
+     *
+     * @param mixed $force 参数说明.
+     * @return mixed
+     */
     function opcache_get_status( $force = false ) {
         return false;
     }
 }
-
 if ( ! function_exists( 'opcache_reset' ) ) {
+    /**
+     * 执行 opcache_reset。
+     *
+     * @return mixed
+     */
     function opcache_reset() {
         return false;
     }
 }
-
 if ( ! function_exists( 'set_transient' ) ) {
+    /**
+     * 执行 set_transient。
+     *
+     * @param mixed $transient 参数说明.
+     * @return mixed
+     */
     function set_transient( $transient, $value, $expiration = 0 ) {
         return false;
     }
 }
-
 if ( ! function_exists( 'get_transient' ) ) {
+    /**
+     * 执行 get_transient。
+     *
+     * @param mixed $transient 参数说明.
+     * @return mixed
+     */
     function get_transient( $transient ) {
         return false;
     }
 }
-
-if ( ! function_exists( 'is_ssl' ) ) {
-    function is_ssl() {
-        return false;
-    }
-}
-
-if ( ! function_exists( 'wp_kses_post' ) ) {
-    function wp_kses_post( $data ) {
-        return '';
-    }
-}
-
-if ( ! function_exists( 'sanitize_html_class' ) ) {
-    function sanitize_html_class( $class ) {
-        return '';
-    }
-}
-
-if ( ! function_exists( 'update_user_meta' ) ) {
-    function update_user_meta( $user_id, $meta_key, $meta_value ) {
-        return false;
-    }
-}
-
-if ( ! function_exists( 'get_user_meta' ) ) {
-    function get_user_meta( $user_id, $meta_key = '', $single = false ) {
-        return false;
-    }
-}
-
-if ( ! function_exists( 'get_userdata' ) ) {
-    function get_userdata( $user_id ) {
-        return false;
-    }
-}
-
-if ( ! function_exists( 'wp_login_url' ) ) {
-    function wp_login_url( $redirect = '', $force_reauth = false ) {
-        return '';
-    }
-}
-
-if ( ! function_exists( 'add_role' ) ) {
-    function add_role( $role, $display_name, $capabilities = array() ) {
-        return null;
-    }
-}
-
-if ( ! function_exists( 'get_role' ) ) {
-    function get_role( $role ) {
-        return null;
-    }
-}
-
-if ( ! function_exists( 'remove_role' ) ) {
-    function remove_role( $role ) {
-        return false;
-    }
-}
-
-if ( ! function_exists( 'wp_delete_comment' ) ) {
-    function wp_delete_comment( $comment_id, $force_delete = false ) {
-        return false;
-    }
-}
-
-if ( ! function_exists( '_get_cron_array' ) ) {
-    function _get_cron_array() {
-        return array();
-    }
-}
-
-if ( ! function_exists( 'wp_unschedule_event' ) ) {
-    function wp_unschedule_event( $timestamp, $hook, $args = array() ) {
-        return false;
-    }
-}
-

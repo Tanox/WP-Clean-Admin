@@ -23,6 +23,7 @@ trait CacheFileCleanupTasks {
 
     /**
      * Clean expired cache
+     * @return mixed
      */
     private function clean_expired_cache() {
         // Clean expired file cache
@@ -34,6 +35,7 @@ trait CacheFileCleanupTasks {
 
     /**
      * Clean expired file cache
+     * @return mixed
      */
     private function clean_expired_file_cache() {
         $cache_dir = $this->get_cache_directory();
@@ -66,7 +68,7 @@ trait CacheFileCleanupTasks {
             }
 
             $cache_data = \file_get_contents( $path );
-            $cache = \json_decode( $cache_data, true );
+            $cache      = \json_decode( $cache_data, true );
 
             // 无效（含旧序列化格式）文件直接清理
             if ( ! \is_array( $cache ) || ! isset( $cache['value'] ) ) {

@@ -25,6 +25,8 @@ trait MenuManagerSimplificationTasks {
 
     /**
      * Remove dashboard widgets
+     *
+     * @return mixed
      */
     public function remove_dashboard_widgets() {
         // Remove default WordPress dashboard widgets
@@ -48,7 +50,8 @@ trait MenuManagerSimplificationTasks {
     /**
      * Clean admin bar
      *
-     * @param \WP_Admin_Bar $wp_admin_bar Admin bar object
+     * @param \WP_Admin_Bar $wp_admin_bar Admin bar object.
+     * @return void
      */
     public function clean_admin_bar( \WP_Admin_Bar $wp_admin_bar ): void {
         // Remove default WordPress admin bar items（wp-logo 由 remove_wp_logo_node() 单独处理）
@@ -68,7 +71,8 @@ trait MenuManagerSimplificationTasks {
     /**
      * 隐藏后台工具栏中的 WordPress 徽标节点
      *
-     * @param \WP_Admin_Bar $wp_admin_bar Admin bar object
+     * @param \WP_Admin_Bar $wp_admin_bar Admin bar object.
+     * @return void
      */
     public function remove_wp_logo_node( \WP_Admin_Bar $wp_admin_bar ): void {
         $wp_admin_bar->remove_node( 'wp-logo' );

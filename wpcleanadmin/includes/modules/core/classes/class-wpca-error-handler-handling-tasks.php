@@ -25,10 +25,10 @@ trait ErrorHandlingTasks {
     /**
      * Custom error handler
      *
-     * @param int    $errno  Error number
-     * @param string $errstr Error message
-     * @param string $errfile Error file
-     * @param int    $errline Error line
+     * @param int $errno Error number.
+     * @param string $errstr Error message.
+     * @param string $errfile Error file.
+     * @param int $errline Error line.
      * @return bool
      */
     public function error_handler( int $errno, string $errstr, string $errfile, int $errline ): bool {
@@ -43,7 +43,7 @@ trait ErrorHandlingTasks {
                 'message' => $errstr,
                 'file'    => $errfile,
                 'line'    => $errline,
-                'time'    => \time()
+                'time'    => \time(),
             );
 
             $this->log( $error );
@@ -56,7 +56,8 @@ trait ErrorHandlingTasks {
     /**
      * Custom exception handler
      *
-     * @param \Throwable $exception Exception object
+     * @param \Throwable $exception Exception object.
+     * @return mixed
      */
     public function exception_handler( \Throwable $exception ) {
         $error = array(
@@ -66,7 +67,7 @@ trait ErrorHandlingTasks {
             'file'    => $exception->getFile(),
             'line'    => $exception->getLine(),
             'trace'   => $exception->getTrace(),
-            'time'    => \time()
+            'time'    => \time(),
         );
 
         $this->log( $error );
@@ -96,6 +97,7 @@ trait ErrorHandlingTasks {
 
     /**
      * Shutdown function
+     * @return mixed
      */
     public function shutdown_function() {
         $error = \error_get_last();

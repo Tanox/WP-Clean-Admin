@@ -15,82 +15,142 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! function_exists( 'add_action' ) ) {
+    /**
+     * 执行 add_action。
+     *
+     * @param mixed $tag 参数说明.
+     * @return mixed
+     */
     function add_action( $tag, $cb = null, $priority = 10, $accepted_args = 1 ) {
         $GLOBALS['wpca_test_actions'][ $tag ][] = $cb;
         return true;
     }
 }
-
 if ( ! function_exists( 'add_filter' ) ) {
+    /**
+     * 执行 add_filter。
+     *
+     * @param mixed $tag 参数说明.
+     * @return mixed
+     */
     function add_filter( $tag, $cb = null, $priority = 10, $accepted_args = 1 ) {
         $GLOBALS['wpca_test_filters'][ $tag ][] = $cb;
         return true;
     }
 }
-
 if ( ! isset( $GLOBALS['wpca_test_actions'] ) ) {
     $GLOBALS['wpca_test_actions'] = array();
 }
 if ( ! isset( $GLOBALS['wpca_test_filters'] ) ) {
     $GLOBALS['wpca_test_filters'] = array();
 }
-
 if ( ! function_exists( 'remove_action' ) ) {
+    /**
+     * 执行 remove_action。
+     *
+     * @param mixed $tag 参数说明.
+     * @return mixed
+     */
     function remove_action( $tag, $cb = null, $priority = 10 ) {
         return true;
     }
 }
-
 if ( ! function_exists( 'remove_filter' ) ) {
+    /**
+     * 执行 remove_filter。
+     *
+     * @param mixed $tag 参数说明.
+     * @return mixed
+     */
     function remove_filter( $tag, $cb = null, $priority = 10 ) {
         return true;
     }
 }
-
 if ( ! function_exists( 'remove_meta_box' ) ) {
+    /**
+     * 执行 remove_meta_box。
+     *
+     * @param mixed $id 参数说明.
+     * @return mixed
+     */
     function remove_meta_box( $id, $screen, $context ) {
         return;
     }
 }
-
 if ( ! function_exists( 'get_transient' ) ) {
+    /**
+     * 执行 get_transient。
+     *
+     * @param mixed $transient 参数说明.
+     * @return mixed
+     */
     function get_transient( $transient ) {
         return false;
     }
 }
-
 if ( ! function_exists( 'set_transient' ) ) {
+    /**
+     * 执行 set_transient。
+     *
+     * @param mixed $transient 参数说明.
+     * @return mixed
+     */
     function set_transient( $transient, $value, $expiration = 0 ) {
         return true;
     }
 }
-
 if ( ! function_exists( 'delete_transient' ) ) {
+    /**
+     * 执行 delete_transient。
+     *
+     * @param mixed $transient 参数说明.
+     * @return mixed
+     */
     function delete_transient( $transient ) {
         return true;
     }
 }
-
 if ( ! function_exists( 'delete_option' ) ) {
+    /**
+     * 执行 delete_option。
+     *
+     * @param mixed $option 参数说明.
+     * @return mixed
+     */
     function delete_option( $option ) {
         unset( $GLOBALS['wpca_test_options'][ $option ] );
         return true;
     }
 }
-
 if ( ! function_exists( 'esc_attr' ) ) {
+    /**
+     * 执行 esc_attr。
+     *
+     * @param mixed $text 参数说明.
+     * @return mixed
+     */
     function esc_attr( $text ) {
         return htmlspecialchars( (string) $text, ENT_QUOTES );
     }
 }
-
 if ( ! function_exists( 'esc_textarea' ) ) {
+    /**
+     * 执行 esc_textarea。
+     *
+     * @param mixed $text 参数说明.
+     * @return mixed
+     */
     function esc_textarea( $text ) {
         return htmlspecialchars( (string) $text, ENT_QUOTES );
     }
 }
-
 if ( ! function_exists( 'checked' ) ) {
+    /**
+     * 执行 checked。
+     *
+     * @param mixed $checked 参数说明.
+     * @return mixed
+     */
     function checked( $checked, $current = true, $echo = true ) {
         $result = (string) $checked === (string) $current ? ' checked="checked"' : '';
         if ( $echo ) {
@@ -99,8 +159,13 @@ if ( ! function_exists( 'checked' ) ) {
         return $result;
     }
 }
-
 if ( ! function_exists( 'selected' ) ) {
+    /**
+     * 执行 selected。
+     *
+     * @param mixed $selected 参数说明.
+     * @return mixed
+     */
     function selected( $selected, $current = true, $echo = true ) {
         $result = (string) $selected === (string) $current ? ' selected="selected"' : '';
         if ( $echo ) {
@@ -109,71 +174,3 @@ if ( ! function_exists( 'selected' ) ) {
         return $result;
     }
 }
-
-if ( ! function_exists( 'sanitize_html_class' ) ) {
-    function sanitize_html_class( $class, $fallback = '' ) {
-        $sanitized = preg_replace( '/[^A-Za-z0-9\-_]/', '', (string) $class );
-        return $sanitized !== '' ? $sanitized : $fallback;
-    }
-}
-
-if ( ! function_exists( 'wp_kses_post' ) ) {
-    function wp_kses_post( $data ) {
-        return $data;
-    }
-}
-
-if ( ! function_exists( 'wp_get_current_user' ) ) {
-    function wp_get_current_user() {
-        $user = new \stdClass();
-        $user->ID = 0;
-        $user->roles = array( 'administrator' );
-        $user->display_name = 'Test User';
-        return $user;
-    }
-}
-
-if ( ! function_exists( 'wp_json_encode' ) ) {
-    function wp_json_encode( $data, $flags = 0 ) {
-        return json_encode( $data, $flags );
-    }
-}
-
-if ( ! function_exists( 'wp_parse_args' ) ) {
-    function wp_parse_args( $args, $defaults = array() ) {
-        if ( is_object( $args ) ) {
-            $args = get_object_vars( $args );
-        }
-        if ( ! is_array( $args ) ) {
-            wp_parse_str( (string) $args, $args );
-        }
-        return array_merge( (array) $defaults, (array) $args );
-    }
-}
-
-if ( ! function_exists( 'wp_parse_str' ) ) {
-    function wp_parse_str( $string, &$array ) {
-        parse_str( (string) $string, $out );
-        $array = $out;
-        return;
-    }
-}
-
-if ( ! function_exists( 'get_user_by' ) ) {
-    function get_user_by( $field, $value ) {
-        return false;
-    }
-}
-
-if ( ! function_exists( 'user_can' ) ) {
-    function user_can( $user, $capability ) {
-        return true;
-    }
-}
-
-if ( ! function_exists( 'wp_redirect' ) ) {
-    function wp_redirect( $location, $status = 302 ) {
-        return false;
-    }
-}
-

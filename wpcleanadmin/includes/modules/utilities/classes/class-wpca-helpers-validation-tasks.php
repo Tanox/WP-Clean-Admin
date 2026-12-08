@@ -25,7 +25,7 @@ trait HelpersValidationTasks {
     /**
      * Check if user has required capability
      *
-     * @param string $capability Capability to check
+     * @param string $capability Capability to check.
      * @return bool True if user has capability, false otherwise
      */
     public function user_has_capability( $capability ) {
@@ -39,7 +39,7 @@ trait HelpersValidationTasks {
     /**
      * Check user capabilities
      *
-     * @param string $capability Required capability
+     * @param string $capability Required capability.
      * @return bool True if user has capability
      */
     public function check_capability( $capability ) {
@@ -53,8 +53,8 @@ trait HelpersValidationTasks {
     /**
      * Validate required parameters
      *
-     * @param array $params Parameters to validate
-     * @param array $required List of required parameter names
+     * @param array $params Parameters to validate.
+     * @param array $required List of required parameter names.
      * @return array|null Validation errors or null if valid
      */
     public function validate_required_params( $params, $required = array() ) {
@@ -75,7 +75,7 @@ trait HelpersValidationTasks {
     /**
      * 递归消毒设置数据（保留标量类型）
      *
-     * @param mixed $value 待消毒值
+     * @param mixed $value 待消毒值.
      * @return mixed
      */
     public function sanitize_settings( $value ) {
@@ -98,8 +98,8 @@ trait HelpersValidationTasks {
     /**
      * Validate nonce for AJAX requests
      *
-     * @param string $nonce Nonce to verify
-     * @param string $action Nonce action
+     * @param string $nonce Nonce to verify.
+     * @param string $action Nonce action.
      * @return bool True if nonce is valid
      */
     public function validate_ajax_nonce( $nonce, $action = 'wpca_ajax_nonce' ) {
@@ -119,9 +119,9 @@ trait HelpersValidationTasks {
      *
      * Creates standardized error response for AJAX requests
      *
-     * @param string $message Error message
-     * @param int $error_code Error code
-     * @param array $additional_data Additional data
+     * @param string $message Error message.
+     * @param int $error_code Error code.
+     * @param array $additional_data Additional data.
      * @return void Outputs JSON error response and exits
      */
     public function handle_ajax_error( $message = '', $error_code = WPCA_Errors::ERROR_AJAX, $additional_data = array() ) {
@@ -142,8 +142,8 @@ trait HelpersValidationTasks {
      *
      * Creates standardized error response for validation failures
      *
-     * @param array $errors Array of validation errors (field => error message)
-     * @param string $message General error message
+     * @param array $errors Array of validation errors (field => error message).
+     * @param string $message General error message.
      * @return array Error response array
      */
     public function handle_validation_errors( $errors = array(), $message = '' ) {

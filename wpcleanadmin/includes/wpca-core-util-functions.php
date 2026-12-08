@@ -10,6 +10,7 @@
  * @author URI: https://github.com/Tanox
  * @since 1.9.10
  */
+
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
@@ -35,8 +36,9 @@ function wpca_is_debug() {
 /**
  * Log debug message
  *
- * @param mixed $message Message to log
- * @param string $context Context of the log
+ * @param mixed $message Message to log.
+ * @param string $context Context of the log.
+ * @return mixed
  */
 function wpca_log( $message, $context = 'general' ) {
     if ( ! wpca_is_debug() ) {
@@ -55,7 +57,7 @@ function wpca_log( $message, $context = 'general' ) {
 /**
  * Check if WordPress version is greater than or equal to specified version
  *
- * @param string $version Version to check against
+ * @param string $version Version to check against.
  * @return bool True if WordPress version is greater than or equal to specified version, false otherwise
  */
 function wpca_is_wp_version_gte( $version ) {

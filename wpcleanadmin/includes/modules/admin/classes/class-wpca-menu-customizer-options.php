@@ -52,7 +52,7 @@ class Menu_Customizer_Options {
             'submenu_items'   => array(),
             'admin_bar_items' => array(),
             'menu_order'      => array(),
-            'menu_groups'     => array()
+            'menu_groups'     => array(),
         );
 
         return ( function_exists( '\wp_parse_args' ) ? \wp_parse_args( $settings, $default_settings ) : array_merge( $default_settings, $settings ) );
@@ -61,7 +61,7 @@ class Menu_Customizer_Options {
     /**
      * Save menu customizer settings
      *
-     * @param array $settings
+     * @param array $settings 参数说明.
      * @return bool
      */
     public function save_settings( array $settings ): bool {
@@ -107,6 +107,8 @@ class Menu_Customizer_Options {
      * 将旧版 wpca_settings 中的菜单定制数据迁移到独立 option。
      *
      * 仅在独立 option 不存在时写入，且不删除旧数据，避免影响其它读取 wpca_settings 的模块。
+     *
+     * @return void
      */
     private function maybe_migrate_legacy(): void {
         if ( self::$legacy_migrated || ! function_exists( '\get_option' ) || ! function_exists( '\update_option' ) ) {

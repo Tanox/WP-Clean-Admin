@@ -26,8 +26,9 @@ trait MenuCustomizerTreeOrderTasks {
     /**
      * Apply menu order to admin menu
      *
-     * @param array $menu
-     * @param array $menu_order
+     * @param array $menu 参数说明.
+     * @param array $menu_order 参数说明.
+     * @return void
      */
     public function apply_menu_order( array &$menu, array $menu_order ): void {
         if ( empty( $menu ) || empty( $menu_order ) ) {
@@ -97,8 +98,9 @@ trait MenuCustomizerTreeOrderTasks {
     /**
      * Apply menu groups to admin menu
      *
-     * @param array $menu
-     * @param array $menu_groups
+     * @param array $menu 参数说明.
+     * @param array $menu_groups 参数说明.
+     * @return void
      */
     public function apply_menu_groups( array &$menu, array $menu_groups ): void {
         if ( empty( $menu_groups ) || ! is_array( $menu_groups ) ) {
@@ -150,7 +152,7 @@ trait MenuCustomizerTreeOrderTasks {
                     '',
                     'wpca-menu-group wpca-menu-group-' . $group_slug,
                     '',
-                    ''
+                    '',
                 );
 
                 $new_menu   = array_slice( $remaining_items, 0, $insert_position );

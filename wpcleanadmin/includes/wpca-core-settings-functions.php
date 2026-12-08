@@ -10,6 +10,7 @@
  * @author URI: https://github.com/Tanox
  * @since 1.9.10
  */
+
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
@@ -17,15 +18,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Get plugin settings
  *
- * @param string $key Specific setting key to get
- * @param mixed $default Default value if setting not found
+ * @param string $key Specific setting key to get.
+ * @param mixed $default Default value if setting not found.
  * @return mixed Plugin settings or specific setting value
  */
 function wpca_get_settings( $key = '', $default = false ) {
     // 请求级记忆化：避免同一请求内重复读取全量设置
     if ( ! array_key_exists( 'wpca_settings_cache', $GLOBALS ) ) {
-        $settings = function_exists( 'get_option' ) ? \get_option( 'wpca_settings', array() ) : array();
-        $settings = function_exists( 'wpca_default_settings' ) && function_exists( 'wpca_merge_settings' )
+        $settings                       = function_exists( 'get_option' ) ? \get_option( 'wpca_settings', array() ) : array();
+        $settings                       = function_exists( 'wpca_default_settings' ) && function_exists( 'wpca_merge_settings' )
             ? \wpca_merge_settings( \wpca_default_settings(), is_array( $settings ) ? $settings : array() )
             : ( is_array( $settings ) ? $settings : array() );
         $GLOBALS['wpca_settings_cache'] = $settings;
@@ -52,7 +53,7 @@ function wpca_flush_settings_cache() {
 /**
  * Update plugin settings
  *
- * @param array $settings Settings to update
+ * @param array $settings Settings to update.
  * @return bool Update result
  */
 function wpca_update_settings( $settings ) {
@@ -98,7 +99,7 @@ function wpca_update_settings( $settings ) {
     $existing = function_exists( 'wpca_get_settings' )
         ? \wpca_get_settings()
         : ( function_exists( 'get_option' ) ? \get_option( 'wpca_settings', array() ) : array() );
-    $merged = ( function_exists( 'wpca_merge_settings' ) && is_array( $existing ) )
+    $merged   = ( function_exists( 'wpca_merge_settings' ) && is_array( $existing ) )
         ? \wpca_merge_settings( $existing, $validated_settings )
         : $validated_settings;
 
@@ -120,7 +121,7 @@ function wpca_update_settings( $settings ) {
 /**
  * Sanitize nested array recursively
  *
- * @param array $array Array to sanitize
+ * @param array $array Array to sanitize.
  * @return array Sanitized array
  */
 function wpca_sanitize_nested_array( $array ) {
@@ -146,8 +147,8 @@ function wpca_sanitize_nested_array( $array ) {
 /**
  * Get database settings
  *
- * @param string $key Specific setting key to get
- * @param mixed $default Default value if setting not found
+ * @param string $key Specific setting key to get.
+ * @param mixed $default Default value if setting not found.
  * @return mixed Database settings or specific setting value
  */
 function wpca_get_database_settings( $key = '', $default = false ) {
@@ -163,8 +164,8 @@ function wpca_get_database_settings( $key = '', $default = false ) {
 /**
  * Get performance settings
  *
- * @param string $key Specific setting key to get
- * @param mixed $default Default value if setting not found
+ * @param string $key Specific setting key to get.
+ * @param mixed $default Default value if setting not found.
  * @return mixed Performance settings or specific setting value
  */
 function wpca_get_performance_settings( $key = '', $default = false ) {
@@ -177,24 +178,4 @@ function wpca_get_performance_settings( $key = '', $default = false ) {
     return isset( $settings[ $key ] ) ? $settings[ $key ] : $default;
 }
 
-/**
- * Sanitize array of data
- *
- * @param array $data Data to sanitize
- * @return array Sanitized data
- */
-function wpca_sanitize_array( $data ) {
-    if ( ! is_array( $data ) ) {
-        return function_exists( 'sanitize_text_field' ) ? \sanitize_text_field( $data ) : $data;
-    }
-
-    foreach ( $data as &$value ) {
-        if ( is_array( $value ) ) {
-            $value = wpca_sanitize_array( $value );
-        } else {
-            $value = function_exists( 'sanitize_text_field' ) ? \sanitize_text_field( $value ) : $value;
-        }
-    }
-
-    return $data;
-}
+require_once __DIR__ . '/wpca-core-settings-sanitize.php';

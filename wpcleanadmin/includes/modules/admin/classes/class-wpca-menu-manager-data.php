@@ -43,7 +43,7 @@ class Menu_Manager_Data {
                     'capability' => $menu_item[1],
                     'icon'       => $menu_item[6],
                     'position'   => $menu_item[5],
-                    'submenu'    => array()
+                    'submenu'    => array(),
                 );
 
                 // Get submenu items
@@ -53,7 +53,7 @@ class Menu_Manager_Data {
                             'id'         => $submenu_key,
                             'title'      => $submenu_item[0],
                             'slug'       => $submenu_item[2],
-                            'capability' => $submenu_item[1]
+                            'capability' => $submenu_item[1],
                         );
                     }
                 }
@@ -68,13 +68,13 @@ class Menu_Manager_Data {
     /**
      * Save menu items
      *
-     * @param array $menu_items Menu items to save
+     * @param array $menu_items Menu items to save.
      * @return array Save results
      */
     public function save_menu_items( $menu_items ): array {
         $results = array(
             'success' => true,
-            'message' => \__( 'Menu items saved successfully', \WPCA_TEXT_DOMAIN )
+            'message' => \__( 'Menu items saved successfully', \WPCA_TEXT_DOMAIN ),
         );
 
         // Save menu items to options
@@ -88,8 +88,10 @@ class Menu_Manager_Data {
     /**
      * Reorder menu items based on specified order
      *
-     * @param array &$menu Menu array reference
-     * @param array $menu_order Desired menu order
+     * @param array &$menu Menu array reference.
+     * @param array $menu_order Desired menu order.
+     * @param array $menu 参数说明.
+     * @return void
      */
     public function reorder_menu( array &$menu, array $menu_order ): void {
         $new_menu   = array();
@@ -99,9 +101,9 @@ class Menu_Manager_Data {
         foreach ( $menu_order as $menu_slug ) {
             foreach ( $menu as $key => $menu_item ) {
                 if ( isset( $menu_item[2] ) && $menu_item[2] === $menu_slug ) {
-                    $menu_item[5] = $menu_index;
+                    $menu_item[5]     = $menu_index;
                     $new_menu[ $key ] = $menu_item;
-                    $menu_index += 5;
+                    $menu_index      += 5;
                     break;
                 }
             }
@@ -111,9 +113,9 @@ class Menu_Manager_Data {
         foreach ( $menu as $key => $menu_item ) {
             $menu_slug = isset( $menu_item[2] ) ? $menu_item[2] : '';
             if ( ! in_array( $menu_slug, $menu_order, true ) ) {
-                $menu_item[5] = $menu_index;
+                $menu_item[5]     = $menu_index;
                 $new_menu[ $key ] = $menu_item;
-                $menu_index += 5;
+                $menu_index      += 5;
             }
         }
 

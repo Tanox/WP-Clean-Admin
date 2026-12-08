@@ -26,7 +26,8 @@ trait LoginTwoFactorProfileTasks {
     /**
      * 渲染个人资料页的两步验证区段
      *
-     * @param object $user 用户对象
+     * @param object $user 用户对象.
+     * @return void
      */
     public function render_profile_section( $user ): void {
         if ( ! is_object( $user ) || ! isset( $user->ID ) ) {
@@ -96,7 +97,8 @@ trait LoginTwoFactorProfileTasks {
     /**
      * 保存个人资料页的两步验证设置
      *
-     * @param int $user_id 用户 ID
+     * @param int $user_id 用户 ID.
+     * @return void
      */
     public function save_profile_settings( $user_id ): void {
         $user_id = (int) $user_id;

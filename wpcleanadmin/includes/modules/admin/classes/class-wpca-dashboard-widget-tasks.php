@@ -25,6 +25,8 @@ trait DashboardWidgetTasks {
 
     /**
      * Register dashboard widgets
+     *
+     * @return mixed
      */
     public function register_dashboard_widgets() {
         // Add WPCA dashboard widget
@@ -39,6 +41,8 @@ trait DashboardWidgetTasks {
 
     /**
      * Render dashboard widget
+     *
+     * @return mixed
      */
     public function render_dashboard_widget() {
         // 首屏先输出骨架，统计数据由 AJAX 异步填充，避免重型查询阻塞仪表盘渲染。
@@ -70,7 +74,8 @@ trait DashboardWidgetTasks {
     /**
      * Enqueue dashboard scripts and styles
      *
-     * @param string $hook Current admin page hook
+     * @param string $hook Current admin page hook.
+     * @return void
      */
     public function enqueue_dashboard_scripts( string $hook ): void {
         // Only enqueue on dashboard page

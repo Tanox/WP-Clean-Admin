@@ -87,8 +87,8 @@ if ( ! function_exists( 'wpca_merge_settings' ) ) {
      * 与 `array_merge( $defaults, $current )` 的浅合并不同，嵌套分组会逐键合并，
      * 因此新增默认键不会因站点已有 `general` 分组而丢失。
      *
-     * @param array $defaults 默认设置
-     * @param array $current  现有设置
+     * @param array $defaults 默认设置.
+     * @param array $current 现有设置.
      * @return array
      */
     function wpca_merge_settings( $defaults, $current ): array {

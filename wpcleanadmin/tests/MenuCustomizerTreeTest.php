@@ -16,19 +16,37 @@ use WPCleanAdmin\Modules\Admin\Classes\Menu_Customizer_Tree;
 
 require_once __DIR__ . '/bootstrap.php';
 
+/**
+ * MenuCustomizerTreeTest 类。
+ */
 class MenuCustomizerTreeTest extends TestCase {
 
+    /**
+     * 执行 setUp。
+     *
+     * @return void
+     */
     protected function setUp(): void {
         $GLOBALS['wpca_test_options'] = array();
         $GLOBALS['menu']              = array();
         $GLOBALS['submenu']           = array();
     }
 
+    /**
+     * 执行 tearDown。
+     *
+     * @return void
+     */
     protected function tearDown(): void {
         unset( $GLOBALS['menu'], $GLOBALS['submenu'] );
         $GLOBALS['wpca_test_options'] = array();
     }
 
+    /**
+     * 执行 test_hidden_items_are_removed_but_protected_items_remain。
+     *
+     * @return void
+     */
     public function test_hidden_items_are_removed_but_protected_items_remain(): void {
         $options = new Menu_Customizer_Options();
         $options->save_settings(
@@ -47,7 +65,7 @@ class MenuCustomizerTreeTest extends TestCase {
             )
         );
 
-        $GLOBALS['menu'] = array(
+        $GLOBALS['menu']    = array(
             array( 'Dashboard', 'read', 'index.php', '', 'menu-top', 2 ),
             array( 'Settings', 'manage_options', 'options-general.php', '', 'menu-top', 80 ),
             array( 'Posts', 'edit_posts', 'edit.php', '', 'menu-top', 5 ),
@@ -72,6 +90,11 @@ class MenuCustomizerTreeTest extends TestCase {
         );
     }
 
+    /**
+     * 执行 test_menu_order_keeps_separator_with_previous_item。
+     *
+     * @return void
+     */
     public function test_menu_order_keeps_separator_with_previous_item(): void {
         $menu = array(
             array( 'Dashboard', 'read', 'index.php', '', 'menu-top', 2 ),
@@ -92,6 +115,11 @@ class MenuCustomizerTreeTest extends TestCase {
         $this->assertArrayNotHasKey( '_wpca_order', $menu[0] );
     }
 
+    /**
+     * 执行 test_separator_after_unknown_item_stays_at_end。
+     *
+     * @return void
+     */
     public function test_separator_after_unknown_item_stays_at_end(): void {
         $menu = array(
             array( 'Dashboard', 'read', 'index.php', '', 'menu-top', 2 ),
@@ -109,13 +137,24 @@ class MenuCustomizerTreeTest extends TestCase {
         );
     }
 
+    /**
+     * 执行 test_reset_without_existing_option_is_successful。
+     *
+     * @return void
+     */
     public function test_reset_without_existing_option_is_successful(): void {
         $options = new Menu_Customizer_Options();
 
         $this->assertTrue( $options->reset_settings() );
     }
 
-    public function test_menu_groups_keep_grouped_items(): void {        $menu = array(
+    /**
+     * 执行 test_menu_groups_keep_grouped_items。
+     *
+     * @return void
+     */
+    public function test_menu_groups_keep_grouped_items(): void {
+        $menu = array(
             array( 'Dashboard', 'read', 'index.php', '', 'menu-top', 2 ),
             array( 'Posts', 'edit_posts', 'edit.php', '', 'menu-top', 5 ),
             array( 'Settings', 'manage_options', 'options-general.php', '', 'menu-top', 80 ),

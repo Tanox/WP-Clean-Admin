@@ -28,7 +28,7 @@ class Settings {
     /**
      * 递归消毒设置数据
      *
-     * @param mixed $value 待消毒值
+     * @param mixed $value 待消毒值.
      * @return mixed
      */
     public static function sanitize_settings( $value ) {

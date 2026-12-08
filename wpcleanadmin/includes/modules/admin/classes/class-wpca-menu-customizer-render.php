@@ -35,7 +35,8 @@ class Menu_Customizer_Render {
     private $options;
 
     /**
-     * @param Menu_Customizer_Options|null $options 设置操作处理器
+     * @param Menu_Customizer_Options|null $options 设置操作处理器.
+     * @return new
      */
     public function __construct( Menu_Customizer_Options $options = null ) {
         $this->options = $options ?: new Menu_Customizer_Options();
@@ -45,6 +46,7 @@ class Menu_Customizer_Render {
      * Customize admin bar
      *
      * @global array $wp_admin_bar
+     * @return void
      */
     public function customize_admin_bar(): void {
         global $wp_admin_bar;
@@ -71,7 +73,7 @@ class Menu_Customizer_Render {
                         $wp_admin_bar->add_node(
                             array(
                                 'id'    => $item_id,
-                                'title' => $item_settings['title']
+                                'title' => $item_settings['title'],
                             )
                         );
                     }
@@ -100,7 +102,7 @@ class Menu_Customizer_Render {
                 'id'     => $node->id,
                 'title'  => isset( $node->title ) ? $node->title : '',
                 'parent' => isset( $node->parent ) ? $node->parent : '',
-                'href'   => isset( $node->href ) ? $node->href : ''
+                'href'   => isset( $node->href ) ? $node->href : '',
             );
         }
 
@@ -121,7 +123,7 @@ class Menu_Customizer_Render {
             'submenu_items'   => isset( $settings['submenu_items'] ) ? $settings['submenu_items'] : array(),
             'admin_bar_items' => isset( $settings['admin_bar_items'] ) ? $settings['admin_bar_items'] : array(),
             'menu_order'      => isset( $settings['menu_order'] ) ? $settings['menu_order'] : array(),
-            'menu_groups'     => isset( $settings['menu_groups'] ) ? $settings['menu_groups'] : array()
+            'menu_groups'     => isset( $settings['menu_groups'] ) ? $settings['menu_groups'] : array(),
         );
 
         return $export_data;
@@ -130,7 +132,7 @@ class Menu_Customizer_Render {
     /**
      * Import menu customizer settings
      *
-     * @param array $import_data
+     * @param array $import_data 参数说明.
      * @return bool
      */
     public function import_settings( array $import_data ): bool {

@@ -25,6 +25,7 @@ trait ResourcesOptimizationTasks {
 
     /**
      * Optimize frontend resources
+     * @return void
      */
     public function optimize_frontend_resources(): void {
         // Load settings
@@ -65,6 +66,7 @@ trait ResourcesOptimizationTasks {
 
     /**
      * Optimize admin resources
+     * @return void
      */
     public function optimize_admin_resources(): void {
         $settings = function_exists( '\wpca_get_settings' ) ? \wpca_get_settings() : array();
@@ -108,7 +110,7 @@ trait ResourcesOptimizationTasks {
      *
      * 匿名请求返回 403；已认证用户与既有错误保持原样。
      *
-     * @param mixed $result Authentication result
+     * @param mixed $result Authentication result.
      * @return mixed Modified authentication result
      */
     public function disable_rest_api( $result ) {

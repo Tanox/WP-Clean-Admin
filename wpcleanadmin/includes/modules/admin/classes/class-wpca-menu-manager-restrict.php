@@ -25,6 +25,8 @@ class Menu_Manager_Restrict {
 
     /**
      * Remove dashboard widgets based on settings
+     *
+     * @return void
      */
     public function remove_dashboard_widgets_by_settings(): void {
         // Load settings
@@ -46,6 +48,8 @@ class Menu_Manager_Restrict {
 
     /**
      * Apply role-based menu restrictions
+     *
+     * @return void
      */
     public function apply_role_based_menu_restrictions(): void {
         global $menu, $submenu;
@@ -111,7 +115,7 @@ class Menu_Manager_Restrict {
     public function cleanup(): array {
         $result = array(
             'success' => true,
-            'message' => \__( 'Admin menu cleaned successfully', \WPCA_TEXT_DOMAIN )
+            'message' => \__( 'Admin menu cleaned successfully', \WPCA_TEXT_DOMAIN ),
         );
 
         // Load settings

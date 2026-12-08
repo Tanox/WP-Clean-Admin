@@ -34,143 +34,141 @@ if ( ! defined( 'WP_DEBUG_DISPLAY' ) ) {
 }
 
 if ( ! function_exists( 'get_plugin_data' ) ) {
+    /**
+     * 执行 get_plugin_data。
+     *
+     * @param mixed $plugin_file 参数说明.
+     * @return mixed
+     */
     function get_plugin_data( $plugin_file ) {
         return array();
     }
 }
-
 if ( ! function_exists( 'wp_send_json' ) ) {
+    /**
+     * 执行 wp_send_json。
+     *
+     * @param mixed $response 参数说明.
+     * @return mixed
+     */
     function wp_send_json( $response ) {
     }
 }
-
 if ( ! function_exists( 'wp_verify_nonce' ) ) {
+    /**
+     * 执行 wp_verify_nonce。
+     *
+     * @param mixed $nonce 参数说明.
+     * @return mixed
+     */
     function wp_verify_nonce( $nonce, $action = -1 ) {
         return false;
     }
 }
-
 if ( ! function_exists( 'add_options_page' ) ) {
+    /**
+     * 执行 add_options_page。
+     *
+     * @param mixed $page_title 参数说明.
+     * @return mixed
+     */
     function add_options_page( $page_title, $menu_title, $capability, $menu_slug, $function = '', $position = null ) {
         return false;
     }
 }
-
 if ( ! function_exists( 'checked' ) ) {
+    /**
+     * 执行 checked。
+     *
+     * @param mixed $checked 参数说明.
+     * @return mixed
+     */
     function checked( $checked, $current = true, $echo = true ) {
         return '';
     }
 }
-
 if ( ! function_exists( 'get_admin_page_title' ) ) {
+    /**
+     * 执行 get_admin_page_title。
+     *
+     * @return mixed
+     */
     function get_admin_page_title() {
         return '';
     }
 }
-
 if ( ! function_exists( 'settings_fields' ) ) {
+    /**
+     * 执行 settings_fields。
+     *
+     * @param mixed $option_group 参数说明.
+     * @return mixed
+     */
     function settings_fields( $option_group ) {
     }
 }
-
 if ( ! function_exists( 'do_settings_sections' ) ) {
+    /**
+     * 执行 do_settings_sections。
+     *
+     * @param mixed $page 参数说明.
+     * @return mixed
+     */
     function do_settings_sections( $page ) {
     }
 }
-
 if ( ! function_exists( 'submit_button' ) ) {
+    /**
+     * 执行 submit_button。
+     *
+     * @param mixed $text 参数说明.
+     * @return mixed
+     */
     function submit_button( $text = null, $type = 'primary', $name = 'submit', $wrap = true, $other_attributes = array() ) {
         return '';
     }
 }
-
 if ( ! function_exists( 'current_user_can' ) ) {
+    /**
+     * 执行 current_user_can。
+     *
+     * @param mixed $capability 参数说明.
+     * @return mixed
+     */
     function current_user_can( $capability ) {
         return false;
     }
 }
-
 if ( ! function_exists( 'get_option' ) ) {
+    /**
+     * 执行 get_option。
+     *
+     * @param mixed $option 参数说明.
+     * @return mixed
+     */
     function get_option( $option, $default = false ) {
         return $default;
     }
 }
-
 if ( ! function_exists( 'update_option' ) ) {
+    /**
+     * 执行 update_option。
+     *
+     * @param mixed $option 参数说明.
+     * @return mixed
+     */
     function update_option( $option, $value ) {
         return false;
     }
 }
-
 if ( ! function_exists( 'delete_option' ) ) {
+    /**
+     * 执行 delete_option。
+     *
+     * @param mixed $option 参数说明.
+     * @return mixed
+     */
     function delete_option( $option ) {
         return false;
     }
 }
-
-if ( ! function_exists( 'add_action' ) ) {
-    function add_action( $tag, $function_to_add, $priority = 10, $accepted_args = 1 ) {
-    }
-}
-
-if ( ! function_exists( 'add_filter' ) ) {
-    function add_filter( $tag, $function_to_add, $priority = 10, $accepted_args = 1 ) {
-    }
-}
-
-if ( ! function_exists( 'register_setting' ) ) {
-    function register_setting( $option_group, $option_name, $args = array() ) {
-    }
-}
-
-if ( ! function_exists( 'add_settings_section' ) ) {
-    function add_settings_section( $id, $title, $callback, $page ) {
-    }
-}
-
-if ( ! function_exists( 'add_settings_field' ) ) {
-    function add_settings_field( $id, $title, $callback, $page, $section = 'default', $args = array() ) {
-    }
-}
-
-if ( ! function_exists( 'admin_url' ) ) {
-    function admin_url( $path = '', $scheme = 'admin' ) {
-        return '';
-    }
-}
-
-if ( ! function_exists( 'home_url' ) ) {
-    function home_url( $path = '', $scheme = null ) {
-        return '';
-    }
-}
-
-if ( ! function_exists( 'site_url' ) ) {
-    function site_url( $path = '', $scheme = null ) {
-        return '';
-    }
-}
-
-if ( ! function_exists( 'add_query_arg' ) ) {
-    function add_query_arg( $key, $value = '', $url = '' ) {
-        return '';
-    }
-}
-
-if ( ! function_exists( 'remove_query_arg' ) ) {
-    function remove_query_arg( $key, $url = '' ) {
-        return '';
-    }
-}
-
-if ( ! function_exists( '__' ) ) {
-    function __( $text, $domain = 'default' ) {
-        return $text;
-    }
-}
-
-if ( ! function_exists( '_e' ) ) {
-    function _e( $text, $domain = 'default' ) {
-    }
-}
-

@@ -23,12 +23,18 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 trait SettingsEnqueueTasks {
 
+    /**
+     * 执行 enqueue_scripts。
+     *
+     * @param string $hook 参数说明.
+     * @return mixed
+     */
     public function enqueue_scripts( string $hook ) {
         if ( \strpos( $hook, 'wp-clean-admin' ) === false ) {
             return;
         }
 
-        $plugin_url = defined( 'WPCA_PLUGIN_URL' ) ? WPCA_PLUGIN_URL : '';
+        $plugin_url     = defined( 'WPCA_PLUGIN_URL' ) ? WPCA_PLUGIN_URL : '';
         $plugin_version = defined( 'WPCA_VERSION' ) ? WPCA_VERSION : '1.8.0';
 
         if ( function_exists( 'wp_enqueue_style' ) ) {
@@ -75,12 +81,16 @@ trait SettingsEnqueueTasks {
             // Localize script for translations
             if ( function_exists( 'wp_localize_script' ) ) {
                 $text_domain = defined( 'WPCA_TEXT_DOMAIN' ) ? WPCA_TEXT_DOMAIN : 'wp-clean-admin';
-                \wp_localize_script( 'wpca-settings', 'wpcaSettingsLocalize', array(
+                \wp_localize_script(
+                    'wpca-settings',
+                    'wpcaSettingsLocalize',
+                    array(
                     'savingText' => \__( 'Saving...', $text_domain ),
                     'successText' => \__( 'Settings saved successfully.', $text_domain ),
                     'errorText' => \__( 'Error saving settings.', $text_domain ),
                     'ajax_error' => \__( 'An AJAX request failed. Please try again.', $text_domain ),
-                ) );
+                    )
+                );
             }
 
             // 菜单管理 Tab：拖拽排序 + 显示/隐藏，独立于设置表单走 AJAX

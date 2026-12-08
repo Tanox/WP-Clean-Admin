@@ -26,8 +26,8 @@ class Login_TOTP {
     /**
      * Verify two-factor authentication code against user secret
      *
-     * @param string $code
-     * @param string $secret
+     * @param string $code 参数说明.
+     * @param string $secret 参数说明.
      * @return bool
      */
     public function verify( string $code, string $secret ): bool {
@@ -56,8 +56,8 @@ class Login_TOTP {
     /**
      * Generate OTP code from secret and counter
      *
-     * @param string $secret
-     * @param int    $counter
+     * @param string $secret 参数说明.
+     * @param int    $counter 参数说明.
      * @return string
      */
     public function generate_otp( string $secret, int $counter ): string {
@@ -74,7 +74,7 @@ class Login_TOTP {
         $offset = ord( substr( $hash, -1 ) ) & 0x0F;
 
         // Get 4 bytes from hash
-        $code = unpack( 'N', substr( $hash, $offset, 4 ) )[1];
+        $code  = unpack( 'N', substr( $hash, $offset, 4 ) )[1];
         $code &= 0x7FFFFFFF;
         $code %= 1000000;
 
@@ -85,14 +85,14 @@ class Login_TOTP {
     /**
      * Base32 decode function
      *
-     * @param string $str
+     * @param string $str 参数说明.
      * @return string
      */
     public function base32_decode( string $str ): string {
         $chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
         $str   = strtoupper( $str );
         // 去除空格与换行/制表符（旧实现用单引号 '\r' '\n' '\t'，实际未生效）
-        $str   = str_replace( array( ' ', "\r", "\n", "\t", '-' ), '', $str );
+        $str = str_replace( array( ' ', "\r", "\n", "\t", '-' ), '', $str );
 
         $length        = strlen( $str );
         $result        = '';
@@ -107,11 +107,11 @@ class Login_TOTP {
                 continue;
             }
 
-            $buffer        = ( $buffer << 5 ) | $index;
+            $buffer         = ( $buffer << 5 ) | $index;
             $buffer_length += 5;
 
             if ( $buffer_length >= 8 ) {
-                $result       .= chr( ( $buffer >> ( $buffer_length - 8 ) ) & 0xFF );
+                $result        .= chr( ( $buffer >> ( $buffer_length - 8 ) ) & 0xFF );
                 $buffer_length -= 8;
             }
         }

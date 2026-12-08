@@ -25,7 +25,8 @@ class Module_Loader {
     /**
      * 安全实例化模块（捕获异常，避免单模块故障拖垮插件）
      *
-     * @param string $class_name 完整类名
+     * @param string $class_name 完整类名.
+     * @return void
      */
     private function safe_init( string $class_name ): void {
         try {
@@ -42,6 +43,7 @@ class Module_Loader {
 
     /**
      * Load modules from new modular structure
+     * @return void
      */
     public function load_modular_modules(): void {
         // Load admin settings module

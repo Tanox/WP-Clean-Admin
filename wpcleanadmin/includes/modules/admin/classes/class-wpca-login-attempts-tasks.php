@@ -25,6 +25,8 @@ trait LoginAttemptsTasks {
 
     /**
      * Restrict login attempts (delegated)
+     *
+     * @return void
      */
     public function restrict_login_attempts(): void {
         $this->attempts->init();
@@ -33,9 +35,9 @@ trait LoginAttemptsTasks {
     /**
      * Check login attempts (delegated)
      *
-     * @param object $user
-     * @param string $username
-     * @param string $password
+     * @param object $user 参数说明.
+     * @param string $username 参数说明.
+     * @param string $password 参数说明.
      * @return object
      */
     public function check_login_attempts( $user, $username, $password ) {
@@ -45,7 +47,8 @@ trait LoginAttemptsTasks {
     /**
      * Log failed login (delegated)
      *
-     * @param string $username
+     * @param string $username 参数说明.
+     * @return mixed
      */
     public function log_failed_login( $username ) {
         $this->attempts->log_failed_login( $username );

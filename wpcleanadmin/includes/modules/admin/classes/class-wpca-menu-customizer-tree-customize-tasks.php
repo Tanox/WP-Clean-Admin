@@ -28,6 +28,7 @@ trait MenuCustomizerTreeCustomizeTasks {
      *
      * @global array $menu
      * @global array $submenu
+     * @return void
      */
     public function customize_admin_menu(): void {
         global $menu, $submenu;

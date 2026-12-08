@@ -25,8 +25,8 @@ trait CacheFileTasks {
     /**
      * Get file cache
      *
-     * @param string $key Cache key
-     * @param mixed $default Default value if cache not found
+     * @param string $key Cache key.
+     * @param mixed $default Default value if cache not found.
      * @return mixed
      */
     private function get_file_cache( string $key, $default = null ) {
@@ -34,7 +34,7 @@ trait CacheFileTasks {
 
         if ( \file_exists( $cache_file ) ) {
             $cache_data = \file_get_contents( $cache_file );
-            $cache = \json_decode( $cache_data, true );
+            $cache      = \json_decode( $cache_data, true );
 
             // 旧格式（PHP 序列化）或非数组数据视为无效，安全丢弃
             if ( ! \is_array( $cache ) ) {
@@ -57,14 +57,14 @@ trait CacheFileTasks {
     /**
      * Set file cache
      *
-     * @param string $key Cache key
-     * @param mixed $value Cache value
-     * @param int $expiration Expiration time in seconds
+     * @param string $key Cache key.
+     * @param mixed $value Cache value.
+     * @param int $expiration Expiration time in seconds.
      * @return bool
      */
     private function set_file_cache( string $key, $value, int $expiration ): bool {
         $cache_file = $this->get_cache_file_path( $key );
-        $cache_dir = \dirname( $cache_file );
+        $cache_dir  = \dirname( $cache_file );
 
         // Create cache directory if it doesn't exist
         if ( ! \is_dir( $cache_dir ) ) {
@@ -74,7 +74,7 @@ trait CacheFileTasks {
         $cache = array(
             'value' => $value,
             'expiration' => \time() + $expiration,
-            'created_at' => \time()
+            'created_at' => \time(),
         );
 
         // 原子写入：先写临时文件再重命名，避免并发读到半截内容
@@ -95,7 +95,7 @@ trait CacheFileTasks {
     /**
      * Delete file cache
      *
-     * @param string $key Cache key
+     * @param string $key Cache key.
      * @return bool
      */
     private function delete_file_cache( string $key ): bool {
@@ -143,12 +143,12 @@ trait CacheFileTasks {
     /**
      * Get cache file path
      *
-     * @param string $key Cache key
+     * @param string $key Cache key.
      * @return string
      */
     private function get_cache_file_path( string $key ): string {
         $cache_dir = $this->get_cache_directory();
-        $key_hash = \md5( $key );
+        $key_hash  = \md5( $key );
 
         return $cache_dir . '/' . $key_hash . '.cache';
     }

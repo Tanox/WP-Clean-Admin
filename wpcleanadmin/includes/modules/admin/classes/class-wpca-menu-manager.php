@@ -65,6 +65,8 @@ class Menu_Manager {
 
     /**
      * Constructor
+     *
+     * @return mixed
      */
     private function __construct() {
         $this->data     = new Menu_Manager_Data();
@@ -74,6 +76,8 @@ class Menu_Manager {
 
     /**
      * Initialize the menu manager module
+     *
+     * @return mixed
      */
     public function init() {
         if ( ! function_exists( 'add_action' ) ) {

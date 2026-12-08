@@ -18,6 +18,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use PHPUnit\Framework\TestCase;
 
+/**
+ * PluginAutoloadSmokeTest 类。
+ */
 class PluginAutoloadSmokeTest extends TestCase {
 
 	/**
@@ -49,7 +52,8 @@ class PluginAutoloadSmokeTest extends TestCase {
 	 * 断言类可被 autoloader 加载且声明成功。
 	 *
 	 * @dataProvider classProvider
-	 * @param string $fqcn 完整类名。
+	 * @param string $fqcn 完整类名.
+	 * @return void
 	 */
 	public function test_class_is_autoloadable( string $fqcn ): void {
 		$this->assertTrue(

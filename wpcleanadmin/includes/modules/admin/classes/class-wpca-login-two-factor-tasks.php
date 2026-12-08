@@ -25,6 +25,8 @@ trait LoginTwoFactorTasks {
 
     /**
      * Initialize two-factor auth (delegated)
+     *
+     * @return mixed
      */
     public function init_two_factor_auth() {
         $this->two_factor->init();
@@ -33,7 +35,8 @@ trait LoginTwoFactorTasks {
     /**
      * Generate two-factor secret (delegated)
      *
-     * @param int $user_id
+     * @param int $user_id 参数说明.
+     * @return mixed
      */
     public function generate_two_factor_secret( $user_id ) {
         $this->two_factor->generate_two_factor_secret( $user_id );
@@ -42,7 +45,8 @@ trait LoginTwoFactorTasks {
     /**
      * Update two-factor secret (delegated)
      *
-     * @param int $user_id
+     * @param int $user_id 参数说明.
+     * @return mixed
      */
     public function update_two_factor_secret( $user_id ) {
         $this->two_factor->update_two_factor_secret( $user_id );
@@ -60,7 +64,7 @@ trait LoginTwoFactorTasks {
     /**
      * Get QR code URL (delegated)
      *
-     * @param int $user_id
+     * @param int $user_id 参数说明.
      * @return string
      */
     public function get_qr_code_url( $user_id ) {
@@ -69,6 +73,8 @@ trait LoginTwoFactorTasks {
 
     /**
      * Render two-factor form (delegated)
+     *
+     * @return mixed
      */
     public function render_two_factor_form() {
         $this->two_factor->render_two_factor_form();
@@ -77,8 +83,8 @@ trait LoginTwoFactorTasks {
     /**
      * Check two-factor auth (delegated)
      *
-     * @param object $user
-     * @param string $password
+     * @param object $user 参数说明.
+     * @param string $password 参数说明.
      * @return object
      */
     public function check_two_factor_auth( $user, $password ) {

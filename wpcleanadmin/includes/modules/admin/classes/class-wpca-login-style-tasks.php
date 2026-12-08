@@ -26,7 +26,7 @@ trait LoginStyleTasks {
     /**
      * Filter login header URL (delegated)
      *
-     * @param string $url
+     * @param string $url 参数说明.
      * @return string
      */
     public function filter_login_header_url( $url ) {
@@ -36,7 +36,7 @@ trait LoginStyleTasks {
     /**
      * Filter login header title (delegated)
      *
-     * @param string $title
+     * @param string $title 参数说明.
      * @return string
      */
     public function filter_login_header_title( string $title ): string {
@@ -45,6 +45,8 @@ trait LoginStyleTasks {
 
     /**
      * Add login footer content (delegated)
+     *
+     * @return mixed
      */
     public function add_login_footer_content() {
         $this->style->add_login_footer_content();
@@ -53,7 +55,7 @@ trait LoginStyleTasks {
     /**
      * Filter login body class (delegated)
      *
-     * @param array $classes
+     * @param array $classes 参数说明.
      * @return array
      */
     public function filter_login_body_class( $classes ) {
@@ -62,6 +64,8 @@ trait LoginStyleTasks {
 
     /**
      * Customize login page (delegated)
+     *
+     * @return void
      */
     public function customize_login_page(): void {
         $this->style->customize_login_page();
@@ -69,6 +73,8 @@ trait LoginStyleTasks {
 
     /**
      * Add custom login logo (delegated)
+     *
+     * @return void
      */
     public function add_custom_login_logo(): void {
         $this->style->add_custom_login_logo();
@@ -76,6 +82,8 @@ trait LoginStyleTasks {
 
     /**
      * Add custom login background (delegated)
+     *
+     * @return mixed
      */
     public function add_custom_login_background() {
         $this->style->add_custom_login_background();

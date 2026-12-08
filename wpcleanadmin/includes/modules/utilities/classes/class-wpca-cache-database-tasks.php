@@ -24,8 +24,8 @@ trait CacheDatabaseTasks {
     /**
      * Get database cache
      *
-     * @param string $key Cache key
-     * @param mixed $default Default value if cache not found
+     * @param string $key Cache key.
+     * @param mixed $default Default value if cache not found.
      * @return mixed
      */
     private function get_database_cache( string $key, $default = null ) {
@@ -34,7 +34,7 @@ trait CacheDatabaseTasks {
         }
 
         $cache_key = 'wpca_cache_' . $key;
-        $cache = \get_option( $cache_key, false );
+        $cache     = \get_option( $cache_key, false );
 
         if ( $cache !== false ) {
             // Check if cache has expired / malformed
@@ -52,9 +52,9 @@ trait CacheDatabaseTasks {
     /**
      * Set database cache
      *
-     * @param string $key Cache key
-     * @param mixed $value Cache value
-     * @param int $expiration Expiration time in seconds
+     * @param string $key Cache key.
+     * @param mixed $value Cache value.
+     * @param int $expiration Expiration time in seconds.
      * @return bool
      */
     private function set_database_cache( string $key, $value, int $expiration ): bool {
@@ -63,10 +63,10 @@ trait CacheDatabaseTasks {
         }
 
         $cache_key = 'wpca_cache_' . $key;
-        $cache = array(
+        $cache     = array(
             'value' => $value,
             'expiration' => \time() + $expiration,
-            'created_at' => \time()
+            'created_at' => \time(),
         );
 
         return \update_option( $cache_key, $cache, false );
@@ -75,7 +75,7 @@ trait CacheDatabaseTasks {
     /**
      * Delete database cache
      *
-     * @param string $key Cache key
+     * @param string $key Cache key.
      * @return bool
      */
     private function delete_database_cache( string $key ): bool {
@@ -130,14 +130,14 @@ trait CacheDatabaseTasks {
             return 0;
         }
 
-        $like  = $wpdb->esc_like( 'wpca_cache_' ) . '%';
+        $like    = $wpdb->esc_like( 'wpca_cache_' ) . '%';
         $removed = 0;
 
         do {
-            $rows = $wpdb->get_results(
+            $rows          = $wpdb->get_results(
                 $wpdb->prepare( "SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name LIKE %s LIMIT 500", $like )
             );
-            $rows = is_array( $rows ) ? $rows : array();
+            $rows          = is_array( $rows ) ? $rows : array();
             $batch_removed = 0;
 
             foreach ( $rows as $row ) {
@@ -145,8 +145,8 @@ trait CacheDatabaseTasks {
 
                 if ( is_array( $value ) && isset( $value['expiration'] ) && $value['expiration'] < \time() ) {
                     \delete_option( $row->option_name );
-                    $removed++;
-                    $batch_removed++;
+                    ++$removed;
+                    ++$batch_removed;
                 }
             }
 

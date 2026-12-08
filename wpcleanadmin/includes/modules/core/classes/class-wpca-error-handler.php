@@ -74,6 +74,7 @@ class Error_Handler {
 
     /**
      * Constructor
+     * @return mixed
      */
     private function __construct() {
         $this->file_logger = new File_Logger();
@@ -83,6 +84,7 @@ class Error_Handler {
 
     /**
      * Initialize error handler
+     * @return mixed
      */
     public function init() {
         if ( self::$registered ) {

@@ -32,6 +32,7 @@ class Error_Config {
 
     /**
      * 从设置加载日志级别
+     * @return void
      */
     public function load_log_level(): void {
         $settings = ( function_exists( 'get_option' ) ? \get_option( 'wpca_settings', array() ) : array() );
@@ -46,7 +47,8 @@ class Error_Config {
     /**
      * 设置日志级别
      *
-     * @param string $log_level
+     * @param string $log_level 参数说明.
+     * @return void
      */
     public function set_log_level( string $log_level ): void {
         if ( isset( self::$LOG_LEVELS[ $log_level ] ) ) {
@@ -66,7 +68,7 @@ class Error_Config {
     /**
      * 判断某个级别是否应被记录
      *
-     * @param string $log_level
+     * @param string $log_level 参数说明.
      * @return bool
      */
     public function should_log( string $log_level ): bool {

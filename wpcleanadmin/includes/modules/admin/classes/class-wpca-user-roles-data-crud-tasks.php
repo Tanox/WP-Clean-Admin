@@ -36,15 +36,15 @@ trait UserRolesDataCrudTasks {
     /**
      * Create new role
      *
-     * @param string $role_slug
-     * @param string $role_name
-     * @param array  $capabilities
+     * @param string $role_slug 参数说明.
+     * @param string $role_name 参数说明.
+     * @param array  $capabilities 参数说明.
      * @return array Create result
      */
     public function create_role( string $role_slug, string $role_name, array $capabilities = array() ): array {
         $result = array(
             'success' => false,
-            'message' => \__( 'Failed to create role', \WPCA_TEXT_DOMAIN )
+            'message' => \__( 'Failed to create role', \WPCA_TEXT_DOMAIN ),
         );
 
         if ( '' === $role_slug || $this->is_builtin_role( $role_slug ) ) {
@@ -72,13 +72,13 @@ trait UserRolesDataCrudTasks {
     /**
      * Delete role
      *
-     * @param string $role_slug
+     * @param string $role_slug 参数说明.
      * @return array Delete result
      */
     public function delete_role( $role_slug ) {
         $result = array(
             'success' => false,
-            'message' => \__( 'Failed to delete role', \WPCA_TEXT_DOMAIN )
+            'message' => \__( 'Failed to delete role', \WPCA_TEXT_DOMAIN ),
         );
 
         // Check if role exists
@@ -104,15 +104,15 @@ trait UserRolesDataCrudTasks {
     /**
      * Duplicate role
      *
-     * @param string $role_slug
-     * @param string $new_role_name
-     * @param string $new_role_slug
+     * @param string $role_slug 参数说明.
+     * @param string $new_role_name 参数说明.
+     * @param string $new_role_slug 参数说明.
      * @return array Duplicate result
      */
     public function duplicate_role( $role_slug, $new_role_name, $new_role_slug ) {
         $result = array(
             'success' => false,
-            'message' => \__( 'Failed to duplicate role', \WPCA_TEXT_DOMAIN )
+            'message' => \__( 'Failed to duplicate role', \WPCA_TEXT_DOMAIN ),
         );
 
         // Check if source role exists

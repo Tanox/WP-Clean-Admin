@@ -71,6 +71,7 @@ class Core {
 
     /**
      * Constructor
+     * @return mixed
      */
     private function __construct() {
         $this->init();
@@ -78,6 +79,7 @@ class Core {
 
     /**
      * Initialize the plugin
+     * @return mixed
      */
     public function init() {
         // Load core functions

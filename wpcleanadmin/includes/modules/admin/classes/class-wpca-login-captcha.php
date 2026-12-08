@@ -43,6 +43,8 @@ class Login_Captcha {
 
     /**
      * Initialize CAPTCHA hooks
+     *
+     * @return void
      */
     public function init(): void {
         if ( ! function_exists( 'add_action' ) || ! function_exists( 'add_filter' ) ) {
@@ -111,6 +113,8 @@ class Login_Captcha {
 
     /**
      * Render CAPTCHA form
+     *
+     * @return void
      */
     public function render_captcha(): void {
         // Get current URL（CLI / 异常请求下 $_SERVER 可能缺键，统一做守卫）
@@ -143,9 +147,9 @@ class Login_Captcha {
     /**
      * Verify CAPTCHA
      *
-     * @param object $user
-     * @param string $username
-     * @param string $password
+     * @param object $user 参数说明.
+     * @param string $username 参数说明.
+     * @param string $password 参数说明.
      * @return object
      */
     public function verify_captcha( $user, $username, $password ) {

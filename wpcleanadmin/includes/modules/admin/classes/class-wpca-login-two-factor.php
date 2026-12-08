@@ -40,6 +40,8 @@ class Login_TwoFactor {
 
     /**
      * 构造时初始化 TOTP 助手
+     *
+     * @return mixed
      */
     public function __construct() {
         $this->totp = new Login_TOTP();
@@ -50,6 +52,8 @@ class Login_TwoFactor {
      *
      * 仅在设置中启用两步验证时注册；用户级启用由资料页显式完成，
      * 不再对注册/改资料的用户自动启用（避免无密钥却强制拦截导致锁死）。
+     *
+     * @return void
      */
     public function init(): void {
         if ( ! function_exists( 'add_action' ) || ! function_exists( 'add_filter' ) ) {

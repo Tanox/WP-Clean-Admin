@@ -25,6 +25,8 @@ trait MenuCustomizerDelegationTasks {
 
     /**
      * Capture the original admin menu structure before customizations (delegated).
+     *
+     * @return void
      */
     public function capture_admin_menu_structure(): void {
         $this->render->capture_admin_menu_structure();
@@ -32,6 +34,8 @@ trait MenuCustomizerDelegationTasks {
 
     /**
      * Customize admin menu (delegated)
+     *
+     * @return void
      */
     public function customize_admin_menu(): void {
         $this->tree->customize_admin_menu();
@@ -39,6 +43,8 @@ trait MenuCustomizerDelegationTasks {
 
     /**
      * Customize admin bar (delegated)
+     *
+     * @return void
      */
     public function customize_admin_bar(): void {
         $this->render->customize_admin_bar();
@@ -56,7 +62,7 @@ trait MenuCustomizerDelegationTasks {
     /**
      * Save menu customizer settings (delegated)
      *
-     * @param array $settings
+     * @param array $settings 参数说明.
      * @return bool
      */
     public function save_settings( array $settings ): bool {
@@ -75,9 +81,9 @@ trait MenuCustomizerDelegationTasks {
     /**
      * Create menu group (delegated)
      *
-     * @param string $group_id
-     * @param string $group_name
-     * @param array  $menu_items
+     * @param string $group_id 参数说明.
+     * @param string $group_name 参数说明.
+     * @param array  $menu_items 参数说明.
      * @return bool
      */
     public function create_menu_group( $group_id, $group_name, $menu_items = array() ): bool {
@@ -87,7 +93,7 @@ trait MenuCustomizerDelegationTasks {
     /**
      * Delete menu group (delegated)
      *
-     * @param string $group_id
+     * @param string $group_id 参数说明.
      * @return bool
      */
     public function delete_menu_group( $group_id ): bool {
@@ -97,8 +103,8 @@ trait MenuCustomizerDelegationTasks {
     /**
      * Update menu group (delegated)
      *
-     * @param string $group_id
-     * @param array  $group_settings
+     * @param string $group_id 参数说明.
+     * @param array  $group_settings 参数说明.
      * @return bool
      */
     public function update_menu_group( $group_id, $group_settings ): bool {
@@ -144,7 +150,7 @@ trait MenuCustomizerDelegationTasks {
     /**
      * Import menu customizer settings (delegated)
      *
-     * @param array $import_data
+     * @param array $import_data 参数说明.
      * @return bool
      */
     public function import_settings( array $import_data ): bool {
@@ -154,8 +160,9 @@ trait MenuCustomizerDelegationTasks {
     /**
      * Apply menu order (delegated)
      *
-     * @param array $menu
-     * @param array $menu_order
+     * @param array $menu 参数说明.
+     * @param array $menu_order 参数说明.
+     * @return void
      */
     public function apply_menu_order( array &$menu, array $menu_order ): void {
         $this->tree->apply_menu_order( $menu, $menu_order );
@@ -164,8 +171,9 @@ trait MenuCustomizerDelegationTasks {
     /**
      * Apply menu groups (delegated)
      *
-     * @param array $menu
-     * @param array $menu_groups
+     * @param array $menu 参数说明.
+     * @param array $menu_groups 参数说明.
+     * @return void
      */
     public function apply_menu_groups( array &$menu, array $menu_groups ): void {
         $this->tree->apply_menu_groups( $menu, $menu_groups );

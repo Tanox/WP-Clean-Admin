@@ -15,15 +15,28 @@ use WPCleanAdmin\Modules\Core\Classes\Diagnostics_Health;
 
 require_once __DIR__ . '/bootstrap.php';
 
+/**
+ * DiagnosticsHealthTest 类。
+ */
 class DiagnosticsHealthTest extends TestCase {
 
+    /**
+     * 执行 setUp。
+     *
+     * @return void
+     */
     protected function setUp(): void {
-        $GLOBALS['wpca_test_options']      = array();
-        $GLOBALS['wpca_test_actions']      = array();
-        $GLOBALS['wpca_test_filters']      = array();
+        $GLOBALS['wpca_test_options'] = array();
+        $GLOBALS['wpca_test_actions'] = array();
+        $GLOBALS['wpca_test_filters'] = array();
         wpca_flush_settings_cache();
     }
 
+    /**
+     * 执行 tearDown。
+     *
+     * @return void
+     */
     protected function tearDown(): void {
         $GLOBALS['wpca_test_options'] = array();
         $GLOBALS['wpca_test_actions'] = array();
@@ -31,6 +44,11 @@ class DiagnosticsHealthTest extends TestCase {
         wpca_flush_settings_cache();
     }
 
+    /**
+     * 执行 test_register_does_nothing_when_disabled。
+     *
+     * @return void
+     */
     public function test_register_does_nothing_when_disabled(): void {
         $GLOBALS['wpca_test_options']['wpca_settings'] = array(
             'diagnostics' => array( 'enable_diagnostics' => 0 ),
@@ -43,6 +61,11 @@ class DiagnosticsHealthTest extends TestCase {
         $this->assertArrayNotHasKey( 'admin_notices', $GLOBALS['wpca_test_actions'] );
     }
 
+    /**
+     * 执行 test_register_skips_notice_when_warnings_disabled。
+     *
+     * @return void
+     */
     public function test_register_skips_notice_when_warnings_disabled(): void {
         $GLOBALS['wpca_test_options']['wpca_settings'] = array(
             'diagnostics' => array(
@@ -58,11 +81,28 @@ class DiagnosticsHealthTest extends TestCase {
         $this->assertArrayNotHasKey( 'admin_notices', $GLOBALS['wpca_test_actions'] );
     }
 
+    /**
+     * 执行 test_severity_filter_uses_threshold_semantics。
+     *
+     * @return void
+     */
     public function test_severity_filter_uses_threshold_semantics(): void {
         $issues = array(
-            array( 'id' => 'a', 'severity' => 'critical', 'message' => 'a' ),
-            array( 'id' => 'b', 'severity' => 'high', 'message' => 'b' ),
-            array( 'id' => 'c', 'severity' => 'medium', 'message' => 'c' ),
+            array(
+		'id' => 'a',
+		'severity' => 'critical',
+		'message' => 'a',
+		),
+            array(
+		'id' => 'b',
+		'severity' => 'high',
+		'message' => 'b',
+		),
+            array(
+		'id' => 'c',
+		'severity' => 'medium',
+		'message' => 'c',
+		),
         );
 
         $health = new Diagnostics_Health();

@@ -24,8 +24,8 @@ trait CacheMemoryTasks {
     /**
      * Get memory cache
      *
-     * @param string $key Cache key
-     * @param mixed $default Default value if cache not found
+     * @param string $key Cache key.
+     * @param mixed $default Default value if cache not found.
      * @return mixed
      */
     private function get_memory_cache( string $key, $default = null ) {
@@ -47,15 +47,15 @@ trait CacheMemoryTasks {
     /**
      * Set memory cache
      *
-     * @param string $key Cache key
-     * @param mixed $value Cache value
-     * @param int $expiration Expiration time in seconds
+     * @param string $key Cache key.
+     * @param mixed $value Cache value.
+     * @param int $expiration Expiration time in seconds.
      * @return bool
      */
     private function set_memory_cache( string $key, $value, int $expiration ): bool {
         $this->memory_cache[ $key ] = array(
             'value' => $value,
-            'expiration' => \time() + $expiration
+            'expiration' => \time() + $expiration,
         );
 
         return true;
@@ -64,7 +64,7 @@ trait CacheMemoryTasks {
     /**
      * Delete memory cache
      *
-     * @param string $key Cache key
+     * @param string $key Cache key.
      * @return bool
      */
     private function delete_memory_cache( string $key ): bool {

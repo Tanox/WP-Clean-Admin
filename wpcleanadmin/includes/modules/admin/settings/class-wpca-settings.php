@@ -20,6 +20,9 @@ require_once __DIR__ . '/class-wpca-settings-registration-tasks.php';
 require_once __DIR__ . '/class-wpca-settings-render-tasks.php';
 require_once __DIR__ . '/class-wpca-settings-enqueue-tasks.php';
 
+/**
+ * Settings 类。
+ */
 class Settings {
 
     use SettingsRegistrationTasks;
@@ -29,6 +32,11 @@ class Settings {
     /** @var self|null */
     private static $instance = null;
 
+    /**
+     * 执行 getInstance。
+     *
+     * @return mixed
+     */
     public static function getInstance() {
         if ( ! isset( self::$instance ) ) {
             self::$instance = new self();
@@ -36,10 +44,20 @@ class Settings {
         return self::$instance;
     }
 
+    /**
+     * 执行 __construct。
+     *
+     * @return mixed
+     */
     private function __construct() {
         $this->init();
     }
 
+    /**
+     * 执行 init。
+     *
+     * @return mixed
+     */
     public function init() {
         if ( function_exists( 'add_action' ) ) {
             \add_action( 'admin_menu', array( $this, 'register_settings_page' ) );

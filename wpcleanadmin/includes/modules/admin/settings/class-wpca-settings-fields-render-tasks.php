@@ -24,56 +24,89 @@ trait SettingsFieldsRenderTasks {
 
     /**
      * Render text field (delegated)
+     * @param mixed $args 参数说明.
+     * @return mixed
      */
-    public function render_text_field( $args ) { $this->renderers->render_text_field( $args ); }
+    public function render_text_field( $args ) {
+		$this->renderers->render_text_field( $args ); }
 
     /**
      * Render textarea field (delegated)
+     * @param mixed $args 参数说明.
+     * @return mixed
      */
-    public function render_textarea_field( $args ) { $this->renderers->render_textarea_field( $args ); }
+    public function render_textarea_field( $args ) {
+		$this->renderers->render_textarea_field( $args ); }
 
     /**
      * Render checkbox field (delegated)
+     * @param mixed $args 参数说明.
+     * @return mixed
      */
-    public function render_checkbox_field( $args ) { $this->renderers->render_checkbox_field( $args ); }
+    public function render_checkbox_field( $args ) {
+		$this->renderers->render_checkbox_field( $args ); }
 
     /**
      * Render radio field (delegated)
+     * @param mixed $args 参数说明.
+     * @return mixed
      */
-    public function render_radio_field( $args ) { $this->renderers->render_radio_field( $args ); }
+    public function render_radio_field( $args ) {
+		$this->renderers->render_radio_field( $args ); }
 
     /**
      * Render select field (delegated)
+     * @param mixed $args 参数说明.
+     * @return mixed
      */
-    public function render_select_field( $args ) { $this->renderers->render_select_field( $args ); }
+    public function render_select_field( $args ) {
+		$this->renderers->render_select_field( $args ); }
 
     /**
      * Render number field (delegated)
+     * @param mixed $args 参数说明.
+     * @return mixed
      */
-    public function render_number_field( $args ) { $this->renderers->render_number_field( $args ); }
+    public function render_number_field( $args ) {
+		$this->renderers->render_number_field( $args ); }
 
     /**
      * Render color field (delegated)
+     * @param mixed $args 参数说明.
+     * @return mixed
      */
-    public function render_color_field( $args ) { $this->renderers->render_color_field( $args ); }
+    public function render_color_field( $args ) {
+		$this->renderers->render_color_field( $args ); }
 
     /**
      * Render date field (delegated)
+     * @param mixed $args 参数说明.
+     * @return mixed
      */
-    public function render_date_field( $args ) { $this->renderers->render_date_field( $args ); }
+    public function render_date_field( $args ) {
+		$this->renderers->render_date_field( $args ); }
 
     /**
      * Render email field (delegated)
+     * @param mixed $args 参数说明.
+     * @return mixed
      */
-    public function render_email_field( $args ) { $this->renderers->render_email_field( $args ); }
+    public function render_email_field( $args ) {
+		$this->renderers->render_email_field( $args ); }
 
     /**
      * Render URL field (delegated)
+     * @param mixed $args 参数说明.
+     * @return mixed
      */
-    public function render_url_field( $args ) { $this->renderers->render_url_field( $args ); }
+    public function render_url_field( $args ) {
+		$this->renderers->render_url_field( $args ); }
 
     /**
      * Render password field (delegated)
+     * @param mixed $args 参数说明.
+     * @return mixed
      */
-    public function render_password_field( $args ) { $this->renderers->render_password_field( $args ); }
+    public function render_password_field( $args ) {
+		$this->renderers->render_password_field( $args ); }
 }

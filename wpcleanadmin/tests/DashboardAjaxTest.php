@@ -15,22 +15,45 @@ use WPCleanAdmin\Modules\Admin\Classes\DashboardAjaxTasks;
 
 require_once __DIR__ . '/bootstrap.php';
 
+/**
+ * DashboardAjaxTest 类。
+ */
 class DashboardAjaxTest extends TestCase {
 
+    /**
+     * 执行 setUp。
+     *
+     * @return void
+     */
     protected function setUp(): void {
         $GLOBALS['wpca_test_json'] = null;
-        $_POST = array();
+        $_POST                     = array();
     }
 
+    /**
+     * 执行 tearDown。
+     *
+     * @return void
+     */
     protected function tearDown(): void {
         $GLOBALS['wpca_test_json'] = null;
-        $_POST = array();
+        $_POST                     = array();
     }
 
+    /**
+     * 执行 make_handler。
+     *
+     * @return mixed
+     */
     private function make_handler() {
-        return new class {
+        return new class() {
             use DashboardAjaxTasks;
 
+            /**
+             * 执行 get_dashboard_stats。
+             *
+             * @return array
+             */
             public function get_dashboard_stats(): array {
                 return array(
                     'database_size'      => '1 MB',
@@ -42,6 +65,11 @@ class DashboardAjaxTest extends TestCase {
         };
     }
 
+    /**
+     * 执行 test_invalid_nonce_is_rejected。
+     *
+     * @return void
+     */
     public function test_invalid_nonce_is_rejected(): void {
         $_POST['_wpnonce'] = 'bad';
 

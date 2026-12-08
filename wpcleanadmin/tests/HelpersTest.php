@@ -1,4 +1,13 @@
 <?php
+/**
+ * WPCleanAdmin 文件说明。
+ *
+ * @package WPCleanAdmin
+ * @version 1.10.2
+ * @author Tanox
+ * @author URI: https://github.com/Tanox
+ * @since 1.9.17
+ */
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -19,6 +28,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 use PHPUnit\Framework\TestCase;
 use WPCleanAdmin\Modules\Utilities\Classes\Helpers;
 
+/**
+ * HelpersTest 类。
+ */
 class HelpersTest extends TestCase {
 
     /**
@@ -26,12 +38,18 @@ class HelpersTest extends TestCase {
      */
     private $helpers;
 
+    /**
+     * 执行 setUp。
+     *
+     * @return void
+     */
     protected function setUp(): void {
         $this->helpers = Helpers::getInstance();
     }
 
     /**
      * 测试递归清理数组 —— 对应 P1 settings sanitize 修复
+     * @return mixed
      */
     public function test_sanitize_array_strips_tags() {
         $input = array(
@@ -51,6 +69,7 @@ class HelpersTest extends TestCase {
 
     /**
      * 测试格式字节换算正确
+     * @return mixed
      */
     public function test_format_bytes() {
         $this->assertEquals( '0 B', $this->helpers->format_bytes( 0 ) );
@@ -60,6 +79,7 @@ class HelpersTest extends TestCase {
 
     /**
      * 测试 nonce 校验：无效 nonce 返回 false
+     * @return mixed
      */
     public function test_validate_ajax_nonce_rejects_invalid() {
         $this->assertFalse( $this->helpers->validate_ajax_nonce( 'invalid-nonce' ) );

@@ -27,7 +27,8 @@ class File_Logger {
     /**
      * 写入错误到插件自定义日志文件
      *
-     * @param array $error 错误数据（type/level/message/file/line/trace）
+     * @param array $error 错误数据（type/level/message/file/line/trace）.
+     * @return void
      */
     public function log_to_file( array $error ): void {
         $plugin_dir = defined( 'WPCA_PLUGIN_DIR' ) ? WPCA_PLUGIN_DIR : dirname( __DIR__, 2 ) . '/';
@@ -82,7 +83,8 @@ class File_Logger {
     /**
      * 为日志目录写入 Web 访问保护文件
      *
-     * @param string $log_dir 日志目录
+     * @param string $log_dir 日志目录.
+     * @return void
      */
     private function protect_log_dir( string $log_dir ): void {
         if ( ! \is_dir( $log_dir ) ) {

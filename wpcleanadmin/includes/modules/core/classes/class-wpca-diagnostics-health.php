@@ -48,6 +48,7 @@ class Diagnostics_Health {
 
     /**
      * 注册钩子（按设置开关门控）
+     * @return void
      */
     public function register(): void {
         if ( ! function_exists( '\add_action' ) ) {
@@ -91,6 +92,7 @@ class Diagnostics_Health {
 
     /**
      * 自动刷新健康报告（仅当开启 auto_run_diagnostics 且缓存为空）
+     * @return void
      */
     public function maybe_schedule_report(): void {
         if ( empty( $this->settings['auto_run_diagnostics'] ) || ! function_exists( '\get_transient' ) ) {
@@ -106,6 +108,7 @@ class Diagnostics_Health {
 
     /**
      * 在后台输出健康通知
+     * @return void
      */
     public function render_notice(): void {
         if ( function_exists( '\current_user_can' ) && ! \current_user_can( 'manage_options' ) ) {
@@ -154,7 +157,8 @@ class Diagnostics_Health {
     /**
      * 写入报告缓存
      *
-     * @param array $report 检查结果
+     * @param array $report 检查结果.
+     * @return void
      */
     private function store_report( array $report ): void {
         if ( function_exists( '\set_transient' ) ) {
