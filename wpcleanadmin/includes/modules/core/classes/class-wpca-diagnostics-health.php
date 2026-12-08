@@ -48,6 +48,7 @@ class Diagnostics_Health {
 
     /**
      * 注册钩子（按设置开关门控）
+     *
      * @return void
      */
     public function register(): void {
@@ -92,6 +93,7 @@ class Diagnostics_Health {
 
     /**
      * 自动刷新健康报告（仅当开启 auto_run_diagnostics 且缓存为空）
+     *
      * @return void
      */
     public function maybe_schedule_report(): void {
@@ -108,6 +110,7 @@ class Diagnostics_Health {
 
     /**
      * 在后台输出健康通知
+     *
      * @return void
      */
     public function render_notice(): void {

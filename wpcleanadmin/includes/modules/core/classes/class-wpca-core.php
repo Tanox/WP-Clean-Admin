@@ -71,6 +71,7 @@ class Core {
 
     /**
      * Constructor
+     *
      * @return mixed
      */
     private function __construct() {
@@ -79,6 +80,7 @@ class Core {
 
     /**
      * Initialize the plugin
+     *
      * @return mixed
      */
     public function init() {

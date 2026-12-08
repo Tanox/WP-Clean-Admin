@@ -32,6 +32,7 @@ class Error_Config {
 
     /**
      * 从设置加载日志级别
+     *
      * @return void
      */
     public function load_log_level(): void {

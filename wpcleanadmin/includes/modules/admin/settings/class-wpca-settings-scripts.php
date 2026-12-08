@@ -55,6 +55,7 @@ class Settings_Scripts {
 
     /**
      * Render settings page scripts and styles
+     *
      * @return render
      */
     public function render_scripts() {
@@ -66,6 +67,7 @@ class Settings_Scripts {
 
     /**
      * Render styles (delegated to Settings_Styles)
+     *
      * @return mixed
      */
     public function render_styles() {

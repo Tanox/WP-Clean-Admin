@@ -27,6 +27,7 @@ class Security_Headers {
      *
      * 发送与界面渲染无关、不会破坏前台第三方资源的防护头；
      * 后台通过 admin_init、登录页通过 login_init、前台通过 send_headers 触发。
+     *
      * @return void
      */
     public function send_security_headers(): void {
@@ -43,6 +44,7 @@ class Security_Headers {
 
     /**
      * Send admin/login headers, including clickjacking protection.
+     *
      * @return void
      */
     public function send_admin_security_headers(): void {
@@ -70,6 +72,7 @@ class Security_Headers {
 
     /**
      * Register security headers hook
+     *
      * @return void
      */
     public function register(): void {

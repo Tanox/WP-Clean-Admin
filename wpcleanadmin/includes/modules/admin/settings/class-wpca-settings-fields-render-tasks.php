@@ -24,6 +24,7 @@ trait SettingsFieldsRenderTasks {
 
     /**
      * Render text field (delegated)
+     *
      * @param mixed $args 参数说明.
      * @return mixed
      */
@@ -32,6 +33,7 @@ trait SettingsFieldsRenderTasks {
 
     /**
      * Render textarea field (delegated)
+     *
      * @param mixed $args 参数说明.
      * @return mixed
      */
@@ -40,6 +42,7 @@ trait SettingsFieldsRenderTasks {
 
     /**
      * Render checkbox field (delegated)
+     *
      * @param mixed $args 参数说明.
      * @return mixed
      */
@@ -48,6 +51,7 @@ trait SettingsFieldsRenderTasks {
 
     /**
      * Render radio field (delegated)
+     *
      * @param mixed $args 参数说明.
      * @return mixed
      */
@@ -56,6 +60,7 @@ trait SettingsFieldsRenderTasks {
 
     /**
      * Render select field (delegated)
+     *
      * @param mixed $args 参数说明.
      * @return mixed
      */
@@ -64,6 +69,7 @@ trait SettingsFieldsRenderTasks {
 
     /**
      * Render number field (delegated)
+     *
      * @param mixed $args 参数说明.
      * @return mixed
      */
@@ -72,6 +78,7 @@ trait SettingsFieldsRenderTasks {
 
     /**
      * Render color field (delegated)
+     *
      * @param mixed $args 参数说明.
      * @return mixed
      */
@@ -80,6 +87,7 @@ trait SettingsFieldsRenderTasks {
 
     /**
      * Render date field (delegated)
+     *
      * @param mixed $args 参数说明.
      * @return mixed
      */
@@ -88,6 +96,7 @@ trait SettingsFieldsRenderTasks {
 
     /**
      * Render email field (delegated)
+     *
      * @param mixed $args 参数说明.
      * @return mixed
      */
@@ -96,6 +105,7 @@ trait SettingsFieldsRenderTasks {
 
     /**
      * Render URL field (delegated)
+     *
      * @param mixed $args 参数说明.
      * @return mixed
      */
@@ -104,6 +114,7 @@ trait SettingsFieldsRenderTasks {
 
     /**
      * Render password field (delegated)
+     *
      * @param mixed $args 参数说明.
      * @return mixed
      */

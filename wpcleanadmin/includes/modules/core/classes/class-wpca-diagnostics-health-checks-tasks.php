@@ -95,7 +95,7 @@ trait DiagnosticsHealthChecksTasks {
     /**
      * 按严重级别筛选（critical / high 兼容为阈值语义）
      *
-     * @param array $issues 检查结果.
+     * @param array  $issues 检查结果.
      * @param string $filter all|critical|high|medium.
      * @return array
      */

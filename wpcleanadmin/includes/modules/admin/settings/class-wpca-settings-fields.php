@@ -58,6 +58,7 @@ class Settings_Fields {
 
     /**
      * Constructor
+     *
      * @return mixed
      */
     public function __construct() {
@@ -69,6 +70,7 @@ class Settings_Fields {
      *
      * 区段由 `Settings::register_settings()` 注册，这里只把字段挂到区段上，
      * 避免同一 Tab 出现两个同名区段。
+     *
      * @return mixed
      */
     public function register_fields() {

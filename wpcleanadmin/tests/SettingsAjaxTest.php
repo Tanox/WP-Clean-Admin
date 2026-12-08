@@ -32,6 +32,7 @@ class SettingsAjaxTest extends TestCase {
 
     /**
      * 反射调用 Settings::sanitize_settings
+     *
      * @param mixed $value 参数说明.
      * @return class
      */

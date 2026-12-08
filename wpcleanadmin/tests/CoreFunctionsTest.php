@@ -28,6 +28,7 @@ class CoreFunctionsTest extends TestCase {
 
     /**
      * Test that core functions are available
+     *
      * @return mixed
      */
     public function test_core_functions_exist() {
@@ -38,6 +39,7 @@ class CoreFunctionsTest extends TestCase {
 
     /**
      * Test get version function
+     *
      * @return mixed
      */
     public function test_get_version() {
@@ -48,6 +50,7 @@ class CoreFunctionsTest extends TestCase {
 
     /**
      * Test get text domain function
+     *
      * @return mixed
      */
     public function test_get_text_domain() {

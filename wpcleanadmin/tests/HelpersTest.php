@@ -49,6 +49,7 @@ class HelpersTest extends TestCase {
 
     /**
      * 测试递归清理数组 —— 对应 P1 settings sanitize 修复
+     *
      * @return mixed
      */
     public function test_sanitize_array_strips_tags() {
@@ -69,6 +70,7 @@ class HelpersTest extends TestCase {
 
     /**
      * 测试格式字节换算正确
+     *
      * @return mixed
      */
     public function test_format_bytes() {
@@ -79,6 +81,7 @@ class HelpersTest extends TestCase {
 
     /**
      * 测试 nonce 校验：无效 nonce 返回 false
+     *
      * @return mixed
      */
     public function test_validate_ajax_nonce_rejects_invalid() {

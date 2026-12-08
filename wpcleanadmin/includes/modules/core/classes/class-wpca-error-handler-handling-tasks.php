@@ -25,10 +25,10 @@ trait ErrorHandlingTasks {
     /**
      * Custom error handler
      *
-     * @param int $errno Error number.
+     * @param int    $errno Error number.
      * @param string $errstr Error message.
      * @param string $errfile Error file.
-     * @param int $errline Error line.
+     * @param int    $errline Error line.
      * @return bool
      */
     public function error_handler( int $errno, string $errstr, string $errfile, int $errline ): bool {
@@ -97,6 +97,7 @@ trait ErrorHandlingTasks {
 
     /**
      * Shutdown function
+     *
      * @return mixed
      */
     public function shutdown_function() {

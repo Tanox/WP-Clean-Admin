@@ -43,6 +43,7 @@ class Module_Loader {
 
     /**
      * Load modules from new modular structure
+     *
      * @return void
      */
     public function load_modular_modules(): void {

@@ -167,5 +167,4 @@ class SettingsValidationTest extends TestCase {
         // 非法下拉回退到声明中的首个选项
         $this->assertSame( 'all', $validated['diagnostics']['severity_filter'] );
     }
-
 }

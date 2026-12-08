@@ -26,6 +26,7 @@ class Settings_Page {
 
     /**
      * Render the full settings page (tab layout + submit + scripts).
+     *
      * @return void
      */
     public function render(): void {

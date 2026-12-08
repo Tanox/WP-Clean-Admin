@@ -74,6 +74,7 @@ class Error_Handler {
 
     /**
      * Constructor
+     *
      * @return mixed
      */
     private function __construct() {
@@ -84,6 +85,7 @@ class Error_Handler {
 
     /**
      * Initialize error handler
+     *
      * @return mixed
      */
     public function init() {

@@ -74,6 +74,7 @@ class Cache {
 
     /**
      * Constructor
+     *
      * @return mixed
      */
     private function __construct() {
@@ -82,6 +83,7 @@ class Cache {
 
     /**
      * Initialize cache manager
+     *
      * @return mixed
      */
     public function init() {
@@ -120,6 +122,7 @@ class Cache {
 
     /**
      * Load cache settings
+     *
      * @return array
      */
     private function load_cache_settings() {

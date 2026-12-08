@@ -47,6 +47,7 @@ class Resources {
 
     /**
      * Constructor
+     *
      * @return mixed
      */
     private function __construct() {
@@ -55,6 +56,7 @@ class Resources {
 
     /**
      * Initialize the resources module
+     *
      * @return void
      */
     public function init(): void {

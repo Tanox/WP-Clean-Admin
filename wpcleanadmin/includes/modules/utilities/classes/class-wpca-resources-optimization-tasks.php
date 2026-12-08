@@ -25,6 +25,7 @@ trait ResourcesOptimizationTasks {
 
     /**
      * Optimize frontend resources
+     *
      * @return void
      */
     public function optimize_frontend_resources(): void {
@@ -66,6 +67,7 @@ trait ResourcesOptimizationTasks {
 
     /**
      * Optimize admin resources
+     *
      * @return void
      */
     public function optimize_admin_resources(): void {
