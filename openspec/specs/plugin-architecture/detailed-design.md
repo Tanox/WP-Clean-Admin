@@ -86,7 +86,7 @@ wpcleanadmin/
 <?php
 /**
  * Plugin Name: WP Clean Admin
- * Plugin URI: https://github.com/Tanox/WP-Clean-Admin
+ * Plugin URI: https://github.com/sutchan/WP-Clean-Admin
  * Description: A comprehensive WordPress admin cleanup and optimization plugin
  * Version: 1.9.17
  * Author: Tanox

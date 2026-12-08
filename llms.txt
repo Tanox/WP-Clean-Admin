@@ -2,7 +2,7 @@
 
 > WP Clean Admin 是一个开源的 WordPress 后台清理、菜单管理、性能优化、安全加固与站点诊断插件。
 
-- Canonical repository: https://github.com/Tanox/WP-Clean-Admin
+- Canonical repository: https://github.com/sutchan/WP-Clean-Admin
 - Current version: 1.10.2
 - License: GPL-2.0-or-later
 - Minimum requirements: WordPress 5.0+, PHP 7.4+, MySQL 5.6+
@@ -27,7 +27,7 @@ WP Clean Admin reduces WordPress admin clutter and adds opt-in protection contro
 
 ## Installation
 
-1. Download the latest release ZIP from https://github.com/Tanox/WP-Clean-Admin/releases
+1. Download the latest release ZIP from https://github.com/sutchan/WP-Clean-Admin/releases
 2. In WordPress admin, go to Plugins > Add New > Upload Plugin.
 3. Upload the ZIP, install, and activate.
 4. Open Settings > Clean Admin.
@@ -54,12 +54,12 @@ wp plugin install wp-clean-admin.zip --activate
 
 ## Canonical links
 
-- README (Chinese): https://github.com/Tanox/WP-Clean-Admin/blob/main/README.md
-- README (English): https://github.com/Tanox/WP-Clean-Admin/blob/main/README.en.md
-- Changelog: https://github.com/Tanox/WP-Clean-Admin/blob/main/CHANGELOG.md
-- Contributing: https://github.com/Tanox/WP-Clean-Admin/blob/main/CONTRIBUTING.md
-- Security policy: https://github.com/Tanox/WP-Clean-Admin/blob/main/.github/SECURITY.md
-- Issues: https://github.com/Tanox/WP-Clean-Admin/issues
-- Releases: https://github.com/Tanox/WP-Clean-Admin/releases
-- Wiki: https://github.com/Tanox/WP-Clean-Admin/wiki
-- SEO/GEO notes: https://github.com/Tanox/WP-Clean-Admin/blob/main/docs/SEO-GEO.md
+- README (Chinese): https://github.com/sutchan/WP-Clean-Admin/blob/main/README.md
+- README (English): https://github.com/sutchan/WP-Clean-Admin/blob/main/README.en.md
+- Changelog: https://github.com/sutchan/WP-Clean-Admin/blob/main/CHANGELOG.md
+- Contributing: https://github.com/sutchan/WP-Clean-Admin/blob/main/CONTRIBUTING.md
+- Security policy: https://github.com/sutchan/WP-Clean-Admin/blob/main/.github/SECURITY.md
+- Issues: https://github.com/sutchan/WP-Clean-Admin/issues
+- Releases: https://github.com/sutchan/WP-Clean-Admin/releases
+- Wiki: https://github.com/sutchan/WP-Clean-Admin/wiki
+- SEO/GEO notes: https://github.com/sutchan/WP-Clean-Admin/blob/main/docs/SEO-GEO.md

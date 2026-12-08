@@ -8,10 +8,10 @@
 - `FAQ.md` — 常见问题
 - `Troubleshooting.md` — 故障排除
 
-GitHub Wiki 是独立 Git 仓库，且 REST API 不提供“创建首页”端点。仓库启用 Wiki 后，需要先在网页端创建任意首页，之后才能通过 `Tanox/WP-Clean-Admin.wiki.git` 克隆、提交并推送本目录内容。发布步骤：
+GitHub Wiki 是独立 Git 仓库，且 REST API 不提供“创建首页”端点。仓库启用 Wiki 后，需要先在网页端创建任意首页，之后才能通过 `sutchan/WP-Clean-Admin.wiki.git` 克隆、提交并推送本目录内容。发布步骤：
 
 ```bash
-git clone https://github.com/Tanox/WP-Clean-Admin.wiki.git wiki
+git clone https://github.com/sutchan/WP-Clean-Admin.wiki.git wiki
 cp docs/wiki/*.md wiki/
 cd wiki
 git add .

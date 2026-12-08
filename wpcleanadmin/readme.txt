@@ -25,7 +25,7 @@ WP Clean Admin helps you keep your WordPress dashboard fast, clean and secure:
 = Contribute =
 
 Development and issue tracking take place on GitHub:
-https://github.com/Tanox/WP-Clean-Admin
+https://github.com/sutchan/WP-Clean-Admin
 
 == Installation ==
 
@@ -48,7 +48,7 @@ database cleanups.
 == Changelog ==
 
 For the full changelog, see CHANGELOG.md in the plugin repository:
-https://github.com/Tanox/WP-Clean-Admin/blob/main/CHANGELOG.md
+https://github.com/sutchan/WP-Clean-Admin/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
 

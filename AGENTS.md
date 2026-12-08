@@ -149,11 +149,11 @@ openspec/
 
 ## 9. 重要链接
 
-- GitHub: https://github.com/Tanox/WP-Clean-Admin
+- GitHub: https://github.com/sutchan/WP-Clean-Admin
 - 开发规范: [`CONTRIBUTING.md`](CONTRIBUTING.md)
 - 文档索引: [`docs/README.md`](docs/README.md)
 - 任务清单: [`docs/tasks.md`](docs/tasks.md)
-- OpenSpec: https://github.com/Tanox/WP-Clean-Admin/tree/main/openspec
+- OpenSpec: https://github.com/sutchan/WP-Clean-Admin/tree/main/openspec
 - WordPress.org: 待发布
 
 ## 10. 许可证

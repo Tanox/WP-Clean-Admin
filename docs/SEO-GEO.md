@@ -2,7 +2,7 @@
 
 > **适用基线**：1.10.2　|　**更新日期**：2026-12-07　|　**状态**：进行中（Wiki 首页初始化待 GitHub 网页端）
 
-本文记录 `Tanox/WP-Clean-Admin` 仓库页面的搜索引擎优化（SEO）与生成式引擎优化（GEO）基线、实际改动、验收口径和可重复执行的检查方法。
+本文记录 `sutchan/WP-Clean-Admin` 仓库页面的搜索引擎优化（SEO）与生成式引擎优化（GEO）基线、实际改动、验收口径和可重复执行的检查方法。
 
 ## 1. 目标与边界
 
@@ -38,7 +38,7 @@
 | 仓库名称 | 保留 `WP-Clean-Admin`，避免破坏链接与发布流程 | GitHub API `name` |
 | 仓库描述 | 中英双语，覆盖 WordPress、后台清理、菜单管理、性能、安全、XML-RPC/REST、诊断 | GitHub API `description` |
 | Topics | 20 个：`wordpress`、`wordpress-plugin`、`dashboard`、`php`、`wordpress-admin`、`diagnostics`、`menu-manager`、`admin-cleanup`、`admin-bar`、`admin-menu`、`gpl-2`、`login-security`、`rest-api`、`site-health`、`two-factor-authentication`、`wp-admin`、`xml-rpc`、`database`、`performance`、`security` | GitHub API `/topics` |
-| Homepage | `https://github.com/Tanox/WP-Clean-Admin#readme`，HTTP 可访问 | 检查脚本 `homepage_live` |
+| Homepage | `https://github.com/sutchan/WP-Clean-Admin#readme`，HTTP 可访问 | 检查脚本 `homepage_live` |
 | Wiki | `has_wiki=true`；内容源 `docs/wiki/` 已就绪，首页需网页端初始化 | GitHub API + 本地文件 |
 | README.md | 16 个二级章节：目录、项目简介、项目速览、核心功能、安装、快速上手、使用示例、兼容性、FAQ、开发者文档、安全、链接、许可证、原型、更新日志、AI 摘要 | 本地统计 + 检查脚本 |
 | README.en.md | 与中文镜像对齐，同样包含 16 个二级章节 | 本地统计 |
@@ -78,7 +78,7 @@
 - 规范名称：WP Clean Admin
 - 别名：`wp-clean-admin`、WP Clean Admin WordPress plugin、WordPress 后台清理插件
 - 实体类型：WordPress admin cleanup and optimization plugin
-- 仓库：`https://github.com/Tanox/WP-Clean-Admin`
+- 仓库：`https://github.com/sutchan/WP-Clean-Admin`
 - 版本：1.10.1
 - 许可证：GPL-2.0-or-later
 - 运行环境：WordPress 5.0+、PHP 7.4+、MySQL 5.6+
@@ -116,7 +116,7 @@ GitHub 会剥离 README 中的 `<script>`，因此不在 README 内联 JSON-LD�
   "operatingSystem": "WordPress 5.0+, PHP 7.4+",
   "softwareVersion": "1.10.1",
   "license": "https://spdx.org/licenses/GPL-2.0-or-later.html",
-  "url": "https://github.com/Tanox/WP-Clean-Admin",
+  "url": "https://github.com/sutchan/WP-Clean-Admin",
   "description": "WordPress admin cleanup, menu management, performance, security hardening and diagnostics plugin."
 }
 ```
@@ -126,7 +126,7 @@ GitHub 会剥离 README 中的 `<script>`，因此不在 README 内联 JSON-LD�
 ### 7.1 远端检查（推送后）
 
 ```bash
-python tools/repo_seo_check.py --owner Tanox --repo WP-Clean-Admin \
+python tools/repo_seo_check.py --owner sutchan --repo WP-Clean-Admin \
   --output docs/seo-after-20261207.json
 ```
 
@@ -160,7 +160,7 @@ python tools/repo_seo_check.py --owner Tanox --repo WP-Clean-Admin \
 
 ### 7.4 社交预览验证
 
-GitHub 没有公开 social preview 上传 API。需打开 `https://github.com/Tanox/WP-Clean-Admin/settings`，在 Social preview 中上传 `assets/social-preview.jpg`。上传后已通过仓库页面 `og:image` 校验：返回 1280×640、148,992 字节，SHA256 与本地 `assets/social-preview.jpg` 一致。可用 Slack / X / LinkedIn 分享预览或第三方 OG 调试器复核；平台可能缓存旧图，需等待刷新或手动 Scrape Again。
+GitHub 没有公开 social preview 上传 API。需打开 `https://github.com/sutchan/WP-Clean-Admin/settings`，在 Social preview 中上传 `assets/social-preview.jpg`。上传后已通过仓库页面 `og:image` 校验：返回 1280×640、148,992 字节，SHA256 与本地 `assets/social-preview.jpg` 一致。可用 Slack / X / LinkedIn 分享预览或第三方 OG 调试器复核；平台可能缓存旧图，需等待刷新或手动 Scrape Again。
 
 ## 8. 效果评估口径
 

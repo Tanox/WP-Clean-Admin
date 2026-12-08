@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GitHub repository SEO/GEO checks for Tanox/WP-Clean-Admin."""
+"""GitHub repository SEO/GEO checks for sutchan/WP-Clean-Admin."""
 
 from __future__ import annotations
 

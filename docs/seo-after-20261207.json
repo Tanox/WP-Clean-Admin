@@ -1,5 +1,5 @@
 {
-  "repository": "Tanox/WP-Clean-Admin",
+  "repository": "sutchan/WP-Clean-Admin",
   "generated_at_utc": "2026-12-07T16:35:35.147379+00:00",
   "passed": 17,
   "total": 17,
@@ -27,7 +27,7 @@
     {
       "id": "homepage_live",
       "ok": true,
-      "detail": "https://github.com/Tanox/WP-Clean-Admin#readme"
+      "detail": "https://github.com/sutchan/WP-Clean-Admin#readme"
     },
     {
       "id": "license",
