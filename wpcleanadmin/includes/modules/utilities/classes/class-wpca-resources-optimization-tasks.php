@@ -6,7 +6,7 @@
  * 主类 `Resources` 通过 `use ResourcesOptimizationTasks;` 组合，公开 API 不变。
  *
  * @package WPCleanAdmin
- * @version 1.10.2
+ * @version 1.10.3
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15

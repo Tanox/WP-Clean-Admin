@@ -4,7 +4,7 @@
  * 收集表单状态并通过 AJAX 保存/重置；界面交互见 wpca-menu-manager-ui.js。
  *
  * @package WPCleanAdmin
- * @version 1.10.2
+ * @version 1.10.3
  * @author Tanox
  * @since 1.10.0
  */
@@ -34,7 +34,8 @@
     Menu.collect = function () {
         var settings = $.extend(true, {}, data.settings || {});
         var items = settings.menu_items || {};
-        var subItems = settings.submenu_items || {};
+        // 子菜单设置必须以普通对象承载 slug 键；数组会被 jQuery 序列化丢弃。
+        var subItems = $.extend(true, {}, settings.submenu_items || {});
         var cleanItems = {};
 
         settings.enabled = true;

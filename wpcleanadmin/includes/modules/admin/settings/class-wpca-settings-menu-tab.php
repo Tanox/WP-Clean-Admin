@@ -6,7 +6,7 @@
  * 显示/隐藏与受保护菜单提示。数据读写统一走 Menu_Customizer。
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
- * @version 1.10.2
+ * @version 1.10.3
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.10.0

@@ -5,7 +5,7 @@
  * 承载数据库（options 表）缓存后端的读写删清逻辑，从 Cache 主类抽取。
  *
  * @package WPCleanAdmin
- * @version  1.10.2
+ * @version  1.10.3
  * @author Tanox
  * @since 1.9.14
  */
