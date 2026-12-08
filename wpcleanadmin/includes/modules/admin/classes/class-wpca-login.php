@@ -3,7 +3,7 @@
  * WPCleanAdmin Login Class
  *
  * @package WPCleanAdmin
- * @version 1.10.1
+ * @version 1.10.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -100,7 +100,7 @@ class Login {
         // Handle CAPTCHA image request（仅在验证码启用时响应，避免任意访客触发 transient 写入）
         if ( isset( $_GET['wpca_captcha'] ) && is_scalar( $_GET['wpca_captcha'] ) && '1' === (string) $_GET['wpca_captcha'] ) {
             $settings = function_exists( '\wpca_get_settings' ) ? \wpca_get_settings() : array();
-            if ( ! empty( $settings['login']['login_captcha'] ) ) {
+            if ( ! empty( $settings['login']['login_captcha'] ) && $this->captcha->is_available() ) {
                 $this->captcha->generate_captcha_image();
             }
         }

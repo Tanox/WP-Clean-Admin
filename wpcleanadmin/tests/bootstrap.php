@@ -48,6 +48,11 @@ if ( ! function_exists( 'get_option' ) ) {
 
 if ( ! function_exists( 'update_option' ) ) {
     function update_option( $key = '', $value = '' ) {
+        if ( array_key_exists( $key, $GLOBALS['wpca_test_options'] ) && $GLOBALS['wpca_test_options'][ $key ] === $value ) {
+            // 与 WordPress 行为一致：值未变化时返回 false，供“未变更也算成功”的回归测试使用。
+            return false;
+        }
+
         $GLOBALS['wpca_test_options'][ $key ] = $value;
         return true;
     }

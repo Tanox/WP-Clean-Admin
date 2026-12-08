@@ -64,6 +64,16 @@ class SettingsValidationTest extends TestCase {
         $this->assertSame( 60, $validated['performance']['cache_expiration'] );
     }
 
+    public function test_checkbox_array_input_is_treated_as_unchecked(): void {
+        $validated = Settings_Validation::getInstance()->validate(
+            array(
+                'general' => array( 'clean_admin_bar' => array( 'malformed' ) ),
+            )
+        );
+
+        $this->assertSame( 0, $validated['general']['clean_admin_bar'] );
+    }
+
     public function test_invalid_select_falls_back_to_first_option(): void {
         $validated = Settings_Validation::getInstance()->validate(
             array(

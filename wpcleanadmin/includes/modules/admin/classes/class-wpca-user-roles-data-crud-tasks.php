@@ -6,7 +6,7 @@
  * 主类 `User_Roles_Data` 通过 `use UserRolesDataCrudTasks;` 组合。
  *
  * @package WPCleanAdmin
- * @version 1.10.1
+ * @version 1.10.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -24,6 +24,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 trait UserRolesDataCrudTasks {
 
     /**
+     * WordPress 内置角色不允许通过插件 API 删除或覆盖
+     *
+     * @param string $role_slug Role slug.
+     * @return bool
+     */
+    private function is_builtin_role( string $role_slug ): bool {
+        return in_array( $role_slug, array( 'administrator', 'editor', 'author', 'contributor', 'subscriber' ), true );
+    }
+
+    /**
      * Create new role
      *
      * @param string $role_slug
@@ -36,6 +46,11 @@ trait UserRolesDataCrudTasks {
             'success' => false,
             'message' => \__( 'Failed to create role', \WPCA_TEXT_DOMAIN )
         );
+
+        if ( '' === $role_slug || $this->is_builtin_role( $role_slug ) ) {
+            $result['message'] = \__( 'Invalid or built-in role name', \WPCA_TEXT_DOMAIN );
+            return $result;
+        }
 
         // Check if role already exists
         if ( function_exists( 'get_role' ) && \get_role( $role_slug ) ) {
@@ -72,6 +87,11 @@ trait UserRolesDataCrudTasks {
             return $result;
         }
 
+        if ( $this->is_builtin_role( (string) $role_slug ) ) {
+            $result['message'] = \__( 'Built-in roles cannot be deleted', \WPCA_TEXT_DOMAIN );
+            return $result;
+        }
+
         // Delete role
         if ( function_exists( '\remove_role' ) && \remove_role( $role_slug ) ) {
             $result['success'] = true;
@@ -105,6 +125,11 @@ trait UserRolesDataCrudTasks {
         // Check if new role already exists
         if ( function_exists( 'get_role' ) && \get_role( $new_role_slug ) ) {
             $result['message'] = \__( 'New role already exists', \WPCA_TEXT_DOMAIN );
+            return $result;
+        }
+
+        if ( '' === (string) $new_role_slug || $this->is_builtin_role( (string) $new_role_slug ) ) {
+            $result['message'] = \__( 'Invalid or built-in role name', \WPCA_TEXT_DOMAIN );
             return $result;
         }
 

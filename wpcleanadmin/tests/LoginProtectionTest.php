@@ -110,6 +110,14 @@ class LoginProtectionTest extends TestCase {
         $this->assertSame( '287082', $totp->generate_otp( $secret, 1 ) );
     }
 
+    public function test_generated_two_factor_secret_is_160_bit(): void {
+        $two_factor = new Login_TwoFactor();
+        $secret     = $two_factor->create_random_secret();
+
+        $this->assertSame( 32, strlen( $secret ) );
+        $this->assertMatchesRegularExpression( '/^[A-Z2-7]{32}$/', $secret );
+    }
+
     public function test_totp_ignores_line_breaks_in_secret(): void {
         $totp = new Login_TOTP();
 

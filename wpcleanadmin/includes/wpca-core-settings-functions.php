@@ -5,7 +5,7 @@
  * 承载插件选项的读取、写入与递归消毒，从 wpca-core-functions.php 按职责抽取。
  *
  * @package WPCleanAdmin
- * @version 1.10.1
+ * @version 1.10.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.10
@@ -88,15 +88,33 @@ function wpca_update_settings( $settings ) {
 
     // Allow other plugins to modify settings before saving
     if ( function_exists( 'apply_filters' ) ) {
-        $validated_settings = \apply_filters( 'wpca_update_settings', $validated_settings );
+        $filtered = \apply_filters( 'wpca_update_settings', $validated_settings );
+        if ( is_array( $filtered ) ) {
+            $validated_settings = $filtered;
+        }
     }
 
-    $updated = function_exists( 'update_option' ) ? \update_option( 'wpca_settings', $validated_settings ) : false;
+    // 合并现有设置：update API 允许只提交部分分组，不能因缺失分组而清空其它设置。
+    $existing = function_exists( 'wpca_get_settings' )
+        ? \wpca_get_settings()
+        : ( function_exists( 'get_option' ) ? \get_option( 'wpca_settings', array() ) : array() );
+    $merged = ( function_exists( 'wpca_merge_settings' ) && is_array( $existing ) )
+        ? \wpca_merge_settings( $existing, $validated_settings )
+        : $validated_settings;
+
+    $updated = function_exists( 'update_option' ) ? \update_option( 'wpca_settings', $merged ) : false;
 
     // 写路径后失效请求级缓存，保证同请求内读取到最新设置
     wpca_flush_settings_cache();
 
-    return $updated;
+    if ( $updated ) {
+        return true;
+    }
+
+    // WordPress 在值未变化时返回 false；写入后读回一致应视为成功。
+    $stored = function_exists( 'get_option' ) ? \get_option( 'wpca_settings', array() ) : array();
+
+    return is_array( $stored ) && $stored === $merged;
 }
 
 /**

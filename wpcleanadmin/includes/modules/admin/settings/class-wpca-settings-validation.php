@@ -6,7 +6,7 @@
  * 未在声明中的既有键（菜单定制、权限、自定义角色等）原样保留，避免保存设置时被清空。
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
- * @version  1.10.1
+ * @version  1.10.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -84,8 +84,11 @@ class Settings_Validation {
 
         switch ( $field['type'] ) {
             case 'checkbox':
-                // 未勾选的复选框不会出现在提交数据中，按关闭处理
-                return ( null !== $raw && '' !== $raw && '0' !== (string) $raw ) ? 1 : 0;
+                // 未勾选的复选框不会出现在提交数据中，按关闭处理；
+                // 数组/对象等异常输入不得触发 Array to string 警告。
+                $checkbox_value = is_scalar( $raw ) ? (string) $raw : '';
+
+                return ( '' !== $checkbox_value && '0' !== $checkbox_value ) ? 1 : 0;
 
             case 'number':
                 $value = is_numeric( $raw ) ? (int) $raw : 0;

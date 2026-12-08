@@ -3,7 +3,7 @@
  * WPCleanAdmin Menu Manager Class
  *
  * @package WPCleanAdmin
- * @version 1.10.1
+ * @version 1.10.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -97,8 +97,8 @@ class Menu_Manager {
             \add_action( 'admin_bar_menu', array( $this, 'remove_wp_logo_node' ), 999 );
         }
 
-        // Apply menu customizations（内部按 menu_items / menu_order 决定是否执行）
-        $this->simplify_admin_menu_by_settings();
+        // 菜单排序/隐藏统一由 Menu_Customizer（wpca_menu_customizer_settings）处理；
+        // 旧的 menu.menu_items 逻辑已废弃，不能再次执行，否则会与定制器冲突。
 
         // Apply role-based menu restrictions（内部按 role_based_restrictions 决定是否执行）
         \add_action( 'admin_menu', array( $this, 'apply_role_based_menu_restrictions' ), 999 );

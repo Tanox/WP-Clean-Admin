@@ -6,7 +6,7 @@
  * 主类 `User_Roles` 通过 `use UserRolesCapabilitiesTasks;` 组合。
  *
  * @package WPCleanAdmin
- * @version 1.10.1
+ * @version 1.10.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15

@@ -5,7 +5,7 @@
  * 承载登录 CAPTCHA 的生成、图像渲染与校验逻辑，从 Login 主类抽取。
  *
  * @package WPCleanAdmin
- * @version  1.10.1
+ * @version  1.10.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -27,6 +27,21 @@ class Login_Captcha {
     use LoginCaptchaImageTasks;
 
     /**
+     * 当前环境是否具备生成 PNG 验证码所需的 GD 能力
+     *
+     * @return bool
+     */
+    public function is_available(): bool {
+        foreach ( array( 'imagecreatetruecolor', 'imagecolorallocate', 'imagefilledrectangle', 'imageline', 'imagestring', 'imagepng', 'imagedestroy' ) as $function ) {
+            if ( ! function_exists( $function ) ) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
      * Initialize CAPTCHA hooks
      */
     public function init(): void {
@@ -37,6 +52,11 @@ class Login_Captcha {
         // 未在设置中启用时完全不注册钩子，避免登录页被强制要求验证码
         $settings = function_exists( '\wpca_get_settings' ) ? \wpca_get_settings() : array();
         if ( empty( $settings['login']['login_captcha'] ) ) {
+            return;
+        }
+
+        // GD 不可用时无法生成图片；此时不注册强制校验，避免所有用户被锁在登录页外。
+        if ( ! $this->is_available() ) {
             return;
         }
 
@@ -140,7 +160,9 @@ class Login_Captcha {
             return new \WP_Error( 'invalid_captcha', \__( 'Invalid CAPTCHA code. Please try again.', \WPCA_TEXT_DOMAIN ) );
         }
 
-        $raw_code       = function_exists( '\wp_unslash' ) ? \wp_unslash( $_POST['wpca_captcha'] ) : $_POST['wpca_captcha'];
+        $raw_code       = ( function_exists( '\wp_unslash' ) && is_scalar( $_POST['wpca_captcha'] ) )
+            ? \wp_unslash( $_POST['wpca_captcha'] )
+            : '';
         $submitted_code = function_exists( '\sanitize_text_field' ) ? \sanitize_text_field( $raw_code ) : $raw_code;
 
         // Get stored CAPTCHA code

@@ -6,7 +6,7 @@
  * 主类 `Settings` 通过 `use SettingsRenderTasks;` 组合。
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
- * @version 1.10.1
+ * @version 1.10.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15

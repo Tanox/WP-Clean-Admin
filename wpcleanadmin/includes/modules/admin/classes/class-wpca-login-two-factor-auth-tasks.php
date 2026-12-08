@@ -6,7 +6,7 @@
  * 主类 `Login_TwoFactor` 通过 `use LoginTwoFactorAuthTasks;` 组合。
  *
  * @package WPCleanAdmin
- * @version 1.10.1
+ * @version 1.10.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -92,30 +92,6 @@ trait LoginTwoFactorAuthTasks {
         }
 
         return new \WP_Error( 'wpca_two_factor_required', $message );
-    }
-
-    /**
-     * Handle two-factor authentication failure
-     *
-     * @param string $username
-     */
-    public function handle_two_factor_failure( $username ): void {
-        if ( ! isset( $_POST['wpca_two_factor_code'] ) ) {
-            return;
-        }
-
-        if ( function_exists( '\add_action' ) ) {
-            \add_action( 'login_message', array( $this, 'render_two_factor_error' ) );
-        }
-    }
-
-    /**
-     * 输出两步验证失败提示
-     *
-     * @return string
-     */
-    public function render_two_factor_error(): string {
-        return '<div id="login_error">' . \esc_html( \__( 'Invalid authentication code. Please try again.', WPCA_TEXT_DOMAIN ) ) . '</div>';
     }
 
     /**

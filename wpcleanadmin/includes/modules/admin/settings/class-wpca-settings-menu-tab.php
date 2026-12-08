@@ -6,7 +6,7 @@
  * 显示/隐藏与受保护菜单提示。数据读写统一走 Menu_Customizer。
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
- * @version 1.10.1
+ * @version 1.10.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.10.0
@@ -170,7 +170,10 @@ class Settings_Menu_Tab {
      * @return string
      */
     private function dom_id( string $prefix, string $slug, int $index ): string {
-        $clean = function_exists( '\sanitize_html_class' ) ? \sanitize_html_class( $slug ) : \preg_replace( '/[^a-z0-9_-]/i', '-', $slug );
+        // 菜单 slug 常包含点号（edit-comments.php），sanitize_html_class() 会直接删除点号，
+        // 导致 ID 变成 edit-commentsphp 这类难读值；这里统一替换为连字符。
+        $clean = \preg_replace( '/[^a-z0-9_-]+/i', '-', $slug );
+        $clean = strtolower( trim( (string) $clean, '-' ) );
 
         if ( '' === $clean ) {
             $clean = 'item';

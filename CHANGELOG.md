@@ -1,7 +1,44 @@
 # Changelog
 
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `WPCA_VERSION` 为派生声明。
-> 变更格式见 `CONTRIBUTING.md` §5；版本更新与同步流程见 `CONTRIBUTING.md` §9 与 `docs/版本管理规范.md`。纯文档变更不提升插件版本，记录于 `[Unreleased]`。
+> 变更格式见 `CONTRIBUTING.md` §5；版本更新与同步流程见 `CONTRIBUTING.md` §9 与 [`docs/版本管理规范.md`](docs/版本管理规范.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。
+
+## [1.10.2] - 2026-12-08
+
+### 修复（Fixed）
+
+- fix(security): 安全响应头改为后台、登录页、前台与 REST 分别发送；补齐 `X-Content-Type-Options`、`Referrer-Policy`、`X-XSS-Protection`，仅后台/登录页发送 `X-Frame-Options: SAMEORIGIN`，避免影响前台 iframe 兼容性
+- fix(security): 启用 XML-RPC 关闭时在请求早期直接返回 403，阻止 `system.listMethods` 等未认证方法继续暴露
+- fix(login): 验证码在 GD 扩展缺失时不再注册强制校验，避免所有用户被锁在登录页外；验证码输入增加标量校验，图片坐标强制为整数，消除 PHP 8.1+ 浮点隐式转换弃用警告
+- fix(login): 移除两步验证失败时重复输出 `id="login_error"` 的钩子，保留 WordPress 自身错误提示；TOTP 密钥由 80 bit 提升至 160 bit（32 位 Base32），个人资料页支持“生成密钥并同次输入验证码”一步启用
+- fix(settings): `wpca_update_settings()` 与 `Menu_Customizer_Options::save_settings()` 改为合并现有配置；仅提交部分分组时不再清空其它设置，值未变化时也返回成功
+- fix(menu): 菜单排序改用内部排序键，不再覆盖 WordPress 菜单项索引 5 的 hookname；排序后清理内部键，分隔符补齐 7 个字段，分组 slug 做 HTML class 清洗
+- fix(menu): 移除已废弃的 `menu.menu_items` 简化逻辑，避免与菜单定制器 `wpca_menu_customizer_settings` 冲突；删除未使用的 `simplify_admin_menu*` 方法
+- fix(ui): 设置页菜单 DOM ID 将点号统一替换为连字符（如 `wpca-menu-item-edit-comments-php-2`），便于调试定位
+- fix(dashboard): 数据库大小查询失败时显示“不可用”，SQLite 等无 `information_schema` 环境不再显示空白；零字节显示 `0 B`
+- fix(cache): 文件缓存清理保留 `.htaccess` / `index.php` 保护文件；数据库缓存清理在批次无删除时立即结束，避免 500 条未过期记录造成死循环；`clear('all')` 不再因前一个后端失败而短路
+- fix(uninstall): 缓存目录优先使用 `wp_upload_dir()` 的 `basedir`，兼容自定义上传目录
+- fix(permissions): 受限页为 `index.php` / `admin.php` 时重定向到站点首页，避免重定向回 `admin_url()` 形成循环
+- fix(roles): 创建、复制、删除角色时阻止覆盖或删除 WordPress 内置角色
+- fix(error): 未捕获异常在非 CLI 且响应头未发送时返回 HTTP 500；非调试模式只输出 `Internal Server Error`，并增加日志写入递归保护
+- fix(lifecycle): 停用插件时清除 `wpca_cache_cleanup` 定时任务，避免停用后仍执行后台清理
+- fix(i18n): 补齐“不可用”、验证码 GD 缺失、内置角色保护等新增文案的 POT / zh_CN / en_US 翻译
+
+### 测试（Tests）
+
+- test: 新增设置部分更新保留其它分组、未变化更新返回成功、菜单排序保留 hookname、复选框数组输入按未勾选、160-bit 两步验证密钥等回归用例
+- test: PHPUnit 由 72 tests / 329 assertions 提升至 **78 tests / 344 assertions 全绿**
+
+### 变更（Changed）
+
+- build: 根 `VERSION` 提升至 `1.10.2`，运行 `php tools/version-sync.php --write` 同步全部受管版本声明
+- refactor: 菜单分组 CRUD 从 `Menu_Customizer_Options` 拆出 `MenuCustomizerOptionsGroupsTasks` trait，主文件降至 134 行；全插件 >200 行 PHP 文件数为 **0**
+
+### 验证（Verification）
+
+- 便携 PHP 8.3.37：全量 PHP lint **124 文件 0 失败**；JS `node --check` **6 文件 0 失败**
+- 真实 WordPress 7.1.5 + SQLite：设置保存、六个 Tab 页面、安全响应头、XML-RPC 403、验证码 PNG、登录失败锁定、2FA 正确/错误登录、仪表盘 AJAX、菜单排序/隐藏、缓存保护文件、异常 HTTP 500、停用清理 cron 均已实测
+- 兼容边界：未实测 PHP 7.4 / WordPress 5.0 / MySQL 5.6 / 多站点 / Nginx；相关回归仍以 CI 为准
 
 ## [Unreleased]
 

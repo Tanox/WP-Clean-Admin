@@ -6,7 +6,7 @@
  * 仅在用户提交有效验证码后启用，避免“有密钥却从未录入验证器”导致登录被锁。
  *
  * @package WPCleanAdmin
- * @version 1.10.1
+ * @version 1.10.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18
@@ -131,11 +131,9 @@ trait LoginTwoFactorProfileTasks {
             return;
         }
 
-        // 尚未生成密钥时先生成，供用户下一次加载资料页时录入验证器
+        // 尚未生成密钥时先生成；如果同时提交了验证码，则直接用新密钥校验并启用。
         if ( '' === $this->get_two_factor_secret( $user_id ) ) {
             $this->generate_two_factor_secret( $user_id );
-
-            return;
         }
 
         if ( '' === $code ) {

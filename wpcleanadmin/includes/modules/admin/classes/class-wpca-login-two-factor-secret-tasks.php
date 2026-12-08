@@ -6,7 +6,7 @@
  * 主类 `Login_TwoFactor` 通过 `use LoginTwoFactorSecretTasks;` 组合。
  *
  * @package WPCleanAdmin
- * @version 1.10.1
+ * @version 1.10.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -90,7 +90,7 @@ trait LoginTwoFactorSecretTasks {
         $chars  = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
         $secret = '';
 
-        for ( $i = 0; $i < 16; $i++ ) {
+        for ( $i = 0; $i < 32; $i++ ) {
             $secret .= $chars[ random_int( 0, strlen( $chars ) - 1 ) ];
         }
 

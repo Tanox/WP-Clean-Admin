@@ -6,7 +6,7 @@
  * 主类 `Menu_Customizer_Tree` 通过 `use MenuCustomizerTreeOrderTasks;` 组合。
  *
  * @package WPCleanAdmin
- * @version 1.10.1
+ * @version 1.10.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -34,48 +34,64 @@ trait MenuCustomizerTreeOrderTasks {
             return;
         }
 
-        $order_index = array_flip( array_values( $menu_order ) );
+        // 非法/嵌套值不能进入 array_flip，否则会触发数组键类型警告。
+        $normalized_order = array();
+        foreach ( array_values( $menu_order ) as $order_slug ) {
+            if ( is_scalar( $order_slug ) && '' !== (string) $order_slug ) {
+                $normalized_order[] = (string) $order_slug;
+            }
+        }
+
+        if ( empty( $normalized_order ) ) {
+            return;
+        }
+
+        $order_index = array_flip( $normalized_order );
         $base_rank   = count( $order_index );
-        $ranked      = array();
         $last_rank   = 0;
 
         foreach ( $menu as $index => $menu_item ) {
-            $slug = isset( $menu_item[2] ) ? $menu_item[2] : '';
+            $slug         = ( isset( $menu_item[2] ) && is_scalar( $menu_item[2] ) ) ? (string) $menu_item[2] : '';
             $is_separator = ( '' === $slug || 0 === strpos( $slug, 'separator' ) );
 
             if ( $is_separator ) {
                 // 分隔符跟随前一个菜单项，避免排序后被推到菜单末尾
                 $rank = $last_rank;
             } elseif ( isset( $order_index[ $slug ] ) ) {
-                $rank      = $order_index[ $slug ];
+                $rank      = (int) $order_index[ $slug ];
                 $last_rank = $rank;
             } else {
-                $rank      = $base_rank + $index;
+                $rank      = $base_rank + (int) $index;
                 $last_rank = $rank;
             }
 
-            $ranked[] = array(
-                'rank'  => $rank,
-                'index' => $index,
-                'item'  => $menu_item,
-            );
+            // 使用独立排序键，避免覆盖 WordPress 菜单项 hookname（索引 5）。
+            $menu[ $index ]['_wpca_order'] = $rank;
+            $menu[ $index ]['_wpca_index'] = (int) $index;
         }
 
-        usort(
-            $ranked,
-            static function ( $a, $b ) {
-                if ( $a['rank'] === $b['rank'] ) {
-                    return $a['index'] <=> $b['index'];
+        \usort(
+            $menu,
+            static function ( $left, $right ) {
+                $left_position  = isset( $left['_wpca_order'] ) ? (int) $left['_wpca_order'] : PHP_INT_MAX;
+                $right_position = isset( $right['_wpca_order'] ) ? (int) $right['_wpca_order'] : PHP_INT_MAX;
+
+                if ( $left_position === $right_position ) {
+                    $left_index  = isset( $left['_wpca_index'] ) ? (int) $left['_wpca_index'] : PHP_INT_MAX;
+                    $right_index = isset( $right['_wpca_index'] ) ? (int) $right['_wpca_index'] : PHP_INT_MAX;
+
+                    return $left_index <=> $right_index;
                 }
 
-                return $a['rank'] <=> $b['rank'];
+                return $left_position <=> $right_position;
             }
         );
 
-        $menu = array();
-        foreach ( $ranked as $entry ) {
-            $menu[] = $entry['item'];
+        // 排序完成后移除内部键，保持 WordPress 菜单项原始结构。
+        foreach ( $menu as &$sorted_item ) {
+            unset( $sorted_item['_wpca_order'], $sorted_item['_wpca_index'] );
         }
+        unset( $sorted_item );
     }
 
     /**
@@ -94,11 +110,16 @@ trait MenuCustomizerTreeOrderTasks {
                 continue;
             }
 
-            $group_menu_items = isset( $group_settings['menu_items'] ) ? $group_settings['menu_items'] : array();
+            $group_menu_items = isset( $group_settings['menu_items'] ) && is_array( $group_settings['menu_items'] )
+                ? $group_settings['menu_items']
+                : array();
 
             if ( empty( $group_menu_items ) ) {
                 continue;
             }
+
+            $group_menu_items = array_map( 'strval', array_filter( $group_menu_items, 'is_scalar' ) );
+            $group_id         = (string) $group_id;
 
             $grouped_items   = array();
             $remaining_items = array();
@@ -106,7 +127,7 @@ trait MenuCustomizerTreeOrderTasks {
             $first_grouped   = true;
 
             foreach ( $menu as $menu_item ) {
-                $menu_slug = isset( $menu_item[2] ) ? $menu_item[2] : '';
+                $menu_slug = ( isset( $menu_item[2] ) && is_scalar( $menu_item[2] ) ) ? (string) $menu_item[2] : '';
 
                 if ( in_array( $menu_slug, $group_menu_items, true ) ) {
                     if ( $first_grouped ) {
@@ -120,13 +141,16 @@ trait MenuCustomizerTreeOrderTasks {
             }
 
             if ( ! empty( $grouped_items ) ) {
+                $group_slug     = function_exists( '\sanitize_html_class' ) ? \sanitize_html_class( $group_id ) : \preg_replace( '/[^a-z0-9_-]/i', '-', $group_id );
+                $group_slug     = '' !== $group_slug ? $group_slug : 'group';
                 $separator_item = array(
                     '',
                     'read',
-                    'separator-' . $group_id,
+                    'separator-' . $group_slug,
                     '',
-                    'wpca-menu-group wpca-menu-group-' . ( function_exists( '\sanitize_html_class' ) ? \sanitize_html_class( $group_id ) : $group_id ),
-                    $insert_position
+                    'wpca-menu-group wpca-menu-group-' . $group_slug,
+                    '',
+                    ''
                 );
 
                 $new_menu   = array_slice( $remaining_items, 0, $insert_position );

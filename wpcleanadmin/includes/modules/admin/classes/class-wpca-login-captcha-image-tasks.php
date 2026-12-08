@@ -6,7 +6,7 @@
  * 主类 `Login_Captcha` 通过 `use LoginCaptchaImageTasks;` 组合。
  *
  * @package WPCleanAdmin
- * @version 1.10.1
+ * @version 1.10.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18
@@ -28,7 +28,7 @@ trait LoginCaptchaImageTasks {
      */
     public function generate_captcha_image(): void {
         // GD 扩展缺失时直接返回 500，避免调用未定义函数导致致命错误
-        if ( ! function_exists( 'imagecreatetruecolor' ) ) {
+        if ( ! method_exists( $this, 'is_available' ) || ! $this->is_available() ) {
             if ( function_exists( '\status_header' ) ) {
                 \status_header( 500 );
             }
@@ -61,8 +61,10 @@ trait LoginCaptchaImageTasks {
         $font        = 5;
         $text_width  = imagefontwidth( $font ) * strlen( $code );
         $text_height = imagefontheight( $font );
-        $x           = ( $width - $text_width ) / 2;
-        $y           = ( $height - $text_height ) / 2;
+        $x           = (int) ( ( $width - $text_width ) / 2 );
+        $y           = (int) ( ( $height - $text_height ) / 2 );
+        $width       = (int) $width;
+        $height      = (int) $height;
 
         imagestring( $image, $font, $x, $y, $code, $text_color );
 

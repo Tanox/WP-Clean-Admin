@@ -6,7 +6,7 @@
  * 主类 `Error_Handler` 通过 `use ErrorHandlingTasks;` 组合。
  *
  * @package WPCleanAdmin\Modules\Core\Classes
- * @version 1.10.1
+ * @version 1.10.2
  * @author Tanox
  * @since 1.8.0
  */
@@ -71,8 +71,22 @@ trait ErrorHandlingTasks {
 
         $this->log( $error );
 
+        $is_cli = \defined( 'WP_CLI' ) && WP_CLI;
+        $debug  = \defined( 'WP_DEBUG' ) && WP_DEBUG;
+
+        if ( ! $is_cli && ! \headers_sent() ) {
+            // 致命异常至少要返回 500，避免用户/监控看到“HTTP 200 空白页”。
+            if ( function_exists( '\status_header' ) ) {
+                \status_header( 500 );
+            }
+
+            if ( ! $debug ) {
+                echo 'Internal Server Error';
+            }
+        }
+
         // Display error for debugging
-        if ( \defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+        if ( $debug ) {
             echo '<pre>';
             echo \esc_html( 'Uncaught Exception: ' . $exception->getMessage() . ' in ' . $exception->getFile() . ':' . $exception->getLine() . '\n' );
             echo \esc_html( $exception->getTraceAsString() );

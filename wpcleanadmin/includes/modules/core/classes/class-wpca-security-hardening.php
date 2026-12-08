@@ -6,7 +6,7 @@
  * 设置未开启时不注册任何钩子，保持 WordPress 默认行为。
  *
  * @package WPCleanAdmin\Modules\Core\Classes
- * @version 1.10.1
+ * @version 1.10.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18
@@ -44,6 +44,23 @@ class Security_Hardening {
         }
 
         if ( ! empty( $settings['security']['disable_xmlrpc'] ) ) {
+            // 在 xmlrpc.php 请求早期直接返回 403，避免 system.* 等方法仍然暴露。
+            if ( defined( 'XMLRPC_REQUEST' ) && XMLRPC_REQUEST ) {
+                if ( function_exists( '\status_header' ) ) {
+                    \status_header( 403 );
+                }
+
+                if ( function_exists( '\wp_die' ) ) {
+                    \wp_die(
+                        \esc_html__( 'XML-RPC services are disabled.', WPCA_TEXT_DOMAIN ),
+                        '',
+                        array( 'response' => 403 )
+                    );
+                }
+
+                exit;
+            }
+
             \add_filter( 'xmlrpc_enabled', '__return_false' );
             \add_filter( 'xmlrpc_methods', array( $this, 'filter_xmlrpc_methods' ) );
         }

@@ -5,7 +5,7 @@
  * 承载后台访问与特定页面的限制/重定向逻辑，从 Permissions 主类抽取。
  *
  * @package WPCleanAdmin
- * @version  1.10.1
+ * @version  1.10.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -73,9 +73,14 @@ class Permissions_Restrict {
             if ( '' !== $current_page && in_array( $current_page, $restricted_pages, true ) ) {
                 // Check if user has access to restricted page
                 if ( ! ( function_exists( 'current_user_can' ) && \current_user_can( 'manage_options' ) ) ) {
-                    // Redirect to admin dashboard
-                    if ( function_exists( 'wp_redirect' ) && function_exists( 'admin_url' ) ) {
-                        \wp_redirect( \admin_url() );
+                    // 仪表盘/后台入口本身被限制时不能重定向回 admin_url()，否则形成循环。
+                    $dashboard_pages = array( 'index.php', 'admin.php' );
+                    $redirect_url    = in_array( $current_page, $dashboard_pages, true )
+                        ? ( function_exists( 'home_url' ) ? \home_url() : '' )
+                        : ( function_exists( 'admin_url' ) ? \admin_url() : '' );
+
+                    if ( '' !== $redirect_url && function_exists( 'wp_redirect' ) ) {
+                        \wp_redirect( $redirect_url );
                         exit;
                     }
                 }

@@ -5,7 +5,7 @@
  * 承载菜单定制设置的读写与分组 CRUD，从 Menu_Customizer 主类抽取。
  *
  * @package WPCleanAdmin
- * @version  1.10.1
+ * @version  1.10.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -17,11 +17,15 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
+require_once __DIR__ . '/class-wpca-menu-customizer-options-groups-tasks.php';
+
 
 /**
  * 菜单定制设置操作类
  */
 class Menu_Customizer_Options {
+
+    use MenuCustomizerOptionsGroupsTasks;
 
     const OPTION_KEY = 'wpca_menu_customizer_settings';
 
@@ -61,7 +65,24 @@ class Menu_Customizer_Options {
      * @return bool
      */
     public function save_settings( array $settings ): bool {
-        return ( function_exists( '\update_option' ) ? \update_option( self::OPTION_KEY, $settings ) : false );
+        if ( ! function_exists( '\update_option' ) ) {
+            return false;
+        }
+
+        // 保留未提交的键，允许调用方只更新部分设置。
+        $current  = $this->get_settings();
+        $settings = array_merge( $current, $settings );
+
+        if ( function_exists( '\get_option' ) && \get_option( self::OPTION_KEY, null ) === $settings ) {
+            return true;
+        }
+
+        if ( \update_option( self::OPTION_KEY, $settings ) ) {
+            return true;
+        }
+
+        // WordPress 在值未变化时返回 false；读回一致同样视为保存成功。
+        return function_exists( '\get_option' ) && \get_option( self::OPTION_KEY, null ) === $settings;
     }
 
     /**
@@ -80,91 +101,6 @@ class Menu_Customizer_Options {
         }
 
         return \delete_option( self::OPTION_KEY );
-    }
-
-    /**
-     * Create a new menu group
-     *
-     * @param string $group_id
-     * @param string $group_name
-     * @param array  $menu_items
-     * @return bool
-     */
-    public function create_menu_group( $group_id, $group_name, $menu_items = array() ): bool {
-        if ( empty( $group_id ) || empty( $group_name ) ) {
-            return false;
-        }
-
-        $settings = $this->get_settings();
-
-        if ( ! isset( $settings['menu_groups'] ) ) {
-            $settings['menu_groups'] = array();
-        }
-
-        $settings['menu_groups'][ $group_id ] = array(
-            'name'       => $group_name,
-            'menu_items' => $menu_items,
-            'enabled'    => true,
-            'created_at' => date( 'Y-m-d H:i:s' )
-        );
-
-        return $this->save_settings( $settings );
-    }
-
-    /**
-     * Delete a menu group
-     *
-     * @param string $group_id
-     * @return bool
-     */
-    public function delete_menu_group( $group_id ): bool {
-        if ( empty( $group_id ) ) {
-            return false;
-        }
-
-        $settings = $this->get_settings();
-
-        if ( isset( $settings['menu_groups'][ $group_id ] ) ) {
-            unset( $settings['menu_groups'][ $group_id ] );
-            return $this->save_settings( $settings );
-        }
-
-        return false;
-    }
-
-    /**
-     * Update menu group settings
-     *
-     * @param string $group_id
-     * @param array  $group_settings
-     * @return bool
-     */
-    public function update_menu_group( $group_id, $group_settings ): bool {
-        if ( empty( $group_id ) || empty( $group_settings ) ) {
-            return false;
-        }
-
-        $settings = $this->get_settings();
-
-        if ( isset( $settings['menu_groups'][ $group_id ] ) ) {
-            $settings['menu_groups'][ $group_id ] = array_merge(
-                $settings['menu_groups'][ $group_id ],
-                $group_settings
-            );
-            return $this->save_settings( $settings );
-        }
-
-        return false;
-    }
-
-    /**
-     * Get menu group settings
-     *
-     * @return array
-     */
-    public function get_menu_groups(): array {
-        $settings = $this->get_settings();
-        return isset( $settings['menu_groups'] ) ? $settings['menu_groups'] : array();
     }
 
     /**

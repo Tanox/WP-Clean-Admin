@@ -3,7 +3,7 @@
  * WPCleanAdmin Cache Manager
  *
  * @package WPCleanAdmin
- * @version  1.10.1
+ * @version  1.10.2
  * @author Tanox
  * @since 1.8.0
  */

@@ -1,15 +1,15 @@
 # WP Clean Admin - Translation Guide
 
-> **适用基线**：1.10.1　|　**更新日期**：2026-12-07
+> **适用基线**：1.10.2　|　**更新日期**：2026-12-08
 > 本文说明翻译文件结构、维护口径与编译方式；开发规范以根 [`CONTRIBUTING.md`](../../CONTRIBUTING.md) 为准。
 
-## 当前语言包状态（2026-12-07）
+## 当前语言包状态（2026-12-08）
 
 | 文件 | 条目 | 状态 |
 |------|------|------|
-| `wp-clean-admin.pot` | 196 | 当前源码提取模板，覆盖全部 gettext 包装函数 |
-| `wp-clean-admin-zh_CN.po` / `.mo` | 195 / 195 | 100% 已翻译，0 未翻译、0 obsolete |
-| `wp-clean-admin-en_US.po` / `.mo` | 196 / 196 | 英文镜像与模板同步 |
+| `wp-clean-admin.pot` | 200 | 当前源码提取模板，覆盖全部 gettext 包装函数 |
+| `wp-clean-admin-zh_CN.po` / `.mo` | 199 / 199 | 100% 已翻译，0 未翻译、0 obsolete |
+| `wp-clean-admin-en_US.po` / `.mo` | 200 / 200 | 英文镜像与模板同步 |
 
 > 品牌名 `WP Clean Admin` 只保留在 `.pot` 模板中，**不写入任何 `.po/.mo` 的翻译条目**。WordPress 会回退到插件头原文，避免历史上空 `msgstr` 导致插件列表名称空白。
 

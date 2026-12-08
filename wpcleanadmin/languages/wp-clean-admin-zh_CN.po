@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Clean Admin 1.10.1\n"
+"Project-Id-Version: WP Clean Admin 1.10.2\n"
 "Report-Msgid-Bugs-To: https://github.com/Tanox/WP-Clean-Admin\n"
 "POT-Creation-Date: 2026-12-07 22:00+0800\n"
 "PO-Revision-Date: 2026-12-07 22:00+0800\n"
@@ -825,3 +825,19 @@ msgstr "是"
 #: includes/modules/utilities/classes/class-wpca-helpers-error-tasks.php:100
 msgid "You do not have permission to perform this action."
 msgstr "你没有权限执行此操作。"
+
+#: includes/modules/admin/classes/class-wpca-dashboard-data.php:55
+msgid "Not available"
+msgstr "不可用"
+
+#: includes/modules/core/classes/class-wpca-diagnostics-health-checks-tasks.php:56
+msgid "Login CAPTCHA is enabled but the GD extension is unavailable; CAPTCHA enforcement is skipped to avoid locking users out."
+msgstr "登录验证码已启用，但服务器未安装 GD 扩展；为避免用户无法登录，已跳过验证码强制校验。"
+
+#: includes/modules/admin/classes/class-wpca-user-roles-data-crud-tasks.php:51
+msgid "Invalid or built-in role name"
+msgstr "角色名无效或为内置角色"
+
+#: includes/modules/admin/classes/class-wpca-user-roles-data-crud-tasks.php:91
+msgid "Built-in roles cannot be deleted"
+msgstr "内置角色不可删除"

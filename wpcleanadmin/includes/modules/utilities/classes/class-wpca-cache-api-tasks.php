@@ -5,7 +5,7 @@
  * 承载缓存的统一读写删清分发入口，从 Cache 主类抽取。
  *
  * @package WPCleanAdmin
- * @version  1.10.1
+ * @version  1.10.2
  * @author Tanox
  * @since 1.9.14
  */
@@ -111,9 +111,12 @@ trait CacheApiTasks {
             case 'file':
                 return $this->clear_file_cache();
             case 'all':
-                return $this->clear_memory_cache() &&
-                       $this->clear_database_cache() &&
-                       $this->clear_file_cache();
+                // 三种后端独立清理，避免前一个后端失败时短路跳过后续清理。
+                $memory   = $this->clear_memory_cache();
+                $database = $this->clear_database_cache();
+                $file     = $this->clear_file_cache();
+
+                return $memory && $database && $file;
             default:
                 return false;
         }

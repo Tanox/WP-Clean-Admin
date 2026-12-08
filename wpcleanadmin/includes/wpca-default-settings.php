@@ -7,7 +7,7 @@
  * 与模块实际读取的 `resources.disable_emojis` 不一致）。
  *
  * @package WPCleanAdmin
- * @version 1.10.1
+ * @version 1.10.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18
@@ -46,7 +46,6 @@ if ( ! function_exists( 'wpca_default_settings' ) ) {
             ),
             'menu'        => array(
                 'remove_dashboard_widgets' => 1,
-                'simplify_admin_menu'      => 1,
             ),
             'permissions' => array(
                 'restrict_admin_access'  => 0,

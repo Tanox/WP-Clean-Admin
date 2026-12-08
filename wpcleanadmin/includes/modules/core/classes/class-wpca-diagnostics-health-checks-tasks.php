@@ -6,7 +6,7 @@
  * 主类通过 `use DiagnosticsHealthChecksTasks;` 组合。
  *
  * @package WPCleanAdmin\Modules\Core\Classes
- * @version 1.10.1
+ * @version 1.10.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18
@@ -49,6 +49,11 @@ trait DiagnosticsHealthChecksTasks {
         $security = function_exists( '\wpca_get_settings' ) ? \wpca_get_settings( 'security', array() ) : array();
         if ( is_array( $security ) && empty( $security['restrict_rest_api'] ) ) {
             $checks[] = $this->issue( 'rest_api_open', 'medium', \__( 'Anonymous REST API requests are allowed; enable the REST restriction in Security settings.', 'wp-clean-admin' ) );
+        }
+
+        $login = function_exists( '\wpca_get_settings' ) ? \wpca_get_settings( 'login', array() ) : array();
+        if ( is_array( $login ) && ! empty( $login['login_captcha'] ) && ! function_exists( 'imagecreatetruecolor' ) ) {
+            $checks[] = $this->issue( 'captcha_gd_missing', 'medium', \__( 'Login CAPTCHA is enabled but the GD extension is unavailable; CAPTCHA enforcement is skipped to avoid locking users out.', 'wp-clean-admin' ) );
         }
 
         if ( $this->is_xmlrpc_enabled() ) {

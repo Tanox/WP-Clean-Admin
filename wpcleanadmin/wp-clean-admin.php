@@ -3,7 +3,7 @@
  * Plugin Name: WP Clean Admin
  * Plugin URI: https://github.com/Tanox/WP-Clean-Admin
  * Description: A comprehensive WordPress admin cleanup and optimization plugin
- * Version: 1.10.1
+ * Version: 1.10.2
  * Author: Tanox
  * Author URI: https://github.com/Tanox
  * License: GPL v2 or later
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants
-define( 'WPCA_VERSION', '1.10.1' );
+define( 'WPCA_VERSION', '1.10.2' );
 define( 'WPCA_PLUGIN_DIR', ( \function_exists( '\plugin_dir_path' ) ? \plugin_dir_path( __FILE__ ) : \dirname( __FILE__ ) . '/' ) );
 define( 'WPCA_PLUGIN_URL', ( \function_exists( '\plugin_dir_url' ) ? \plugin_dir_url( __FILE__ ) : '' ) );
 define( 'WPCA_TEXT_DOMAIN', 'wp-clean-admin' );
@@ -117,6 +117,11 @@ if ( \function_exists( '\register_activation_hook' ) ) {
 if ( \function_exists( '\register_deactivation_hook' ) ) {
     \register_deactivation_hook( __FILE__, function() {
         try {
+            // 停用后不再执行插件自己的定时清理任务，避免“已停用仍在跑”的隐性行为。
+            if ( \function_exists( '\wp_clear_scheduled_hook' ) ) {
+                \wp_clear_scheduled_hook( 'wpca_cache_cleanup' );
+            }
+
             // Flush rewrite rules
             if ( \function_exists( '\flush_rewrite_rules' ) ) {
                 \flush_rewrite_rules();

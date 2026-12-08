@@ -73,6 +73,35 @@ class MenuCustomizerOptionsTest extends TestCase {
         $this->assertArrayHasKey( 'wpca_settings', $GLOBALS['wpca_test_options'] );
     }
 
+    public function test_save_is_successful_when_value_is_unchanged(): void {
+        $options = new Menu_Customizer_Options();
+        $settings = array(
+            'enabled'    => true,
+            'menu_items' => array( 'x' => array( 'hidden' => true ) ),
+        );
+
+        $this->assertTrue( $options->save_settings( $settings ) );
+        // WordPress update_option() 在值未变化时返回 false；插件应将其视为成功。
+        $this->assertTrue( $options->save_settings( $settings ) );
+    }
+
+    public function test_save_preserves_unspecified_keys(): void {
+        $options = new Menu_Customizer_Options();
+        $options->save_settings(
+            array(
+                'enabled'    => true,
+                'menu_items' => array( 'x' => array( 'hidden' => true ) ),
+            )
+        );
+
+        $options->save_settings( array( 'menu_order' => array( 'index.php' ) ) );
+
+        $saved = $options->get_settings();
+        $this->assertTrue( $saved['enabled'] );
+        $this->assertTrue( $saved['menu_items']['x']['hidden'] );
+        $this->assertSame( array( 'index.php' ), $saved['menu_order'] );
+    }
+
     public function test_export_import_go_through_options(): void {
         $render = new Menu_Customizer_Render( new Menu_Customizer_Options() );
         $result = $render->import_settings(

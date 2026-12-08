@@ -5,7 +5,7 @@
  * 承载双因素认证的逻辑（密钥生成、OTP、QR、校验与表单），从 Login 主类抽取。
  *
  * @package WPCleanAdmin
- * @version 1.10.1
+ * @version 1.10.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -63,7 +63,6 @@ class Login_TwoFactor {
 
         \add_filter( 'wp_authenticate_user', array( $this, 'check_two_factor_auth' ), 20, 2 );
         \add_action( 'login_form', array( $this, 'render_two_factor_form' ) );
-        \add_action( 'wp_login_failed', array( $this, 'handle_two_factor_failure' ) );
 
         // 用户级启用/停用入口（个人资料页）
         \add_action( 'show_user_profile', array( $this, 'render_profile_section' ) );

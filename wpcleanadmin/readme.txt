@@ -4,7 +4,7 @@ Tags: admin, cleanup, optimization, performance, security, menu
 Requires at least: 5.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.10.1
+Stable tag: 1.10.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,6 +51,9 @@ For the full changelog, see CHANGELOG.md in the plugin repository:
 https://github.com/Tanox/WP-Clean-Admin/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 1.10.2 =
+全功能审查与安全加固：修复安全响应头作用域、XML-RPC 403、验证码 GD 缺失、两步验证重复提示与密钥强度、设置部分更新、菜单排序 hookname、缓存保护文件与清理死循环、异常 HTTP 500、停用定时任务等问题；建议所有站点升级。
 
 = 1.9.18 =
 E-2 闭环：恢复活设置页内联资源抽离（CSS/JS 抽离至 assets），CI 增加 PHP 7.4 语法 lint。

@@ -87,6 +87,9 @@ class MenuCustomizerTreeTest extends TestCase {
             array( 'edit.php', 'options-general.php', 'index.php', 'separator1' ),
             array_column( $menu, 2 )
         );
+        // 排序不能覆盖 WordPress 菜单项索引 5 的 hookname。
+        $this->assertSame( 5, $menu[0][5] );
+        $this->assertArrayNotHasKey( '_wpca_order', $menu[0] );
     }
 
     public function test_separator_after_unknown_item_stays_at_end(): void {

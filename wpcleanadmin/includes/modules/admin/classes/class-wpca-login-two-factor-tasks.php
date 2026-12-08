@@ -6,7 +6,7 @@
  * 主类 `Login` 通过 `use LoginTwoFactorTasks;` 组合。
  *
  * @package WPCleanAdmin
- * @version 1.10.1
+ * @version 1.10.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -83,14 +83,5 @@ trait LoginTwoFactorTasks {
      */
     public function check_two_factor_auth( $user, $password ) {
         return $this->two_factor->check_two_factor_auth( $user, $password );
-    }
-
-    /**
-     * Handle two-factor failure (delegated)
-     *
-     * @param string $username
-     */
-    public function handle_two_factor_failure( $username ) {
-        $this->two_factor->handle_two_factor_failure( $username );
     }
 }

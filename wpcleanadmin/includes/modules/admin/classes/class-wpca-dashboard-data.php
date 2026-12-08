@@ -5,7 +5,7 @@
  * 承载仪表盘统计与系统信息的数据获取逻辑，从 Dashboard 主类抽取。
  *
  * @package WPCleanAdmin
- * @version  1.10.1
+ * @version  1.10.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -43,13 +43,18 @@ class Dashboard_Data {
 
         $stats = array();
 
-        // Get database size
+        // Get database size（SQLite 等非 MySQL 环境没有 information_schema）
         $result = $wpdb->get_row(
             $wpdb->prepare( 'SELECT SUM(data_length + index_length) AS size FROM information_schema.TABLES WHERE table_schema = %s', $wpdb->dbname ),
             ARRAY_A
         );
-        $database_size = ( is_array( $result ) && isset( $result['size'] ) ) ? (float) $result['size'] : 0;
-        $stats['database_size'] = ( function_exists( '\size_format' ) ? \size_format( $database_size, 2 ) : $database_size );
+        $database_bytes = ( is_array( $result ) && isset( $result['size'] ) && is_numeric( $result['size'] ) )
+            ? (float) $result['size']
+            : null;
+        $database_size = ( null === $database_bytes )
+            ? \__( 'Not available', 'wp-clean-admin' )
+            : ( function_exists( '\size_format' ) ? \size_format( $database_bytes, 2 ) : (string) $database_bytes );
+        $stats['database_size'] = ( false === $database_size || '' === $database_size ) ? '0 B' : $database_size;
 
         // Get transients count（前缀匹配，可命中索引）
         $stats['transients'] = $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->options} WHERE option_name LIKE '\_transient\_%' OR option_name LIKE '\_transient\_timeout\_%'" );

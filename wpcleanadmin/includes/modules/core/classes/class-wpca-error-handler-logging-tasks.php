@@ -6,7 +6,7 @@
  * 主类 `Error_Handler` 通过 `use ErrorLoggingTasks;` 组合。
  *
  * @package WPCleanAdmin\Modules\Core\Classes
- * @version 1.10.1
+ * @version 1.10.2
  * @author Tanox
  * @since 1.8.0
  */
@@ -23,28 +23,45 @@ if ( ! defined( 'ABSPATH' ) ) {
 trait ErrorLoggingTasks {
 
     /**
+     * 防止日志写入失败时再次触发错误处理器造成递归
+     *
+     * @var bool
+     */
+    private $is_logging = false;
+
+    /**
      * Log error
      *
      * @param array $error Error data
      */
     public function log( array $error ) {
-        // Log to WordPress debug log
-        if ( \defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ) {
-            $message = sprintf(
-                '[WP Clean Admin] %s: %s in %s:%d',
-                strtoupper( $error['level'] ),
-                $error['message'],
-                $error['file'],
-                $error['line']
-            );
-
-            if ( function_exists( 'error_log' ) ) {
-                \error_log( $message );
-            }
+        if ( $this->is_logging ) {
+            return;
         }
 
-        // Log to custom log file
-        $this->file_logger->log_to_file( $error );
+        $this->is_logging = true;
+
+        try {
+            // Log to WordPress debug log
+            if ( \defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ) {
+                $message = sprintf(
+                    '[WP Clean Admin] %s: %s in %s:%d',
+                    strtoupper( $error['level'] ),
+                    $error['message'],
+                    $error['file'],
+                    $error['line']
+                );
+
+                if ( function_exists( 'error_log' ) ) {
+                    \error_log( $message );
+                }
+            }
+
+            // Log to custom log file
+            $this->file_logger->log_to_file( $error );
+        } finally {
+            $this->is_logging = false;
+        }
     }
 
     /**

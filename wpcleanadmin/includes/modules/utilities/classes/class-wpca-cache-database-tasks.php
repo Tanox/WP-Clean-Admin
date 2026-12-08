@@ -5,7 +5,7 @@
  * 承载数据库（options 表）缓存后端的读写删清逻辑，从 Cache 主类抽取。
  *
  * @package WPCleanAdmin
- * @version  1.10.1
+ * @version  1.10.2
  * @author Tanox
  * @since 1.9.14
  */
@@ -138,6 +138,7 @@ trait CacheDatabaseTasks {
                 $wpdb->prepare( "SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name LIKE %s LIMIT 500", $like )
             );
             $rows = is_array( $rows ) ? $rows : array();
+            $batch_removed = 0;
 
             foreach ( $rows as $row ) {
                 $value = function_exists( 'maybe_unserialize' ) ? \maybe_unserialize( $row->option_value ) : $row->option_value;
@@ -145,7 +146,13 @@ trait CacheDatabaseTasks {
                 if ( is_array( $value ) && isset( $value['expiration'] ) && $value['expiration'] < \time() ) {
                     \delete_option( $row->option_name );
                     $removed++;
+                    $batch_removed++;
                 }
+            }
+
+            // 没有可删除的过期项时立即结束，避免 LIMIT 500 的未过期页面无限循环。
+            if ( 0 === $batch_removed ) {
+                break;
             }
         } while ( count( $rows ) === 500 );
 
