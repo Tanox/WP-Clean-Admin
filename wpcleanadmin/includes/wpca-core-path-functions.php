@@ -63,7 +63,7 @@ function wpca_get_template_path( $template_name ) {
  * Load template
  *
  * @param string $template_name Template name.
- * @param array  $args Arguments to pass to template.
+ * @param array $args Arguments to pass to template.
  * @return mixed
  */
 function wpca_load_template( $template_name, $args = array() ) {

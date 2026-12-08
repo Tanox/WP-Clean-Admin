@@ -25,6 +25,7 @@ if ( ! function_exists( 'wp_next_scheduled' ) ) {
      * 执行 wp_next_scheduled。
      *
      * @param mixed $hook 参数说明.
+     * @param mixed $args 参数说明.
      * @return mixed
      */
     function wp_next_scheduled( $hook, $args = array() ) {

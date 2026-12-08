@@ -19,6 +19,9 @@ if ( ! function_exists( 'add_action' ) ) {
      * 执行 add_action。
      *
      * @param mixed $tag 参数说明.
+     * @param mixed $cb 参数说明.
+     * @param mixed $priority 参数说明.
+     * @param mixed $accepted_args 参数说明.
      * @return mixed
      */
     function add_action( $tag, $cb = null, $priority = 10, $accepted_args = 1 ) {
@@ -31,6 +34,9 @@ if ( ! function_exists( 'add_filter' ) ) {
      * 执行 add_filter。
      *
      * @param mixed $tag 参数说明.
+     * @param mixed $cb 参数说明.
+     * @param mixed $priority 参数说明.
+     * @param mixed $accepted_args 参数说明.
      * @return mixed
      */
     function add_filter( $tag, $cb = null, $priority = 10, $accepted_args = 1 ) {
@@ -49,6 +55,8 @@ if ( ! function_exists( 'remove_action' ) ) {
      * 执行 remove_action。
      *
      * @param mixed $tag 参数说明.
+     * @param mixed $cb 参数说明.
+     * @param mixed $priority 参数说明.
      * @return mixed
      */
     function remove_action( $tag, $cb = null, $priority = 10 ) {
@@ -60,6 +68,8 @@ if ( ! function_exists( 'remove_filter' ) ) {
      * 执行 remove_filter。
      *
      * @param mixed $tag 参数说明.
+     * @param mixed $cb 参数说明.
+     * @param mixed $priority 参数说明.
      * @return mixed
      */
     function remove_filter( $tag, $cb = null, $priority = 10 ) {
@@ -71,6 +81,8 @@ if ( ! function_exists( 'remove_meta_box' ) ) {
      * 执行 remove_meta_box。
      *
      * @param mixed $id 参数说明.
+     * @param mixed $screen 参数说明.
+     * @param mixed $context 参数说明.
      * @return mixed
      */
     function remove_meta_box( $id, $screen, $context ) {
@@ -93,6 +105,8 @@ if ( ! function_exists( 'set_transient' ) ) {
      * 执行 set_transient。
      *
      * @param mixed $transient 参数说明.
+     * @param mixed $value 参数说明.
+     * @param mixed $expiration 参数说明.
      * @return mixed
      */
     function set_transient( $transient, $value, $expiration = 0 ) {
@@ -149,6 +163,8 @@ if ( ! function_exists( 'checked' ) ) {
      * 执行 checked。
      *
      * @param mixed $checked 参数说明.
+     * @param mixed $current 参数说明.
+     * @param mixed $echo 参数说明.
      * @return mixed
      */
     function checked( $checked, $current = true, $echo = true ) {
@@ -164,6 +180,8 @@ if ( ! function_exists( 'selected' ) ) {
      * 执行 selected。
      *
      * @param mixed $selected 参数说明.
+     * @param mixed $current 参数说明.
+     * @param mixed $echo 参数说明.
      * @return mixed
      */
     function selected( $selected, $current = true, $echo = true ) {

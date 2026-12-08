@@ -51,6 +51,7 @@ class PermissionsRestrictionTest extends TestCase {
     /**
      * @dataProvider restricted_pages_provider
      * @param mixed $raw 参数说明.
+     * @param array $expected 参数说明.
      * @return void
      */
     public function test_restricted_pages_are_normalized( $raw, array $expected ): void {

@@ -130,7 +130,7 @@ class Login_Attempts {
      * 读取 login 分组的整型设置
      *
      * @param string $key 设置键.
-     * @param int    $default 默认值.
+     * @param int $default 默认值.
      * @return int
      */
     private function get_setting_int( string $key, int $default ): int {

@@ -71,7 +71,7 @@ trait ErrorLoggingTasks {
      * @param string $message Message.
      * @param string $level Log level.
      * @param string $file File name.
-     * @param int    $line Line number.
+     * @param int $line Line number.
      * @return mixed
      */
     public function log_message( string $message, string $level = 'info', string $file = '', int $line = 0 ) {

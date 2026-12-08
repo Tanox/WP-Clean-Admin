@@ -120,8 +120,8 @@ trait HelpersValidationTasks {
      * Creates standardized error response for AJAX requests
      *
      * @param string $message Error message.
-     * @param int    $error_code Error code.
-     * @param array  $additional_data Additional data.
+     * @param int $error_code Error code.
+     * @param array $additional_data Additional data.
      * @return void Outputs JSON error response and exits
      */
     public function handle_ajax_error( $message = '', $error_code = WPCA_Errors::ERROR_AJAX, $additional_data = array() ) {
@@ -142,7 +142,7 @@ trait HelpersValidationTasks {
      *
      * Creates standardized error response for validation failures
      *
-     * @param array  $errors Array of validation errors (field => error message).
+     * @param array $errors Array of validation errors (field => error message).
      * @param string $message General error message.
      * @return array Error response array
      */

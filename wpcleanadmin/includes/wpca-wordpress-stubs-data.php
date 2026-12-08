@@ -15,6 +15,11 @@ if ( ! function_exists( 'add_submenu_page' ) ) {
      * 执行 add_submenu_page。
      *
      * @param mixed $parent_slug 参数说明.
+     * @param mixed $page_title 参数说明.
+     * @param mixed $menu_title 参数说明.
+     * @param mixed $capability 参数说明.
+     * @param mixed $menu_slug 参数说明.
+     * @param mixed $function 参数说明.
      * @return mixed
      */
     function add_submenu_page( $parent_slug, $page_title, $menu_title, $capability, $menu_slug, $function = '' ) {
@@ -26,6 +31,7 @@ if ( ! function_exists( 'override_function' ) ) {
      * 执行 override_function。
      *
      * @param mixed $function 参数说明.
+     * @param mixed $callback 参数说明.
      * @return mixed
      */
     function override_function( $function, $callback ) {
@@ -37,6 +43,8 @@ if ( ! function_exists( 'runkit_function_redefine' ) ) {
      * 执行 runkit_function_redefine。
      *
      * @param mixed $function_name 参数说明.
+     * @param mixed $argument_list 参数说明.
+     * @param mixed $code 参数说明.
      * @return mixed
      */
     function runkit_function_redefine( $function_name, $argument_list, $code ) {
@@ -48,6 +56,10 @@ if ( ! function_exists( 'wp_enqueue_script' ) ) {
      * 执行 wp_enqueue_script。
      *
      * @param mixed $handle 参数说明.
+     * @param mixed $src 参数说明.
+     * @param mixed $deps 参数说明.
+     * @param mixed $ver 参数说明.
+     * @param mixed $in_footer 参数说明.
      * @return mixed
      */
     function wp_enqueue_script( $handle, $src = '', $deps = array(), $ver = false, $in_footer = false ) {
@@ -58,6 +70,8 @@ if ( ! function_exists( 'wp_localize_script' ) ) {
      * 执行 wp_localize_script。
      *
      * @param mixed $handle 参数说明.
+     * @param mixed $object_name 参数说明.
+     * @param mixed $l10n 参数说明.
      * @return mixed
      */
     function wp_localize_script( $handle, $object_name, $l10n ) {
@@ -79,6 +93,7 @@ if ( ! function_exists( 'size_format' ) ) {
      * 执行 size_format。
      *
      * @param mixed $bytes 参数说明.
+     * @param mixed $decimals 参数说明.
      * @return mixed
      */
     function size_format( $bytes, $decimals = 0 ) {
@@ -142,6 +157,7 @@ if ( ! function_exists( 'get_bloginfo' ) ) {
      * 执行 get_bloginfo。
      *
      * @param mixed $show 参数说明.
+     * @param mixed $filter 参数说明.
      * @return mixed
      */
     function get_bloginfo( $show = '', $filter = 'raw' ) {

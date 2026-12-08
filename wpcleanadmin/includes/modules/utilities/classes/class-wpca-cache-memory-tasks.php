@@ -25,7 +25,7 @@ trait CacheMemoryTasks {
      * Get memory cache
      *
      * @param string $key Cache key.
-     * @param mixed  $default Default value if cache not found.
+     * @param mixed $default Default value if cache not found.
      * @return mixed
      */
     private function get_memory_cache( string $key, $default = null ) {
@@ -48,8 +48,8 @@ trait CacheMemoryTasks {
      * Set memory cache
      *
      * @param string $key Cache key.
-     * @param mixed  $value Cache value.
-     * @param int    $expiration Expiration time in seconds.
+     * @param mixed $value Cache value.
+     * @param int $expiration Expiration time in seconds.
      * @return bool
      */
     private function set_memory_cache( string $key, $value, int $expiration ): bool {

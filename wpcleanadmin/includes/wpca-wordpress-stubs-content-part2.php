@@ -19,6 +19,7 @@ if ( ! class_exists( 'WPCA_Errors' ) ) {
          * 执行 add。
          *
          * @param mixed $code 参数说明.
+         * @param mixed $message 参数说明.
          * @return mixed
          */
         public function add( $code, $message ) {

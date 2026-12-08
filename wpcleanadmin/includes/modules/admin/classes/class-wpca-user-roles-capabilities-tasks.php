@@ -64,7 +64,7 @@ trait UserRolesCapabilitiesTasks {
      * Update role capabilities
      *
      * @param string $role_slug Role slug.
-     * @param array  $capabilities Capabilities to update.
+     * @param array $capabilities Capabilities to update.
      * @return bool Update result
      */
     public function update_role_capabilities( string $role_slug, array $capabilities ): bool {

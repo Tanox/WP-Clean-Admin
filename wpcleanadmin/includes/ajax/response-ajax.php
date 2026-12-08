@@ -30,7 +30,7 @@ final class Response {
     /**
      * 输出成功响应
      *
-     * @param array  $data 附加数据.
+     * @param array $data 附加数据.
      * @param string $message 成功消息.
      * @return void
      */
@@ -47,9 +47,9 @@ final class Response {
     /**
      * 输出错误响应
      *
-     * @param int    $error_code WPCA_Errors 错误码.
+     * @param int $error_code WPCA_Errors 错误码.
      * @param string $message 错误消息.
-     * @param array  $data 附加数据.
+     * @param array $data 附加数据.
      * @return void
      */
     public static function error( $error_code = WPCA_Errors::ERROR_UNKNOWN, $message = '', $data = array() ): void {

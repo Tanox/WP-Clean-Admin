@@ -180,7 +180,7 @@ class Settings_Field_Definitions {
      * @param string $title 字段标题.
      * @param string $type 字段类型（checkbox / select / number / text / textarea / url）.
      * @param string $description 字段说明.
-     * @param array  $extra 额外属性（tab / options / min / max / step / value）.
+     * @param array $extra 额外属性（tab / options / min / max / step / value）.
      * @return array
      */
     private static function field( string $id, string $title, string $type, string $description, array $extra = array() ): array {

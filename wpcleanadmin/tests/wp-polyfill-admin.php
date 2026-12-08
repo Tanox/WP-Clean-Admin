@@ -15,6 +15,10 @@ if ( ! function_exists( 'wp_enqueue_style' ) ) {
      * 执行 wp_enqueue_style。
      *
      * @param mixed $handle 参数说明.
+     * @param mixed $src 参数说明.
+     * @param mixed $deps 参数说明.
+     * @param mixed $ver 参数说明.
+     * @param mixed $media 参数说明.
      * @return mixed
      */
     function wp_enqueue_style( $handle, $src = '', $deps = array(), $ver = false, $media = 'all' ) {
@@ -27,6 +31,10 @@ if ( ! function_exists( 'wp_enqueue_script' ) ) {
      * 执行 wp_enqueue_script。
      *
      * @param mixed $handle 参数说明.
+     * @param mixed $src 参数说明.
+     * @param mixed $deps 参数说明.
+     * @param mixed $ver 参数说明.
+     * @param mixed $in_footer 参数说明.
      * @return mixed
      */
     function wp_enqueue_script( $handle, $src = '', $deps = array(), $ver = false, $in_footer = false ) {
@@ -39,6 +47,8 @@ if ( ! function_exists( 'wp_localize_script' ) ) {
      * 执行 wp_localize_script。
      *
      * @param mixed $handle 参数说明.
+     * @param mixed $object_name 参数说明.
+     * @param mixed $l10n 参数说明.
      * @return mixed
      */
     function wp_localize_script( $handle, $object_name, $l10n ) {
@@ -63,6 +73,7 @@ if ( ! function_exists( 'wp_send_json' ) ) {
      * 执行 wp_send_json。
      *
      * @param mixed $response 参数说明.
+     * @param mixed $status_code 参数说明.
      * @return mixed
      */
     function wp_send_json( $response, $status_code = null ) {
@@ -107,6 +118,8 @@ if ( ! class_exists( 'WP_Error' ) ) {
          * 执行 __construct。
          *
          * @param mixed $code 参数说明.
+         * @param mixed $message 参数说明.
+         * @param mixed $data 参数说明.
          * @return mixed
          */
         public function __construct( $code = '', $message = '', $data = '' ) {
@@ -153,6 +166,7 @@ if ( ! function_exists( 'wp_send_json_error' ) ) {
      * 执行 wp_send_json_error。
      *
      * @param mixed $data 参数说明.
+     * @param mixed $status_code 参数说明.
      * @return mixed
      */
     function wp_send_json_error( $data = null, $status_code = null ) {
@@ -165,6 +179,7 @@ if ( ! function_exists( 'wp_send_json_success' ) ) {
      * 执行 wp_send_json_success。
      *
      * @param mixed $data 参数说明.
+     * @param mixed $status_code 参数说明.
      * @return mixed
      */
     function wp_send_json_success( $data = null, $status_code = null ) {

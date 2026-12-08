@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Get plugin settings
  *
  * @param string $key Specific setting key to get.
- * @param mixed  $default Default value if setting not found.
+ * @param mixed $default Default value if setting not found.
  * @return mixed Plugin settings or specific setting value
  */
 function wpca_get_settings( $key = '', $default = false ) {
@@ -148,7 +148,7 @@ function wpca_sanitize_nested_array( $array ) {
  * Get database settings
  *
  * @param string $key Specific setting key to get.
- * @param mixed  $default Default value if setting not found.
+ * @param mixed $default Default value if setting not found.
  * @return mixed Database settings or specific setting value
  */
 function wpca_get_database_settings( $key = '', $default = false ) {
@@ -165,7 +165,7 @@ function wpca_get_database_settings( $key = '', $default = false ) {
  * Get performance settings
  *
  * @param string $key Specific setting key to get.
- * @param mixed  $default Default value if setting not found.
+ * @param mixed $default Default value if setting not found.
  * @return mixed Performance settings or specific setting value
  */
 function wpca_get_performance_settings( $key = '', $default = false ) {

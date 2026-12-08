@@ -49,6 +49,7 @@ if ( ! function_exists( 'get_option' ) ) {
      * 执行 get_option。
      *
      * @param mixed $key 参数说明.
+     * @param mixed $default 参数说明.
      * @return mixed
      */
     function get_option( $key = '', $default = false ) {
@@ -63,6 +64,7 @@ if ( ! function_exists( 'update_option' ) ) {
      * 执行 update_option。
      *
      * @param mixed $key 参数说明.
+     * @param mixed $value 参数说明.
      * @return mixed
      */
     function update_option( $key = '', $value = '' ) {
@@ -114,6 +116,7 @@ if ( ! function_exists( 'wp_verify_nonce' ) ) {
      * 执行 wp_verify_nonce。
      *
      * @param mixed $nonce 参数说明.
+     * @param mixed $action 参数说明.
      * @return mixed
      */
     function wp_verify_nonce( $nonce, $action = '' ) {
@@ -138,6 +141,7 @@ if ( ! function_exists( 'apply_filters' ) ) {
      * 执行 apply_filters。
      *
      * @param mixed $hook_name 参数说明.
+     * @param mixed $value 参数说明.
      * @return mixed
      */
     function apply_filters( $hook_name, $value ) {
@@ -174,6 +178,7 @@ if ( ! function_exists( '__' ) ) {
      * 执行 __。
      *
      * @param mixed $text 参数说明.
+     * @param mixed $domain 参数说明.
      * @return mixed
      */
     function __( $text, $domain = '' ) {
@@ -186,6 +191,7 @@ if ( ! function_exists( 'esc_html__' ) ) {
      * 执行 esc_html__。
      *
      * @param mixed $text 参数说明.
+     * @param mixed $domain 参数说明.
      * @return mixed
      */
     function esc_html__( $text, $domain = '' ) {

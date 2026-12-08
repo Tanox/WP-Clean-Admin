@@ -82,8 +82,8 @@ class Settings_Validation {
     /**
      * 按字段类型规范化单个值
      *
-     * @param array  $field 字段声明.
-     * @param array  $input 表单输入.
+     * @param array $field 字段声明.
+     * @param array $input 表单输入.
      * @param string $group 分组名.
      * @return mixed
      */

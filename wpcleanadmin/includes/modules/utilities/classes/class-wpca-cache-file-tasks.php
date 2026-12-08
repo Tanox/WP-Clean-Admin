@@ -26,7 +26,7 @@ trait CacheFileTasks {
      * Get file cache
      *
      * @param string $key Cache key.
-     * @param mixed  $default Default value if cache not found.
+     * @param mixed $default Default value if cache not found.
      * @return mixed
      */
     private function get_file_cache( string $key, $default = null ) {
@@ -58,8 +58,8 @@ trait CacheFileTasks {
      * Set file cache
      *
      * @param string $key Cache key.
-     * @param mixed  $value Cache value.
-     * @param int    $expiration Expiration time in seconds.
+     * @param mixed $value Cache value.
+     * @param int $expiration Expiration time in seconds.
      * @return bool
      */
     private function set_file_cache( string $key, $value, int $expiration ): bool {

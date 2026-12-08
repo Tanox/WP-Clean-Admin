@@ -36,7 +36,7 @@ function wpca_is_debug() {
 /**
  * Log debug message
  *
- * @param mixed  $message Message to log.
+ * @param mixed $message Message to log.
  * @param string $context Context of the log.
  * @return mixed
  */

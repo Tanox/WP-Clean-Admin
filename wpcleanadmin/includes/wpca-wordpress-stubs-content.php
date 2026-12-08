@@ -15,6 +15,7 @@ if ( ! function_exists( 'wp_delete_attachment' ) ) {
      * 执行 wp_delete_attachment。
      *
      * @param mixed $post_id 参数说明.
+     * @param mixed $force_delete 参数说明.
      * @return mixed
      */
     function wp_delete_attachment( $post_id, $force_delete = false ) {
@@ -26,6 +27,7 @@ if ( ! function_exists( 'wp_delete_post' ) ) {
      * 执行 wp_delete_post。
      *
      * @param mixed $post_id 参数说明.
+     * @param mixed $force_delete 参数说明.
      * @return mixed
      */
     function wp_delete_post( $post_id, $force_delete = false ) {
@@ -37,6 +39,7 @@ if ( ! function_exists( 'wp_send_json_error' ) ) {
      * 执行 wp_send_json_error。
      *
      * @param mixed $response 参数说明.
+     * @param mixed $status_code 参数说明.
      * @return mixed
      */
     function wp_send_json_error( $response = null, $status_code = null ) {
@@ -57,6 +60,7 @@ if ( ! function_exists( 'wp_count_posts' ) ) {
      * 执行 wp_count_posts。
      *
      * @param mixed $type 参数说明.
+     * @param mixed $perm 参数说明.
      * @return mixed
      */
     function wp_count_posts( $type = 'post', $perm = '' ) {
@@ -111,6 +115,7 @@ if ( ! function_exists( 'wp_get_theme' ) ) {
      * 执行 wp_get_theme。
      *
      * @param mixed $stylesheet 参数说明.
+     * @param mixed $theme_root 参数说明.
      * @return mixed
      */
     function wp_get_theme( $stylesheet = null, $theme_root = null ) {

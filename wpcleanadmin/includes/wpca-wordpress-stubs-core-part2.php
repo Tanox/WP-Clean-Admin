@@ -38,6 +38,9 @@ if ( ! function_exists( 'add_action' ) ) {
      * 执行 add_action。
      *
      * @param mixed $tag 参数说明.
+     * @param mixed $function_to_add 参数说明.
+     * @param mixed $priority 参数说明.
+     * @param mixed $accepted_args 参数说明.
      * @return mixed
      */
     function add_action( $tag, $function_to_add, $priority = 10, $accepted_args = 1 ) {
@@ -48,6 +51,9 @@ if ( ! function_exists( 'add_filter' ) ) {
      * 执行 add_filter。
      *
      * @param mixed $tag 参数说明.
+     * @param mixed $function_to_add 参数说明.
+     * @param mixed $priority 参数说明.
+     * @param mixed $accepted_args 参数说明.
      * @return mixed
      */
     function add_filter( $tag, $function_to_add, $priority = 10, $accepted_args = 1 ) {
@@ -58,6 +64,8 @@ if ( ! function_exists( 'register_setting' ) ) {
      * 执行 register_setting。
      *
      * @param mixed $option_group 参数说明.
+     * @param mixed $option_name 参数说明.
+     * @param mixed $args 参数说明.
      * @return mixed
      */
     function register_setting( $option_group, $option_name, $args = array() ) {
@@ -68,6 +76,9 @@ if ( ! function_exists( 'add_settings_section' ) ) {
      * 执行 add_settings_section。
      *
      * @param mixed $id 参数说明.
+     * @param mixed $title 参数说明.
+     * @param mixed $callback 参数说明.
+     * @param mixed $page 参数说明.
      * @return mixed
      */
     function add_settings_section( $id, $title, $callback, $page ) {
@@ -78,6 +89,11 @@ if ( ! function_exists( 'add_settings_field' ) ) {
      * 执行 add_settings_field。
      *
      * @param mixed $id 参数说明.
+     * @param mixed $title 参数说明.
+     * @param mixed $callback 参数说明.
+     * @param mixed $page 参数说明.
+     * @param mixed $section 参数说明.
+     * @param mixed $args 参数说明.
      * @return mixed
      */
     function add_settings_field( $id, $title, $callback, $page, $section = 'default', $args = array() ) {
@@ -88,6 +104,7 @@ if ( ! function_exists( 'admin_url' ) ) {
      * 执行 admin_url。
      *
      * @param mixed $path 参数说明.
+     * @param mixed $scheme 参数说明.
      * @return mixed
      */
     function admin_url( $path = '', $scheme = 'admin' ) {
@@ -99,6 +116,7 @@ if ( ! function_exists( 'home_url' ) ) {
      * 执行 home_url。
      *
      * @param mixed $path 参数说明.
+     * @param mixed $scheme 参数说明.
      * @return mixed
      */
     function home_url( $path = '', $scheme = null ) {
@@ -110,6 +128,7 @@ if ( ! function_exists( 'site_url' ) ) {
      * 执行 site_url。
      *
      * @param mixed $path 参数说明.
+     * @param mixed $scheme 参数说明.
      * @return mixed
      */
     function site_url( $path = '', $scheme = null ) {
@@ -121,6 +140,8 @@ if ( ! function_exists( 'add_query_arg' ) ) {
      * 执行 add_query_arg。
      *
      * @param mixed $key 参数说明.
+     * @param mixed $value 参数说明.
+     * @param mixed $url 参数说明.
      * @return mixed
      */
     function add_query_arg( $key, $value = '', $url = '' ) {
@@ -132,6 +153,7 @@ if ( ! function_exists( 'remove_query_arg' ) ) {
      * 执行 remove_query_arg。
      *
      * @param mixed $key 参数说明.
+     * @param mixed $url 参数说明.
      * @return mixed
      */
     function remove_query_arg( $key, $url = '' ) {
@@ -143,6 +165,7 @@ if ( ! function_exists( '__' ) ) {
      * 执行 __。
      *
      * @param mixed $text 参数说明.
+     * @param mixed $domain 参数说明.
      * @return mixed
      */
     function __( $text, $domain = 'default' ) {
@@ -154,6 +177,7 @@ if ( ! function_exists( '_e' ) ) {
      * 执行 _e。
      *
      * @param mixed $text 参数说明.
+     * @param mixed $domain 参数说明.
      * @return mixed
      */
     function _e( $text, $domain = 'default' ) {

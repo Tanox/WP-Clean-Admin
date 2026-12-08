@@ -99,7 +99,7 @@ class i18n {
      *
      * @param string $single Singular string.
      * @param string $plural Plural string.
-     * @param int    $number Number.
+     * @param int $number Number.
      * @return string Translated string
      */
     public function translate_plural( string $single, string $plural, int $number ): string {
@@ -111,7 +111,7 @@ class i18n {
      *
      * @param string $single Singular string.
      * @param string $plural Plural string.
-     * @param int    $number Number.
+     * @param int $number Number.
      * @param string $context Translation context.
      * @return string Translated string
      */

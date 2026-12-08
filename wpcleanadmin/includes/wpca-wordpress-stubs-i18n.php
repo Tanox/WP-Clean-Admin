@@ -15,6 +15,8 @@ if ( ! function_exists( '_x' ) ) {
      * 执行 _x。
      *
      * @param mixed $text 参数说明.
+     * @param mixed $context 参数说明.
+     * @param mixed $domain 参数说明.
      * @return mixed
      */
     function _x( $text, $context, $domain = 'default' ) {
@@ -26,6 +28,9 @@ if ( ! function_exists( '_n' ) ) {
      * 执行 _n。
      *
      * @param mixed $single 参数说明.
+     * @param mixed $plural 参数说明.
+     * @param mixed $number 参数说明.
+     * @param mixed $domain 参数说明.
      * @return mixed
      */
     function _n( $single, $plural, $number, $domain = 'default' ) {
@@ -37,6 +42,10 @@ if ( ! function_exists( '_nx' ) ) {
      * 执行 _nx。
      *
      * @param mixed $single 参数说明.
+     * @param mixed $plural 参数说明.
+     * @param mixed $number 参数说明.
+     * @param mixed $context 参数说明.
+     * @param mixed $domain 参数说明.
      * @return mixed
      */
     function _nx( $single, $plural, $number, $context, $domain = 'default' ) {
@@ -114,6 +123,7 @@ if ( ! function_exists( 'register_activation_hook' ) ) {
      * 执行 register_activation_hook。
      *
      * @param mixed $file 参数说明.
+     * @param mixed $function 参数说明.
      * @return mixed
      */
     function register_activation_hook( $file, $function ) {
@@ -124,6 +134,7 @@ if ( ! function_exists( 'register_deactivation_hook' ) ) {
      * 执行 register_deactivation_hook。
      *
      * @param mixed $file 参数说明.
+     * @param mixed $function 参数说明.
      * @return mixed
      */
     function register_deactivation_hook( $file, $function ) {
@@ -134,6 +145,8 @@ if ( ! function_exists( 'load_plugin_textdomain' ) ) {
      * 执行 load_plugin_textdomain。
      *
      * @param mixed $domain 参数说明.
+     * @param mixed $abs_rel_path 参数说明.
+     * @param mixed $plugin_rel_path 参数说明.
      * @return mixed
      */
     function load_plugin_textdomain( $domain, $abs_rel_path = false, $plugin_rel_path = false ) {

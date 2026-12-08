@@ -59,6 +59,7 @@ if ( ! function_exists( 'wp_verify_nonce' ) ) {
      * 执行 wp_verify_nonce。
      *
      * @param mixed $nonce 参数说明.
+     * @param mixed $action 参数说明.
      * @return mixed
      */
     function wp_verify_nonce( $nonce, $action = -1 ) {
@@ -70,6 +71,11 @@ if ( ! function_exists( 'add_options_page' ) ) {
      * 执行 add_options_page。
      *
      * @param mixed $page_title 参数说明.
+     * @param mixed $menu_title 参数说明.
+     * @param mixed $capability 参数说明.
+     * @param mixed $menu_slug 参数说明.
+     * @param mixed $function 参数说明.
+     * @param mixed $position 参数说明.
      * @return mixed
      */
     function add_options_page( $page_title, $menu_title, $capability, $menu_slug, $function = '', $position = null ) {
@@ -81,6 +87,8 @@ if ( ! function_exists( 'checked' ) ) {
      * 执行 checked。
      *
      * @param mixed $checked 参数说明.
+     * @param mixed $current 参数说明.
+     * @param mixed $echo 参数说明.
      * @return mixed
      */
     function checked( $checked, $current = true, $echo = true ) {
@@ -122,6 +130,10 @@ if ( ! function_exists( 'submit_button' ) ) {
      * 执行 submit_button。
      *
      * @param mixed $text 参数说明.
+     * @param mixed $type 参数说明.
+     * @param mixed $name 参数说明.
+     * @param mixed $wrap 参数说明.
+     * @param mixed $other_attributes 参数说明.
      * @return mixed
      */
     function submit_button( $text = null, $type = 'primary', $name = 'submit', $wrap = true, $other_attributes = array() ) {
@@ -144,6 +156,7 @@ if ( ! function_exists( 'get_option' ) ) {
      * 执行 get_option。
      *
      * @param mixed $option 参数说明.
+     * @param mixed $default 参数说明.
      * @return mixed
      */
     function get_option( $option, $default = false ) {
@@ -155,6 +168,7 @@ if ( ! function_exists( 'update_option' ) ) {
      * 执行 update_option。
      *
      * @param mixed $option 参数说明.
+     * @param mixed $value 参数说明.
      * @return mixed
      */
     function update_option( $option, $value ) {

@@ -25,7 +25,7 @@ trait CacheApiTasks {
      * Get cache
      *
      * @param string $key Cache key.
-     * @param mixed  $default Default value if cache not found.
+     * @param mixed $default Default value if cache not found.
      * @param string $type Cache type (memory, database, file).
      * @return mixed
      */
@@ -50,8 +50,8 @@ trait CacheApiTasks {
      * Set cache
      *
      * @param string $key Cache key.
-     * @param mixed  $value Cache value.
-     * @param int    $expiration Expiration time in seconds.
+     * @param mixed $value Cache value.
+     * @param int $expiration Expiration time in seconds.
      * @param string $type Cache type (memory, database, file).
      * @return bool
      */
