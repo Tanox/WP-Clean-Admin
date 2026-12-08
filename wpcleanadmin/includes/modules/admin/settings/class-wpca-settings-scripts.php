@@ -30,6 +30,11 @@ class Settings_Scripts {
      */
     private $styles;
 
+    /**
+     * 成员说明。
+     *
+     * @var mixed
+     */
     private static $instance = null;
 
     /**
@@ -47,7 +52,7 @@ class Settings_Scripts {
     /**
      * 执行 __construct。
      *
-     * @return mixed
+     * @return void
      */
     private function __construct() {
         $this->styles = new Settings_Styles();
@@ -56,7 +61,7 @@ class Settings_Scripts {
     /**
      * Render settings page scripts and styles
      *
-     * @return render
+     * @return void
      */
     public function render_scripts() {
         // 设置页 CSS 已抽离至 assets/css/wpca-settings.css，由 Settings_Styles::render()
@@ -68,7 +73,7 @@ class Settings_Scripts {
     /**
      * Render styles (delegated to Settings_Styles)
      *
-     * @return mixed
+     * @return void
      */
     public function render_styles() {
         $this->styles->render();

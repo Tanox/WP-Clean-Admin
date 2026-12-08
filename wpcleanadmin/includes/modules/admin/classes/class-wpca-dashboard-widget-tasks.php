@@ -26,7 +26,7 @@ trait DashboardWidgetTasks {
     /**
      * Register dashboard widgets
      *
-     * @return mixed
+     * @return void
      */
     public function register_dashboard_widgets() {
         // Add WPCA dashboard widget
@@ -42,7 +42,7 @@ trait DashboardWidgetTasks {
     /**
      * Render dashboard widget
      *
-     * @return mixed
+     * @return void
      */
     public function render_dashboard_widget() {
         // 首屏先输出骨架，统计数据由 AJAX 异步填充，避免重型查询阻塞仪表盘渲染。

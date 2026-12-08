@@ -25,7 +25,7 @@ trait HelpersLoggingTasks {
     /**
      * Log message to debug log
      *
-     * @param mixed $message Message to log.
+     * @param mixed  $message Message to log.
      * @param string $context Context of the log.
      * @return mixed
      */
@@ -47,8 +47,8 @@ trait HelpersLoggingTasks {
      * Log error with context
      *
      * @param string $message Error message.
-     * @param array $context Context data.
-     * @param int $error_code Error code.
+     * @param array  $context Context data.
+     * @param int    $error_code Error code.
      * @return void
      */
     public function log_error( $message, $context = array(), $error_code = WPCA_Errors::ERROR_UNKNOWN ) {
@@ -60,7 +60,7 @@ trait HelpersLoggingTasks {
      * Log success action
      *
      * @param string $message Success message.
-     * @param array $context Context data.
+     * @param array  $context Context data.
      * @return void
      */
     public function log_success( $message, $context = array() ) {

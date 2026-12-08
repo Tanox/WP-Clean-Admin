@@ -43,7 +43,7 @@ trait LoginTwoFactorSecretTasks {
     /**
      * 设置用户的两步验证启用状态
      *
-     * @param int $user_id 用户 ID.
+     * @param int  $user_id 用户 ID.
      * @param bool $enabled 是否启用.
      * @return void
      */

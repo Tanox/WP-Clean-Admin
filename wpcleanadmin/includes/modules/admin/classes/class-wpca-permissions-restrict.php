@@ -41,8 +41,8 @@ class Permissions_Restrict {
             // Check if user has access to admin area
             if ( ! ( function_exists( 'current_user_can' ) && \current_user_can( 'manage_options' ) ) ) {
                 // Redirect non-administrators to front-end
-                if ( function_exists( 'wp_redirect' ) && function_exists( 'home_url' ) ) {
-                    \wp_redirect( \home_url() );
+                if ( function_exists( 'wp_safe_redirect' ) && function_exists( 'home_url' ) ) {
+                    \wp_safe_redirect( \home_url() );
                     exit;
                 }
             }
@@ -83,8 +83,8 @@ class Permissions_Restrict {
                         ? ( function_exists( 'home_url' ) ? \home_url() : '' )
                         : ( function_exists( 'admin_url' ) ? \admin_url() : '' );
 
-                    if ( '' !== $redirect_url && function_exists( 'wp_redirect' ) ) {
-                        \wp_redirect( $redirect_url );
+                    if ( '' !== $redirect_url && function_exists( 'wp_safe_redirect' ) ) {
+                        \wp_safe_redirect( $redirect_url );
                         exit;
                     }
                 }

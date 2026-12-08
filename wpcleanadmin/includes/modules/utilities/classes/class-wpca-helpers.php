@@ -77,7 +77,7 @@ class Helpers {
     /**
      * Constructor
      *
-     * @return mixed
+     * @return void
      */
     private function __construct() {
         // Empty constructor

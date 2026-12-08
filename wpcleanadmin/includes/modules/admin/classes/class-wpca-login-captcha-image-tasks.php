@@ -56,7 +56,7 @@ trait LoginCaptchaImageTasks {
 
         // Add noise lines
         for ( $i = 0; $i < 5; $i++ ) {
-            imageline( $image, rand( 0, $width ), rand( 0, $height ), rand( 0, $width ), rand( 0, $height ), $line_color );
+            imageline( $image, random_int( 0, $width ), random_int( 0, $height ), random_int( 0, $width ), random_int( 0, $height ), $line_color );
         }
 
         // Add text

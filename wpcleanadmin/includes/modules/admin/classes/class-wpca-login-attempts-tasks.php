@@ -48,7 +48,7 @@ trait LoginAttemptsTasks {
      * Log failed login (delegated)
      *
      * @param string $username 参数说明.
-     * @return mixed
+     * @return void
      */
     public function log_failed_login( $username ) {
         $this->attempts->log_failed_login( $username );

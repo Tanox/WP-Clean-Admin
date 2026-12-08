@@ -41,7 +41,7 @@ class Login_TwoFactor {
     /**
      * 构造时初始化 TOTP 助手
      *
-     * @return mixed
+     * @return void
      */
     public function __construct() {
         $this->totp = new Login_TOTP();

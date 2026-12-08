@@ -48,7 +48,7 @@ class Resources {
     /**
      * Constructor
      *
-     * @return mixed
+     * @return void
      */
     private function __construct() {
         $this->init();

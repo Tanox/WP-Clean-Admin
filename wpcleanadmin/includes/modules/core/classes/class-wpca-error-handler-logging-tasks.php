@@ -71,8 +71,8 @@ trait ErrorLoggingTasks {
      * @param string $message Message.
      * @param string $level Log level.
      * @param string $file File name.
-     * @param int $line Line number.
-     * @return mixed
+     * @param int    $line Line number.
+     * @return void
      */
     public function log_message( string $message, string $level = 'info', string $file = '', int $line = 0 ) {
         if ( empty( $file ) || $line === 0 ) {
@@ -99,7 +99,7 @@ trait ErrorLoggingTasks {
      * Set log level
      *
      * @param string $log_level 参数说明.
-     * @return mixed
+     * @return void
      */
     public function set_log_level( string $log_level ) {
         $this->config->set_log_level( $log_level );

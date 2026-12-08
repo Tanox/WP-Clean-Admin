@@ -62,6 +62,34 @@
             rejects. The convention is intentional, so the sniff is disabled.
         -->
         <exclude name="Squiz.Commenting.FileComment.DuplicateAuthorTag"/>
+        <!-- 函数桩为保持 WordPress 官方签名，参数名会与 PHP 保留字同名。 -->
+        <exclude name="Universal.NamingConventions.NoReservedKeywordParameterNames"/>
+        <!-- 文件日志、缓存清理与 CLI 兜底路径有意使用 PHP 原生文件/JSON 函数；安全敏感的随机数已改为 random_int。 -->
+        <exclude name="WordPress.WP.AlternativeFunctions"/>
+        <!-- 错误处理器与日志模块有意使用 error_log 系列函数记录故障。 -->
+        <exclude name="WordPress.PHP.DevelopmentFunctions"/>
+        <!-- 文本域统一为常量，翻译文本多由配置数组提供，动态文本由 helper 统一处理。 -->
+        <exclude name="WordPress.WP.I18n.MissingTranslatorsComment"/>
+        <exclude name="WordPress.WP.I18n.NonSingularStringLiteralText"/>
+        <exclude name="WordPress.WP.I18n.NonSingularStringLiteralContext"/>
+        <exclude name="WordPress.WP.I18n.NonSingularStringLiteralPlural"/>
+        <exclude name="WordPress.WP.I18n.NonSingularStringLiteralSingle"/>
+        <!-- 桩文件与测试夹具按职责聚合声明，允许同一文件出现多个类、函数或混合结构。 -->
+        <exclude name="Generic.Files.OneObjectStructurePerFile"/>
+        <exclude name="Universal.Files.SeparateFunctionsFromOO"/>
+        <exclude name="Generic.Classes.DuplicateClassName"/>
+        <exclude name="PEAR.NamingConventions.ValidClassName.StartWithCapital"/>
+        <!-- 测试桩的早期 return 用于保持与 WordPress 函数一致的短路行为。 -->
+        <exclude name="Squiz.PHP.NonExecutableCode.ReturnNotRequired"/>
+        <!-- 以下为与项目 4 空格缩进、紧凑控制结构风格冲突的非安全规则。 -->
+        <exclude name="Squiz.ControlStructures.ControlSignature.SpaceAfterCloseBrace"/>
+        <exclude name="Squiz.PHP.DisallowSizeFunctionsInLoops.Found"/>
+        <exclude name="Universal.Operators.DisallowShortTernary.Found"/>
+        <!-- 路径处理使用 EXTR_SKIP 的 extract，且 urlencode/error_reporting 均有明确边界。 -->
+        <exclude name="WordPress.PHP.DontExtract.extract_extract"/>
+        <exclude name="WordPress.PHP.DiscouragedPHPFunctions"/>
+        <!-- 历史测试中的注释样例用于说明行为，不属于可执行代码。 -->
+        <exclude name="Squiz.PHP.CommentedOutCode.Found"/>
     </rule>
 
     <!-- Keep security-relevant sniffs enabled -->

@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * i18n class
+ * I18n class
  */
 class i18n {
 
@@ -45,7 +45,7 @@ class i18n {
     /**
      * Constructor
      *
-     * @return mixed
+     * @return void
      */
     private function __construct() {
         $this->init();
@@ -67,7 +67,7 @@ class i18n {
     /**
      * Load plugin textdomain
      *
-     * @return \dirname
+     * @return void
      */
     public function load_textdomain() {
         if ( function_exists( 'load_plugin_textdomain' ) ) {
@@ -99,7 +99,7 @@ class i18n {
      *
      * @param string $single Singular string.
      * @param string $plural Plural string.
-     * @param int $number Number.
+     * @param int    $number Number.
      * @return string Translated string
      */
     public function translate_plural( string $single, string $plural, int $number ): string {
@@ -111,7 +111,7 @@ class i18n {
      *
      * @param string $single Singular string.
      * @param string $plural Plural string.
-     * @param int $number Number.
+     * @param int    $number Number.
      * @param string $context Translation context.
      * @return string Translated string
      */

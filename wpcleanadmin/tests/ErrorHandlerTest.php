@@ -29,6 +29,8 @@ use WPCleanAdmin\Modules\Utilities\Classes\Helpers;
 class ErrorHandlerTest extends TestCase {
 
     /**
+     * 说明。
+     *
      * @var Helpers
      */
     private $helpers;

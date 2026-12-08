@@ -1,6 +1,6 @@
 <?php
 /**
- * wpca-wordpress-stubs-core.php —— 自动按声明块拆分的 WordPress 函数桩/测试填充（第 1 部分）。
+ * Wpca-wordpress-stubs-core.php —— 自动按声明块拆分的 WordPress 函数桩/测试填充（第 1 部分）。
  *
  * @package WPCleanAdmin
  * @version 1.10.2
@@ -49,7 +49,7 @@ if ( ! function_exists( 'wp_send_json' ) ) {
      * 执行 wp_send_json。
      *
      * @param mixed $response 参数说明.
-     * @return mixed
+     * @return void
      */
     function wp_send_json( $response ) {
     }
@@ -110,7 +110,7 @@ if ( ! function_exists( 'settings_fields' ) ) {
      * 执行 settings_fields。
      *
      * @param mixed $option_group 参数说明.
-     * @return mixed
+     * @return void
      */
     function settings_fields( $option_group ) {
     }
@@ -120,7 +120,7 @@ if ( ! function_exists( 'do_settings_sections' ) ) {
      * 执行 do_settings_sections。
      *
      * @param mixed $page 参数说明.
-     * @return mixed
+     * @return void
      */
     function do_settings_sections( $page ) {
     }

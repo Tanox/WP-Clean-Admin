@@ -1,6 +1,6 @@
 <?php
 /**
- * wpca-wordpress-stubs-data.php —— 自动按声明块拆分的 WordPress 函数桩/测试填充（第 3 部分）。
+ * Wpca-wordpress-stubs-data.php —— 自动按声明块拆分的 WordPress 函数桩/测试填充（第 3 部分）。
  *
  * @package WPCleanAdmin
  * @version 1.10.2

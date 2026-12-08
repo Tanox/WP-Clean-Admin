@@ -1,6 +1,6 @@
 <?php
 /**
- * wpca-wordpress-stubs-data.php —— 自动按声明块拆分的 WordPress 函数桩/测试填充（第 1 部分）。
+ * Wpca-wordpress-stubs-data.php —— 自动按声明块拆分的 WordPress 函数桩/测试填充（第 1 部分）。
  *
  * @package WPCleanAdmin
  * @version 1.10.2
@@ -60,7 +60,7 @@ if ( ! function_exists( 'wp_enqueue_script' ) ) {
      * @param mixed $deps 参数说明.
      * @param mixed $ver 参数说明.
      * @param mixed $in_footer 参数说明.
-     * @return mixed
+     * @return void
      */
     function wp_enqueue_script( $handle, $src = '', $deps = array(), $ver = false, $in_footer = false ) {
     }
@@ -72,7 +72,7 @@ if ( ! function_exists( 'wp_localize_script' ) ) {
      * @param mixed $handle 参数说明.
      * @param mixed $object_name 参数说明.
      * @param mixed $l10n 参数说明.
-     * @return mixed
+     * @return void
      */
     function wp_localize_script( $handle, $object_name, $l10n ) {
     }
@@ -147,7 +147,7 @@ if ( ! function_exists( 'flush_rewrite_rules' ) ) {
      * 执行 flush_rewrite_rules。
      *
      * @param mixed $hard 参数说明.
-     * @return mixed
+     * @return void
      */
     function flush_rewrite_rules( $hard = true ) {
     }

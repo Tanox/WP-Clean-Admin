@@ -83,7 +83,7 @@ trait MenuCustomizerDelegationTasks {
      *
      * @param string $group_id 参数说明.
      * @param string $group_name 参数说明.
-     * @param array $menu_items 参数说明.
+     * @param array  $menu_items 参数说明.
      * @return bool
      */
     public function create_menu_group( $group_id, $group_name, $menu_items = array() ): bool {
@@ -104,7 +104,7 @@ trait MenuCustomizerDelegationTasks {
      * Update menu group (delegated)
      *
      * @param string $group_id 参数说明.
-     * @param array $group_settings 参数说明.
+     * @param array  $group_settings 参数说明.
      * @return bool
      */
     public function update_menu_group( $group_id, $group_settings ): bool {

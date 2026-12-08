@@ -46,7 +46,7 @@ trait LoginStyleTasks {
     /**
      * Add login footer content (delegated)
      *
-     * @return mixed
+     * @return void
      */
     public function add_login_footer_content() {
         $this->style->add_login_footer_content();
@@ -83,7 +83,7 @@ trait LoginStyleTasks {
     /**
      * Add custom login background (delegated)
      *
-     * @return mixed
+     * @return void
      */
     public function add_custom_login_background() {
         $this->style->add_custom_login_background();

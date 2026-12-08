@@ -26,7 +26,7 @@ trait SettingsRenderTasks {
     /**
      * 执行 render_general_settings_section。
      *
-     * @return mixed
+     * @return void
      */
     public function render_general_settings_section() {
         $this->render_section_description( \__( 'Configure general settings for WP Clean Admin plugin.', 'wp-clean-admin' ) );
@@ -35,7 +35,7 @@ trait SettingsRenderTasks {
     /**
      * 执行 render_cleanup_settings_section。
      *
-     * @return mixed
+     * @return void
      */
     public function render_cleanup_settings_section() {
         $this->render_section_description( \__( 'Configure cleanup settings for WP Clean Admin plugin.', 'wp-clean-admin' ) );
@@ -44,7 +44,7 @@ trait SettingsRenderTasks {
     /**
      * 执行 render_performance_settings_section。
      *
-     * @return mixed
+     * @return void
      */
     public function render_performance_settings_section() {
         $this->render_section_description( \__( 'Configure performance optimization settings for WP Clean Admin plugin.', 'wp-clean-admin' ) );
@@ -53,7 +53,7 @@ trait SettingsRenderTasks {
     /**
      * 执行 render_security_settings_section。
      *
-     * @return mixed
+     * @return void
      */
     public function render_security_settings_section() {
         $this->render_section_description( \__( 'Configure security settings for WP Clean Admin plugin.', 'wp-clean-admin' ) );
@@ -62,7 +62,7 @@ trait SettingsRenderTasks {
     /**
      * 执行 render_diagnostics_settings_section。
      *
-     * @return mixed
+     * @return void
      */
     public function render_diagnostics_settings_section() {
         $this->render_section_description( \__( 'Configure built-in site health diagnostics.', 'wp-clean-admin' ) );
@@ -80,13 +80,13 @@ trait SettingsRenderTasks {
             return;
         }
 
-        echo '<p>' . $description . '</p>';
+        echo '<p>' . htmlspecialchars( $description, ENT_QUOTES, 'UTF-8' ) . '</p>';
     }
 
     /**
      * 执行 render_settings_page。
      *
-     * @return mixed
+     * @return void
      */
     public function render_settings_page() {
         $page = new Settings_Page();

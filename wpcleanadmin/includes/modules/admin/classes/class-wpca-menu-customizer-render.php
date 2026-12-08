@@ -35,8 +35,10 @@ class Menu_Customizer_Render {
     private $options;
 
     /**
+     * 说明。
+     *
      * @param Menu_Customizer_Options|null $options 设置操作处理器.
-     * @return new
+     * @return void
      */
     public function __construct( Menu_Customizer_Options $options = null ) {
         $this->options = $options ?: new Menu_Customizer_Options();

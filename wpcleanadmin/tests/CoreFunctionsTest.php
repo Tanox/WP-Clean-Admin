@@ -29,7 +29,7 @@ class CoreFunctionsTest extends TestCase {
     /**
      * Test that core functions are available
      *
-     * @return mixed
+     * @return void
      */
     public function test_core_functions_exist() {
         $this->assertTrue( function_exists( 'wpca_get_settings' ) );
@@ -40,7 +40,7 @@ class CoreFunctionsTest extends TestCase {
     /**
      * Test get version function
      *
-     * @return mixed
+     * @return void
      */
     public function test_get_version() {
         $version = wpca_get_version();
@@ -51,7 +51,7 @@ class CoreFunctionsTest extends TestCase {
     /**
      * Test get text domain function
      *
-     * @return mixed
+     * @return void
      */
     public function test_get_text_domain() {
         $domain = wpca_get_text_domain();

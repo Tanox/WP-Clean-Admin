@@ -24,7 +24,7 @@ trait CacheFileCleanupTasks {
     /**
      * Clean expired cache
      *
-     * @return mixed
+     * @return void
      */
     private function clean_expired_cache() {
         // Clean expired file cache

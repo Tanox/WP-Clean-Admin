@@ -56,7 +56,7 @@ class User_Roles {
     /**
      * Constructor
      *
-     * @return mixed
+     * @return void
      */
     private function __construct() {
         $this->data = new User_Roles_Data();
@@ -66,7 +66,7 @@ class User_Roles {
     /**
      * Initialize the user roles module
      *
-     * @return mixed
+     * @return void
      */
     public function init() {
         // Add user roles hooks

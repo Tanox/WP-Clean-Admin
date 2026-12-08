@@ -1,6 +1,6 @@
 <?php
 /**
- * wpca-wordpress-stubs-admin.php —— 自动按声明块拆分的 WordPress 函数桩/测试填充（第 1 部分）。
+ * Wpca-wordpress-stubs-admin.php —— 自动按声明块拆分的 WordPress 函数桩/测试填充（第 1 部分）。
  *
  * @package WPCleanAdmin
  * @version 1.10.2
@@ -124,7 +124,7 @@ if ( ! function_exists( 'register_activation_hook' ) ) {
      *
      * @param mixed $file 参数说明.
      * @param mixed $function 参数说明.
-     * @return mixed
+     * @return void
      */
     function register_activation_hook( $file, $function ) {
     }
@@ -135,7 +135,7 @@ if ( ! function_exists( 'register_deactivation_hook' ) ) {
      *
      * @param mixed $file 参数说明.
      * @param mixed $function 参数说明.
-     * @return mixed
+     * @return void
      */
     function register_deactivation_hook( $file, $function ) {
     }

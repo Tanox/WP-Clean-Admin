@@ -59,7 +59,7 @@ class Settings_Fields {
     /**
      * Constructor
      *
-     * @return mixed
+     * @return void
      */
     public function __construct() {
         $this->renderers = new Settings_Field_Renderers();

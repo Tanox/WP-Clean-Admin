@@ -75,7 +75,7 @@ class Error_Handler {
     /**
      * Constructor
      *
-     * @return mixed
+     * @return void
      */
     private function __construct() {
         $this->file_logger = new File_Logger();

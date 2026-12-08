@@ -54,7 +54,7 @@ trait MenuManagerDelegationTasks {
     /**
      * Apply role-based menu restrictions (delegated)
      *
-     * @return mixed
+     * @return void
      */
     public function apply_role_based_menu_restrictions() {
         $this->restrict->apply_role_based_menu_restrictions();

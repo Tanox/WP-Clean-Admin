@@ -26,7 +26,7 @@ trait SettingsRegistrationTasks {
     /**
      * 执行 register_settings_page。
      *
-     * @return mixed
+     * @return void
      */
     public function register_settings_page() {
         $text_domain = defined( 'WPCA_TEXT_DOMAIN' ) ? WPCA_TEXT_DOMAIN : 'wp-clean-admin';
@@ -44,7 +44,7 @@ trait SettingsRegistrationTasks {
     /**
      * 执行 register_settings。
      *
-     * @return mixed
+     * @return void
      */
     public function register_settings() {
         $text_domain = defined( 'WPCA_TEXT_DOMAIN' ) ? WPCA_TEXT_DOMAIN : 'wp-clean-admin';
@@ -101,7 +101,7 @@ trait SettingsRegistrationTasks {
     /**
      * 执行 register_settings_fields。
      *
-     * @return mixed
+     * @return void
      */
     private function register_settings_fields() {
         // Include settings fields

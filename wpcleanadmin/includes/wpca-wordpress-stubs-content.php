@@ -1,6 +1,6 @@
 <?php
 /**
- * wpca-wordpress-stubs-part5.php —— 自动按声明块拆分的 WordPress 函数桩/测试填充（第 1 部分）。
+ * Wpca-wordpress-stubs-part5.php —— 自动按声明块拆分的 WordPress 函数桩/测试填充（第 1 部分）。
  *
  * @package WPCleanAdmin
  * @version 1.10.2
@@ -40,7 +40,7 @@ if ( ! function_exists( 'wp_send_json_error' ) ) {
      *
      * @param mixed $response 参数说明.
      * @param mixed $status_code 参数说明.
-     * @return mixed
+     * @return void
      */
     function wp_send_json_error( $response = null, $status_code = null ) {
     }
@@ -50,7 +50,7 @@ if ( ! function_exists( 'wp_send_json_success' ) ) {
      * 执行 wp_send_json_success。
      *
      * @param mixed $response 参数说明.
-     * @return mixed
+     * @return void
      */
     function wp_send_json_success( $response = null ) {
     }

@@ -27,7 +27,7 @@ trait SettingsFieldRenderersExtraTasks {
      * Render color field
      *
      * @param mixed $args 参数说明.
-     * @return mixed
+     * @return void
      */
     public function render_color_field( $args ) {
         $field_id   = isset( $args['id'] ) ? $args['id'] : '';
@@ -46,7 +46,7 @@ trait SettingsFieldRenderersExtraTasks {
      * Render date field
      *
      * @param mixed $args 参数说明.
-     * @return mixed
+     * @return void
      */
     public function render_date_field( $args ) {
         $field_id   = isset( $args['id'] ) ? $args['id'] : '';
@@ -65,7 +65,7 @@ trait SettingsFieldRenderersExtraTasks {
      * Render email field
      *
      * @param mixed $args 参数说明.
-     * @return mixed
+     * @return void
      */
     public function render_email_field( $args ) {
         $field_id   = isset( $args['id'] ) ? $args['id'] : '';
@@ -84,7 +84,7 @@ trait SettingsFieldRenderersExtraTasks {
      * Render URL field
      *
      * @param mixed $args 参数说明.
-     * @return mixed
+     * @return void
      */
     public function render_url_field( $args ) {
         $field_id   = isset( $args['id'] ) ? $args['id'] : '';
@@ -103,7 +103,7 @@ trait SettingsFieldRenderersExtraTasks {
      * Render password field
      *
      * @param mixed $args 参数说明.
-     * @return mixed
+     * @return void
      */
     public function render_password_field( $args ) {
         $field_id   = isset( $args['id'] ) ? $args['id'] : '';

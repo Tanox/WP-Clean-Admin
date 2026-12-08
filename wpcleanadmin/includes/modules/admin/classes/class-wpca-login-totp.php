@@ -57,7 +57,7 @@ class Login_TOTP {
      * Generate OTP code from secret and counter
      *
      * @param string $secret 参数说明.
-     * @param int $counter 参数说明.
+     * @param int    $counter 参数说明.
      * @return string
      */
     public function generate_otp( string $secret, int $counter ): string {

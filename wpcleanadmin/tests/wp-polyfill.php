@@ -1,6 +1,6 @@
 <?php
 /**
- * wp-polyfill.php —— 模块加载入口（原单体文件按 §4.5 拆分）。
+ * Wp-polyfill.php —— 模块加载入口（原单体文件按 §4.5 拆分）。
  *
  * @package WPCleanAdmin
  * @version 1.9.19
@@ -9,3 +9,4 @@
 require_once __DIR__ . '/wp-polyfill-core.php';
 require_once __DIR__ . '/wp-polyfill-core-part2.php';
 require_once __DIR__ . '/wp-polyfill-admin.php';
+require_once __DIR__ . '/wp-polyfill-admin-part2.php';

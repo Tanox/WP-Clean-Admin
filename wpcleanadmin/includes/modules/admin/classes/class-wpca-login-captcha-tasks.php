@@ -26,7 +26,7 @@ trait LoginCaptchaTasks {
     /**
      * Initialize CAPTCHA (delegated)
      *
-     * @return mixed
+     * @return void
      */
     public function init_captcha() {
         $this->captcha->init();
@@ -35,7 +35,7 @@ trait LoginCaptchaTasks {
     /**
      * Generate CAPTCHA image (delegated)
      *
-     * @return mixed
+     * @return void
      */
     public function generate_captcha_image() {
         $this->captcha->generate_captcha_image();
@@ -44,7 +44,7 @@ trait LoginCaptchaTasks {
     /**
      * Render CAPTCHA form (delegated)
      *
-     * @return mixed
+     * @return void
      */
     public function render_captcha() {
         $this->captcha->render_captcha();

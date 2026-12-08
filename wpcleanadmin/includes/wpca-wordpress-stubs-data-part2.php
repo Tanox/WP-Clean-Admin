@@ -1,6 +1,6 @@
 <?php
 /**
- * wpca-wordpress-stubs-data.php —— 自动按声明块拆分的 WordPress 函数桩/测试填充（第 2 部分）。
+ * Wpca-wordpress-stubs-data.php —— 自动按声明块拆分的 WordPress 函数桩/测试填充（第 2 部分）。
  *
  * @package WPCleanAdmin
  * @version 1.10.2
@@ -19,7 +19,7 @@ if ( ! class_exists( 'WP_Admin_Bar' ) ) {
          * 执行 remove_node。
          *
          * @param mixed $id 参数说明.
-         * @return mixed
+         * @return void
          */
         public function remove_node( $id ) {
         }
@@ -38,7 +38,7 @@ if ( ! class_exists( 'WP_Admin_Bar' ) ) {
          * 执行 add_node。
          *
          * @param mixed $node 参数说明.
-         * @return mixed
+         * @return void
          */
         public function add_node( $node ) {
         }
@@ -64,7 +64,7 @@ if ( ! class_exists( 'WP_Error' ) ) {
          * @param mixed $code 参数说明.
          * @param mixed $message 参数说明.
          * @param mixed $data 参数说明.
-         * @return mixed
+         * @return void
          */
         public function __construct( $code = '', $message = '', $data = '' ) {
         }
@@ -101,9 +101,14 @@ if ( ! class_exists( 'WP_Error' ) ) {
 }
 if ( ! class_exists( 'wpdb' ) ) {
     /**
-     * wpdb 类。
+     * Wpdb 类。
      */
     class wpdb {
+        /**
+         * 成员说明。
+         *
+         * @var mixed
+         */
         public $db_version;
 
         /**
@@ -175,7 +180,7 @@ if ( ! class_exists( 'wpdb' ) ) {
          * 执行 prepare。
          *
          * @param mixed $query 参数说明.
-         * @param mixed $args 参数说明.
+         * @param mixed ...$args 参数说明.
          * @return mixed
          */
         public function prepare( $query, ...$args ) {

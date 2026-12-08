@@ -30,11 +30,11 @@ function wpca_current_user_can() {
  *
  * @param string $message Notice message.
  * @param string $type Notice type (success, error, warning, info).
- * @return mixed
+ * @return void
  */
 function wpca_admin_notice( $message, $type = 'info' ) {
     $allowed_types = array( 'success', 'error', 'warning', 'info' );
-    $type          = in_array( $type, $allowed_types ) ? $type : 'info';
+    $type          = in_array( $type, $allowed_types, true ) ? $type : 'info';
 
     echo '<div class="notice notice-' . ( function_exists( 'esc_attr' ) ? \esc_attr( $type ) : htmlspecialchars( $type, ENT_QUOTES, 'UTF-8' ) ) . ' is-dismissible">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- 已通过 esc_attr/htmlspecialchars 转义
     echo '<p>' . ( function_exists( 'esc_html' ) ? \esc_html( $message ) : htmlspecialchars( $message, ENT_QUOTES, 'UTF-8' ) ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- 已通过 esc_html/htmlspecialchars 转义

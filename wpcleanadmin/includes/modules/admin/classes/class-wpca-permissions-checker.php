@@ -26,7 +26,7 @@ class Permissions_Checker {
      * Check if user has permission to access a feature
      *
      * @param string $feature Feature name.
-     * @param int $user_id User ID.
+     * @param int    $user_id User ID.
      * @return bool Permission result
      */
     public function has_feature_permission( string $feature, ?int $user_id = null ): bool {

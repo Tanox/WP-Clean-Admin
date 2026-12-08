@@ -26,7 +26,7 @@ trait MenuManagerSimplificationTasks {
     /**
      * Remove dashboard widgets
      *
-     * @return mixed
+     * @return void
      */
     public function remove_dashboard_widgets() {
         // Remove default WordPress dashboard widgets

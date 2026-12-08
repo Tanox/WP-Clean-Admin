@@ -49,6 +49,8 @@ class PermissionsRestrictionTest extends TestCase {
     }
 
     /**
+     * 说明。
+     *
      * @dataProvider restricted_pages_provider
      * @param mixed $raw 参数说明.
      * @param array $expected 参数说明.

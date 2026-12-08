@@ -47,7 +47,7 @@ class Settings {
     /**
      * 执行 __construct。
      *
-     * @return mixed
+     * @return void
      */
     private function __construct() {
         $this->init();
@@ -56,7 +56,7 @@ class Settings {
     /**
      * 执行 init。
      *
-     * @return mixed
+     * @return void
      */
     public function init() {
         if ( function_exists( 'add_action' ) ) {

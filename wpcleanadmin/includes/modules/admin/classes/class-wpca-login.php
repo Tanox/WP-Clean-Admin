@@ -85,7 +85,7 @@ class Login {
     /**
      * Constructor
      *
-     * @return mixed
+     * @return void
      */
     private function __construct() {
         $this->captcha    = new Login_Captcha();
@@ -98,7 +98,7 @@ class Login {
     /**
      * Initialize the login module
      *
-     * @return mixed
+     * @return void
      */
     public function init() {
         // Handle CAPTCHA image request（仅在验证码启用时响应，避免任意访客触发 transient 写入）

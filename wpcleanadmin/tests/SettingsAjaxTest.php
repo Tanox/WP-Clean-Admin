@@ -45,7 +45,7 @@ class SettingsAjaxTest extends TestCase {
     /**
      * 执行 test_sanitize_string_strips_tags。
      *
-     * @return mixed
+     * @return void
      */
     public function test_sanitize_string_strips_tags() {
         $this->assertEquals( 'safe', $this->call_sanitize( '<img src=x onerror=alert(1)>safe' ) );
@@ -54,7 +54,7 @@ class SettingsAjaxTest extends TestCase {
     /**
      * 执行 test_sanitize_array_recursive。
      *
-     * @return mixed
+     * @return void
      */
     public function test_sanitize_array_recursive() {
         $input = array(
@@ -69,7 +69,7 @@ class SettingsAjaxTest extends TestCase {
     /**
      * 执行 test_sanitize_preserves_scalars。
      *
-     * @return mixed
+     * @return void
      */
     public function test_sanitize_preserves_scalars() {
         $this->assertSame( 10, $this->call_sanitize( 10 ) );

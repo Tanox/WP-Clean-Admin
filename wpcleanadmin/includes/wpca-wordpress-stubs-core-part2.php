@@ -1,6 +1,6 @@
 <?php
 /**
- * wpca-wordpress-stubs-core.php —— 自动按声明块拆分的 WordPress 函数桩/测试填充（第 2 部分）。
+ * Wpca-wordpress-stubs-core.php —— 自动按声明块拆分的 WordPress 函数桩/测试填充（第 2 部分）。
  *
  * @package WPCleanAdmin
  * @version 1.10.2
@@ -41,7 +41,7 @@ if ( ! function_exists( 'add_action' ) ) {
      * @param mixed $function_to_add 参数说明.
      * @param mixed $priority 参数说明.
      * @param mixed $accepted_args 参数说明.
-     * @return mixed
+     * @return void
      */
     function add_action( $tag, $function_to_add, $priority = 10, $accepted_args = 1 ) {
     }
@@ -54,7 +54,7 @@ if ( ! function_exists( 'add_filter' ) ) {
      * @param mixed $function_to_add 参数说明.
      * @param mixed $priority 参数说明.
      * @param mixed $accepted_args 参数说明.
-     * @return mixed
+     * @return void
      */
     function add_filter( $tag, $function_to_add, $priority = 10, $accepted_args = 1 ) {
     }
@@ -66,7 +66,7 @@ if ( ! function_exists( 'register_setting' ) ) {
      * @param mixed $option_group 参数说明.
      * @param mixed $option_name 参数说明.
      * @param mixed $args 参数说明.
-     * @return mixed
+     * @return void
      */
     function register_setting( $option_group, $option_name, $args = array() ) {
     }
@@ -79,7 +79,7 @@ if ( ! function_exists( 'add_settings_section' ) ) {
      * @param mixed $title 参数说明.
      * @param mixed $callback 参数说明.
      * @param mixed $page 参数说明.
-     * @return mixed
+     * @return void
      */
     function add_settings_section( $id, $title, $callback, $page ) {
     }
@@ -94,7 +94,7 @@ if ( ! function_exists( 'add_settings_field' ) ) {
      * @param mixed $page 参数说明.
      * @param mixed $section 参数说明.
      * @param mixed $args 参数说明.
-     * @return mixed
+     * @return void
      */
     function add_settings_field( $id, $title, $callback, $page, $section = 'default', $args = array() ) {
     }
@@ -178,7 +178,7 @@ if ( ! function_exists( '_e' ) ) {
      *
      * @param mixed $text 参数说明.
      * @param mixed $domain 参数说明.
-     * @return mixed
+     * @return void
      */
     function _e( $text, $domain = 'default' ) {
     }

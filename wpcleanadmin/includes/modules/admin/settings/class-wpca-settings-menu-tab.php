@@ -168,7 +168,7 @@ class Settings_Menu_Tab {
      *
      * @param string $prefix 前缀.
      * @param string $slug 菜单 slug.
-     * @param int $index 序号，避免重复 slug 冲突.
+     * @param int    $index 序号，避免重复 slug 冲突.
      * @return string
      */
     private function dom_id( string $prefix, string $slug, int $index ): string {

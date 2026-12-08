@@ -38,7 +38,7 @@ trait UserRolesDataCrudTasks {
      *
      * @param string $role_slug 参数说明.
      * @param string $role_name 参数说明.
-     * @param array $capabilities 参数说明.
+     * @param array  $capabilities 参数说明.
      * @return array Create result
      */
     public function create_role( string $role_slug, string $role_name, array $capabilities = array() ): array {

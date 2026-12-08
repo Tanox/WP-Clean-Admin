@@ -62,7 +62,7 @@ class Permissions {
     /**
      * Constructor
      *
-     * @return mixed
+     * @return void
      */
     private function __construct() {
         $this->checker  = new Permissions_Checker();
@@ -73,7 +73,7 @@ class Permissions {
     /**
      * Initialize the permissions module
      *
-     * @return mixed
+     * @return void
      */
     public function init() {
         // Add permissions hooks
@@ -141,7 +141,7 @@ class Permissions {
      * Check if user has permission to access a feature (delegated)
      *
      * @param string $feature 参数说明.
-     * @param int $user_id 参数说明.
+     * @param int    $user_id 参数说明.
      * @return bool
      */
     public function has_feature_permission( string $feature, ?int $user_id = null ): bool {

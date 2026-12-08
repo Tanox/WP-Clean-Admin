@@ -66,7 +66,7 @@ class Menu_Manager {
     /**
      * Constructor
      *
-     * @return mixed
+     * @return void
      */
     private function __construct() {
         $this->data     = new Menu_Manager_Data();

@@ -72,7 +72,7 @@ class Menu_Customizer {
     /**
      * Constructor
      *
-     * @return mixed
+     * @return void
      */
     private function __construct() {
         $this->options = new Menu_Customizer_Options();

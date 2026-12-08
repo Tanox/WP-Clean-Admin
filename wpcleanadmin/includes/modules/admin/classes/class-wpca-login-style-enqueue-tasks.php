@@ -70,7 +70,7 @@ trait LoginStyleEnqueueTasks {
 
         // Add custom footer content if set
         if ( isset( $settings['login'] ) && isset( $settings['login']['login_footer_content'] ) && ! empty( $settings['login']['login_footer_content'] ) ) {
-            echo ( function_exists( '\wp_kses_post' ) ? \wp_kses_post( $settings['login']['login_footer_content'] ) : $settings['login']['login_footer_content'] );
+            echo ( function_exists( '\wp_kses_post' ) ? \wp_kses_post( $settings['login']['login_footer_content'] ) : $settings['login']['login_footer_content'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WP 环境由 wp_kses_post 过滤可信 HTML，CLI 回退不参与线上输出
         }
     }
 
