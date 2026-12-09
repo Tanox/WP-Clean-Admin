@@ -29,7 +29,7 @@ class LoginAttemptsIsolationTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpca_test_options']           = array();
+        $GLOBALS['wpca_test_options']            = array();
         $GLOBALS['wpca_test_actions']            = array();
         $GLOBALS['wpca_test_filters']            = array();
         $GLOBALS['wpca_test_transients']         = array();
@@ -46,7 +46,7 @@ class LoginAttemptsIsolationTest extends TestCase {
      * @return void
      */
     protected function tearDown(): void {
-        $GLOBALS['wpca_test_options']           = array();
+        $GLOBALS['wpca_test_options']            = array();
         $GLOBALS['wpca_test_actions']            = array();
         $GLOBALS['wpca_test_filters']            = array();
         $GLOBALS['wpca_test_transients']         = array();

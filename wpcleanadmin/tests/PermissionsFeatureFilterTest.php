@@ -30,8 +30,8 @@ class PermissionsFeatureFilterTest extends TestCase {
      */
     protected function setUp(): void {
         $GLOBALS['wpca_test_options'] = array();
-        $GLOBALS['wpca_test_actions']  = array();
-        $GLOBALS['wpca_test_filters']  = array();
+        $GLOBALS['wpca_test_actions'] = array();
+        $GLOBALS['wpca_test_filters'] = array();
         wpca_flush_settings_cache();
     }
 
@@ -42,8 +42,8 @@ class PermissionsFeatureFilterTest extends TestCase {
      */
     protected function tearDown(): void {
         $GLOBALS['wpca_test_options'] = array();
-        $GLOBALS['wpca_test_actions']  = array();
-        $GLOBALS['wpca_test_filters']  = array();
+        $GLOBALS['wpca_test_actions'] = array();
+        $GLOBALS['wpca_test_filters'] = array();
         wpca_flush_settings_cache();
     }
 
