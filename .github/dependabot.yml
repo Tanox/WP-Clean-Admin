@@ -1,0 +1,54 @@
+# Dependabot 依赖更新配置
+#
+# 覆盖范围：Composer 开发依赖（/wpcleanadmin）与 GitHub Actions 工作流。
+# 插件运行期只要求 PHP >= 7.4（见 wpcleanadmin/composer.json），
+# 因此主版本升级一律不自动开 PR，须人工评估 7.4 兼容性后手动升级。
+# 提交信息前缀遵循 CONTRIBUTING.md §5。
+
+version: 2
+updates:
+  - package-ecosystem: "composer"
+    directory: "/wpcleanadmin"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Shanghai"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "chore(deps)"
+    labels:
+      - "dependencies"
+      - "composer"
+    groups:
+      composer-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Shanghai"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "chore(ci)"
+    labels:
+      - "dependencies"
+      - "github-actions"
+    groups:
+      github-actions-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"

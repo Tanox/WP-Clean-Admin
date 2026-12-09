@@ -1,4 +1,3 @@
-<!-- OPENSPEC:START -->
 # Composer 依赖管理规范（T007）
 
 > **范围**：`wpcleanadmin/composer.json` 的依赖声明、自动加载与脚本约定；依赖 T003（安全审计清单）。
@@ -32,5 +31,3 @@ PSR-4 映射 SHALL 与 CONTRIBUTING §3.2 类名→文件名映射一致：`WPCl
 #### Scenario: 锁文件与清单一致
 - **WHEN** `composer.json` 依赖变更而 lock 未更新
 - **THEN** CI 依赖一致性检查（T012 接入后）失败并阻塞合并
-
-<!-- OPENSPEC:END -->

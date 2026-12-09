@@ -1,4 +1,3 @@
-<!-- OPENSPEC:START -->
 # 开发者指南（T004）
 
 > **定位**：快速上手入口 + 现有权威文档索引。`CONTRIBUTING.md` 已覆盖贡献流程/规范细节，本指南**不重复**其条款，只回答「新开发者 30 分钟上手」路径。
@@ -39,5 +38,3 @@
 - 安全审计：`specs/security-audit/spec.md`
 - 扩展开发：`specs/extension-api/spec.md` 与 `examples/`（示例代码）
 - 原型对照：`prototype/index.html`（语义化 ID 规范见 CONTRIBUTING §3.3）
-
-<!-- OPENSPEC:END -->

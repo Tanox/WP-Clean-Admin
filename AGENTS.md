@@ -1,14 +1,14 @@
 # WP Clean Admin AI 助手指令
 
-> **适用基线**：1.10.6　|　**更新日期**：2026-12-08
+> **适用基线**：1.10.7　|　**更新日期**：2026-12-09
 > 本文档为 AI 助手提供工作指南与目录边界。**编码风格、命名约定、提交格式、分支管理、代码审查、测试与版本管理的完整规范以根 [`CONTRIBUTING.md`](CONTRIBUTING.md) 为唯一权威来源**；本文不重复其条文。
 
 ## 1. 何时参考本文件
 
-- 涉及项目规划或提案（proposal / spec / change / plan）→ 同时打开 [`openspec/AGENTS.md`](openspec/AGENTS.md) 与对应 `openspec/specs/<功能>/spec.md`
+- 涉及项目规划或提案（proposal / spec / change / plan）→ 同时打开 [`docs/README.md §6`](docs/README.md) 与对应 `docs/specs/<功能>/spec.md`
 - 引入新功能、破坏性变更、架构调整或重大性能/安全工作
 - 需求模糊，需要权威规范作为参考
-- 需要检查和整理 OpenSpec 文档
+- 需要检查和整理规范与提案文档
 - 需要确认目录边界（哪些文件可以写进 `/wpcleanadmin`）
 
 > 涉及编码与提交流程时，优先查阅 `CONTRIBUTING.md`；本文件与 `DEVELOPMENT.md` 仅提供流程与快速参考。
@@ -29,8 +29,7 @@
 | 内容 | 位置 |
 |------|------|
 | 原型（4 个静态文件，无 PHP、无子目录） | `prototype/`： `index.html`、`app.js`、`wpca-admin.css`、`wpca-components.css` |
-| 工程文档与索引 | `docs/` |
-| OpenSpec 规范与提案 | `openspec/` |
+| 工程文档、索引及规范/提案 | `docs/`（`specs/`、`changes/`、`archive/` 等） |
 | 只读 legacy 归档 | `archive/`（`legacy-includes-1.9.12/`） |
 | 项目级文档 | `README.md`、`README.en.md`、`CHANGELOG.md`、`DEVELOPMENT.md`、`CONTRIBUTING.md`、`AGENTS.md`、`LICENSE` |
 | CI 与社区模板 | `.github/` |
@@ -39,44 +38,45 @@
 
 ## 3. 项目概述
 
-WP Clean Admin 是 WordPress 后台清理与优化插件，当前版本 **1.10.6**，最低 PHP 7.4 / WordPress 5.0，Text Domain `wp-clean-admin`。
+WP Clean Admin 是 WordPress 后台清理与优化插件，当前版本 **1.10.7**，最低 PHP 7.4 / WordPress 5.0，Text Domain `wp-clean-admin`。
 
 - **运行期唯一权威体系**：`WPCleanAdmin\Modules\*`（`admin/` / `core/` / `utilities/`）
 - **入口**：`wp-clean-admin.php` → `plugins_loaded` → `WPCleanAdmin\Modules\Core\Classes\Core` → `Module_Loader::safe_init()`
 - **归档层**：`includes/` 根下的 legacy 类（115 个文件）已于 1.9.12 归档至 `archive/`，运行期不加载
 - 目标：清理后台冗余菜单与功能、优化加载性能、增强安全性、提供菜单定制、简化数据库管理
 
-## 4. OpenSpec 文档结构
+## 4. docs 文档结构（规范与提案已并入）
 
 ```
-openspec/
-├── README.md              # 文档入口
-├── project.md             # 项目上下文与技术栈约定
-├── AGENTS.md              # OpenSpec 专用 AI 指令
-├── CHANGELOG.md           # OpenSpec 文档自身变更记录
+docs/
+├── README.md              # 文档入口与编写元规范（§6 为规范/提案流程）
+├── tasks.md / tasks-done.md # 当前任务 / 已归档任务
+├── project.md             # 原 OpenSpec 项目上下文（1.9.17 历史快照）
+├── spec-config.yaml       # 原 OpenSpec 工具配置
+├── spec-changelog.md      # 规范文档自身变更记录（已停更）
 ├── specs/                 # 功能规范（已构建内容）
 │   ├── admin-cleanup/  api/  database-management/  diagnostics/
 │   ├── menu-customization/  performance-optimization/
 │   ├── permission-management/  plugin-architecture/  security-enhancement/
 ├── changes/               # 变更提案（待处理）
-└── archive/               # 归档的旧提案与文档
+└── archive/               # 归档的规范文档与旧提案（只读）
 ```
 
-> 版本变更历史以根 `CHANGELOG.md` 为唯一来源；`openspec/CHANGELOG.md` 仅记录 OpenSpec 文档自身的调整。
+> 版本变更历史以根 `CHANGELOG.md` 为唯一来源；`docs/spec-changelog.md` 仅记录规范文档自身历史调整，已停止维护。
 
 ## 5. 工作流程
 
 ### 5.1 新增功能流程
 
-1. 在 `openspec/changes/<变更名>/` 创建 `proposal.md`、`tasks.md`（必要时 `design.md` 与 `specs/` 增量）
-2. 审批后在 `openspec/specs/<功能>/` 建立/更新规范
+1. 在 `docs/changes/<变更名>/` 创建 `proposal.md`、`tasks.md`（必要时 `design.md` 与 `specs/` 增量）
+2. 审批后在 `docs/specs/<功能>/` 建立/更新规范
 3. 按 `CONTRIBUTING.md` §2–§5 实施代码变更（目录、命名、拆分、提交格式）
 4. 更新 `CHANGELOG.md`，必要时同步 `README.md` / `README.en.md` / `prototype/`
-5. 归档变更提案至 `openspec/archive/`
+5. 归档变更提案至 `docs/archive/`
 
 ### 5.2 修改现有功能流程
 
-1. 查看相关功能的 `openspec/specs/` 规范
+1. 查看相关功能的 `docs/specs/` 规范
 2. 按需更新规范文档
 3. 实施代码变更并执行 `CONTRIBUTING.md` §7.1 自检清单
 4. 更新 `CHANGELOG.md`
@@ -92,9 +92,9 @@ openspec/
 
 ### 6.1 命名与格式
 
-- `openspec/specs/` 与 `changes/` 下目录使用小写字母和连字符
+- `docs/specs/` 与 `docs/changes/` 下目录使用小写字母和连字符
 - 带日期的快照文档：`名称_YYYYMMDD.md`（如 `审计报告_20260808.md`）；历史文件保留原名不重命名
-- **OPENSPEC 标记的适用范围**：仅 `openspec/` 目录下的规范与提案文档必须包含 `<!-- OPENSPEC:START -->` / `<!-- OPENSPEC:END -->`；根目录与 `docs/` 下文档不使用该标记
+- **OPENSPEC 标记已废止**，所有文档统一遵循 [`docs/README.md §2`](docs/README.md)，不得再使用 `<!-- OPENSPEC:START -->` / `<!-- OPENSPEC:END -->`
 - 每份文档须在首部标注适用基线版本与更新日期；版本号必须与根 `VERSION` 一致
 - 章节编号连续，同一文档内不得重复编号；状态值统一为 `待办` / `进行中` / `已完成` / `阻塞`
 - 完整格式约定见 [`docs/README.md`](docs/README.md)
@@ -153,7 +153,7 @@ openspec/
 - 开发规范: [`CONTRIBUTING.md`](CONTRIBUTING.md)
 - 文档索引: [`docs/README.md`](docs/README.md)
 - 任务清单: [`docs/tasks.md`](docs/tasks.md)
-- OpenSpec: https://github.com/sutchan/WP-Clean-Admin/tree/main/openspec
+- 规范与提案: https://github.com/sutchan/WP-Clean-Admin/tree/main/docs/specs
 - WordPress.org: 自动发布流水线已就绪（opt-in，待首次人工提交/审核与 SVN 凭据）
 
 ## 10. 许可证

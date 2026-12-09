@@ -24,7 +24,7 @@
 │   ├── assets/ languages/ tests/
 │   └── composer.json  phpunit.xml.dist  phpcs.xml.dist  readme.txt  uninstall.php
 ├── prototype/             # 纯静态原型：index.html + app.js + 2 个 CSS
-├── docs/ openspec/        # 工程文档 / OpenSpec 规范与提案
+├── docs/                   # 工程文档、规范 specs/、提案 changes/、归档 archive/
 ├── archive/               # 只读 legacy 归档（1.9.12 起，禁止引用）
 └── CONTRIBUTING.md  AGENTS.md  README.md  CHANGELOG.md
 ```

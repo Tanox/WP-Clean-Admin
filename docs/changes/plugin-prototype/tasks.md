@@ -1,4 +1,3 @@
-<!-- OPENSPEC:START -->
 # 实施任务清单
 
 > **状态**：历史提案（1.8.3 基线，待归档），仅作过程记录　|　**更新日期**：2026-11-07
@@ -28,12 +27,11 @@
 - [x] 测试覆盖 7 个模块（含 Settings）
 - [ ] 在有 PHP 环境实跑 `composer test` 验证
 
-## 阶段五：与原型同步 openspec 规范（2026-08-08）
+## 阶段五：与原型同步 docs 规范（2026-08-08）
 - [x] api.md 增补 AJAX 接口标准（_wpnonce/wpca_ajax_nonce、错误码、已注册 action、业务数据结构）、版本 1.8.3
 - [x] plugin-architecture/design.md 增补 AJAX 网关决策 + 原型基线决策，架构层次模块化
 - [x] plugin-architecture/detailed-design.md 同步版本 1.8.3、AJAX 网关标准章节、模块→action 映射
 
 ## 阶段六：归档
-- [ ] 将设计规范归档至 `openspec/specs/plugin-architecture/`
+- [ ] 将设计规范归档至 `docs/specs/plugin-architecture/`
 - [ ] 更新 CHANGELOG 至 1.8.3 条目
-<!-- OPENSPEC:END -->

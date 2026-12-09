@@ -5,7 +5,7 @@
  * 承载 Settings_Fields 对各字段类型渲染器的代理方法，从主类抽取。
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
- * @version 1.10.6
+ * @version 1.10.7
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18

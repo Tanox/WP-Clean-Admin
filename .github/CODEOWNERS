@@ -1,0 +1,9 @@
+# 代码所有者（CODEOWNERS）
+#
+# 生效前提：仓库分支保护开启「Require review from Code Owners」，
+# 否则本文件只用于展示与通知，不阻断合并。
+# 规则自上而下匹配，最后一条命中的规则生效；`*` 仅作兜底。
+# 审查流程与自检清单见根 CONTRIBUTING.md §7；目录边界见 AGENTS.md §2。
+
+# 默认：所有变更请求维护者审查
+*       @sutchan

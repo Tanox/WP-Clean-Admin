@@ -1,7 +1,6 @@
-<!-- OPENSPEC:START -->
 # 主题模板优化模块规范（T006）
 
-> **设计参考**：[plugin-architecture/design.md](../../plugin-architecture/design.md)；依赖 T001（错误处理）、T002（性能监控）。
+> **设计参考**：[plugin-architecture/design.md](../../../../specs/plugin-architecture/design.md)；依赖 T001（错误处理）、T002（性能监控）。
 
 ## ADDED Requirements
 
@@ -25,5 +24,3 @@
 #### Scenario: 探测异常降级
 - **WHEN** 模板探测抛出异常
 - **THEN** 记录 `ERROR_FILE_OPERATION` 并回退 WordPress 默认行为
-
-<!-- OPENSPEC:END -->

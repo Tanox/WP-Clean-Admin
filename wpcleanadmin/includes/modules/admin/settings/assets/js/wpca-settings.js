@@ -4,7 +4,7 @@
  * 保存提示与 AJAX 见 wpca-settings-save.js。
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
- * @version 1.10.6
+ * @version 1.10.7
  * @author Tanox
  * @since 1.8.0
  */

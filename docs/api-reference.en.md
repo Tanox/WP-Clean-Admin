@@ -1,7 +1,7 @@
 # WP Clean Admin API Quick Reference (English)
 
-> **Applies to**: 1.10.6  |  **Last updated**: 2026-12-02  |  **Status**: Quick reference
-> The **authoritative HTTP contract** is [`API接口文档.md`](API接口文档.md) and [`openapi.yaml`](openapi.yaml); this document is a quick reference for global functions, options and core classes. The extension capability spec lives in [`extension-api/spec.md`](../openspec/changes/规范改进与功能增强计划/specs/extension-api/spec.md) — no forward-looking promises are made here.
+> **Applies to**: 1.10.7  |  **Last updated**: 2026-12-02  |  **Status**: Quick reference
+> The **authoritative HTTP contract** is [`API接口文档.md`](API接口文档.md) and [`openapi.yaml`](openapi.yaml); this document is a quick reference for global functions, options and core classes. The extension capability spec lives in [`extension-api/spec.md`](changes/规范改进与功能增强计划/specs/extension-api/spec.md) — no forward-looking promises are made here.
 > The Simplified Chinese original is [`api-reference.md`](api-reference.md); when the two diverge, the Chinese original wins.
 
 ## Global Function Library (`wpca_*` prefix)
@@ -50,7 +50,7 @@ Defined in `includes/wpca-core-functions.php` and its split libraries (`-setting
 
 ## Extension API (specification stage)
 
-The extension registration and lifecycle interfaces follow [`extension-api/spec.md`](../openspec/changes/规范改进与功能增强计划/specs/extension-api/spec.md); a reference implementation is available in [`examples/sample-extension.php`](../examples/sample-extension.php). Until the interfaces land, this document labels them as "specification stage" and no backward compatibility is guaranteed.
+The extension registration and lifecycle interfaces follow [`extension-api/spec.md`](changes/规范改进与功能增强计划/specs/extension-api/spec.md); a reference implementation is available in [`examples/sample-extension.php`](../examples/sample-extension.php). Until the interfaces land, this document labels them as "specification stage" and no backward compatibility is guaranteed.
 
 ---
 

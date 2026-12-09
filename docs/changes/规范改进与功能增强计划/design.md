@@ -1,4 +1,3 @@
-﻿<!-- OPENSPEC:START -->
 # 技术决策：规范改进与功能增强计划
 
 ## 决策记录
@@ -790,5 +789,3 @@ class WPCA_API_Docs_Generator {
 - API 响应时间：< 500ms
 - 内存使用：< 50MB
 - 安全审计分数：> 90
-
-<!-- OPENSPEC:END -->

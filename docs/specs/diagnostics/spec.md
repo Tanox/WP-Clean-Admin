@@ -1,4 +1,3 @@
-<!-- OPENSPEC:START -->
 ## 设计参考
 
 ### 架构设计
@@ -158,5 +157,3 @@ $result = $diagnostics->run_check( $check_id );
 // 获取诊断检查类别
 $categories = $diagnostics->get_categories();
 ```
-
-<!-- OPENSPEC:END -->

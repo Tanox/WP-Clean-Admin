@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Clean Admin 1.10.6\n"
+"Project-Id-Version: WP Clean Admin 1.10.7\n"
 "Report-Msgid-Bugs-To: https://github.com/sutchan/WP-Clean-Admin\n"
 "POT-Creation-Date: 2026-12-07 22:00+0800\n"
 "PO-Revision-Date: 2026-12-07 22:00+0800\n"
@@ -34,6 +34,10 @@ msgstr[0] "%d 分钟"
 msgid "%d second"
 msgid_plural "%d seconds"
 msgstr[0] "%d 秒"
+
+#: wp-clean-admin.php:5
+msgid "A comprehensive WordPress admin cleanup and optimization plugin"
+msgstr "一个全面的 WordPress 后台清理与优化插件"
 
 #: includes/modules/admin/settings/class-wpca-settings-menu-tab.php:97
 msgid "%d submenus"

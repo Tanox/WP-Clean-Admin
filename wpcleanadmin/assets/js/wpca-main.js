@@ -5,7 +5,7 @@
  * 本文件仅提供跨页面统一的 AJAX 失败提示，避免各模块重复 alert。
  *
  * @package WPCA
- * @version 1.10.6
+ * @version 1.10.7
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15

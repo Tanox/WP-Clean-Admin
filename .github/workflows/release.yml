@@ -67,7 +67,7 @@ jobs:
         run: |
           mkdir -p build
           # git archive 尊重 .gitattributes 的 export-ignore，
-          # 自动排除 tests/.github/docs/openspec/prototype/archive/composer.* 等非运行时文件。
+          # 自动排除 tests/.github/docs/prototype/archive/composer.* 等非运行时文件。
           git archive --format=tar "${{ github.event.workflow_run.head_sha }}" wpcleanadmin | tar -x -C build
           mv build/wpcleanadmin build/wp-clean-admin
           cd build

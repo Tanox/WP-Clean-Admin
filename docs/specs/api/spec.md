@@ -1,4 +1,3 @@
-<!-- OPENSPEC:START -->
 # WP Clean Admin API 文档
 
 > **状态**：API 设计基线快照（1.8.5 基线）　|　**适用基线**：1.9.17　|　**更新日期**：2026-11-07
@@ -791,11 +790,9 @@ if ( WPCleanAdmin\Permissions::getInstance()->has_feature_permission( 'manage_op
 如果您在使用 WP Clean Admin API 时遇到问题或有任何建议，欢迎通过以下方式联系我们：
 
 - GitHub Issues：https://github.com/sutchan/WP-Clean-Admin/issues
-- 项目文档：https://github.com/sutchan/WP-Clean-Admin/tree/main/openspec
+- 项目文档：https://github.com/sutchan/WP-Clean-Admin/tree/main/docs
 - 电子邮件：[您的电子邮件地址]
 
 ## 15. 许可证
 
 WP Clean Admin API 遵循 GPLv2 或更高版本许可证。
-
-<!-- OPENSPEC:END -->

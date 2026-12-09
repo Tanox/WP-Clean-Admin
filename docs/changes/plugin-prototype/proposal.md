@@ -1,4 +1,3 @@
-<!-- OPENSPEC:START -->
 # 插件原型与设计规范
 
 ## 变更原因
@@ -39,5 +38,4 @@ WP Clean Admin 已迭代至 1.8.3，存在以下问题需通过"原型 + 设计�
 2. 产出 PHP 模块骨架与 AJAX 网关基类
 3. 产出前端 UI 原型
 4. 补充骨架单元测试
-5. 归档至 openspec/specs/ 作为基线规范
-<!-- OPENSPEC:END -->
+5. 归档至 docs/specs/ 作为基线规范

@@ -1,4 +1,3 @@
-<!-- OPENSPEC:START -->
 # 插件原型设计规范
 
 > **状态**：历史提案（1.8.3 基线，待归档）　|　**不代表当前状态**　|　**更新日期**：2026-11-07
@@ -72,4 +71,3 @@ WPCleanAdmin\AJAX\Gateway_Base  ← 统一 nonce + capability
 
 - `tests/PrototypeModuleTest.php` 验证骨架可实例化、网关 nonce 校验拒绝无效值
 - 在有 PHP 环境执行 `composer test`
-<!-- OPENSPEC:END -->

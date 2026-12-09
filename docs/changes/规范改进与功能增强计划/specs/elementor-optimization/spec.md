@@ -1,8 +1,7 @@
-﻿<!-- OPENSPEC:START -->
 ## 设计参考
 
 ### 架构设计
-- **详细设计**: [plugin-architecture/design.md](../plugin-architecture/design.md)
+- **详细设计**: [plugin-architecture/design.md](../../../../specs/plugin-architecture/design.md)
 
 ## ADDED Requirements
 
@@ -272,5 +271,3 @@ wpca_elementor_find_unused_templates();
 // 删除未使用的模板
 wpca_elementor_delete_unused_templates($template_ids);
 ```
-
-<!-- OPENSPEC:END -->

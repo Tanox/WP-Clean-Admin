@@ -1,4 +1,3 @@
-<!-- OPENSPEC:START -->
 # 性能监控规范（T002）
 
 > **实现基座**：`modules/utilities/classes/class-wpca-cache.php`（组合 `CacheApiTasks` / `CacheMemoryTasks` / `CacheDatabaseTasks` / `CacheFileTasks`）；设置项 `wpca_settings.performance.*`。
@@ -44,5 +43,3 @@
 #### Scenario: 诊断页读取缓存指标
 - **WHEN** 管理员打开诊断页
 - **THEN** 展示自加载以来的命中/写入/清空计数与当前 `cache_enabled`/`cache_expiration` 配置
-
-<!-- OPENSPEC:END -->

@@ -113,5 +113,5 @@
 | 版本变更历史（按新增/修改/修复分组） | `CHANGELOG.md` |
 | 功能现状与流程图 | `docs/功能模块说明.md` |
 | 用户操作 / 安装 / 常见问题 | `docs/user-guide.md` / `docs/安装部署指南.md` / `docs/FAQ与故障排除.md` |
-| OpenSpec 流程 | `openspec/AGENTS.md` |
+| OpenSpec 流程 | `docs/AGENTS.md` |
 | 本机 CI / 推送诊断 | 全局记忆 `ci_diagnostics.md` / `workflow_commits_push.md` |

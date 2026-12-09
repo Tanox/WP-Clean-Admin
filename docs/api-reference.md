@@ -1,7 +1,7 @@
 # WP Clean Admin API 参考（T014）
 
-> **适用基线**：1.10.6　|　**更新日期**：2026-12-02　|　**状态**：快速参考
-> **HTTP 接口权威契约**见 [`API接口文档.md`](API接口文档.md) 与 [`openapi.yaml`](openapi.yaml)；本文为全局函数/选项/核心类速查。扩展能力规范见 [`extension-api/spec.md`](../openspec/changes/规范改进与功能增强计划/specs/extension-api/spec.md)，不做前瞻性承诺。
+> **适用基线**：1.10.7　|　**更新日期**：2026-12-02　|　**状态**：快速参考
+> **HTTP 接口权威契约**见 [`API接口文档.md`](API接口文档.md) 与 [`openapi.yaml`](openapi.yaml)；本文为全局函数/选项/核心类速查。扩展能力规范见 [`extension-api/spec.md`](changes/规范改进与功能增强计划/specs/extension-api/spec.md)，不做前瞻性承诺。
 
 ## 全局函数库（`wpca_*` 前缀）
 
@@ -49,7 +49,7 @@
 
 ## 扩展 API（规范阶段）
 
-扩展注册/生命周期接口以 [`extension-api/spec.md`](../openspec/changes/规范改进与功能增强计划/specs/extension-api/spec.md) 为准，参考实现见 [`examples/sample-extension.php`](../examples/sample-extension.php)。接口落地前以本文档标注「规范阶段」为准，不保证向后兼容。
+扩展注册/生命周期接口以 [`extension-api/spec.md`](changes/规范改进与功能增强计划/specs/extension-api/spec.md) 为准，参考实现见 [`examples/sample-extension.php`](../examples/sample-extension.php)。接口落地前以本文档标注「规范阶段」为准，不保证向后兼容。
 
 ---
 

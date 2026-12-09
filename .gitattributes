@@ -33,7 +33,6 @@ archive/** linguist-vendored
 # 发布打包排除项（git archive / GitHub 自动归档），见 CONTRIBUTING.md §9.4
 .github/            export-ignore
 docs/               export-ignore
-openspec/           export-ignore
 prototype/          export-ignore
 archive/            export-ignore
 wpcleanadmin/tests/ export-ignore

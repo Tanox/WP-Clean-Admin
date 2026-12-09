@@ -1,8 +1,7 @@
-﻿<!-- OPENSPEC:START -->
 ## 设计参考
 
 ### 架构设计
-- **详细设计**: [plugin-architecture/design.md](../plugin-architecture/design.md)
+- **详细设计**: [plugin-architecture/design.md](../../../../specs/plugin-architecture/design.md)
 
 ## ADDED Requirements
 
@@ -314,5 +313,3 @@ WPCA_Security::get_extension_security_score($id);
 // 记录安全日志
 WPCA_Security::log_extension_action($id, $action, $details);
 ```
-
-<!-- OPENSPEC:END -->

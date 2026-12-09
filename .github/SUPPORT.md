@@ -9,7 +9,7 @@
 
 - **README**：仓库根目录 `README.md`（中文）/ `README.en.md`（英文），了解安装与核心功能
 - **开发文档**：`DEVELOPMENT.md`
-- **功能规范**：`openspec/` 目录下按模块组织的规范文档（`specs/`）
+- **功能规范**：`docs/specs/` 下按模块组织的规范文档
 - **原型演示**：`prototype/`
 
 ## 2. 提交 Issue

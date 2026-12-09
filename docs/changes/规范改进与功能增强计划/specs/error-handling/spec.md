@@ -1,4 +1,3 @@
-<!-- OPENSPEC:START -->
 # 错误处理规范（T001）
 
 > **权威错误码来源**：`modules/utilities/classes/class-wpca-helpers.php` 中的 `WPCA_Errors` 抽象类（单一来源，禁止在其他文件重复定义错误码常量）。
@@ -6,7 +5,7 @@
 ## 设计参考
 
 ### 架构设计
-- **详细设计**: [plugin-architecture/design.md](../../specs/../plugin-architecture/design.md)
+- **详细设计**: [plugin-architecture/design.md](../../../../specs/plugin-architecture/design.md)
 - **实现基座**: `Helpers`（组合 `HelpersErrorTasks` / `HelpersLoggingTasks` / `HelpersValidationTasks`）
 
 ## 错误码总表（唯一权威）
@@ -66,5 +65,3 @@
 #### Scenario: 未知错误码回退
 - **WHEN** 传入未登记的错误码
 - **THEN** `get_error_message()` 回退返回 `ERROR_UNKNOWN` 对应文案
-
-<!-- OPENSPEC:END -->

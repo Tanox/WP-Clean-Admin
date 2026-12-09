@@ -3,9 +3,12 @@
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `WPCA_VERSION` 为派生声明。
 > 变更格式见 `CONTRIBUTING.md` §5；版本更新与同步流程见 `CONTRIBUTING.md` §9 与 [`docs/版本管理规范.md`](docs/版本管理规范.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。
 
-## [Unreleased]
+## [1.10.7] - 2026-12-09
 
 ### 修复（Fixed）
+
+- fix(i18n): 补齐插件头 `Description` 在 POT / zh_CN / en_US 目录中的精确条目并重新编译 MO；中文站插件列表现显示「一个全面的 WordPress 后台清理与优化插件」
+- test(i18n): 新增 `PluginHeaderTranslationTest`，锁定插件头描述在 POT / PO / MO 三处的译文，防止语言包重编译遗漏
 
 - fix(settings): 数值字段校验改为无条件按声明的 `min` / `max` 钳制，非法输入回退字段默认值；此前 `0` 与负数绕过下限，`max_login_attempts=-5`、`lockout_duration=0` 会被原样写入 `wpca_settings`
 - test(settings): 新增低于下限与非法数值输入的回归断言，覆盖 `max_login_attempts` / `lockout_duration` / `cache_expiration`
@@ -26,17 +29,22 @@
 - refactor(build): `phpcs.xml.dist` 的 `WordPress.Security.EscapeOutput.OutputNotEscaped` 豁免改为按路径限定（仅 `tools/`），插件运行期代码仍受该安全 sniff 全量约束
 - refactor(login): 按 CONTRIBUTING §4.5「组合 trait」范式将 `Login_Captcha` 拆出 `LoginCaptchaStorageTasks`（180 + 77 行），公开 API 不变
 - refactor(test): transient 测试桩拆至 `wp-polyfill-core-part3.php`；新增测试按职责拆分为 `LoginIsolationTest` / `LoginAttemptsIsolationTest` 与 `PermissionsRestrictionTest` / `PermissionsFeatureFilterTest`，>200 行 PHP 文件数保持 **0**
+- chore(community): 新增 `.github/CODEOWNERS`（全部变更默认请求维护者审查；需分支保护开启「Require review from Code Owners」才阻断合并）与 `.github/copilot-instructions.md`（指向 `AGENTS.md` / `CONTRIBUTING.md` 的硬约束摘要）；不含运行时代码
+- chore(ci): 新增 `.github/dependabot.yml`，对 `wpcleanadmin` 的 Composer 依赖与 GitHub Actions 每周检查更新，分组小版本/补丁、主版本升级不自动开 PR
 
 ### 文档（Docs）
 
 - docs(api): 中英文 API 文档与 `docs/openapi.yaml` 的已注册 AJAX 接口由 4 个更正为 5 个（补 `wpca_dashboard_stats`），并补充该接口的请求 / 响应契约
 - docs(permissions): 中英文模块说明补录 `permissions.restrict_features` 设置键
 - docs(tasks): 清理任务清单当前状态，同步 `[Unreleased]` 验证口径并修正 P1 优先级表遗漏 `WPORG-001`；历史进度日志保持不变
+- docs(repo): 将原 `openspec/` 完全并入 `docs/`（`specs/`、`changes/`、`archive/`、`project.md`、`spec-config.yaml`、`spec-changelog.md`），删除独立目录并废止 OPENSPEC 标记；同步修正全仓路径引用与文档索引
+- docs(community): `docs/README.md` / `docs/README.en.md` 的 `.github/` 目录说明与 `CONTRIBUTING.md` §2 目录树同步补充 `CODEOWNERS`、`dependabot.yml`、`copilot-instructions.md`；`.github/CONTRIBUTING.md` 补 GitHub 自动化配置条目
 
 ### 验证（Verification）
 
-- PHPUnit **94 tests / 398 assertions** 全绿（新增 15 项回归测试：验证码指纹隔离、登录复合键与固定窗口、权限过滤门控、版本 / URL 兜底、引用泄漏）
-- PHPCS **139 文件 0 违规**（较此前 132 文件新增纳入 `wp-clean-admin.php`、`uninstall.php` 与拆分后的新文件）；PHP lint **143 文件 0 失败**；`php tools/version-sync.php` 只读校验通过；`git diff --check` 通过；>200 行 PHP 文件数 **0**
+- PHPUnit **96 tests / 404 assertions** 全绿（含验证码指纹隔离、登录复合键与固定窗口、权限过滤门控、版本 / URL 兜底、引用泄漏及插件头描述译文回归）
+- PHPCS **140 文件 0 违规**；PHP lint **144 文件 0 失败**（含 `tools/`、排除 `vendor/`）；JS 语法 **7 文件 0 失败**；`php tools/version-sync.php` 只读校验通过；`git diff --check` 通过；>200 行 PHP 文件数 **0**
+- 真实 WordPress 7.1.5 + SQLite：插件列表显示「后台优化」「一个全面的 WordPress 后台清理与优化插件」与 `1.10.7 版本`，控制台 0 错误
 - docs(changelog): 合并重复的 `1.10.6` 段落，并将错置于 `1.10.2` 与 `1.10.1` 之间的 `[Unreleased]` 复位至文件顶部
 - docs(install): 中英文安装指南的包校验示例由 `Version: 1.9.18` 更新为当前 `Version: 1.10.6`
 - docs(faq): 中英文 FAQ 的验证码条目与 1.10.2 实现对齐——GD 缺失时 `Login_Captcha::init()` 不注册 `login_form` / `authenticate` 钩子，既不显示也不强制校验，不再错误描述为「拒绝未提供验证码的请求」
@@ -705,4 +713,3 @@
 
 ### Improved
 - 角色权限管理功能完善
-

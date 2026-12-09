@@ -1,7 +1,6 @@
-<!-- OPENSPEC:START -->
 # Changelog
 
-> **注意**：本文件记录 **OpenSpec 文档体系自身**的变更，且已停止维护（最后条目 1.8.0）。
+> **注意**：本文件记录 **原 OpenSpec 文档体系自身（已并入 docs）**的变更，且已停止维护（最后条目 1.8.0）。
 > 插件当前版本以根 `VERSION` 为准；版本变更历史以根 `CHANGELOG.md` 为唯一权威来源。请勿在此追加版本条目。
 
 All notable changes to WP Clean Admin will be documented in this file.
@@ -177,5 +176,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 已知问题的修复计划
 ### Improved
 - 未来的优化计划
-
-<!-- OPENSPEC:END -->

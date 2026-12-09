@@ -6,7 +6,7 @@
  * 过期回收与临时文件清理由 CacheFileCleanupTasks 承担。
  *
  * @package WPCleanAdmin
- * @version  1.10.6
+ * @version  1.10.7
  * @author Tanox
  * @since 1.9.14
  */

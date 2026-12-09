@@ -1,4 +1,4 @@
-﻿# WP Clean Admin
+# WP Clean Admin
 
 一个全面的 WordPress 后台管理和优化插件。
 
@@ -144,7 +144,7 @@ WP Clean Admin 使用 GPL-2.0+ 许可证，详情请查看 [LICENSE](https://git
 
 ## 版本历史
 
-请查看 [CHANGELOG](CHANGELOG.md) 文件了解版本更新历史。
+请查看 [CHANGELOG](../spec-changelog.md) 文件了解版本更新历史。
 
 ## 更新日志
 

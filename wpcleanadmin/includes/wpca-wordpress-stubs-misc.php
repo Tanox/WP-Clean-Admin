@@ -3,7 +3,7 @@
  * Wpca-wordpress-stubs-misc.php —— 自动按声明块拆分的 WordPress 函数桩/测试填充（第 1 部分）。
  *
  * @package WPCleanAdmin
- * @version 1.10.6
+ * @version 1.10.7
  */
 
 if ( defined( 'ABSPATH' ) ) {

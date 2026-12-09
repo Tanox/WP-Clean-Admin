@@ -1,11 +1,11 @@
 # WP Clean Admin 贡献与开发规范
 
-> **状态**：权威（本项目开发规范的唯一来源）　|　**适用基线**：1.10.6　|　**生效日期**：2026-11-07
+> **状态**：权威（本项目开发规范的唯一来源）　|　**适用基线**：1.10.7　|　**生效日期**：2026-11-07
 > **维护者**：Tanox　|　**仓库**：https://github.com/sutchan/WP-Clean-Admin
 
 本文档定义 WP Clean Admin 的编码风格、命名约定、目录组织、提交信息格式、分支管理、代码审查流程、测试、版本管理与发布流程。**所有贡献者（含 AI 助手）在修改代码或文档前必须阅读本文**。
 
-出现冲突时，优先级为：**代码实现 > 本规范 > `DEVELOPMENT.md` / `AGENTS.md` > `openspec/specs/` 规范文档 > 历史报告**。任何文档与代码不一致时，以代码为准并同步修正文档。
+出现冲突时，优先级为：**代码实现 > 本规范 > `DEVELOPMENT.md` / `AGENTS.md` > `docs/specs/` 规范文档 > 历史报告**。任何文档与代码不一致时，以代码为准并同步修正文档。
 
 ---
 
@@ -16,13 +16,11 @@
 | `CONTRIBUTING.md`（本文） | 开发规范、流程、约定 | **唯一权威规范** |
 | `README.md` / `README.en.md` | 面向用户的功能介绍、安装与使用 | 用户文档 |
 | `DEVELOPMENT.md` | 开发环境快速上手（命令、原型预览） | 快速参考，不重复规范 |
-| `AGENTS.md` | AI 助手工作指南、目录边界、OpenSpec 流程 | 助手指令 |
+| `AGENTS.md` | AI 助手工作指南、目录边界、规范提案流程 | 助手指令 |
 | `CHANGELOG.md` | 版本变更记录 | **唯一版本历史来源** |
 | `docs/README.md` | 文档索引、文档编写格式、术语表 | 文档元规范 |
 | `docs/tasks.md` / `docs/tasks-done.md` | 进行中 / 已归档任务 | 任务跟踪 |
-| `docs/设计规范_20260808.md` | UI 设计系统（令牌、组件、交互） | 历史基线快照，见 §0.2 |
-| `docs/审计报告_20260808.md` | 2026-08 代码审查记录 | 历史快照，不代表当前状态 |
-| `openspec/` | OpenSpec 功能规范与变更提案 | 需求/设计层 |
+| `docs/specs/` / `docs/changes/` / `docs/archive/` | 已并入 docs 的功能规范、变更提案与规范归档 | 需求/设计层 |
 | `prototype/` | 纯静态高保真原型 | 无后端，不参与运行时 |
 | `archive/` | 归档的 legacy 死代码 | **只读，禁止引用/修改/加载** |
 
@@ -30,7 +28,7 @@
 
 - 语言：面向用户的文档用简体中文；`README.en.md` 为英文镜像，须与 `README.md` 功能列表和版本号同步。
 - 文件名：中文文档使用 `名称_YYYYMMDD.md`（如 `审计报告_20260808.md`）；规范类文档使用小写连字符英文或稳定中文名，不带日期。历史文件保留原名，不重命名。
-- `<!-- OPENSPEC:START -->` / `<!-- OPENSPEC:END -->` 标记**仅适用于 `openspec/` 目录下的规范与提案文档**；根目录与 `docs/` 下文档不使用该标记。
+- 原 `<!-- OPENSPEC:START -->` / `<!-- OPENSPEC:END -->` 标记已废止；**所有文档均不得使用**。
 - Markdown 使用 ATX 标题（`#`）、四个空格或 `-` 列表、围栏代码块标注语言、表格对齐；**同一文档内章节编号不得重复**。
 - 每份文档须标注版本或基线；版本号必须与 `wpcleanadmin/wp-clean-admin.php` 的 `Version:` 一致。
 
@@ -44,7 +42,7 @@
 
 | 项 | 值 | 来源 |
 |----|-----|------|
-| 插件版本 | `1.10.6` | 根 `VERSION`（派生到插件头 `Version:` 与 `WPCA_VERSION`） |
+| 插件版本 | `1.10.7` | 根 `VERSION`（派生到插件头 `Version:` 与 `WPCA_VERSION`） |
 | 最低 PHP | 7.4 | 插件头 `Requires PHP` / `composer.json` |
 | 最低 WordPress | 5.0 | 插件头 `Requires at least` |
 | Text Domain | `wp-clean-admin` | 插件头 / 常量 `WPCA_TEXT_DOMAIN` |
@@ -82,10 +80,9 @@
 │   ├── composer.json / phpunit.xml.dist / phpcs.xml.dist
 │   ├── readme.txt / uninstall.php
 ├── prototype/                    # 纯静态原型：index.html / app.js / wpca-admin.css / wpca-components.css
-├── docs/                         # 项目文档（索引、任务、设计/审计快照）
-├── openspec/                     # OpenSpec 规范、提案、归档
+├── docs/                         # 项目文档（索引、任务、规范 specs/、提案 changes/、归档 archive/ 等）
 ├── archive/                      # 只读历史代码归档
-├── .github/                      # CI、PR/Issue 模板、SECURITY、SUPPORT
+├── .github/                      # CI、PR/Issue 模板、社区健康文件、CODEOWNERS、dependabot
 ├── CONTRIBUTING.md  DEVELOPMENT.md  AGENTS.md
 ├── README.md  README.en.md  CHANGELOG.md  LICENSE
 ```
@@ -281,9 +278,9 @@ class Dashboard {
 2. 推送分支并创建 PR，**标题遵循 `<type>: <描述>`**，填写 `.github/PULL_REQUEST_TEMPLATE.md`（变更总结、动机、类型、测试说明）。
 3. CI 自动运行 `.github/workflows/ci.yml`：`php-lint`（PHP 8.1）、`phpcs`、`phpunit`（PHP 7.4/8.0/8.1/8.2/8.3 矩阵）；`main` 上全部 job 成功后由 `.github/workflows/release.yml` 自动发布 Release（见 §9.4）。
    > `phpcs` 步骤已转为阻塞门禁（本地 132 文件 0 违规）；`coverage` 仍为非阻塞基线，达标后再转阻塞。
-4. 审查者核对 §7.1 清单，重点关注：公开 API 兼容性、安全基线、与 `openspec/specs/` 对应功能规范的一致性、文档同步。
+4. 审查者核对 §7.1 清单，重点关注：公开 API 兼容性、安全基线、与 `docs/specs/` 对应功能规范的一致性、文档同步。
 5. 至少一名维护者批准后合并到 `main`；合并后删除来源分支并 `git push origin main`（若为直推则跳过 PR 步骤）。
-6. 功能变更需在 `CHANGELOG.md` 追加条目；破坏性变更须同步 `openspec/` 规范并提升 MAJOR。
+6. 功能变更需在 `CHANGELOG.md` 追加条目；破坏性变更须同步 `docs/` 规范并提升 MAJOR。
 
 ### 7.3 审查要点（Reviewer）
 
@@ -345,7 +342,7 @@ class Dashboard {
 
 1. 从根 `VERSION` 读取发布版本，并校验插件头 `Version:` 与 `WPCA_VERSION` 同值；读取或校验失败即失败，不发布。
 2. 幂等检查：tag `v<版本>` 已存在则跳过（同版本不重复发布）。
-3. `git archive` 打包 `wpcleanadmin/` 为 `wp-clean-admin-v<版本>.zip`（目录重命名为 `wp-clean-admin`；`.gitattributes` 的 `export-ignore` 自动排除 `tests/`、`.github/`、`docs/`、`openspec/`、`prototype/`、`archive/`、`composer.*` 等非运行时文件）。
+3. `git archive` 打包 `wpcleanadmin/` 为 `wp-clean-admin-v<版本>.zip`（目录重命名为 `wp-clean-admin`；`.gitattributes` 的 `export-ignore` 自动排除 `tests/`、`.github/`、`docs/`、`prototype/`、`archive/`、`composer.*` 等非运行时文件）。
 4. 用 `gh release create v<版本> --generate-notes` 创建 GitHub Release 并上传 zip。
 5. WordPress.org（opt-in）：**仅当**仓库变量 `WPORG_ENABLED=true` 且 secrets `SVN_USERNAME` / `SVN_PASSWORD` 已配置时，`wporg` job 才会执行，用 `10up/action-wordpress-plugin-deploy@stable` 把同一份干净构建目录提交到 `plugins.svn.wordpress.org/wp-clean-admin` 的 `trunk` 与 `tags/<版本>`（Action 自带 tag 幂等）。默认关闭，首次审核前不会触发。
 
@@ -388,5 +385,5 @@ class Dashboard {
 | 查文档索引与格式约定 | `docs/README.md` |
 | 查当前任务与已知技术债 | `docs/tasks.md` |
 | 查 UI 设计令牌与组件 | `docs/设计规范_20260808.md`（历史基线，结构以代码为准） |
-| 查功能需求规范 | `openspec/specs/<功能>/spec.md` |
+| 查功能需求规范 | `docs/specs/<功能>/spec.md` |
 | 查版本变更 | `CHANGELOG.md` |

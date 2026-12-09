@@ -1,6 +1,6 @@
 # WP Clean Admin — Functional Module Reference
 
-> **Applies to baseline**: 1.10.6 | **Updated**: 2026-12-03 | **Status**: current
+> **Applies to baseline**: 1.10.7 | **Updated**: 2026-12-03 | **Status**: current
 > Authoritative implementation: `wpcleanadmin/includes/modules/**` (legacy root classes are archived and are not an implementation reference). Terminology: `CONTRIBUTING.md` §10. Optimizations: [`optimizations.en.md`](optimizations.en.md).
 
 ## Contents
@@ -32,7 +32,7 @@
 | Diagnostics | `Core\Classes\Diagnostics_Health`, `Admin\Classes\Dashboard_Data` | Health checks, system info, warning filtering | `diagnostics.*` |
 | Settings center | `Admin\Settings\Settings` | Five-tab settings page (General/Cleanup/Performance/Security/Diagnostics), 23 declaration-driven fields, asset injection | `wpca_settings` |
 
-> Class names and line-number evidence: `openspec/specs/plugin-architecture/detailed-design.md` and repository code. This document describes only user-observable behavior.
+> Class names and line-number evidence: `docs/specs/plugin-architecture/detailed-design.md` and repository code. This document describes only user-observable behavior.
 
 ## 2. Admin cleanup and dashboard
 

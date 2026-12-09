@@ -2,7 +2,7 @@
 /**
  * WP Clean Admin 扩展示例（T016）
  *
- * 演示基于 Extension_API（规范阶段，见 openspec/changes/规范改进与功能增强计划/specs/extension-api/spec.md）
+ * 演示基于 Extension_API（规范阶段，见 ../docs/changes/规范改进与功能增强计划/specs/extension-api/spec.md）
  * 与现有公开接口的第三方扩展写法：
  *  - 通过 wpca_update_settings 过滤器干预设置入库
  *  - 复用 Helpers 的错误响应结构与日志
