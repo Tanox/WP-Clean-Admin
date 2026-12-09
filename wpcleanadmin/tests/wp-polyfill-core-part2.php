@@ -132,3 +132,32 @@ if ( ! function_exists( 'wp_redirect' ) ) {
         return false;
     }
 }
+
+if ( ! function_exists( 'plugin_dir_url' ) ) {
+    /**
+     * 执行 plugin_dir_url。
+     *
+     * 返回固定测试前缀 + 传入目录路径，使「常量缺失时回退到 plugin_dir_url()」
+     * 的分支可被单元测试覆盖。
+     *
+     * @param mixed $file 参数说明.
+     * @return mixed
+     */
+    function plugin_dir_url( $file ) {
+        $path = (string) $file;
+        $path = rtrim( str_replace( '\\', '/', $path ), '/' );
+
+        return 'https://example.test/wp-content/plugins/' . basename( $path ) . '/';
+    }
+}
+if ( ! function_exists( 'plugin_dir_path' ) ) {
+    /**
+     * 执行 plugin_dir_path。
+     *
+     * @param mixed $file 参数说明.
+     * @return mixed
+     */
+    function plugin_dir_path( $file ) {
+        return rtrim( str_replace( '\\', '/', (string) $file ), '/' ) . '/';
+    }
+}
