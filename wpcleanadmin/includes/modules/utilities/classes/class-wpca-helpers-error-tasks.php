@@ -5,7 +5,7 @@
  * 承载标准化错误/成功响应构建与全局错误、异常处理器，从 Helpers 主类抽取。
  *
  * @package WPCleanAdmin
- * @version  1.10.7
+ * @version  1.11.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.14

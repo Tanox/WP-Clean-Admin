@@ -5,7 +5,7 @@
  * 承载 admin bar 定制与结构导出/导入逻辑，从 Menu_Customizer 主类抽取。
  *
  * @package WPCleanAdmin
- * @version  1.10.7
+ * @version  1.11.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -19,6 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once __DIR__ . '/class-wpca-menu-customizer-options.php';
 require_once __DIR__ . '/class-wpca-menu-customizer-structure-tasks.php';
+require_once __DIR__ . '/class-wpca-menu-customizer-structure-sort-tasks.php';
 
 /**
  * 菜单渲染/导出类
@@ -26,6 +27,7 @@ require_once __DIR__ . '/class-wpca-menu-customizer-structure-tasks.php';
 class Menu_Customizer_Render {
 
     use MenuCustomizerStructureTasks;
+    use MenuCustomizerStructureSortTasks;
 
     /**
      * 设置操作处理器
@@ -123,6 +125,7 @@ class Menu_Customizer_Render {
         $export_data = array(
             'menu_items'      => isset( $settings['menu_items'] ) ? $settings['menu_items'] : array(),
             'submenu_items'   => isset( $settings['submenu_items'] ) ? $settings['submenu_items'] : array(),
+            'submenu_order'   => isset( $settings['submenu_order'] ) ? $settings['submenu_order'] : array(),
             'admin_bar_items' => isset( $settings['admin_bar_items'] ) ? $settings['admin_bar_items'] : array(),
             'menu_order'      => isset( $settings['menu_order'] ) ? $settings['menu_order'] : array(),
             'menu_groups'     => isset( $settings['menu_groups'] ) ? $settings['menu_groups'] : array(),

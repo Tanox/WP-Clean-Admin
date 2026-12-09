@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  WP Clean Admin · 高保真原型（重构版 v1.10.7）
+  WP Clean Admin · 高保真原型（重构版 v1.11.0）
   目标：忠实还原真实 WordPress 后台「设置 → Clean Admin」页面外观与交互，
         替换旧版自定义顶栏 / 侧栏的脱离实现。
   结构：prototype/index.html + wpca-admin.css（WP 后台外壳）+ wpca-components.css（插件组件）+ app.js
@@ -112,8 +112,14 @@
                                 <button type="button" id="wpca-tab-btn-performance" class="wpca-tab-button" role="tab" aria-selected="false" aria-controls="wpca-tab-performance" data-tab="performance">
                                     <svg class="wpca-tab-ico"><use href="#i-dashboard"/></svg>性能
                                 </button>
+                                <button type="button" id="wpca-tab-btn-access" class="wpca-tab-button" role="tab" aria-selected="false" aria-controls="wpca-tab-access" data-tab="access">
+                                    <svg class="wpca-tab-ico"><use href="#i-users"/></svg>访问控制
+                                </button>
                                 <button type="button" id="wpca-tab-btn-security" class="wpca-tab-button" role="tab" aria-selected="false" aria-controls="wpca-tab-security" data-tab="security">
                                     <svg class="wpca-tab-ico"><use href="#i-wp"/></svg>安全
+                                </button>
+                                <button type="button" id="wpca-tab-btn-login" class="wpca-tab-button" role="tab" aria-selected="false" aria-controls="wpca-tab-login" data-tab="login">
+                                    <svg class="wpca-tab-ico"><use href="#i-users"/></svg>登录
                                 </button>
                                 <button type="button" id="wpca-tab-btn-diagnostics" class="wpca-tab-button" role="tab" aria-selected="false" aria-controls="wpca-tab-diagnostics" data-tab="diagnostics">
                                     <svg class="wpca-tab-ico"><use href="#i-comments"/></svg>诊断
@@ -140,21 +146,6 @@
                                                     </select>
                                                     <p class="description">写入插件日志的最低级别。</p>
                                                 </td>
-                                            </tr>
-                                            <tr id="wpca-field-row-clean-admin-bar">
-                                                <th scope="row"><label for="wpca_clean_admin_bar">清理管理工具条</label></th>
-                                                <td><input type="checkbox" id="wpca_clean_admin_bar" name="wpca_settings[general][clean_admin_bar]" value="1" checked />
-                                                    <label for="wpca_clean_admin_bar">移除站点名称、评论、新建内容等工具条节点。</label></td>
-                                            </tr>
-                                            <tr id="wpca-field-row-clean-dashboard">
-                                                <th scope="row"><label for="wpca_clean_dashboard">清理仪表盘</label></th>
-                                                <td><input type="checkbox" id="wpca_clean_dashboard" name="wpca_settings[general][clean_dashboard]" value="1" checked />
-                                                    <label for="wpca_clean_dashboard">移除默认仪表盘小工具与欢迎面板。</label></td>
-                                            </tr>
-                                            <tr id="wpca-field-row-remove-wp-logo">
-                                                <th scope="row"><label for="wpca_remove_wp_logo">移除 WordPress 标志</label></th>
-                                                <td><input type="checkbox" id="wpca_remove_wp_logo" name="wpca_settings[general][remove_wp_logo]" value="1" checked />
-                                                    <label for="wpca_remove_wp_logo">隐藏管理工具条上的 WordPress 标志节点。</label></td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -207,6 +198,21 @@
                                                 <td><input type="checkbox" id="wpca_remove_admin_toolbar" name="wpca_settings[resources][remove_admin_toolbar]" value="1" />
                                                     <label for="wpca_remove_admin_toolbar">在前台隐藏管理工具条。</label></td>
                                             </tr>
+                                            <tr id="wpca-field-row-clean-admin-bar">
+                                                <th scope="row"><label for="wpca_clean_admin_bar">清理管理工具条</label></th>
+                                                <td><input type="checkbox" id="wpca_clean_admin_bar" name="wpca_settings[general][clean_admin_bar]" value="1" checked />
+                                                    <label for="wpca_clean_admin_bar">移除站点名称、评论、新建内容等工具条节点。</label></td>
+                                            </tr>
+                                            <tr id="wpca-field-row-clean-dashboard">
+                                                <th scope="row"><label for="wpca_clean_dashboard">清理仪表盘</label></th>
+                                                <td><input type="checkbox" id="wpca_clean_dashboard" name="wpca_settings[general][clean_dashboard]" value="1" checked />
+                                                    <label for="wpca_clean_dashboard">移除默认仪表盘小工具与欢迎面板。</label></td>
+                                            </tr>
+                                            <tr id="wpca-field-row-remove-wp-logo">
+                                                <th scope="row"><label for="wpca_remove_wp_logo">移除 WordPress 标志</label></th>
+                                                <td><input type="checkbox" id="wpca_remove_wp_logo" name="wpca_settings[general][remove_wp_logo]" value="1" checked />
+                                                    <label for="wpca_remove_wp_logo">隐藏管理工具条上的 WordPress 标志节点。</label></td>
+                                            </tr>
                                             <tr id="wpca-field-row-cleanup-status">
                                                 <th scope="row">菜单定制器</th>
                                                 <td>
@@ -255,6 +261,51 @@
                                     </table>
                                 </div>
 
+                                <!-- 访问控制 -->
+                                <div class="wpca-tab-content" id="wpca-tab-access" role="tabpanel" hidden>
+                                    <h2>访问控制</h2>
+                                    <p class="wpca-section-desc">配置后台访问范围与登录失败锁定。</p>
+                                    <table class="form-table" role="presentation">
+                                        <tbody>
+                                            <tr id="wpca-field-row-restrict-admin-access">
+                                                <th scope="row"><label for="wpca_restrict_admin_access">限制后台访问</label></th>
+                                                <td><input type="checkbox" id="wpca_restrict_admin_access" name="wpca_settings[permissions][restrict_admin_access]" value="1" />
+                                                    <label for="wpca_restrict_admin_access">将不具备 manage_options 的用户重定向出后台。</label></td>
+                                            </tr>
+                                            <tr id="wpca-field-row-restrict-specific-pages">
+                                                <th scope="row"><label for="wpca_restrict_specific_pages">限制指定页面</label></th>
+                                                <td><input type="checkbox" id="wpca_restrict_specific_pages" name="wpca_settings[permissions][restrict_specific_pages]" value="1" />
+                                                    <label for="wpca_restrict_specific_pages">将非管理员重定向出下列后台页面。</label></td>
+                                            </tr>
+                                            <tr id="wpca-field-row-restricted-pages">
+                                                <th scope="row"><label for="wpca_restricted_pages">受限页面</label></th>
+                                                <td><textarea id="wpca_restricted_pages" name="wpca_settings[permissions][restricted_pages]" rows="3"></textarea>
+                                                    <p class="description">每行一个后台页面 slug。</p></td>
+                                            </tr>
+                                            <tr id="wpca-field-row-restrict-features">
+                                                <th scope="row"><label for="wpca_restrict_features">限制特权功能</label></th>
+                                                <td><input type="checkbox" id="wpca_restrict_features" name="wpca_settings[permissions][restrict_features]" value="1" />
+                                                    <label for="wpca_restrict_features">移除非 manage_options 用户的插件、主题与导入导出能力。</label></td>
+                                            </tr>
+                                            <tr id="wpca-field-row-restrict-login-attempts">
+                                                <th scope="row"><label for="wpca_restrict_login_attempts">限制登录尝试</label></th>
+                                                <td><input type="checkbox" id="wpca_restrict_login_attempts" name="wpca_settings[login][restrict_login_attempts]" value="1" />
+                                                    <label for="wpca_restrict_login_attempts">失败次数过多后锁定该 IP。</label></td>
+                                            </tr>
+                                            <tr id="wpca-field-row-max-login-attempts">
+                                                <th scope="row"><label for="wpca_max_login_attempts">最大尝试次数</label></th>
+                                                <td><input type="number" id="wpca_max_login_attempts" name="wpca_settings[login][max_login_attempts]" value="5" min="1" max="20" step="1" />
+                                                    <p class="description">1 - 20 次。</p></td>
+                                            </tr>
+                                            <tr id="wpca-field-row-lockout-duration">
+                                                <th scope="row"><label for="wpca_lockout_duration">锁定时长（秒）</label></th>
+                                                <td><input type="number" id="wpca_lockout_duration" name="wpca_settings[login][lockout_duration]" value="300" min="60" max="86400" step="60" />
+                                                    <p class="description">60 - 86400 秒。</p></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
                                 <!-- 安全 -->
                                 <div class="wpca-tab-content" id="wpca-tab-security" role="tabpanel" hidden>
                                     <h2>安全设置</h2>
@@ -281,30 +332,47 @@
                                                 <td><input type="checkbox" id="wpca_two_factor_auth" name="wpca_settings[security][two_factor_auth]" value="1" />
                                                     <label for="wpca_two_factor_auth">对已在个人资料中开启两步验证的账号要求 TOTP 验证码。</label></td>
                                             </tr>
-                                            <tr id="wpca-field-row-restrict-admin-access">
-                                                <th scope="row"><label for="wpca_restrict_admin_access">限制后台访问</label></th>
-                                                <td><input type="checkbox" id="wpca_restrict_admin_access" name="wpca_settings[permissions][restrict_admin_access]" value="1" />
-                                                    <label for="wpca_restrict_admin_access">将不具备 manage_options 的用户重定向出后台。</label></td>
-                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <!-- 登录 -->
+                                <div class="wpca-tab-content" id="wpca-tab-login" role="tabpanel" hidden>
+                                    <h2>登录设置</h2>
+                                    <p class="wpca-section-desc">配置登录页防护与外观。</p>
+                                    <table class="form-table" role="presentation">
+                                        <tbody>
                                             <tr id="wpca-field-row-login-captcha">
                                                 <th scope="row"><label for="wpca_login_captcha">登录验证码</label></th>
                                                 <td><input type="checkbox" id="wpca_login_captcha" name="wpca_settings[login][login_captcha]" value="1" />
                                                     <label for="wpca_login_captcha">登录表单要求图形验证码（需 GD 扩展）。</label></td>
                                             </tr>
-                                            <tr id="wpca-field-row-restrict-login-attempts">
-                                                <th scope="row"><label for="wpca_restrict_login_attempts">限制登录尝试</label></th>
-                                                <td><input type="checkbox" id="wpca_restrict_login_attempts" name="wpca_settings[login][restrict_login_attempts]" value="1" />
-                                                    <label for="wpca_restrict_login_attempts">失败次数过多后锁定该 IP。</label></td>
+                                            <tr id="wpca-field-row-login-logo-url">
+                                                <th scope="row"><label for="wpca_login_logo_url">登录 Logo 地址</label></th>
+                                                <td><input type="url" id="wpca_login_logo_url" name="wpca_settings[login][login_logo_url]" value="" />
+                                                    <p class="description">留空则使用默认 Logo。</p></td>
                                             </tr>
-                                            <tr id="wpca-field-row-max-login-attempts">
-                                                <th scope="row"><label for="wpca_max_login_attempts">最大尝试次数</label></th>
-                                                <td><input type="number" id="wpca_max_login_attempts" name="wpca_settings[login][max_login_attempts]" value="5" min="1" max="20" step="1" />
-                                                    <p class="description">1 - 20 次。</p></td>
+                                            <tr id="wpca-field-row-login-background-url">
+                                                <th scope="row"><label for="wpca_login_background_url">登录背景地址</label></th>
+                                                <td><input type="url" id="wpca_login_background_url" name="wpca_settings[login][login_background_url]" value="" />
+                                                    <p class="description">留空则使用默认背景。</p></td>
                                             </tr>
-                                            <tr id="wpca-field-row-lockout-duration">
-                                                <th scope="row"><label for="wpca_lockout_duration">锁定时长（秒）</label></th>
-                                                <td><input type="number" id="wpca_lockout_duration" name="wpca_settings[login][lockout_duration]" value="300" min="60" max="86400" step="60" />
-                                                    <p class="description">60 - 86400 秒。</p></td>
+                                            <tr id="wpca-field-row-login-header-url">
+                                                <th scope="row"><label for="wpca_login_header_url">Logo 链接地址</label></th>
+                                                <td><input type="url" id="wpca_login_header_url" name="wpca_settings[login][login_header_url]" value="" /></td>
+                                            </tr>
+                                            <tr id="wpca-field-row-login-header-title">
+                                                <th scope="row"><label for="wpca_login_header_title">Logo 链接标题</label></th>
+                                                <td><input type="text" id="wpca_login_header_title" name="wpca_settings[login][login_header_title]" value="" /></td>
+                                            </tr>
+                                            <tr id="wpca-field-row-login-footer-content">
+                                                <th scope="row"><label for="wpca_login_footer_content">登录页脚内容</label></th>
+                                                <td><textarea id="wpca_login_footer_content" name="wpca_settings[login][login_footer_content]" rows="3"></textarea>
+                                                    <p class="description">可填写文本或基础 HTML。</p></td>
+                                            </tr>
+                                            <tr id="wpca-field-row-login-body-class">
+                                                <th scope="row"><label for="wpca_login_body_class">登录页 Body 类名</label></th>
+                                                <td><input type="text" id="wpca_login_body_class" name="wpca_settings[login][login_body_class]" value="" /></td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -357,7 +425,7 @@
 
                 <div id="wpfooter" role="contentinfo">
                     <p id="footer-left" class="alignleft">感谢使用 <a href="https://wordpress.org/">WordPress</a> 创建站点。</p>
-                    <p id="footer-upgrade" class="alignright">版本 1.10.7</p>
+                    <p id="footer-upgrade" class="alignright">版本 1.11.0</p>
                 </div>
             </div>
         </div>

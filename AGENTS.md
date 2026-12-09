@@ -1,6 +1,6 @@
 # WP Clean Admin AI 助手指令
 
-> **适用基线**：1.10.7　|　**更新日期**：2026-12-09
+> **适用基线**：1.11.0　|　**更新日期**：2026-12-09
 > 本文档为 AI 助手提供工作指南与目录边界。**编码风格、命名约定、提交格式、分支管理、代码审查、测试与版本管理的完整规范以 [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) 为唯一权威来源**；本文不重复其条文。
 
 ## 1. 何时参考本文件
@@ -38,7 +38,7 @@
 
 ## 3. 项目概述
 
-WP Clean Admin 是 WordPress 后台清理与优化插件，当前版本 **1.10.7**，最低 PHP 7.4 / WordPress 5.0，Text Domain `wp-clean-admin`。中文显示名为「后台优化」，英文品牌仍为 WP Clean Admin；设置入口为「设置 > 后台优化」（英文界面 Settings > Clean Admin）。
+WP Clean Admin 是 WordPress 后台清理与优化插件，当前版本 **1.11.0**，最低 PHP 7.4 / WordPress 5.0，Text Domain `wp-clean-admin`。中文显示名为「后台优化」，英文品牌仍为 WP Clean Admin；设置入口为「设置 > 后台优化」（英文界面 Settings > Clean Admin）。
 
 - **运行期唯一权威体系**：`WPCleanAdmin\Modules\*`（`admin/` / `core/` / `utilities/`）
 - **入口**：`wp-clean-admin.php` → `plugins_loaded` → `WPCleanAdmin\Modules\Core\Classes\Core::init`；Core 直接实例化并注册 `Security_Headers`、`Security_Hardening`、`Diagnostics_Health`，另实例化 `Module_Loader` 加载 `includes/modules/`
@@ -143,7 +143,7 @@ docs/
 | 功能域 | 位置 | 说明 |
 |--------|------|------|
 | 核心引导 / 错误处理 | `modules/core/classes/` | `Core`、`Module_Loader`、`Error_Handler`；Core 直接注册 `Security_Headers`、`Security_Hardening`、`Diagnostics_Health` |
-| 设置管理 | `modules/admin/settings/` | 6 Tab：`general` / `menu` / `cleanup` / `performance` / `security` / `diagnostics`；其中 5 个 settings section，`menu` 独立渲染；共 32 个字段 |
+| 设置管理 | `modules/admin/settings/` | 8 Tab：`general` / `menu` / `cleanup` / `performance` / `access` / `security` / `login` / `diagnostics`；其中 7 个 settings section，`menu` 独立渲染；共 32 个字段（Access 7 / Login 7，Security 4） |
 | 诊断 | `modules/core/classes/` | `Diagnostics_Health` 六项规则：`php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open`；报告 transient `wpca_health_report` 缓存 12 小时 |
 | 后台功能 | `modules/admin/classes/` | 仪表盘、菜单管理、菜单定制、用户角色、登录相关 |
 | 工具 | `modules/utilities/classes/` | 缓存、助手、资源、i18n |

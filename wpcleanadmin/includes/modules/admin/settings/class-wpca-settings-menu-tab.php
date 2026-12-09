@@ -6,7 +6,7 @@
  * 显示/隐藏与受保护菜单提示。数据读写统一走 Menu_Customizer。
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
- * @version 1.10.7
+ * @version 1.11.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.10.0
@@ -131,6 +131,10 @@ class Settings_Menu_Tab {
                                             <?php if ( $child_protected ) : ?>
                                                 <span class="wpca-menu-protected"><?php echo \esc_html__( 'Protected', 'wp-clean-admin' ); ?></span>
                                             <?php endif; ?>
+                                            <span class="wpca-menu-move">
+                                                <button type="button" class="button-link wpca-menu-sub-move-up" aria-label="<?php echo \esc_attr__( 'Move up', 'wp-clean-admin' ); ?>">↑</button>
+                                                <button type="button" class="button-link wpca-menu-sub-move-down" aria-label="<?php echo \esc_attr__( 'Move down', 'wp-clean-admin' ); ?>">↓</button>
+                                            </span>
                                         </li>
                                     <?php endforeach; ?>
                                 </ul>

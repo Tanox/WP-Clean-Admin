@@ -6,7 +6,7 @@
  * 设置页渲染（`Settings_Fields`）与保存校验（`Settings_Validation`）均以此为准。
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
- * @version 1.10.7
+ * @version 1.11.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18
@@ -27,7 +27,7 @@ class Settings_Field_Definitions {
      * 分组与默认 Tab 的映射
      *
      * Tab 取值与 `Settings::register_settings()` 注册的页面一致
-     * （general / cleanup / performance / security / diagnostics）；单字段可用 `tab` 覆盖。
+     * （general / cleanup / performance / access / security / login / diagnostics）；单字段可用 `tab` 覆盖。
      *
      * @return array
      */
@@ -36,9 +36,9 @@ class Settings_Field_Definitions {
             'general'     => array( 'tab' => 'general' ),
             'resources'   => array( 'tab' => 'performance' ),
             'performance' => array( 'tab' => 'performance' ),
-            'permissions' => array( 'tab' => 'security' ),
+            'permissions' => array( 'tab' => 'access' ),
             'security'    => array( 'tab' => 'security' ),
-            'login'       => array( 'tab' => 'security' ),
+            'login'       => array( 'tab' => 'login' ),
             'diagnostics' => array( 'tab' => 'diagnostics' ),
         );
     }
@@ -119,13 +119,14 @@ class Settings_Field_Definitions {
             ),
             'login'       => array(
                 self::field( 'login_captcha', \__( 'Login CAPTCHA', 'wp-clean-admin' ), 'checkbox', \__( 'Require an image CAPTCHA on the login form (requires the GD extension).', 'wp-clean-admin' ) ),
-                self::field( 'restrict_login_attempts', \__( 'Limit Login Attempts', 'wp-clean-admin' ), 'checkbox', \__( 'Lock out an IP address after too many failed login attempts.', 'wp-clean-admin' ) ),
+                self::field( 'restrict_login_attempts', \__( 'Limit Login Attempts', 'wp-clean-admin' ), 'checkbox', \__( 'Lock out an IP address after too many failed login attempts.', 'wp-clean-admin' ), array( 'tab' => 'access' ) ),
                 self::field(
                     'max_login_attempts',
                     \__( 'Max Login Attempts', 'wp-clean-admin' ),
                     'number',
                     \__( 'Failed attempts allowed per IP before lock-out (1 - 20).', 'wp-clean-admin' ),
                     array(
+                    'tab' => 'access',
                     'value' => 5,
                     'min' => 1,
                     'max' => 20,
@@ -138,6 +139,7 @@ class Settings_Field_Definitions {
                     'number',
                     \__( 'Lock-out window in seconds (60 - 86400).', 'wp-clean-admin' ),
                     array(
+                    'tab' => 'access',
                     'value' => 300,
                     'min' => 60,
                     'max' => 86400,

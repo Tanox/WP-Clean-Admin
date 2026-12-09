@@ -6,7 +6,7 @@
  * 公开 API 不变。主类 `Menu_Manager` 通过 `use MenuManagerDelegationTasks;` 组合。
  *
  * @package WPCleanAdmin
- * @version 1.10.7
+ * @version 1.11.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -43,29 +43,11 @@ trait MenuManagerDelegationTasks {
     }
 
     /**
-     * Remove dashboard widgets based on settings (delegated)
-     *
-     * @return void
-     */
-    public function remove_dashboard_widgets_by_settings(): void {
-        $this->restrict->remove_dashboard_widgets_by_settings();
-    }
-
-    /**
      * Apply role-based menu restrictions (delegated)
      *
      * @return void
      */
     public function apply_role_based_menu_restrictions() {
         $this->restrict->apply_role_based_menu_restrictions();
-    }
-
-    /**
-     * Clean up admin menu (delegated to restrict handler)
-     *
-     * @return void
-     */
-    public function cleanup_admin_menu(): void {
-        $this->restrict->cleanup();
     }
 }

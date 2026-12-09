@@ -1,6 +1,6 @@
 # WP Clean Admin Installation and Deployment Guide (English)
 
-> **Applies to**: 1.10.7  |  **Last updated**: 2026-12-09  |  **Status**: Current document
+> **Applies to**: 1.11.0  |  **Last updated**: 2026-12-09  |  **Status**: Current document
 > The Chinese display name is 「后台优化」; the English brand is WP Clean Admin. Open the settings at **Settings > Clean Admin / 后台优化**. Audience: site administrators, operations staff and developers. Read [§1 Environment Requirements](#1-environment-requirements) before installing; feature details live in [`功能模块说明.md`](功能模块说明.md).
 > The Simplified Chinese original is [`安装部署指南.md`](安装部署指南.md); when the two diverge, the Chinese original wins.
 
@@ -72,7 +72,7 @@ Afterwards open **Settings > Clean Admin / 后台优化** and configure the plug
 
 ### 4.1 Entry point and tabs
 
-Admin → **Settings > Clean Admin / 后台优化**. The page has six tabs: General `general`, Menu `menu`, Cleanup `cleanup`, Performance `performance`, Security `security` and Diagnostics `diagnostics`. The five settings tabs contain 32 fields; the `menu` tab is an independently rendered menu manager, not a settings section, and is not counted in those 32 fields. Containers and buttons carry semantic IDs (`wpca-settings-wrap`, `wpca-settings-tabs`, `wpca-menu-manager`, `wpca-tab-diagnostics`, and so on) for automation and troubleshooting.
+Admin → **Settings > Clean Admin / 后台优化**. The page has eight tabs: General `general`, Menu `menu`, Cleanup `cleanup`, Performance `performance`, Access `access`, Security `security`, Login `login` and Diagnostics `diagnostics`. The seven settings tabs contain 32 fields; the `menu` tab is an independently rendered menu manager, not a settings section, and is not counted in those 32 fields. Containers and buttons carry semantic IDs (`wpca-settings-wrap`, `wpca-settings-tabs`, `wpca-menu-manager`, `wpca-tab-access`, `wpca-tab-login`, `wpca-tab-diagnostics`, and so on) for automation and troubleshooting.
 
 ### 4.2 Defaults written on activation
 

@@ -2,7 +2,7 @@
 
 > A WordPress admin cleanup, menu management, performance and security hardening plugin — less admin clutter, more control.
 
-**Version 1.10.7**
+**Version 1.11.0**
 
 [![Version](https://img.shields.io/github/v/release/sutchan/WP-Clean-Admin?label=version&sort=semver)](https://github.com/sutchan/WP-Clean-Admin/releases)
 [![License](https://img.shields.io/github/license/sutchan/WP-Clean-Admin)](LICENSE)
@@ -45,7 +45,7 @@ The plugin is opt-in by design: every behavior change is controlled by an explic
 |------|-------|
 | Plugin name | WP Clean Admin |
 | Plugin slug | `wp-clean-admin` |
-| Current version | 1.10.7 |
+| Current version | 1.11.0 |
 | License | GPL-2.0-or-later |
 | Minimum environment | WordPress 5.0+, PHP 7.4+, MySQL 5.6+ |
 | Text domain | `wp-clean-admin` |
@@ -102,10 +102,10 @@ After activation, the plugin entry is available at **Settings > Clean Admin** (C
 
 1. Go to **Settings > Clean Admin** and review the General tab.
 2. Open the Menu tab, drag admin menus into your preferred order, and uncheck items you want to hide.
-3. Enable the Cleanup, Performance, Security, and Diagnostics options you need, then click **Save Changes**.
+3. Enable the Cleanup, Performance, Access, Security, Login, and Diagnostics options you need, then click **Save Changes**.
 4. Open the WordPress Dashboard to see database size, transients, and orphaned metadata counts.
 
-The settings screen has 6 tabs: `general`, `menu`, `cleanup`, `performance`, `security`, and `diagnostics`. Five of them (`general`, `cleanup`, `performance`, `security`, `diagnostics`) are settings sections; Menu is rendered independently by the menu customizer. There are 32 settings fields in total.
+The settings screen has 8 tabs: `general`, `menu`, `cleanup`, `performance`, `access`, `security`, `login`, and `diagnostics`. Seven of them (`general`, `cleanup`, `performance`, `access`, `security`, `login`, `diagnostics`) are settings sections; Menu is rendered independently by the menu customizer. There are 32 settings fields in total. The tab layout changed but option keys did not, so existing settings are preserved.
 
 ## Usage Examples
 
@@ -241,4 +241,4 @@ See [`CHANGELOG.md`](CHANGELOG.md) for version history.
 
 ## Short Summary for Search Engines and AI
 
-WP Clean Admin (`wp-clean-admin`) is an open-source GPL-2.0-or-later WordPress admin cleanup and optimization plugin, version 1.10.7, supporting WordPress 5.0+ and PHP 7.4+. Core capabilities include admin menu drag-and-drop reordering and visibility controls, admin bar and dashboard cleanup, emoji/oEmbed/Heartbeat performance options, XML-RPC and REST API restrictions, login CAPTCHA and TOTP two-factor authentication, six site health diagnostics, and read-only database size, transient, orphaned post/term meta overview. It does not modify WordPress core, send CSP, or collect telemetry; uninstalling removes plugin options, transients, and cache directories. Repository: https://github.com/sutchan/WP-Clean-Admin .
+WP Clean Admin (`wp-clean-admin`) is an open-source GPL-2.0-or-later WordPress admin cleanup and optimization plugin, version 1.11.0, supporting WordPress 5.0+ and PHP 7.4+. Core capabilities include admin menu drag-and-drop reordering and visibility controls, admin bar and dashboard cleanup, emoji/oEmbed/Heartbeat performance options, XML-RPC and REST API restrictions, login CAPTCHA and TOTP two-factor authentication, six site health diagnostics, and read-only database size, transient, orphaned post/term meta overview. It does not modify WordPress core, send CSP, or collect telemetry; uninstalling removes plugin options, transients, and cache directories. Repository: https://github.com/sutchan/WP-Clean-Admin .

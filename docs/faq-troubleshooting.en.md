@@ -1,6 +1,6 @@
 # WP Clean Admin FAQ and Troubleshooting Guide (English)
 
-> **Applies to**: 1.10.7  |  **Last updated**: 2026-12-09  |  **Status**: User documentation
+> **Applies to**: 1.11.0  |  **Last updated**: 2026-12-09  |  **Status**: User documentation
 > The Chinese display name is 「后台优化」 and the settings entry is **Settings > Clean Admin / 后台优化**. Read first: [`installation-guide.en.md`](installation-guide.en.md), [`user-guide.en.md`](user-guide.en.md). This document lists **known behaviours of the current version**; defect tracking lives in [`优化建议.md`](优化建议.md) and [`tasks.md`](tasks.md).
 > The Simplified Chinese original is [`FAQ与故障排除.md`](FAQ与故障排除.md); when the two diverge, the Chinese original wins.
 
@@ -18,7 +18,7 @@
 ## 1. Frequently Asked Questions
 
 **Q1: Where do I configure the plugin after activation?**
-Admin → **Settings > Clean Admin / 后台优化**, with six tabs: General / Menu / Cleanup / Performance / Security / Diagnostics. The five settings tabs contain 32 fields; Menu is an independently rendered menu manager. The plugin list also shows a Settings shortcut link (`wp-clean-admin.php`).
+Admin → **Settings > Clean Admin / 后台优化**, with eight tabs: General / Menu / Cleanup / Performance / Access / Security / Login / Diagnostics. The seven settings tabs contain 32 fields; Menu is an independently rendered menu manager. The plugin list also shows a Settings shortcut link (`wp-clean-admin.php`).
 
 **Q2: Why do I see no change after enabling menu customization?**
 First open **Settings > Clean Admin / 后台优化 → Menu** and confirm the target menu's "Show" checkbox is ticked and the order was saved. The Settings top-level menu and the plugin's own page are protected and cannot be hidden. Of the five AJAX actions, the four menu customizer actions (`wpca_save_menu_customizer`, `wpca_reset_menu_customizer`, `wpca_export_menu_customizer`, `wpca_import_menu_customizer`) are registered unconditionally; `wpca_dashboard_stats` is the fifth. Menu data uses `wpca_menu_customizer_settings` as its **single data source**, and legacy `wpca_settings.menu_customizer` data is migrated idempotently on first read. If nothing changes, confirm that the `admin-ajax.php` request in your browser's Network panel returns `success:true`, then flush your object cache and retry.

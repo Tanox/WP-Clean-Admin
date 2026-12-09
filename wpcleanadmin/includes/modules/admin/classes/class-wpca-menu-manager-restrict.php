@@ -5,7 +5,7 @@
  * 承载后台菜单的移除/清理/角色限制逻辑，从 Menu_Manager 主类抽取。
  *
  * @package WPCleanAdmin
- * @version  1.10.7
+ * @version  1.11.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -22,29 +22,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  * 菜单限制类
  */
 class Menu_Manager_Restrict {
-
-    /**
-     * Remove dashboard widgets based on settings
-     *
-     * @return void
-     */
-    public function remove_dashboard_widgets_by_settings(): void {
-        // Load settings
-        $settings = \wpca_get_settings();
-
-        if ( isset( $settings['menu']['dashboard_widgets'] ) && function_exists( '\remove_meta_box' ) ) {
-            $widgets_to_remove = $settings['menu']['dashboard_widgets'];
-
-            foreach ( $widgets_to_remove as $widget_id => $remove ) {
-                if ( $remove ) {
-                    \remove_meta_box( $widget_id, 'dashboard', 'normal' );
-                    \remove_meta_box( $widget_id, 'dashboard', 'side' );
-                    \remove_meta_box( $widget_id, 'dashboard', 'column3' );
-                    \remove_meta_box( $widget_id, 'dashboard', 'column4' );
-                }
-            }
-        }
-    }
 
     /**
      * Apply role-based menu restrictions
@@ -105,32 +82,5 @@ class Menu_Manager_Restrict {
                 }
             }
         }
-    }
-
-    /**
-     * Clean up admin menu (delegate for cleanup_admin_menu orchestration)
-     *
-     * @return array Cleanup result
-     */
-    public function cleanup(): array {
-        $result = array(
-            'success' => true,
-            'message' => \__( 'Admin menu cleaned successfully', \WPCA_TEXT_DOMAIN ),
-        );
-
-        // Load settings
-        $settings = \wpca_get_settings();
-
-        if ( isset( $settings['menu'] ) ) {
-            // Remove dashboard widgets
-            if ( isset( $settings['menu']['remove_dashboard_widgets'] ) && $settings['menu']['remove_dashboard_widgets'] ) {
-                $this->remove_dashboard_widgets_by_settings();
-            }
-
-            // Apply role-based restrictions
-            $this->apply_role_based_menu_restrictions();
-        }
-
-        return $result;
     }
 }

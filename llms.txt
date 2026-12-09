@@ -3,7 +3,7 @@
 > WP Clean Admin 是一个开源的 WordPress 后台清理、菜单管理、性能优化、安全加固与站点诊断插件。
 
 - Canonical repository: https://github.com/sutchan/WP-Clean-Admin
-- Current version: 1.10.7
+- Current version: 1.11.0
 - License: GPL-2.0-or-later
 - Minimum requirements: WordPress 5.0+, PHP 7.4+, MySQL 5.6+
 - Plugin slug: `wp-clean-admin`

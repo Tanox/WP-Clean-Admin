@@ -6,7 +6,7 @@
  * 主类 `Error_Handler` 通过 `use ErrorHandlingTasks;` 组合。
  *
  * @package WPCleanAdmin\Modules\Core\Classes
- * @version 1.10.7
+ * @version 1.11.0
  * @author Tanox
  * @since 1.8.0
  */

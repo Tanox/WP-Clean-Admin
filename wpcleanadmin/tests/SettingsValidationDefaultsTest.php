@@ -88,7 +88,7 @@ class SettingsValidationDefaultsTest extends TestCase {
      */
     public function test_field_declarations_are_consistent(): void {
         $groups       = Settings_Field_Definitions::groups();
-        $allowed_tabs = array( 'general', 'cleanup', 'performance', 'security', 'diagnostics' );
+        $allowed_tabs = array( 'general', 'cleanup', 'performance', 'access', 'security', 'login', 'diagnostics' );
 
         foreach ( Settings_Field_Definitions::fields() as $group => $fields ) {
             $this->assertArrayHasKey( $group, $groups, 'Declared group missing from groups(): ' . $group );
@@ -105,5 +105,53 @@ class SettingsValidationDefaultsTest extends TestCase {
                 $this->assertContains( $tab, $allowed_tabs, 'Unknown tab for field ' . $field['id'] );
             }
         }
+    }
+
+    /**
+     * 执行 test_field_tab_distribution_matches_settings_layout。
+     *
+     * @return void
+     */
+    public function test_field_tab_distribution_matches_settings_layout(): void {
+        $groups     = Settings_Field_Definitions::groups();
+        $counts     = array(
+            'general'     => 0,
+            'cleanup'     => 0,
+            'performance' => 0,
+            'access'      => 0,
+            'security'    => 0,
+            'login'       => 0,
+            'diagnostics' => 0,
+        );
+        $tabs_by_id = array();
+
+        foreach ( Settings_Field_Definitions::fields() as $group => $fields ) {
+            foreach ( $fields as $field ) {
+                $tab = isset( $field['tab'] ) ? $field['tab'] : $groups[ $group ]['tab'];
+                $counts[ $tab ]++;
+                $tabs_by_id[ $field['id'] ] = $tab;
+            }
+        }
+
+        $this->assertSame(
+            array(
+                'general'     => 1,
+                'cleanup'     => 4,
+                'performance' => 5,
+                'access'      => 7,
+                'security'    => 4,
+                'login'       => 7,
+                'diagnostics' => 4,
+            ),
+            $counts
+        );
+        $this->assertSame( 32, array_sum( $counts ) );
+        $this->assertSame( 'access', $tabs_by_id['restrict_admin_access'] );
+        $this->assertSame( 'access', $tabs_by_id['restrict_login_attempts'] );
+        $this->assertSame( 'access', $tabs_by_id['max_login_attempts'] );
+        $this->assertSame( 'access', $tabs_by_id['lockout_duration'] );
+        $this->assertSame( 'security', $tabs_by_id['two_factor_auth'] );
+        $this->assertSame( 'login', $tabs_by_id['login_captcha'] );
+        $this->assertSame( 'login', $tabs_by_id['login_logo_url'] );
     }
 }

@@ -6,7 +6,7 @@
  * 主类 `Settings` 通过 `use SettingsRenderTasks;` 组合。
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
- * @version 1.10.7
+ * @version 1.11.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -51,12 +51,30 @@ trait SettingsRenderTasks {
     }
 
     /**
+     * 执行 render_access_settings_section。
+     *
+     * @return void
+     */
+    public function render_access_settings_section() {
+        $this->render_section_description( \__( 'Configure admin access and login attempt restrictions for WP Clean Admin plugin.', 'wp-clean-admin' ) );
+    }
+
+    /**
      * 执行 render_security_settings_section。
      *
      * @return void
      */
     public function render_security_settings_section() {
-        $this->render_section_description( \__( 'Configure security settings for WP Clean Admin plugin.', 'wp-clean-admin' ) );
+        $this->render_section_description( \__( 'Configure security hardening settings for WP Clean Admin plugin.', 'wp-clean-admin' ) );
+    }
+
+    /**
+     * 执行 render_login_settings_section。
+     *
+     * @return void
+     */
+    public function render_login_settings_section() {
+        $this->render_section_description( \__( 'Configure login page protection and appearance for WP Clean Admin plugin.', 'wp-clean-admin' ) );
     }
 
     /**

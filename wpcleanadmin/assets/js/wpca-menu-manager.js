@@ -4,7 +4,7 @@
  * 收集表单状态并通过 AJAX 保存/重置；界面交互见 wpca-menu-manager-ui.js。
  *
  * @package WPCleanAdmin
- * @version 1.10.7
+ * @version 1.11.0
  * @author Tanox
  * @since 1.10.0
  */
@@ -36,6 +36,7 @@
         var items = settings.menu_items || {};
         // 子菜单设置必须以普通对象承载 slug 键；数组会被 jQuery 序列化丢弃。
         var subItems = $.extend(true, {}, settings.submenu_items || {});
+        var subOrder = {};
         var cleanItems = {};
 
         settings.enabled = true;
@@ -54,6 +55,8 @@
             cleanItems[slug] = $.extend({}, items[slug] || {});
             cleanItems[slug].hidden = $item.find('.wpca-menu-visible').is(':checked') ? 0 : 1;
 
+            var children = [];
+
             $item.find('.wpca-menu-subitem').each(function () {
                 var $sub = $(this);
                 var parent = $sub.attr('data-parent');
@@ -63,14 +66,22 @@
                     return;
                 }
 
+                children.push(childSlug);
+
                 subItems[parent] = subItems[parent] || {};
                 subItems[parent][childSlug] = $.extend({}, subItems[parent][childSlug] || {});
                 subItems[parent][childSlug].hidden = $sub.find('.wpca-menu-sub-visible').is(':checked') ? 0 : 1;
             });
+
+            // 二级菜单顺序按当前 DOM 顺序保存，后端只在同一父菜单内重排。
+            if (children.length) {
+                subOrder[slug] = children;
+            }
         });
 
         settings.menu_items = cleanItems;
         settings.submenu_items = subItems;
+        settings.submenu_order = subOrder;
 
         return settings;
     };

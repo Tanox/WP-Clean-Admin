@@ -1,6 +1,6 @@
 # WP Clean Admin User Guide (English)
 
-> **Applies to**: 1.10.7  |  **Last updated**: 2026-12-09  |  **Status**: User documentation
+> **Applies to**: 1.11.0  |  **Last updated**: 2026-12-09  |  **Status**: User documentation
 > The Chinese display name is 「后台优化」; the English brand is WP Clean Admin. Open the settings at **Settings > Clean Admin / 后台优化**. This document is aimed at site administrators and editors. See [`installation-guide.en.md`](installation-guide.en.md) for installation and [`faq-troubleshooting.en.md`](faq-troubleshooting.en.md) for common questions.
 > The Simplified Chinese original is [`user-guide.md`](user-guide.md); when the two diverge, the Chinese original wins.
 
@@ -36,8 +36,8 @@
 ## 2. Quick Start
 
 1. Install and activate the plugin (see [`installation-guide.en.md`](installation-guide.en.md) §3).
-2. Go to **Settings > Clean Admin / 后台优化** in the admin area. The page has six tabs: General `general`, Menu `menu`, Cleanup `cleanup`, Performance `performance`, Security `security` and Diagnostics `diagnostics`.
-3. The five settings tabs (`general`/`cleanup`/`performance`/`security`/`diagnostics`) contain **32 fields** in total. The `menu` tab is an independently rendered menu manager; it is not a settings section and is not counted in those 32 fields.
+2. Go to **Settings > Clean Admin / 后台优化** in the admin area. The page has eight tabs: General `general`, Menu `menu`, Cleanup `cleanup`, Performance `performance`, Access `access`, Security `security`, Login `login` and Diagnostics `diagnostics`.
+3. The seven settings tabs (`general`/`cleanup`/`performance`/`access`/`security`/`login`/`diagnostics`) contain **32 fields** in total. The `menu` tab is an independently rendered menu manager; it is not a settings section and is not counted in those 32 fields.
 4. Keep the defaults, enable features one by one, and verify the effect on both the front end and the admin area.
 5. For 2FA: complete the TOTP binding with a test account first, then enforce the policy on other accounts.
 6. For Chinese-language sites, use the bundled `wp-clean-admin-zh_CN.mo` translation file.
@@ -104,12 +104,14 @@ sequenceDiagram
 | Menu | Drag top-level menus into order → tick/un-tick "Show" for menus and submenus → click "Save menu settings" | `wpca_menu_customizer_settings.menu_order` / `menu_items.*.hidden` / `submenu_items.*.*.hidden` | Admin menu, applied immediately; independently rendered |
 | Cleanup | Tick the admin-cleaning switches → Save | `general.clean_admin_bar` / `clean_dashboard` / `remove_wp_logo` / `resources.remove_admin_toolbar` | Admin interface and front-end toolbar |
 | Performance | Enable emoji/oEmbed/heartbeat switches one by one → set the cache switch and TTL → Save | `resources.disable_emojis` / `disable_embed` / `disable_heartbeat`; `performance.cache_enabled` / `cache_expiration` (60–86400 seconds, default 3600) | Front-end requests and cache |
-| Security | Configure admin access, REST restriction, login protection and 2FA → Save; 2FA requires binding on the user profile first | `security.hide_wp_version` / `disable_xmlrpc` / `restrict_rest_api` / `two_factor_auth`; `permissions.restrict_admin_access` / `restrict_specific_pages` / `restricted_pages` / `restrict_features`; `login.login_captcha` / `restrict_login_attempts` / `max_login_attempts` / `lockout_duration` and more | Admin access, login and HTTP layer |
+| Access | Configure admin access scope, restricted pages and login lockout → Save | `permissions.restrict_admin_access` / `restrict_specific_pages` / `restricted_pages` / `restrict_features`; `login.restrict_login_attempts` / `max_login_attempts` / `lockout_duration` | Admin access and login throttling |
+| Security | Configure HTTP hardening and 2FA → Save; 2FA requires binding on the user profile first | `security.hide_wp_version` / `disable_xmlrpc` / `restrict_rest_api` / `two_factor_auth` | Front-end exposure and HTTP layer |
+| Login | Configure login CAPTCHA and login-page appearance → Save | `login.login_captcha`; `login.login_logo_url` / `login_background_url` / `login_header_url` / `login_header_title` / `login_footer_content` / `login_body_class` | Login page presentation and CAPTCHA (requires GD) |
 | Diagnostics | Enable diagnostics → optionally enable auto-run/warnings → pick a severity → Save | `diagnostics.enable_diagnostics` / `auto_run_diagnostics` / `show_warnings` / `severity_filter` | Admin notices and health report |
 
-- Of the six tabs, `menu` is rendered independently and is not a settings section; the other five contain 32 fields (General 1 / Cleanup 4 / Performance 5 / Security 18 / Diagnostics 4).
+- Of the eight tabs, `menu` is rendered independently and is not a settings section; the other seven contain 32 fields (General 1 / Cleanup 4 / Performance 5 / Access 7 / Security 4 / Login 7 / Diagnostics 4). Option keys are unchanged; only the presentation moved.
 - Diagnostics runs six checks: `php_version`, `wp_version`, `debug_display`, `rest_api_open`, `captcha_gd_missing` and `xmlrpc_open`. The report is cached for 12 hours (`wpca_health_report` transient), and `#wpca-health-notice` respects `show_warnings` / `severity_filter`.
-- Container IDs: `wpca-settings-wrap`, `wpca-settings-tabs`, `wpca-tabs-nav`, `wpca-tabs-content`; tab button IDs `wpca-tab-btn-general` / `-menu` / `-cleanup` / `-performance` / `-security` / `-diagnostics` (panels use `wpca-tab-{tab}`); save area `wpca-settings-submit` / `wpca-save-button` / `wpca-save-message`. The menu manager also exposes `wpca-menu-manager`, `wpca-menu-list`, `wpca-menu-save`, `wpca-menu-reset` and `wpca-menu-message`.
+- Container IDs: `wpca-settings-wrap`, `wpca-settings-tabs`, `wpca-tabs-nav`, `wpca-tabs-content`; tab button IDs `wpca-tab-btn-general` / `-menu` / `-cleanup` / `-performance` / `-access` / `-security` / `-login` / `-diagnostics` (panels use `wpca-tab-{tab}`); save area `wpca-settings-submit` / `wpca-save-button` / `wpca-save-message`. The menu manager also exposes `wpca-menu-manager`, `wpca-menu-list`, `wpca-menu-save`, `wpca-menu-reset` and `wpca-menu-message`.
 - Note: settings are read on the next request through `wpca_get_settings()`. If you use an object-cache plugin, flush its cache so the updated option becomes visible.
 
 ## 5. Menu manager

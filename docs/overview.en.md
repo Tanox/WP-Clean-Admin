@@ -1,6 +1,6 @@
 # WP Clean Admin Project Overview (English)
 
-> **Applies to**: 1.10.7  |  **Last updated**: 2026-12-02  |  **Status**: Current document
+> **Applies to**: 1.11.0  |  **Last updated**: 2026-12-02  |  **Status**: Current document
 > Authoritative standards: [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) (the former root `CONTRIBUTING.md` has been removed); version history: [`CHANGELOG.md`](../CHANGELOG.md); documentation index: [`docs/README.md`](README.md). This document describes only what the current code actually implements; forward-looking material lives in [`优化建议.md`](优化建议.md). The version comes solely from the root `VERSION`; documentation-only changes go to `CHANGELOG.md [Unreleased]` without a version bump.
 > The Simplified Chinese original is [`项目概述.md`](项目概述.md); when the two diverge, the Chinese original wins.
 

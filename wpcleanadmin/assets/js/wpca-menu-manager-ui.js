@@ -4,7 +4,7 @@
  * 拖拽排序、上下移动、子菜单展开、显示状态与设置表单联动。
  *
  * @package WPCleanAdmin
- * @version 1.10.7
+ * @version 1.11.0
  * @author Tanox
  * @since 1.10.0
  */
@@ -104,6 +104,18 @@
                 $item.prev('.wpca-menu-item').before($item);
             } else {
                 $item.next('.wpca-menu-item').after($item);
+            }
+        });
+
+        $('#wpca-menu-list').on('click', '.wpca-menu-sub-move-up, .wpca-menu-sub-move-down', function () {
+            var $button = $(this);
+            var $item = $button.closest('.wpca-menu-subitem');
+
+            // 只在同一父菜单的子列表内移动，避免跨组换位。
+            if ($button.hasClass('wpca-menu-sub-move-up')) {
+                $item.prev('.wpca-menu-subitem').before($item);
+            } else {
+                $item.next('.wpca-menu-subitem').after($item);
             }
         });
 

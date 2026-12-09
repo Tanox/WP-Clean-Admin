@@ -6,7 +6,7 @@
  * 主类 `Resources` 通过 `use ResourcesOptimizationTasks;` 组合，公开 API 不变。
  *
  * @package WPCleanAdmin
- * @version 1.10.7
+ * @version 1.11.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -55,12 +55,9 @@ trait ResourcesOptimizationTasks {
                 }
             }
 
-            // Disable heartbeat（在 core 默认优先级 10 入队之前移除）
+            // Disable heartbeat（含 WP 6.3+ 已取消入队钩子的情形）
             if ( isset( $settings['resources']['disable_heartbeat'] ) && $settings['resources']['disable_heartbeat'] ) {
-                if ( function_exists( 'remove_action' ) ) {
-                    \remove_action( 'wp_enqueue_scripts', 'wp_enqueue_heartbeat' );
-                    \remove_action( 'admin_enqueue_scripts', 'wp_enqueue_heartbeat' );
-                }
+                $this->deregister_heartbeat();
             }
         }
     }
@@ -73,16 +70,40 @@ trait ResourcesOptimizationTasks {
     public function optimize_admin_resources(): void {
         $settings = function_exists( '\wpca_get_settings' ) ? \wpca_get_settings() : array();
 
-        // 后台心跳：在 core 挂载 wp_enqueue_heartbeat（默认优先级 10）之前移除，
-        // 否则后台 Heartbeat 仍然会轮询。
-        if ( ! empty( $settings['resources']['disable_heartbeat'] ) && function_exists( 'remove_action' ) ) {
-            \remove_action( 'admin_enqueue_scripts', 'wp_enqueue_heartbeat' );
+        // 后台心跳：先移除旧版核心的入队回调，再注销脚本句柄（见 deregister_heartbeat()）
+        if ( ! empty( $settings['resources']['disable_heartbeat'] ) ) {
+            $this->deregister_heartbeat();
         }
 
         // 后台表情脚本/样式同样需要移除（前台钩子不会处理 admin_print_*）。
         if ( ! empty( $settings['resources']['disable_emojis'] ) && function_exists( 'remove_action' ) ) {
             \remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
             \remove_action( 'admin_print_styles', 'print_emoji_styles' );
+        }
+    }
+
+    /**
+     * 注销 Heartbeat 脚本（兼容新旧 WordPress）
+     *
+     * WP 6.3 起核心不再通过 `wp_enqueue_heartbeat` 钩子入队 Heartbeat，
+     * 仅靠 remove_action 无法阻止按需入队（autosave / wp-auth-check 依赖）。
+     * 这里同时注销脚本句柄，使后续 enqueue 无法再加载 heartbeat.js。
+     *
+     * @return void
+     */
+    private function deregister_heartbeat(): void {
+        // 旧版核心（≤ 6.2）的入队回调。
+        if ( function_exists( 'remove_action' ) ) {
+            \remove_action( 'wp_enqueue_scripts', 'wp_enqueue_heartbeat' );
+            \remove_action( 'admin_enqueue_scripts', 'wp_enqueue_heartbeat' );
+        }
+
+        // 新版核心：注销句柄，连带阻断依赖它的 autosave / wp-auth-check 脚本。
+        if ( function_exists( 'wp_deregister_script' ) ) {
+            \wp_deregister_script( 'heartbeat' );
+            if ( function_exists( 'wp_dequeue_script' ) ) {
+                \wp_dequeue_script( 'heartbeat' );
+            }
         }
     }
 

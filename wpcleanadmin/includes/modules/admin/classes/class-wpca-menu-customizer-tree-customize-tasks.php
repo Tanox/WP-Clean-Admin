@@ -6,7 +6,7 @@
  * 主类 `Menu_Customizer_Tree` 通过 `use MenuCustomizerTreeCustomizeTasks;` 组合。
  *
  * @package WPCleanAdmin
- * @version 1.10.7
+ * @version 1.11.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -125,6 +125,11 @@ trait MenuCustomizerTreeCustomizeTasks {
                     $submenu[ $parent_slug ] = array_values( $submenu_items ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具
                 }
             }
+        }
+
+        // Apply submenu order（仅在同一父菜单内部重排，未知子项排在末尾）
+        if ( is_array( $submenu ) && isset( $settings['submenu_order'] ) && is_array( $settings['submenu_order'] ) ) {
+            $this->apply_submenu_order( $submenu, $settings['submenu_order'] );
         }
 
         // Apply menu order

@@ -6,7 +6,7 @@
  * 主类 `Menu_Manager` 通过 `use MenuManagerSimplificationTasks;` 组合。
  *
  * @package WPCleanAdmin
- * @version 1.10.7
+ * @version 1.11.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -39,6 +39,10 @@ trait MenuManagerSimplificationTasks {
             \remove_meta_box( 'dashboard_recent_drafts', 'dashboard', 'side' );
             \remove_meta_box( 'dashboard_primary', 'dashboard', 'side' );
             \remove_meta_box( 'dashboard_secondary', 'dashboard', 'side' );
+            // WP 5.3+ 新增的默认挂件：快速草稿、站点健康、PHP 版本提示。
+            \remove_meta_box( 'dashboard_quick_press', 'dashboard', 'side' );
+            \remove_meta_box( 'dashboard_site_health', 'dashboard', 'normal' );
+            \remove_meta_box( 'dashboard_php_nag', 'dashboard', 'normal' );
         }
 
         // Remove WordPress welcome panel

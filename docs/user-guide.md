@@ -1,6 +1,6 @@
 # WP Clean Admin 用户操作指南
 
-> **适用基线**：1.10.7　|　**更新日期**：2026-12-09　|　**状态**：用户文档
+> **适用基线**：1.11.0　|　**更新日期**：2026-12-09　|　**状态**：用户文档
 > 中文显示名为「后台优化」，英文品牌为 WP Clean Admin；设置入口为 **设置 > Clean Admin / 后台优化**。本文面向站点管理员与编辑用户。安装部署见 [`安装部署指南.md`](安装部署指南.md)；常见问题见 [`FAQ与故障排除.md`](FAQ与故障排除.md)；功能背景见 [`功能模块说明.md`](功能模块说明.md)。
 
 ## 目录
@@ -35,8 +35,8 @@
 ## 2. 快速开始
 
 1. 安装并启用插件（见 [`安装部署指南.md`](安装部署指南.md) §3）。
-2. 进入后台 **设置 > Clean Admin / 后台优化**；页面有六个 Tab：常规 `general`、菜单 `menu`、清理 `cleanup`、性能 `performance`、安全 `security`、诊断 `diagnostics`。
-3. 五个设置 Tab（`general`/`cleanup`/`performance`/`security`/`diagnostics`）合计 **32 个设置字段**；`menu` Tab 为独立渲染的菜单管理界面，不属于 settings section，也不计入这 32 个字段。
+2. 进入后台 **设置 > Clean Admin / 后台优化**；页面有八个 Tab：常规 `general`、菜单 `menu`、清理 `cleanup`、性能 `performance`、访问控制 `access`、安全 `security`、登录 `login`、诊断 `diagnostics`。
+3. 七个设置 Tab（`general`/`cleanup`/`performance`/`access`/`security`/`login`/`diagnostics`）合计 **32 个设置字段**；`menu` Tab 为独立渲染的菜单管理界面，不属于 settings section，也不计入这 32 个字段。
 4. 保持默认开关，逐项启用功能并在前台/后台验证效果。
 5. 需要 2FA 时：先用测试账号完成 TOTP 绑定，再对其他账号启用强制策略。
 6. 亚洲语言环境（如中文）建议使用 `wp-clean-admin-zh_CN.mo` 翻译文件（已随包提供）。
@@ -102,12 +102,14 @@ sequenceDiagram
 | Menu（菜单） | 拖拽调整后台顶级菜单顺序 → 勾选/取消各菜单与子菜单的「显示」→ 点击「保存菜单设置」 | `wpca_menu_customizer_settings.menu_order` / `menu_items.*.hidden` / `submenu_items.*.*.hidden` | 后台左侧菜单；即时生效；独立渲染 |
 | Cleanup（清理） | 勾选后台清理项 → 保存 | `general.clean_admin_bar` / `clean_dashboard` / `remove_wp_logo` / `resources.remove_admin_toolbar` | 后台界面与前台工具栏 |
 | Performance（性能） | 逐项启用 emoji/oEmbed/心跳 → 设置缓存开关与 TTL → 保存 | `resources.disable_emojis` / `disable_embed` / `disable_heartbeat`；`performance.cache_enabled` / `cache_expiration`（60–86400 秒，默认 3600） | 前台请求与缓存 |
-| Security（安全） | 设置后台访问限制、REST 限制、登录防护与 2FA → 保存；2FA 需先在个人资料页完成绑定 | `security.hide_wp_version` / `disable_xmlrpc` / `restrict_rest_api` / `two_factor_auth`；`permissions.restrict_admin_access` / `restrict_specific_pages` / `restricted_pages` / `restrict_features`；`login.login_captcha` / `restrict_login_attempts` / `max_login_attempts` / `lockout_duration` 等 | 后台访问、登录与 HTTP 层 |
+| Access（访问控制） | 设置后台访问范围、受限页面与登录失败锁定 → 保存 | `permissions.restrict_admin_access` / `restrict_specific_pages` / `restricted_pages` / `restrict_features`；`login.restrict_login_attempts` / `max_login_attempts` / `lockout_duration` | 后台访问与登录尝试限制 |
+| Security（安全） | 设置接口加固与 2FA → 保存；2FA 需先在个人资料页完成绑定 | `security.hide_wp_version` / `disable_xmlrpc` / `restrict_rest_api` / `two_factor_auth` | 前台泄露面与 HTTP 层 |
+| Login（登录） | 设置登录验证码与登录页外观 → 保存 | `login.login_captcha`；`login.login_logo_url` / `login_background_url` / `login_header_url` / `login_header_title` / `login_footer_content` / `login_body_class` | 登录页展示与验证码（验证码需 GD 扩展） |
 | Diagnostics（诊断） | 启用诊断 → 按需开启自动运行/告警 → 选择严重程度 → 保存 | `diagnostics.enable_diagnostics` / `auto_run_diagnostics` / `show_warnings` / `severity_filter` | 后台通知与健康报告 |
 
-- 六个 Tab 中，`menu` 独立渲染，不属于 settings section；其余五个 Tab 合计 32 个字段（General 1 / Cleanup 4 / Performance 5 / Security 18 / Diagnostics 4）。
+- 八个 Tab 中，`menu` 独立渲染，不属于 settings section；其余七个 Tab 合计 32 个字段（General 1 / Cleanup 4 / Performance 5 / Access 7 / Security 4 / Login 7 / Diagnostics 4）。字段存储键不变，重排只影响展示位置。
 - 诊断共 6 项检查：`php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open`；报告缓存 12 小时（transient `wpca_health_report`），按 `show_warnings` / `severity_filter` 输出 `#wpca-health-notice` 通知。
-- 页面容器 ID：`wpca-settings-wrap`、`wpca-settings-tabs`、`wpca-tabs-nav`、`wpca-tabs-content`；Tab 按钮 ID：`wpca-tab-btn-general` / `-menu` / `-cleanup` / `-performance` / `-security` / `-diagnostics`（面板 ID 对应 `wpca-tab-{tab}`）；保存区 `wpca-settings-submit` / `wpca-save-button` / `wpca-save-message`。菜单管理额外提供 `wpca-menu-manager`、`wpca-menu-list`、`wpca-menu-save`、`wpca-menu-reset`、`wpca-menu-message`。
+- 页面容器 ID：`wpca-settings-wrap`、`wpca-settings-tabs`、`wpca-tabs-nav`、`wpca-tabs-content`；Tab 按钮 ID：`wpca-tab-btn-general` / `-menu` / `-cleanup` / `-performance` / `-access` / `-security` / `-login` / `-diagnostics`（面板 ID 对应 `wpca-tab-{tab}`）；保存区 `wpca-settings-submit` / `wpca-save-button` / `wpca-save-message`。菜单管理额外提供 `wpca-menu-manager`、`wpca-menu-list`、`wpca-menu-save`、`wpca-menu-reset`、`wpca-menu-message`。
 - 设置保存后由下一次请求通过 `wpca_get_settings()` 读取；若使用对象缓存插件，请刷新其缓存以确保选项更新可见。
 
 ## 5. 菜单定制器操作

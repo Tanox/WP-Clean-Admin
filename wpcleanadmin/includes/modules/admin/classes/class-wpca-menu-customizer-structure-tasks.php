@@ -2,11 +2,11 @@
 /**
  * WPCleanAdmin Menu Customizer Structure Tasks
  *
- * 后台菜单结构快照、构建与按已保存顺序排序。
+ * 后台菜单结构快照与构建；排序逻辑见 `class-wpca-menu-customizer-structure-sort-tasks.php`。
  * 主类 `Menu_Customizer_Render` 通过 `use MenuCustomizerStructureTasks;` 组合。
  *
  * @package WPCleanAdmin
- * @version 1.10.7
+ * @version 1.11.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.10.0
@@ -50,6 +50,11 @@ trait MenuCustomizerStructureTasks {
 
         if ( ! empty( $settings['menu_order'] ) && is_array( $settings['menu_order'] ) ) {
             $structure = $this->sort_admin_menu_structure( $structure, $settings['menu_order'] );
+        }
+
+        // 子菜单按已保存顺序展示，保存后重新加载仍保持用户调整的结果。
+        if ( ! empty( $settings['submenu_order'] ) && is_array( $settings['submenu_order'] ) ) {
+            $structure = $this->sort_submenu_structure( $structure, $settings['submenu_order'] );
         }
 
         return $structure;
@@ -112,38 +117,6 @@ trait MenuCustomizerStructureTasks {
                 'submenu'    => $sub_items,
             );
         }
-
-        return $structure;
-    }
-
-    /**
-     * 按已保存的顺序排列菜单结构，未知项保持原相对顺序排在末尾。
-     *
-     * @param array $structure 菜单结构.
-     * @param array $menu_order 已保存的菜单顺序.
-     * @return array
-     */
-    private function sort_admin_menu_structure( array $structure, array $menu_order ): array {
-        $order_index = array_flip( array_values( $menu_order ) );
-        $positions   = array();
-
-        foreach ( $structure as $index => $item ) {
-            $positions[ $item['slug'] ] = $index;
-        }
-
-        usort(
-            $structure,
-            static function ( $a, $b ) use ( $order_index, $positions ) {
-                $rank_a = isset( $order_index[ $a['slug'] ] ) ? $order_index[ $a['slug'] ] : PHP_INT_MAX;
-                $rank_b = isset( $order_index[ $b['slug'] ] ) ? $order_index[ $b['slug'] ] : PHP_INT_MAX;
-
-                if ( $rank_a === $rank_b ) {
-                    return $positions[ $a['slug'] ] <=> $positions[ $b['slug'] ];
-                }
-
-                return $rank_a <=> $rank_b;
-            }
-        );
 
         return $structure;
     }

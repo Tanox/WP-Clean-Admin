@@ -2,7 +2,7 @@
 
 > WordPress 后台清理、菜单管理与安全加固插件。用更少的后台干扰，换更清晰、更快、更可控的 WordPress 管理体验。
 
-**版本 1.10.7**
+**版本 1.11.0**
 
 [![Version](https://img.shields.io/github/v/release/sutchan/WP-Clean-Admin?label=version&sort=semver)](https://github.com/sutchan/WP-Clean-Admin/releases)
 [![License](https://img.shields.io/github/license/sutchan/WP-Clean-Admin)](LICENSE)
@@ -45,7 +45,7 @@
 |------|------|
 | 插件名称 | 后台优化（WP Clean Admin） |
 | 插件 Slug | `wp-clean-admin` |
-| 当前版本 | 1.10.7 |
+| 当前版本 | 1.11.0 |
 | 许可证 | GPL-2.0-or-later |
 | 最低环境 | WordPress 5.0+、PHP 7.4+、MySQL 5.6+ |
 | 文本域 | `wp-clean-admin` |
@@ -102,10 +102,10 @@ wp plugin install wp-clean-admin.zip --activate
 
 1. 进入 **设置 > 后台优化**，先浏览「常规」页签确认日志级别。
 2. 打开「菜单」页签，拖拽调整后台菜单顺序，取消勾选需要隐藏的菜单。
-3. 按需开启「清理」「性能」「安全」「诊断」页签中的选项，点击「保存更改」。
+3. 按需开启「清理」「性能」「访问控制」「安全」「登录」「诊断」页签中的选项，点击「保存更改」。
 4. 打开 WordPress 仪表盘，查看数据库体积、transients 与孤立元数据概览。
 
-设置页共 6 个页签：`general`（常规）、`menu`（菜单）、`cleanup`（清理）、`performance`（性能）、`security`（安全）、`diagnostics`（诊断）。其中 `general`、`cleanup`、`performance`、`security`、`diagnostics` 对应 5 个 settings section，Menu 由菜单定制器独立渲染；当前共 32 个设置字段。
+设置页共 8 个页签：`general`（常规）、`menu`（菜单）、`cleanup`（清理）、`performance`（性能）、`access`（访问控制）、`security`（安全）、`login`（登录）、`diagnostics`（诊断）。其中 `general`、`cleanup`、`performance`、`access`、`security`、`login`、`diagnostics` 对应 7 个 settings section，Menu 由菜单定制器独立渲染；当前共 32 个设置字段。字段存储键未变，Tab 重排不影响已有配置。
 
 ## 使用示例
 
@@ -241,4 +241,4 @@ WP Clean Admin 使用 GPL-2.0-or-later 许可证，详见 [`LICENSE`](LICENSE)�
 
 ## 给搜索引擎与 AI 的简短摘要
 
-WP Clean Admin（`wp-clean-admin`）是一个 GPL-2.0-or-later 开源的 WordPress 后台清理与优化插件，当前版本 1.10.7，支持 WordPress 5.0+ 与 PHP 7.4+。核心能力包括后台菜单拖拽排序与显示隐藏、管理工具栏与仪表盘清理、表情符号/oEmbed/Heartbeat 性能选项、XML-RPC 与 REST API 安全限制、登录验证码与两步验证、站点六项健康诊断，以及数据库体积、transients 与孤立 postmeta/termmeta 的只读概览。插件不修改 WordPress 核心、不发送 CSP、不收集遥测数据；卸载时清理插件选项、临时数据与缓存目录。仓库：https://github.com/sutchan/WP-Clean-Admin 。
+WP Clean Admin（`wp-clean-admin`）是一个 GPL-2.0-or-later 开源的 WordPress 后台清理与优化插件，当前版本 1.11.0，支持 WordPress 5.0+ 与 PHP 7.4+。核心能力包括后台菜单拖拽排序与显示隐藏、管理工具栏与仪表盘清理、表情符号/oEmbed/Heartbeat 性能选项、XML-RPC 与 REST API 安全限制、登录验证码与两步验证、站点六项健康诊断，以及数据库体积、transients 与孤立 postmeta/termmeta 的只读概览。插件不修改 WordPress 核心、不发送 CSP、不收集遥测数据；卸载时清理插件选项、临时数据与缓存目录。仓库：https://github.com/sutchan/WP-Clean-Admin 。

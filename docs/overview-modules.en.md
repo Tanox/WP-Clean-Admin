@@ -1,6 +1,6 @@
 # WP Clean Admin — Functional Module Reference
 
-> **Applies to baseline**: 1.10.7 | **Updated**: 2026-12-03 | **Status**: current
+> **Applies to baseline**: 1.11.0 | **Updated**: 2026-12-03 | **Status**: current
 > Authoritative implementation: `wpcleanadmin/includes/modules/**` (legacy root classes are archived under `archive/`, read-only and not an implementation reference). Terminology: `.github/CONTRIBUTING.md` §10. Optimizations: [`optimizations.en.md`](optimizations.en.md). The Chinese display name is 「后台优化」 and the English brand is WP Clean Admin; the version comes solely from the root `VERSION` (currently 1.10.7) and documentation-only changes go to `CHANGELOG.md [Unreleased]` without a version bump.
 
 ## Contents
@@ -30,7 +30,7 @@
 | Performance resources | `Utilities\Classes\Resources` | Emoji/embed/heartbeat/toolbar optimization, REST restriction | `performance.*`, `resources.*` |
 | Cache | `Utilities\Classes\Cache` | Memory/database/file three-tier cache facade | `performance.cache_enabled/cache_expiration` |
 | Diagnostics | `Core\Classes\Diagnostics_Health`, `Admin\Classes\Dashboard_Data` | 6 health checks (php_version / wp_version / debug_display / rest_api_open / captcha_gd_missing / xmlrpc_open), system info, warning filtering; report cached in transient `wpca_health_report` for 12h | `diagnostics.*` |
-| Settings center | `Admin\Settings\Settings` | Six-tab settings page (general/menu/cleanup/performance/security/diagnostics), **32 declaration-driven fields**, 5 settings sections (Menu rendered independently), asset injection | `wpca_settings` / `wpca_menu_customizer_settings` |
+| Settings center | `Admin\Settings\Settings` | Eight-tab settings page (general/menu/cleanup/performance/access/security/login/diagnostics), **32 declaration-driven fields**, 7 settings sections (Menu rendered independently), asset injection | `wpca_settings` / `wpca_menu_customizer_settings` |
 
 > Class names and line-number evidence: `docs/specs/plugin-architecture/detailed-design.md` and repository code. This document describes only user-observable behavior.
 

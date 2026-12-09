@@ -3,7 +3,7 @@
  * WPCleanAdmin Stub Loader
  *
  * @package WPCleanAdmin
- * @version 1.10.7
+ * @version 1.11.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.17

@@ -1,6 +1,6 @@
 # WP Clean Admin 开发任务清单（进行中）
 
-> **适用基线**：1.10.7　|　**本次更新时间**：2026-12-09 11:48 +08:00　|　**维护**：Tanox
+> **适用基线**：1.11.0　|　**本次更新时间**：2026-12-09 11:48 +08:00　|　**维护**：Tanox
 > 本文仅保留**进行中 / 待办 / 阻塞**任务；已完成任务归档至 [`tasks-done.md`](tasks-done.md)。
 > 代码治理拆分规则、文档格式与版本同步流程见 [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) §4.5 / §9 与 [`版本管理规范.md`](版本管理规范.md)，术语见 §10，文档索引见 [`docs/README.md`](README.md)。
 
@@ -14,9 +14,9 @@
 | 架构 | `WPCleanAdmin\Modules\*` 为运行期唯一权威体系；legacy 死代码归档只读；设置默认值收敛到 `includes/wpca-default-settings.php` 单一来源 |
 | 12 项优化（OPT-001~012） | **全部已实施**（OPT-012 部分闭环）；PHPCS 门禁已转阻塞且实测 **140 文件 0 违规**，覆盖率 22.79% 低于 70%、为非阻塞基线 |
 | 代码治理（>200 行拆分） | **已清零**：PHP/JS/CSS 均无超限文件、0 个登记排除项；设置页两份样式为 118 / 47 行 |
-| 文档与规范 | 中文权威 + 8 份英文镜像；原型与设置页六 Tab/语义化 ID 对齐 |
-| 状态字段筛选 | 1.10.3 真机批次归档 VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001；当前保留 **7 项**未完成项（含 WPORG-001） |
-| CI / 本地门禁 | 真实 WordPress 7.1.5 + SQLite：插件列表已显示「后台优化 / 一个全面的 WordPress 后台清理与优化插件 / 1.10.7 版本」；设置页原生风格在 1440px / 390px 视口复验通过；PHPUnit **96 tests / 404 assertions**、PHPCS **140 文件 0 违规**、PHP lint **144 文件 0 失败**（含 `tools/`，排除 `vendor/`）、JS 语法 **7 文件 0 失败**、覆盖率 **22.79%（862/3783，阈值 70%）**、版本一致性通过；Plugin Check 非阻塞基线已加入 CI，远端 CI 复验待下推 |
+| 文档与规范 | 中文权威 + 8 份英文镜像；原型与设置页八 Tab/语义化 ID 对齐 |
+| 状态字段筛选 | 1.10.3 真机批次归档 VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001；当前保留 **8 项**未完成项（含 WPORG-001、VERIFY-010） |
+| CI / 本地门禁 | 真实 WordPress 7.1.5 + SQLite：插件列表已显示「后台优化 / 一个全面的 WordPress 后台清理与优化插件 / 1.10.7 版本」；设置页原生风格在 1.10.7 已完成 1440px / 390px 视口复验；1.11.0 八 Tab 结构待真机复验（VERIFY-010）；PHPUnit **96 tests / 404 assertions**、PHPCS **140 文件 0 违规**、PHP lint **144 文件 0 失败**（含 `tools/`，排除 `vendor/`）、JS 语法 **7 文件 0 失败**、覆盖率 **22.79%（862/3783，阈值 70%）**、版本一致性通过；Plugin Check 非阻塞基线已加入 CI，远端 CI 复验待下推 |
 | 客观阻塞 | 本机已具备 PHP / Composer / PHPCS / Xdebug 与 WordPress 7.1.5 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境，覆盖率距 70% 仍差约 47 个百分点；WordPress.org 插件未收录且 SVN 未开通，WPORG-001 阻塞；相关项不作虚假完成标记 |
 
 ---
@@ -34,6 +34,7 @@
 | VERIFY-008 | 验证 | 大表站点压测：缓存清理耗时、仪表盘首屏时间实测基线；需大表 WordPress 环境 | P2 | 阻塞（缺 WP 大表环境） | Tanox | 2027-01-15 |
 | B-T015 | 文档 | 视频教程 EP1–EP5 录制与剪辑（脚本与分镜已交付，见 [`video-tutorial.md`](video-tutorial.md)） | P2 | 阻塞（待录制资源） | 待指派 | 2027-01-31 |
 | WPORG-001 | 发布 | WordPress.org 首次提交与审核：确认 `Contributors: tanox` 为 WordPress.org 账号、准备 banner/icon/screenshot 素材、提交 zip 并通过审核；审核通过后配置 secrets `SVN_USERNAME` / `SVN_PASSWORD` 与仓库变量 `WPORG_ENABLED=true`（当前 API 未收录、SVN 404） | P1 | 阻塞（待官方审核/SVN） | Tanox | 2026-12-31 |
+| VERIFY-010 | 验证 | 1.11.0 设置页八 Tab（general/menu/cleanup/performance/access/security/login/diagnostics）与 7 个 settings section 在真实 WordPress + SQLite 下逐项保存/回显、1440px / 390px 视口与语义 ID 复验 | P1 | 待办 | Tanox / CI | 2026-12-16 |
 
 > 详细背景、实施方案、量化预期与优先级分析见 [`优化建议.md`](优化建议.md) §3–§8；完成后从本表移出并归档至 [`tasks-done.md`](tasks-done.md)。
 
@@ -42,7 +43,7 @@
 - **状态来源**：当前验证数字以 `CHANGELOG.md` 的 `1.10.7` 段与 `[Unreleased]` 为准；第五节进度日志中的数字均为**历史**口径，不代表当前状态。
 - **1.10.7 验证基线**：PHPUnit **96 tests / 404 assertions**、PHPCS **140 文件 0 违规**、PHP lint **144 文件 0 失败**、JS 语法 **7 文件 0 失败**；覆盖率 **22.79%（862/3783）** 低于 70%，为非阻塞基线。
 - **已完成归档**：VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001 已移入 `tasks-done.md §十六`；WPORG-001 为 1.10.4 新增的发布阻塞项。
-- **未完成项**：共 **7 项**（VERIFY-005、VERIFY-009、TASK-DOC-012A、VERIFY-006、VERIFY-008、B-T015、WPORG-001）；覆盖率基线 22.79% 低于 70%，VERIFY-005 与 TASK-DOC-012A 继续保持未完成；VERIFY-009 计时边界与资料页启用/停用仍待实测。
+- **未完成项**：共 **8 项**（VERIFY-005、VERIFY-009、TASK-DOC-012A、VERIFY-006、VERIFY-008、B-T015、WPORG-001、VERIFY-010）；覆盖率基线 22.79% 低于 70%，VERIFY-005 与 TASK-DOC-012A 继续保持未完成；VERIFY-009 计时边界与资料页启用/停用仍待实测。
 - **环境边界**：本机已具备 WordPress 7.1.5 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境，相关项不作虚假完成标记。
 
 ---
@@ -55,13 +56,13 @@
 | P1 | TASK-DOC-012A、WPORG-001 | 覆盖率达标后将门禁转阻塞；WordPress.org 首次提交与审核 |
 | P2 | VERIFY-006、VERIFY-008、B-T015 | 多站点复核、大表压测基线、教程录制 |
 
-> 当前未完成 **7 项**（P0×2 / P1×2 / P2×3）；PHPCS 门禁已转阻塞，覆盖率仍为非阻塞基线；凡未达到实证完成标准者均不标记「已完成」。
+> 当前未完成 **8 项**（P0×2 / P1×3 / P2×3）；PHPCS 门禁已转阻塞，覆盖率仍为非阻塞基线；凡未达到实证完成标准者均不标记「已完成」。
 
 ---
 
 ## 四、统计摘要（2026-12-09，1.10.7 基线）
 
-- 当前未完成 **7 项**（P0×2 / P1×2 / P2×3）：VERIFY-005、VERIFY-009、TASK-DOC-012A、VERIFY-006、VERIFY-008、B-T015、WPORG-001；VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001 的归档记录见 `tasks-done.md §十六`。
+- 当前未完成 **8 项**（P0×2 / P1×3 / P2×3）：VERIFY-005、VERIFY-009、TASK-DOC-012A、VERIFY-006、VERIFY-008、B-T015、WPORG-001、VERIFY-010；VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001 的归档记录见 `tasks-done.md §十六`。
 - 1.10.7 验证基线：PHPUnit **96 tests / 404 assertions**、PHPCS **140 文件 0 违规**、PHP lint **144 文件 0 失败**、JS 语法 **7 文件 0 失败**、版本一致性通过；远端 CI 复验待下推。
 - 未通过项：`Coverage Gate (>= 70%)` 为 **22.79%（862/3783 statements）**，仍为非阻塞基线；多站点与大表压测项仍未完成。
 - 环境边界：本机已具备 PHP / Composer / PHPCS / Xdebug 与 WordPress 7.1.5 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境；本轮不声称完成任何需要上述环境实跑的任务。
@@ -74,6 +75,7 @@
 
 | 时间 | 版本 | 内容 |
 |------|------|------|
+| 2026-12-09 13:35 +0800 | 1.11.0 | 设置页按方案 B 重排为八 Tab / 7 个 settings section：新增 Access 与 Login，权限与登录限流字段迁入 Access，登录页外观与验证码保留在 Login；字段存储键与 32 个字段总数不变。真实 WordPress 视口复验登记 VERIFY-010 |
 | 2026-12-09 11:48 +08:00 | 1.10.7 | 修复插件列表中文显示：补齐插件头 `Description` 的 POT / 中英文 PO 条目并重新编译 MO，新增 `PluginHeaderTranslationTest` 回归；真实 WordPress 7.1.5 插件列表显示「后台优化 / 一个全面的 WordPress 后台清理与优化插件 / 1.10.7 版本」；PHPUnit 96/404、PHPCS 140/0、PHP lint 144/0、JS 7/0、覆盖率 22.79% 仍未达标；剩余 7 项 |
 | 2026-12-09 11:33 +08:00 | 1.10.6 | 文档清理：同步 `CHANGELOG.md [Unreleased]` 的验证口径（PHPUnit 94/398、PHPCS 135/0、PHP lint 全仓 0 失败），修正 P1 优先级表遗漏 `WPORG-001` 与重复的“本轮”表述；剩余 7 项，纯文档变更不提升版本 |
 | 2026-12-09 09:50 +08:00 | 1.10.6 | 设置页改为继承 WordPress 后台原生风格：水平 nav-tab 分组、核心 form-table、button-primary 与后台配色变量；重置 `wpca-admin.css` 遗留卡片样式，移除自定义绿色/左轨/sticky 保存栏。真实 WordPress 7.1.5：1440px / 390px 视口、Tab 切换与控制台均复验通过；根 VERSION 为 1.10.6，受管声明一致；PHPUnit 78/344、PHPCS 132/0、PHP lint 138/0、JS 7/0、覆盖率 22.79% 仍未达标；剩余 7 项 |

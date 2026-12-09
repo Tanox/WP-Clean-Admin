@@ -1,6 +1,6 @@
 # WP Clean Admin FAQ 与故障排除指南
 
-> **适用基线**：1.10.7　|　**更新日期**：2026-12-09　|　**状态**：用户文档
+> **适用基线**：1.11.0　|　**更新日期**：2026-12-09　|　**状态**：用户文档
 > 中文显示名为「后台优化」，设置入口为 **设置 > Clean Admin / 后台优化**。前置阅读：[`安装部署指南.md`](安装部署指南.md)、[`user-guide.md`](user-guide.md)。本文列出**当前版本已知现象**；缺陷跟踪见 [`优化建议.md`](优化建议.md) 与 [`tasks.md`](tasks.md)。
 
 ## 目录
@@ -17,7 +17,7 @@
 ## 1. 常见问题（FAQ）
 
 **Q1：插件激活后在哪里配置？**
-后台 → **设置 > Clean Admin / 后台优化**，包含 General / Menu / Cleanup / Performance / Security / Diagnostics 六个选项卡。五个设置 Tab 合计 32 个字段，Menu 为独立渲染的菜单管理界面。插件列表也有 Settings 快捷链接（`wp-clean-admin.php`）。
+后台 → **设置 > Clean Admin / 后台优化**，包含 General / Menu / Cleanup / Performance / Access / Security / Login / Diagnostics 八个选项卡。七个设置 Tab 合计 32 个字段，Menu 为独立渲染的菜单管理界面。插件列表也有 Settings 快捷链接（`wp-clean-admin.php`）。
 
 **Q2：为什么开启菜单定制后看不到变化？**
 先在「设置 > Clean Admin / 后台优化 → Menu」确认目标菜单的「显示」已勾选、排序已保存；「设置」顶级菜单与插件设置页是受保护项，无法隐藏。当前 5 个 AJAX action 中，菜单定制器 4 个（`wpca_save_menu_customizer`、`wpca_reset_menu_customizer`、`wpca_export_menu_customizer`、`wpca_import_menu_customizer`）无条件注册，仪表盘统计 `wpca_dashboard_stats` 为第 5 个。菜单数据统一以 `wpca_menu_customizer_settings` 为**唯一数据源**，旧版 `wpca_settings.menu_customizer` 数据首次读取时幂等迁移。若仍无变化，请确认浏览器 Network 中 `admin-ajax.php` 返回 `success:true`，并清空对象缓存后重试。

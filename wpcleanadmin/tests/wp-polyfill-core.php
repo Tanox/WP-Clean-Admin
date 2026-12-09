@@ -86,6 +86,7 @@ if ( ! function_exists( 'remove_meta_box' ) ) {
      * @return mixed
      */
     function remove_meta_box( $id, $screen, $context ) {
+        $GLOBALS['wpca_test_removed_meta_boxes'][] = array( $id, $screen, $context );
         return;
     }
 }

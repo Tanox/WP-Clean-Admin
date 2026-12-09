@@ -5,7 +5,7 @@
  * 承载设置页面（Tab 布局 HTML）的渲染，从 Settings 主类抽取。
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
- * @version  1.10.7
+ * @version  1.11.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -61,9 +61,17 @@ class Settings_Page {
                             <span class="dashicons dashicons-chart-line"></span>
                             <?php echo \esc_html( \__( 'Performance', $text_domain ) ); ?>
                         </button>
+                        <button type="button" class="wpca-tab-button" id="wpca-tab-btn-access" role="tab" aria-selected="false" aria-controls="wpca-tab-access" data-tab="access">
+                            <span class="dashicons dashicons-groups"></span>
+                            <?php echo \esc_html( \__( 'Access', $text_domain ) ); ?>
+                        </button>
                         <button type="button" class="wpca-tab-button" id="wpca-tab-btn-security" role="tab" aria-selected="false" aria-controls="wpca-tab-security" data-tab="security">
                             <span class="dashicons dashicons-shield"></span>
                             <?php echo \esc_html( \__( 'Security', $text_domain ) ); ?>
+                        </button>
+                        <button type="button" class="wpca-tab-button" id="wpca-tab-btn-login" role="tab" aria-selected="false" aria-controls="wpca-tab-login" data-tab="login">
+                            <span class="dashicons dashicons-admin-users"></span>
+                            <?php echo \esc_html( \__( 'Login', $text_domain ) ); ?>
                         </button>
                         <button type="button" class="wpca-tab-button" id="wpca-tab-btn-diagnostics" role="tab" aria-selected="false" aria-controls="wpca-tab-diagnostics" data-tab="diagnostics">
                             <span class="dashicons dashicons-heart"></span>
@@ -107,11 +115,29 @@ class Settings_Page {
                             ?>
                         </div>
 
+                        <!-- Access Tab -->
+                        <div class="wpca-tab-content" id="wpca-tab-access" role="tabpanel" aria-labelledby="wpca-tab-btn-access">
+                            <?php
+                            if ( function_exists( 'do_settings_sections' ) ) {
+                                \do_settings_sections( 'wp-clean-admin-access' );
+                            }
+                            ?>
+                        </div>
+
                         <!-- Security Tab -->
                         <div class="wpca-tab-content" id="wpca-tab-security" role="tabpanel" aria-labelledby="wpca-tab-btn-security">
                             <?php
                             if ( function_exists( 'do_settings_sections' ) ) {
                                 \do_settings_sections( 'wp-clean-admin-security' );
+                            }
+                            ?>
+                        </div>
+
+                        <!-- Login Tab -->
+                        <div class="wpca-tab-content" id="wpca-tab-login" role="tabpanel" aria-labelledby="wpca-tab-btn-login">
+                            <?php
+                            if ( function_exists( 'do_settings_sections' ) ) {
+                                \do_settings_sections( 'wp-clean-admin-login' );
                             }
                             ?>
                         </div>

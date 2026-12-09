@@ -5,7 +5,7 @@
  * 承载菜单定制设置的读写与分组 CRUD，从 Menu_Customizer 主类抽取。
  *
  * @package WPCleanAdmin
- * @version  1.10.7
+ * @version  1.11.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -50,6 +50,7 @@ class Menu_Customizer_Options {
             'enabled'         => false,
             'menu_items'      => array(),
             'submenu_items'   => array(),
+            'submenu_order'   => array(),
             'admin_bar_items' => array(),
             'menu_order'      => array(),
             'menu_groups'     => array(),
@@ -125,7 +126,7 @@ class Menu_Customizer_Options {
         }
 
         $migrated = array( 'enabled' => ! empty( $legacy['menu_customizer'] ) );
-        foreach ( array( 'menu_items', 'submenu_items', 'admin_bar_items', 'menu_order', 'menu_groups' ) as $key ) {
+        foreach ( array( 'menu_items', 'submenu_items', 'submenu_order', 'admin_bar_items', 'menu_order', 'menu_groups' ) as $key ) {
             if ( array_key_exists( $key, $legacy ) ) {
                 $migrated[ $key ] = $legacy[ $key ];
             }

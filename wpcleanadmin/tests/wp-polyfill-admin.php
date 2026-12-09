@@ -43,6 +43,31 @@ if ( ! function_exists( 'wp_enqueue_script' ) ) {
     }
 }
 
+if ( ! function_exists( 'wp_deregister_script' ) ) {
+    /**
+     * 注销脚本句柄（记录到全局，便于断言心跳禁用逻辑）。
+     *
+     * @param string $handle 脚本句柄.
+     * @return bool
+     */
+    function wp_deregister_script( $handle ) {
+        $GLOBALS['wpca_test_deregistered_scripts'][] = $handle;
+        return true;
+    }
+}
+
+if ( ! function_exists( 'wp_dequeue_script' ) ) {
+    /**
+     * 移出脚本队列（记录到全局，便于断言心跳禁用逻辑）。
+     *
+     * @param string $handle 脚本句柄.
+     * @return void
+     */
+    function wp_dequeue_script( $handle ) {
+        $GLOBALS['wpca_test_dequeued_scripts'][] = $handle;
+    }
+}
+
 if ( ! function_exists( 'wp_localize_script' ) ) {
     /**
      * 执行 wp_localize_script。
