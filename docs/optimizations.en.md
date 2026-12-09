@@ -78,7 +78,7 @@
 | Performance | Reduce cache/stats overhead | OPT-006/007/008/010 | **Implemented** (large-site benchmarking VERIFY-008 still a proposal) |
 | Governance | Quality gates and open contracts | OPT-012, PHPCS gate, OpenAPI, 70% coverage | **PHPCS/OpenAPI implemented**; coverage 22.79% < 70% non-blocking and kept as a proposal; no REST endpoints by design |
 
-> Open verification/release items are tracked in [`tasks.md`](tasks.md): 7 items (VERIFY-005, VERIFY-009, TASK-DOC-012A, VERIFY-006, VERIFY-008, B-T015, WPORG-001).
+> Open verification/release items are tracked in [`tasks.md`](tasks.md): 6 items (VERIFY-005, TASK-DOC-012A, WPORG-001, VERIFY-006, VERIFY-008, B-T015).
 
 ## 10. Task mapping and version control
 

@@ -171,11 +171,9 @@ trait CacheFileTasks {
             }
         }
 
-        // 兜底：内容目录 → 系统临时目录，均不写入插件目录（升级会删除插件目录）
+        // 兜底：系统临时目录，不写入插件目录（升级会删除插件目录）
         if ( '' === $cache_dir ) {
-            $cache_dir = defined( 'WP_CONTENT_DIR' )
-                ? \rtrim( WP_CONTENT_DIR, '/\\' ) . '/wpca-cache'
-                : \rtrim( \sys_get_temp_dir(), '/\\' ) . '/wpca-cache';
+            $cache_dir = \rtrim( \sys_get_temp_dir(), '/\\' ) . '/wpca-cache';
         }
 
         // Create cache directory if it doesn't exist

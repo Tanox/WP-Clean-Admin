@@ -439,5 +439,52 @@
 
 ---
 
+## 十七、2026-12-09 14:51 +08:00 登录防护与八 Tab 真机复验批次
+
+> 本轮在 WordPress 7.1.5 + SQLite 运行时补齐登录防护计时/2FA 资料页链路与 1.11.0 设置页八 Tab 复验，并修复验证中发现的语言包缺口；以下任务均带完整字段从 `docs/tasks.md` 移入。
+
+### 17.1 VERIFY-009 — 登录防护计时边界与资料页 2FA 启用/停用（P0，已完成）
+
+- **编号**：VERIFY-009　|　**类型**：验证　|　**优先级**：P0　|　**责任人**：Tanox
+- **原计划完成时间**：2026-12-14　|　**实际完成时间**：2026-12-09 14:51 +08:00
+- **验证环境**：真实 WordPress 7.1.5 + SQLite，`http://127.0.0.1:8090`；`login.max_login_attempts=3`、`lockout_duration=60`、`security.two_factor_auth=1`（验证后已恢复默认）。
+- **锁定计时边界**：连续 3 次错误密码后 transient `wpca_login_attempts_<md5(ip|user)>` 计数为 `3`，`_transient_timeout_*` 落在 `now + 60` 的固定窗口内；第 4 次提交**正确密码**仍返回「登录尝试次数过多，请稍后再试。」，且该次拦截不刷新 TTL（实测剩余 31 秒时窗口未延长）。
+- **窗口到期恢复**：删除计数 transient 模拟窗口到期后，同一密码登录返回 **302** 并进入后台，锁定不会永久生效。
+- **资料页启用**：`profile.php` 提交 `wpca_two_factor_enable=1` 先落库 32 位 base32 密钥（`wpca_two_factor_secret`）；再次提交当前 TOTP（`191586`，经插件 `Login_TOTP::verify()` 复核为 `true`）后 `wpca_two_factor_enabled=1`。
+- **登录取舍**：仅密码登录返回「此账户需要双重身份验证」并给出验证码入口；错误验证码（`000000`）返回「验证码无效。」；正确验证码返回 **302 → /wp-admin/ 200**。错误验证码同样计入失败次数，触发锁定时被统一拦截，属预期行为。
+- **资料页停用**：提交 `wpca_two_factor_disable=1` + 当前验证码后 `wpca_two_factor_enabled=0`，随后仅密码登录即 **302** 成功。
+- **状态变更**：从 `docs/tasks.md` 移出并归档。
+
+### 17.2 VERIFY-010 — 1.11.0 设置页八 Tab 逐项保存/回显与视口复验（P1，已完成）
+
+- **编号**：VERIFY-010　|　**类型**：验证　|　**优先级**：P1　|　**责任人**：Tanox / CI
+- **原计划完成时间**：2026-12-16　|　**实际完成时间**：2026-12-09 14:51 +08:00
+- **验证环境**：真实 WordPress 7.1.5 + SQLite，管理员会话；浏览器视口由 CDP `Emulation.setDeviceMetricsOverride` 固定为 1440×900 与 390×844。
+- **结构复验**：8 个 Tab（general / menu / cleanup / performance / access / security / login / diagnostics，`wpca-tab-btn-*` 与 `wpca-tab-*` 成对且带 `role="tab"` / `aria-selected` / `aria-controls`）；7 个 settings section（`wp-settings-section-wpca_{general,cleanup,performance,access,security,login,diagnostics}_settings`）；Menu Tab 独立渲染；表单共 **32 个字段**。
+- **逐项保存/回显**：对 32 个控件（含复选框、数字、下拉、文本、URL、textarea）逐项翻转或改写后提交 `options.php`，返回 `302 …&settings-updated=true`；重载页面后 32/32 回显一致、**0 差异**，`log_level=debug` / `severity_filter=critical` 等下拉值经数据库回读一致。
+- **视口复验**：1440px 下 `scrollWidth === innerWidth`（无横向溢出）、表单宽 1238px；390px 下页面无横向溢出，Tab 导航 `scrollWidth 450 > 宽度 368` 按设计横向滑动，字段与保存按钮为整行宽度。
+- **语义 ID**：`#wpca-settings-form`、`#wpca-tabs-nav`、`#wpca-tab-btn-*`、`#wpca-tab-*`、`#wpca-settings-submit` 均存在，Tab 与面板通过 `aria-controls` / `aria-labelledby` 关联。
+- **附带修复**：验证中发现 Tab 与 section 标题在中文界面显示英文，根因与修复见本文 §17.3。
+- **状态变更**：从 `docs/tasks.md` 移出并归档。
+
+### 17.3 FIX-I18N-001 — 1.11.0 新增 Access / Login 标签缺少语言条目（P1，已完成）
+
+- **编号**：FIX-I18N-001　|　**类型**：修复　|　**优先级**：P1　|　**责任人**：Tanox
+- **发现**：VERIFY-010 真机复验时，中文后台的 Tab 显示「Access」「Login」，section 标题显示「Access Settings」「Login Settings」。
+- **根因**：1.11.0 八 Tab 重排新增的 4 个字符串（`Access`、`Login`、`Access Settings`、`Login Settings`）未写入 `languages/wp-clean-admin.pot` 与两份 PO，MO 中自然缺失。
+- **修复**：在 POT（`msgstr ""`）与 `zh_CN`（访问控制 / 登录 / 访问控制设置 / 登录设置）、`en_US`（同 msgid）按 msgid 顺序补齐 4 条，使用 `wp i18n make-mo languages` 重新编译两份 MO；未改动任何 PHP 逻辑。
+- **验证**：`wp i18n make-mo` 解析通过（0 错误），MO 中可检出「访问控制设置」「登录设置」；真实后台复验 Tab 显示「访问控制」「登录」，section 标题显示「访问控制设置」「登录设置」。
+- **状态变更**：随本轮归档，登记于 `CHANGELOG.md [Unreleased]`。
+
+### 17.4 归档说明
+
+- 本轮从 `docs/tasks.md` 移出 **2 项**验证任务（VERIFY-009、VERIFY-010）并归档 1 项修复（FIX-I18N-001）；剩余 **6 项**未完成（P0×0 / P1×3 / P2×3）。
+- 优先级重评：VERIFY-005 由 P0 降为 P1（工具链部分已闭环，仅余覆盖率，与 TASK-DOC-012A 同源）；WPORG-001 维持 P1（Plugin Check ERROR 已清零，剩余命名政策决策与官方审核）；VERIFY-006 / VERIFY-008 / B-T015 维持 P2（环境与录制资源仍缺）。
+- 覆盖率刷新：**29.53%（1166/3949 statements）**，较 1.10.7 基线 22.79% 提升 6.74 个百分点，仍低于 70% 阈值，保持非阻塞基线。
+- 本地门禁复跑：PHPUnit 108 tests / 431 assertions、PHPCS 147 文件 0 违规、PHP lint 151 文件 0 失败、JS 语法 7 文件 0 失败、版本一致性通过。
+- 变更记录见根 `CHANGELOG.md` 的 `[Unreleased]` 小节。
+
+---
+
 *归档文件，只读；如需恢复某项请移回 `docs/tasks.md`。*
 

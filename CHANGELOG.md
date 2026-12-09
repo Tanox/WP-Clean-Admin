@@ -15,7 +15,7 @@
 - fix(package): `.gitattributes` 为 `wpcleanadmin/.gitignore`、`phpstan.neon.dist`、`tools/`、`includes/wpca-wordpress-stubs*.php` 增加 `export-ignore`，发布包不再携带测试桩与开发工具
 - fix(submission): `readme.txt` 的 `Tags` 由 6 个减至 5 个，`1.10.2` 升级通知压缩至 188 字节（Plugin Check 按字节计，上限 300）
 - fix(cache): 缓存与日志删除统一改用 `wp_delete_file()`，建目录改用 `wp_mkdir_p()`；`uninstall.php` 改用 `WP_Filesystem` 递归清理 `wpca-cache` / `cache` / `logs`，不再直接 `unlink()` / `rmdir()`
-- fix(log): 错误日志改写到 `uploads/wpca-logs`，文件缓存默认 `uploads/wpca-cache`、兜底 `wp-content/wpca-cache` 与系统临时目录，写入路径不再回落到插件目录；`uninstall.php` 同步清理新旧目录（Plugin Check `PluginDirectoryWrite` 3 条清零）
+- fix(log): 错误日志改写 `uploads/wpca-logs`，文件缓存默认 `uploads/wpca-cache`、兜底系统临时目录，写入路径不再出现插件目录或 `WP_CONTENT_DIR`；`uninstall.php` 同步清理新旧目录（Plugin Check `PluginDirectoryWrite` 3 条清零）
 - fix(bootstrap): 引导阶段 8 处 `error_log()` 收敛到 `wpca_log_error()`；2FA 跳过提示改走 `wpca_log()`；`wp-clean-admin.php` 三个全局变量改 `$wpca_*` 前缀
 - fix(i18n): 菜单 Tab 与参数校验的占位符文案补 `translators:` 注释，`strip_tags()` 全部改用 `wp_strip_all_tags()`，`load_plugin_textdomain()` 以 `phpcs:ignore` 注明 GitHub 分发理由
 - fix(i18n): 文本域由 `$text_domain` 变量改为字面量 `'wp-clean-admin'`（21 个文件、122 处），`I18n` 三个透传方法就地 `phpcs:ignore` 注明「参数由调用方以字面量传入」，`wpca_get_admin_page_title()` 删除冗余 `$translate` 闭包（Plugin Check `NonSingularStringLiteral*` 121 条清零）
@@ -23,6 +23,7 @@
 - test(helpers): 新增 `format_seconds()` 回归断言（`0` 与 `90061` 两态），并在测试 polyfill 与函数桩中补齐 `_n()` / `wp_strip_all_tags()` / `wp_delete_file()`
 - test(menu): 新增 `MenuCustomizerParentEntryTest`，并同步二级菜单排序断言为「父项恒在首位」，覆盖运行期重排与设置页结构两条链路
 - ci(plugin-check): ERROR 基线清零后移除 `plugin-check` job 的 `continue-on-error`，转为阻断门禁
+- fix(i18n): 1.11.0 新增的 `Access` / `Login` Tab 与 `Access Settings` / `Login Settings` section 缺少 POT/PO 条目，中文后台显示英文；补齐 4 条词条（POT / zh_CN / en_US）并重编译 MO，真实后台复验显示「访问控制 / 登录 / 访问控制设置 / 登录设置」
 
 ### 新增（Added）
 
@@ -35,6 +36,7 @@
 - docs(governance): 全部开发规范引用改为 `.github/CONTRIBUTING.md`，版本同步声明校验路径同步修正；根 `CONTRIBUTING.md` 不恢复。
 - docs(changelog): 将误置于 1.10.7 的历史条目按事实回归 1.10.2 / 1.10.3 / 1.10.6 段落；纯文档变更不提升插件版本。
 - docs(specs): 全部功能规范统一历史/设计层状态头与 1.10.7 适用基线，补充现行实现边界；修正文档索引中的 specs 基线标注与测试计划权限键 `permissions.restrict_features`。
+- docs(tasks): 任务清单按状态字段复核——VERIFY-009（登录锁定计时窗口、窗口到期恢复、资料页 2FA 启用/停用）与 VERIFY-010（八 Tab / 7 section / 32 字段逐项保存回显、1440px / 390px 视口、语义 ID）完成并归档至 `docs/tasks-done.md §十七`；VERIFY-005 由 P0 降为 P1（仅余覆盖率），剩余 6 项（P0×0 / P1×3 / P2×3）；覆盖率刷新为 **29.53%（1166/3949 statements）**，仍低于 70% 阈值
 - docs(submission): 新增 [`docs/插件提交规范.md`](docs/插件提交规范.md)——提交包口径与 `export-ignore` 缺口、`readme.txt` 元数据规则、WordPress.org 命名政策、Plugin Check 2.2.0 基线（修复前 318 条 / P1+P2 清偿后 126 条）与处置分级；`docs/README.md` §1.2/§5/§8 登记，`.github/CONTRIBUTING.md` §9.4 增加指向。
 
 ## [1.11.0] - 2026-12-09
