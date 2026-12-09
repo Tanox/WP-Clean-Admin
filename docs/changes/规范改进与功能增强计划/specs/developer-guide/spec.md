@@ -27,7 +27,7 @@
 
 1. **单文件 ≤200 行**：超出按组合 trait 范式拆分（`class-wpca-xxx-tasks.php` + 主类 `use`；属性留主类，trait 只放方法）。
 2. **错误码/日志/校验走 `Helpers`**：错误响应结构、nonce 校验、能力检查不得自造（见 `specs/error-handling/spec.md`）。
-3. **版本联动**：改插件版本须同步 `wp-clean-admin.php` 头注释 + `WPCA_VERSION` + `readme.txt` Stable tag（CONTRIBUTING §9.2）。
+3. **版本联动**：改插件版本须同步 `admin-clean-kit.php` 头注释 + `WPCA_VERSION` + `readme.txt` Stable tag（CONTRIBUTING §9.2）。
 
 ## 本地验证（当前限制）
 

@@ -36,12 +36,12 @@ trait MenuCustomizerAjaxTasks {
         $nonce = isset( $_POST['_wpnonce'] ) ? \sanitize_text_field( \wp_unslash( $_POST['_wpnonce'] ) ) : '';
 
         if ( ! function_exists( '\wp_verify_nonce' ) || '' === $nonce || ! \wp_verify_nonce( $nonce, 'wpca_ajax_nonce' ) ) {
-            Response::error( WPCA_Errors::ERROR_AUTH, \__( 'Invalid nonce', 'wp-clean-admin' ) );
+            Response::error( WPCA_Errors::ERROR_AUTH, \__( 'Invalid nonce', 'admin-clean-kit' ) );
             return false;
         }
 
         if ( ! function_exists( '\current_user_can' ) || ! \current_user_can( 'manage_options' ) ) {
-            Response::error( WPCA_Errors::ERROR_PERMISSION, \__( 'Insufficient permissions', 'wp-clean-admin' ) );
+            Response::error( WPCA_Errors::ERROR_PERMISSION, \__( 'Insufficient permissions', 'admin-clean-kit' ) );
             return false;
         }
 
@@ -65,11 +65,11 @@ trait MenuCustomizerAjaxTasks {
         $settings = Helpers::getInstance()->sanitize_settings( $settings );
 
         if ( $this->options->save_settings( $settings ) ) {
-            Response::success( array(), \__( 'Menu customizer settings saved successfully', 'wp-clean-admin' ) );
+            Response::success( array(), \__( 'Menu customizer settings saved successfully', 'admin-clean-kit' ) );
             return;
         }
 
-        Response::error( WPCA_Errors::ERROR_AJAX, \__( 'Failed to save menu customizer settings', 'wp-clean-admin' ) );
+        Response::error( WPCA_Errors::ERROR_AJAX, \__( 'Failed to save menu customizer settings', 'admin-clean-kit' ) );
     }
 
     /**
@@ -83,11 +83,11 @@ trait MenuCustomizerAjaxTasks {
         }
 
         if ( $this->options->reset_settings() ) {
-            Response::success( array(), \__( 'Menu customizer settings reset to default', 'wp-clean-admin' ) );
+            Response::success( array(), \__( 'Menu customizer settings reset to default', 'admin-clean-kit' ) );
             return;
         }
 
-        Response::error( WPCA_Errors::ERROR_AJAX, \__( 'Failed to reset menu customizer settings', 'wp-clean-admin' ) );
+        Response::error( WPCA_Errors::ERROR_AJAX, \__( 'Failed to reset menu customizer settings', 'admin-clean-kit' ) );
     }
 
     /**
@@ -124,10 +124,10 @@ trait MenuCustomizerAjaxTasks {
         $import_data = Helpers::getInstance()->sanitize_settings( $import_data );
 
         if ( $this->render->import_settings( $import_data ) ) {
-            Response::success( array(), \__( 'Menu customizer settings imported successfully', 'wp-clean-admin' ) );
+            Response::success( array(), \__( 'Menu customizer settings imported successfully', 'admin-clean-kit' ) );
             return;
         }
 
-        Response::error( WPCA_Errors::ERROR_AJAX, \__( 'Failed to import menu customizer settings', 'wp-clean-admin' ) );
+        Response::error( WPCA_Errors::ERROR_AJAX, \__( 'Failed to import menu customizer settings', 'admin-clean-kit' ) );
     }
 }

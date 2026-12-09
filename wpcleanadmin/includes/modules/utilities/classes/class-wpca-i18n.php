@@ -92,10 +92,10 @@ class i18n {
     public function translate( $string, $context = '' ) {
         if ( ! empty( $context ) ) {
             // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText, WordPress.WP.I18n.NonSingularStringLiteralContext -- 通用翻译包装，字符串与上下文由调用方以字面量传入
-            return ( function_exists( '_x' ) ? \_x( $string, $context, 'wp-clean-admin' ) : $string );
+            return ( function_exists( '_x' ) ? \_x( $string, $context, 'admin-clean-kit' ) : $string );
         }
         // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- 通用翻译包装，字符串由调用方以字面量传入
-        return ( function_exists( '__' ) ? \__( $string, 'wp-clean-admin' ) : $string );
+        return ( function_exists( '__' ) ? \__( $string, 'admin-clean-kit' ) : $string );
     }
 
     /**
@@ -108,7 +108,7 @@ class i18n {
      */
     public function translate_plural( string $single, string $plural, int $number ): string {
         // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralSingle, WordPress.WP.I18n.NonSingularStringLiteralPlural -- 通用翻译包装，单复数由调用方以字面量传入
-        return ( function_exists( '_n' ) ? \_n( $single, $plural, $number, 'wp-clean-admin' ) : ( $number === 1 ? $single : $plural ) );
+        return ( function_exists( '_n' ) ? \_n( $single, $plural, $number, 'admin-clean-kit' ) : ( $number === 1 ? $single : $plural ) );
     }
 
     /**
@@ -122,7 +122,7 @@ class i18n {
      */
     public function translate_plural_with_context( $single, $plural, $number, $context ) {
         // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralSingle, WordPress.WP.I18n.NonSingularStringLiteralPlural, WordPress.WP.I18n.NonSingularStringLiteralContext -- 通用翻译包装，参数由调用方以字面量传入
-        return ( function_exists( '_nx' ) ? \_nx( $single, $plural, $number, $context, 'wp-clean-admin' ) : ( $number === 1 ? $single : $plural ) );
+        return ( function_exists( '_nx' ) ? \_nx( $single, $plural, $number, $context, 'admin-clean-kit' ) : ( $number === 1 ? $single : $plural ) );
     }
 
     /**

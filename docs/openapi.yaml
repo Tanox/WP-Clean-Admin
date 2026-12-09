@@ -1,6 +1,6 @@
 openapi: 3.1.0
 info:
-  title: WP Clean Admin HTTP API (WordPress admin-ajax)
+  title: Admin Clean Kit HTTP API (WordPress admin-ajax)
   version: 1.10.7
   summary: 当前运行时真实存在的 AJAX 接口契约（无 REST 路由）
   description: |

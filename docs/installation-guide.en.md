@@ -1,7 +1,7 @@
-# WP Clean Admin Installation and Deployment Guide (English)
+# Admin Clean Kit Installation and Deployment Guide (English)
 
 > **Applies to**: 1.11.1  |  **Last updated**: 2026-12-09  |  **Status**: Current document
-> The Chinese display name is 「后台优化」; the English brand is WP Clean Admin. Open the settings at **Settings > Clean Admin / 后台优化**. Audience: site administrators, operations staff and developers. Read [§1 Environment Requirements](#1-environment-requirements) before installing; feature details live in [`功能模块说明.md`](功能模块说明.md).
+> The Chinese display name is 「后台优化」; the English brand is Admin Clean Kit. Open the settings at **Settings > Clean Admin / 后台优化**. Audience: site administrators, operations staff and developers. Read [§1 Environment Requirements](#1-environment-requirements) before installing; feature details live in [`功能模块说明.md`](功能模块说明.md).
 > The Simplified Chinese original is [`安装部署指南.md`](安装部署指南.md); when the two diverge, the Chinese original wins.
 
 ## Table of Contents
@@ -29,20 +29,20 @@
 | Object cache (Redis/Memcached) | Optional | Optional | Not integrated directly by this plugin; a third-party drop-in can complement it |
 | Browser | Modern browser (ES6 capable) | Required | No IE-compatible build is shipped for the settings page and admin bar scripts |
 
-> Dependency facts come from `wp-clean-admin.php`, `composer.json`, `uninstall.php` and the module code. Runtime verification is performed by CI or on a real site; this document records the documented baseline.
+> Dependency facts come from `admin-clean-kit.php`, `composer.json`, `uninstall.php` and the module code. Runtime verification is performed by CI or on a real site; this document records the documented baseline.
 
 ## 2. Obtaining the Distribution Package
 
-1. Recommended: download `wp-clean-admin.zip` from GitHub Releases (published automatically by `release.yml` once CI is green).
+1. Recommended: download `admin-clean-kit.zip` from GitHub Releases (published automatically by `release.yml` once CI is green).
 2. Development/testing: check out the `main` branch and run `composer install --no-dev` inside `wpcleanadmin/` (requires a local PHP/Composer setup).
-3. Validation: confirm the package contains `wp-clean-admin.php` (`Version: 1.10.7`), `includes/autoload.php`, `includes/modules/` and `uninstall.php`. A package missing any of these is incomplete.
+3. Validation: confirm the package contains `admin-clean-kit.php` (`Version: 1.10.7`), `includes/autoload.php`, `includes/modules/` and `uninstall.php`. A package missing any of these is incomplete.
 
 ## 3. Standard Installation
 
 ### 3.1 Upload from the WordPress admin (recommended)
 
 ```text
-Admin → Plugins → Add New → Upload Plugin → choose wp-clean-admin.zip → Install Now → Activate
+Admin → Plugins → Add New → Upload Plugin → choose admin-clean-kit.zip → Install Now → Activate
 ```
 
 1. Have the site backed up by your operations process (database and `wp-content/`) before uploading.
@@ -51,14 +51,14 @@ Admin → Plugins → Add New → Upload Plugin → choose wp-clean-admin.zip �
 
 ### 3.2 Manual FTP installation
 
-1. Extract the archive and upload the `wpcleanadmin/` directory to `wp-content/plugins/` (for example `wp-content/plugins/wp-clean-admin/`).
-2. Admin → Plugins → Installed Plugins → activate WP Clean Admin (Chinese display name 「后台优化」).
-3. If the directory is not named `wp-clean-admin` the plugin still runs (constants are derived from `WPCA_PLUGIN_DIR`/`WPCA_PLUGIN_URL`), but language files and update checks may be affected; keeping the standard directory name is recommended.
+1. Extract the archive and upload the `wpcleanadmin/` directory to `wp-content/plugins/` (for example `wp-content/plugins/admin-clean-kit/`).
+2. Admin → Plugins → Installed Plugins → activate Admin Clean Kit (Chinese display name 「后台优化」).
+3. If the directory is not named `admin-clean-kit` the plugin still runs (constants are derived from `WPCA_PLUGIN_DIR`/`WPCA_PLUGIN_URL`), but language files and update checks may be affected; keeping the standard directory name is recommended.
 
 ### 3.3 WP-CLI installation
 
 ```bash
-wp plugin install wp-clean-admin.zip --activate
+wp plugin install admin-clean-kit.zip --activate
 ```
 
 Afterwards open **Settings > Clean Admin / 后台优化** and configure the plugin as described in §4. WP-CLI is equivalent to the admin upload and manual upload methods; only the entry point differs.
@@ -109,7 +109,7 @@ sequenceDiagram
     M->>U: Menu / performance / security behaviour changes
 ```
 
-- Write paths: the settings page uses `register_setting('wp-clean-admin', 'wpca_settings')`; the menu customizer AJAX writes `wpca_menu_customizer_settings`. The three handler methods in `includes/ajax/settings-ajax.php` that were never registered were removed, leaving only the `sanitize_settings()` compatibility proxy.
+- Write paths: the settings page uses `register_setting('admin-clean-kit', 'wpca_settings')`; the menu customizer AJAX writes `wpca_menu_customizer_settings`. The three handler methods in `includes/ajax/settings-ajax.php` that were never registered were removed, leaving only the `sanitize_settings()` compatibility proxy.
 - Read path: `wpca_get_settings()` (`includes/wpca-core-settings-functions.php`), memoized per request; write paths invalidate the cache automatically.
 - Third-party intervention: `apply_filters('wpca_update_settings', $settings)`.
 
@@ -149,7 +149,7 @@ sequenceDiagram
 
 ## 7. Upgrade, Rollback and Uninstall
 
-1. **Upgrade**: have the site backed up by your operations process → deactivate the plugin → overwrite `wp-content/plugins/wp-clean-admin/` → reactivate → verify per §6. Activation never overwrites existing settings.
+1. **Upgrade**: have the site backed up by your operations process → deactivate the plugin → overwrite `wp-content/plugins/admin-clean-kit/` → reactivate → verify per §6. Activation never overwrites existing settings.
 2. **Rollback**: restore the pre-upgrade plugin directory and site database backup through operations tools; if the settings structure changed, the backed-up `wpca_settings` is authoritative. The plugin does not provide database backup/restore.
 3. **Uninstall**: delete the plugin in the admin (this triggers `uninstall.php`, which clears `wpca_%` options, cron events, `uploads/wpca-cache` and log directory contents); export settings yourself first if you need to keep them.
 4. For common problems see [`faq-troubleshooting.en.md`](faq-troubleshooting.en.md); unresolved items must be filed in [`tasks.md`](tasks.md).

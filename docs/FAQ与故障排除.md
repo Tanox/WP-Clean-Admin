@@ -1,4 +1,4 @@
-# WP Clean Admin FAQ 与故障排除指南
+# Admin Clean Kit FAQ 与故障排除指南
 
 > **适用基线**：1.11.1　|　**更新日期**：2026-12-09　|　**状态**：用户文档
 > 中文显示名为「后台优化」，设置入口为 **设置 > Clean Admin / 后台优化**。前置阅读：[`安装部署指南.md`](安装部署指南.md)、[`user-guide.md`](user-guide.md)。本文列出**当前版本已知现象**；缺陷跟踪见 [`优化建议.md`](优化建议.md) 与 [`tasks.md`](tasks.md)。
@@ -17,7 +17,7 @@
 ## 1. 常见问题（FAQ）
 
 **Q1：插件激活后在哪里配置？**
-后台 → **设置 > Clean Admin / 后台优化**，包含 General / Menu / Cleanup / Performance / Access / Security / Login / Diagnostics 八个选项卡。七个设置 Tab 合计 32 个字段，Menu 为独立渲染的菜单管理界面。插件列表也有 Settings 快捷链接（`wp-clean-admin.php`）。
+后台 → **设置 > Clean Admin / 后台优化**，包含 General / Menu / Cleanup / Performance / Access / Security / Login / Diagnostics 八个选项卡。七个设置 Tab 合计 32 个字段，Menu 为独立渲染的菜单管理界面。插件列表也有 Settings 快捷链接（`admin-clean-kit.php`）。
 
 **Q2：为什么开启菜单定制后看不到变化？**
 先在「设置 > Clean Admin / 后台优化 → Menu」确认目标菜单的「显示」已勾选、排序已保存；「设置」顶级菜单与插件设置页是受保护项，无法隐藏。当前 5 个 AJAX action 中，菜单定制器 4 个（`wpca_save_menu_customizer`、`wpca_reset_menu_customizer`、`wpca_export_menu_customizer`、`wpca_import_menu_customizer`）无条件注册，仪表盘统计 `wpca_dashboard_stats` 为第 5 个。菜单数据统一以 `wpca_menu_customizer_settings` 为**唯一数据源**，旧版 `wpca_settings.menu_customizer` 数据首次读取时幂等迁移。若仍无变化，请确认浏览器 Network 中 `admin-ajax.php` 返回 `success:true`，并清空对象缓存后重试。
@@ -62,7 +62,7 @@
 
 | 现象 | 可能原因 | 检查方法 | 处置 | 参考 |
 |------|----------|----------|------|------|
-| 设置页空白 / JS 报错 | 资源未加载 | Network 检查 `assets/js/wpca-settings.js`、`assets/css/wpca-settings.css` 是否 200 | 确认插件目录名为 `wp-clean-admin`，重新上传完整包 | 安装部署 §2 |
+| 设置页空白 / JS 报错 | 资源未加载 | Network 检查 `assets/js/wpca-settings.js`、`assets/css/wpca-settings.css` 是否 200 | 确认插件目录名为 `admin-clean-kit`，重新上传完整包 | 安装部署 §2 |
 | 保存 AJAX 返回 `Invalid nonce` | nonce 过期或未传 `_wpnonce` | Network 查看请求载荷 | 刷新设置页重新获取 nonce | API 文档 §2 |
 | 保存 AJAX 返回 `Insufficient permissions` | 当前用户无 `manage_options` | 检查用户角色 | 使用管理员账号 | 用户指南 §1 |
 | 菜单定制保存成功但无效 | 对象缓存未刷新 / 迁移期数据未写入 | 对比 `wpca_menu_customizer_settings` 与 `wpca_settings`；查看 Network 响应 | 统一数据源并无条件注册 4 个菜单 action；清空对象缓存后重试 | Q2 |
@@ -82,13 +82,13 @@
 3. **浏览器开发者工具**：检查控制台错误、Network 中 `admin-ajax.php` 请求与响应、设置页语义 ID（`wpca-settings-tabs` 等）。
 4. **数据库核对**：`wp_options` 中查询 `wpca_%`；缓存项前缀 `wpca_cache_%`；用户元数据前缀 `wpca_`；2FA 使用 `wpca_two_factor_enabled` / `wpca_two_factor_secret`。
 5. **自动加载冒烟测试**：`tests/PluginAutoloadSmokeTest.php` 检查类可加载（需 PHP 环境，由 CI 执行）。
-6. **版本核对**：根目录 `VERSION` 是唯一版本源，`wpcleanadmin/wp-clean-admin.php` 的 `Version:` 与 `WPCA_VERSION` 由 `tools/version-sync.php --write` 同步；运行 `php tools/version-sync.php` 校验一致性。版本历史见 `CHANGELOG.md`。
+6. **版本核对**：根目录 `VERSION` 是唯一版本源，`wpcleanadmin/admin-clean-kit.php` 的 `Version:` 与 `WPCA_VERSION` 由 `tools/version-sync.php --write` 同步；运行 `php tools/version-sync.php` 校验一致性。版本历史见 `CHANGELOG.md`。
 
 ## 4. 紧急恢复
 
 | 场景 | 步骤 |
 |------|------|
-| 插件导致后台不可用 | 将 `wp-content/plugins/wp-clean-admin` 目录改名（如 `wp-clean-admin.disabled`），WordPress 会自动停用；随后排查 |
+| 插件导致后台不可用 | 将 `wp-content/plugins/admin-clean-kit` 目录改名（如 `admin-clean-kit.disabled`），WordPress 会自动停用；随后排查 |
 | 数据库异常写入 | 从站点备份恢复 `wp_options` 中 `wpca_%` 记录；或执行 `DELETE FROM wp_options WHERE option_name LIKE 'wpca_%'`（**先由运维工具备份**）。插件本身不提供数据库备份/恢复 |
 | 登录被 2FA 锁定 | 通过数据库清除对应用户的 `wpca_two_factor_enabled` / `wpca_two_factor_secret`（先备份），或恢复站点备份 |
 | AJAX 全面失败 | 检查 `admin-ajax.php` 是否可访问、nonce 字段名是否为 `_wpnonce`、动作串是否为 `wpca_ajax_nonce`、是否使用管理员账号 |
@@ -108,7 +108,7 @@
 |----------|--------------|------|--------|----------|
 | 1.6 | 1.10.7 | 2026-12-09 | Tanox | 修正 GD 缺失行为、CSP 边界、2FA meta、卸载清理、多站点、只读数据库统计与 5 个 AJAX action 口径 |
 | 1.5 | 1.10.0 | 2026-12-07 | Tanox | 补充 Menu 菜单管理 Tab、隐藏后恢复与受保护菜单说明 |
-| 1.4 | 1.9.19 | 2026-12-02 | Tanox | 设置页第五 Tab「Diagnostics」落地：诊断开关、12h 报告缓存与 `#wpca-health-notice` 告警；设置页入口修正为 `options-general.php?page=wp-clean-admin` |
+| 1.4 | 1.9.19 | 2026-12-02 | Tanox | 设置页第五 Tab「Diagnostics」落地：诊断开关、12h 报告缓存与 `#wpca-health-notice` 告警；设置页入口修正为 `options-general.php?page=admin-clean-kit` |
 | 1.3 | 1.9.18 | 2026-12-01 | Tanox | 同步登录防护口径：Q4/Q5 与故障矩阵改为「开关默认关闭 + 资料页绑定 2FA」；验证码缺失原因补充未开启开关 |
 | 1.2 | 1.9.18 | 2026-11-25 | Tanox | 新增升级后数据迁移问答（Q13）；修正 Q5 中错误的 OPT-004 交叉引用；补充「当前版本不提供 2FA 恢复码」事实 |
 | 1.1 | 1.9.18 | 2026-11-25 | Tanox | OPT-001/003/005/007/010/012 落地后更新对应问答与矩阵条目（菜单定制、字段回显、REST 限制、文件缓存目录、仪表盘统计、卸载清理） |

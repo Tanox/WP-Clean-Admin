@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Clean Admin 1.11.1\n"
+"Project-Id-Version: Admin Clean Kit 1.11.1\n"
 "Report-Msgid-Bugs-To: https://github.com/sutchan/WP-Clean-Admin\n"
 "POT-Creation-Date: 2026-12-07 22:00+0800\n"
 "PO-Revision-Date: \n"
@@ -35,7 +35,7 @@ msgid "%d second"
 msgid_plural "%d seconds"
 msgstr ""
 
-#: wp-clean-admin.php:5
+#: admin-clean-kit.php:5
 msgid "A comprehensive WordPress admin cleanup and optimization plugin"
 msgstr ""
 
@@ -142,19 +142,19 @@ msgid "Configure built-in site health diagnostics."
 msgstr ""
 
 #: includes/modules/admin/settings/class-wpca-settings-render-tasks.php:31
-msgid "Configure cleanup settings for WP Clean Admin plugin."
+msgid "Configure cleanup settings for Admin Clean Kit plugin."
 msgstr ""
 
 #: includes/modules/admin/settings/class-wpca-settings-render-tasks.php:27
-msgid "Configure general settings for WP Clean Admin plugin."
+msgid "Configure general settings for Admin Clean Kit plugin."
 msgstr ""
 
 #: includes/modules/admin/settings/class-wpca-settings-render-tasks.php:35
-msgid "Configure performance optimization settings for WP Clean Admin plugin."
+msgid "Configure performance optimization settings for Admin Clean Kit plugin."
 msgstr ""
 
 #: includes/modules/admin/settings/class-wpca-settings-render-tasks.php:39
-msgid "Configure security settings for WP Clean Admin plugin."
+msgid "Configure security settings for Admin Clean Kit plugin."
 msgstr ""
 
 #: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:79
@@ -740,7 +740,7 @@ msgid ""
 "default."
 msgstr ""
 
-#: wp-clean-admin.php:144
+#: admin-clean-kit.php:144
 msgid "Settings"
 msgstr ""
 
@@ -821,19 +821,19 @@ msgid "WordPress version is below the supported 5.0."
 msgstr ""
 
 #: includes/wpca-core-admin-functions.php:137
-msgid "WP Clean Admin"
+msgid "Admin Clean Kit"
 msgstr ""
 
 #: includes/wpca-core-admin-functions.php:125
-msgid "WP Clean Admin Dashboard"
+msgid "Admin Clean Kit Dashboard"
 msgstr ""
 
 #: includes/modules/core/classes/class-wpca-diagnostics-health.php:126
-msgid "WP Clean Admin health check"
+msgid "Admin Clean Kit health check"
 msgstr ""
 
 #: includes/wpca-core-admin-functions.php:126
-msgid "WP Clean Admin Settings"
+msgid "Admin Clean Kit Settings"
 msgstr ""
 
 #: includes/modules/core/classes/class-wpca-diagnostics-health-checks-tasks.php:55

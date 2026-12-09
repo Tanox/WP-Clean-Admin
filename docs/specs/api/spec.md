@@ -1,4 +1,4 @@
-# WP Clean Admin API 文档
+# Admin Clean Kit API 文档
 
 > **状态**：历史/设计层规范（1.8.5 基线）　|　**适用基线**：1.10.7　|　**更新日期**：2026-12-09
 > **历史/设计层规格提示**：本文记录当时需求，不代表当前运行期；当前实现以 `wpcleanadmin/includes/modules/` 为准，机器可读接口契约以 [`docs/openapi.yaml`](../../openapi.yaml) 为准。数据库备份、恢复、表优化与自定义 REST 路由均未实现；当前对外接口仅为 5 个 AJAX action。
@@ -7,7 +7,7 @@
 
 ## 1. 概述
 
-WP Clean Admin API 提供了一系列用于管理和配置 WP Clean Admin 插件的编程接口，允许开发者通过代码与插件进行交互，实现自动化配置和扩展功能。
+Admin Clean Kit API 提供了一系列用于管理和配置 Admin Clean Kit 插件的编程接口，允许开发者通过代码与插件进行交互，实现自动化配置和扩展功能。
 
 ## 2. 基本信息
 
@@ -94,7 +94,7 @@ type SettingsConfig = {
 
 ```php
 /**
- * 获取 WP Clean Admin 插件设置
+ * 获取 Admin Clean Kit 插件设置
  *
  * @param string $key 可选，设置键名
  * @param mixed $default 可选，默认值
@@ -116,7 +116,7 @@ function wpca_get_settings( $key = '', $default = false ) {}
 
 ```php
 /**
- * 更新 WP Clean Admin 插件设置
+ * 更新 Admin Clean Kit 插件设置
  *
  * @param array $settings 要更新的设置数组
  * @return bool 更新是否成功
@@ -788,7 +788,7 @@ if ( WPCleanAdmin\Permissions::getInstance()->has_feature_permission( 'manage_op
 
 ## 14. 支持与反馈
 
-如果您在使用 WP Clean Admin API 时遇到问题或有任何建议，欢迎通过以下方式联系我们：
+如果您在使用 Admin Clean Kit API 时遇到问题或有任何建议，欢迎通过以下方式联系我们：
 
 - GitHub Issues：https://github.com/sutchan/WP-Clean-Admin/issues
 - 项目文档：https://github.com/sutchan/WP-Clean-Admin/tree/main/docs
@@ -796,4 +796,4 @@ if ( WPCleanAdmin\Permissions::getInstance()->has_feature_permission( 'manage_op
 
 ## 15. 许可证
 
-WP Clean Admin API 遵循 GPLv2 或更高版本许可证。
+Admin Clean Kit API 遵循 GPLv2 或更高版本许可证。

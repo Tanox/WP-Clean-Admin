@@ -58,7 +58,7 @@ class MenuCustomizerTreeTest extends TestCase {
                 ),
                 'submenu_items' => array(
                     'options-general.php' => array(
-                        'wp-clean-admin'    => array( 'hidden' => true ),
+                        'admin-clean-kit'    => array( 'hidden' => true ),
                         'options-writing.php' => array( 'hidden' => true ),
                     ),
                 ),
@@ -73,7 +73,7 @@ class MenuCustomizerTreeTest extends TestCase {
         $GLOBALS['submenu'] = array( // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具
             'options-general.php' => array(
                 array( 'Settings', 'manage_options', 'options-general.php' ),
-                array( 'Clean Admin', 'manage_options', 'wp-clean-admin' ),
+                array( 'Clean Admin', 'manage_options', 'admin-clean-kit' ),
                 array( 'Writing', 'manage_options', 'options-writing.php' ),
             ),
         );
@@ -85,7 +85,7 @@ class MenuCustomizerTreeTest extends TestCase {
             array_values( array_column( $GLOBALS['menu'], 2 ) )
         );
         $this->assertSame(
-            array( 'options-general.php', 'wp-clean-admin' ),
+            array( 'options-general.php', 'admin-clean-kit' ),
             array_values( array_column( $GLOBALS['submenu']['options-general.php'], 2 ) )
         );
     }

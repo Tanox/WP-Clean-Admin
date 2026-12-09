@@ -146,7 +146,7 @@ trait ResourcesOptimizationTasks {
         }
 
         if ( class_exists( 'WP_Error' ) ) {
-            return new \WP_Error( 'rest_not_logged_in', \__( 'REST API is disabled for non-authenticated users', 'wp-clean-admin' ), array( 'status' => 403 ) );
+            return new \WP_Error( 'rest_not_logged_in', \__( 'REST API is disabled for non-authenticated users', 'admin-clean-kit' ), array( 'status' => 403 ) );
         }
 
         return $result;

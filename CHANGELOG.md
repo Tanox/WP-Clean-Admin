@@ -3,7 +3,14 @@
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `WPCA_VERSION` 为派生声明。
 > 变更格式见 `.github/CONTRIBUTING.md` §5；版本更新与同步流程见 `.github/CONTRIBUTING.md` §9 与 [`docs/版本管理规范.md`](docs/版本管理规范.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。历史段落中的旧引用保留原貌。
 
-## [Unreleased]
+## [1.11.1] - 2026-12-09
+
+### 变更（Changed）
+
+- refactor(brand): 插件更名为 **Admin Clean Kit**，slug、文本域、设置页 slug 与包目录统一为 `admin-clean-kit`；主文件改名为 `admin-clean-kit.php`，语言包文件同步重命名并重新编译 MO，`admin-clean-kit` 已核实未被插件目录占用
+- fix(security): 删除 `Login_Two_Factor::get_qr_code_url()` 及依赖 `chart.googleapis.com` 的二维码地址，TOTP 密钥不再拼入任何外部 URL（资料页改用 otpauth 串与密钥文本）
+- fix(diagnostics): 健康检查通知改为仅在插件设置页展示、可关闭，并附「诊断」入口，避免全后台常驻且无解决路径
+- docs(readme): 补 `== Privacy ==` 段、`1.11.1` Changelog 与 Upgrade Notice，精简历史版本条目（完整记录保留在 `CHANGELOG.md`）
 
 ### 修复（Fixed）
 
@@ -16,9 +23,9 @@
 - fix(submission): `readme.txt` 的 `Tags` 由 6 个减至 5 个，`1.10.2` 升级通知压缩至 188 字节（Plugin Check 按字节计，上限 300）
 - fix(cache): 缓存与日志删除统一改用 `wp_delete_file()`，建目录改用 `wp_mkdir_p()`；`uninstall.php` 改用 `WP_Filesystem` 递归清理 `wpca-cache` / `cache` / `logs`，不再直接 `unlink()` / `rmdir()`
 - fix(log): 错误日志改写 `uploads/wpca-logs`，文件缓存默认 `uploads/wpca-cache`、兜底系统临时目录，写入路径不再出现插件目录或 `WP_CONTENT_DIR`；`uninstall.php` 同步清理新旧目录（Plugin Check `PluginDirectoryWrite` 3 条清零）
-- fix(bootstrap): 引导阶段 8 处 `error_log()` 收敛到 `wpca_log_error()`；2FA 跳过提示改走 `wpca_log()`；`wp-clean-admin.php` 三个全局变量改 `$wpca_*` 前缀
+- fix(bootstrap): 引导阶段 8 处 `error_log()` 收敛到 `wpca_log_error()`；2FA 跳过提示改走 `wpca_log()`；`admin-clean-kit.php` 三个全局变量改 `$wpca_*` 前缀
 - fix(i18n): 菜单 Tab 与参数校验的占位符文案补 `translators:` 注释，`strip_tags()` 全部改用 `wp_strip_all_tags()`，`load_plugin_textdomain()` 以 `phpcs:ignore` 注明 GitHub 分发理由
-- fix(i18n): 文本域由 `$text_domain` 变量改为字面量 `'wp-clean-admin'`（21 个文件、122 处），`I18n` 三个透传方法就地 `phpcs:ignore` 注明「参数由调用方以字面量传入」，`wpca_get_admin_page_title()` 删除冗余 `$translate` 闭包（Plugin Check `NonSingularStringLiteral*` 121 条清零）
+- fix(i18n): 文本域由 `$text_domain` 变量改为字面量 `'admin-clean-kit'`（21 个文件、122 处），`I18n` 三个透传方法就地 `phpcs:ignore` 注明「参数由调用方以字面量传入」，`wpca_get_admin_page_title()` 删除冗余 `$translate` 闭包（Plugin Check `NonSingularStringLiteral*` 121 条清零）
 - refactor(helpers): `format_seconds()` 拆至 `HelpersFormatTimeTasks` 组合 trait，`class-wpca-helpers-format-tasks.php` 由 198 行降至 170 行；`xmlrpc_enabled` 与原子 `rename()` 等确认项改为就地 `phpcs:ignore` 并注明理由
 - test(helpers): 新增 `format_seconds()` 回归断言（`0` 与 `90061` 两态），并在测试 polyfill 与函数桩中补齐 `_n()` / `wp_strip_all_tags()` / `wp_delete_file()`
 - test(menu): 新增 `MenuCustomizerParentEntryTest`，并同步二级菜单排序断言为「父项恒在首位」，覆盖运行期重排与设置页结构两条链路

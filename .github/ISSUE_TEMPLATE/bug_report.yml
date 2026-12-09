@@ -1,5 +1,5 @@
 name: Bug 报告（Bug Report）
-description: 报告 WP Clean Admin 的缺陷或异常行为
+description: 报告 Admin Clean Kit 的缺陷或异常行为
 title: "fix: "
 labels: ["bug"]
 body:

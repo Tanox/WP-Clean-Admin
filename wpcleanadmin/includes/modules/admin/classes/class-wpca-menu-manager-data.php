@@ -74,7 +74,7 @@ class Menu_Manager_Data {
     public function save_menu_items( $menu_items ): array {
         $results = array(
             'success' => true,
-            'message' => \__( 'Menu items saved successfully', 'wp-clean-admin' ),
+            'message' => \__( 'Menu items saved successfully', 'admin-clean-kit' ),
         );
 
         // Save menu items to options

@@ -1,4 +1,4 @@
-=== WP Clean Admin ===
+=== Admin Clean Kit ===
 Contributors: tanox
 Tags: admin, cleanup, performance, security, menu
 Requires at least: 5.0
@@ -12,7 +12,7 @@ A comprehensive WordPress admin cleanup and optimization plugin.
 
 == Description ==
 
-WP Clean Admin helps you keep your WordPress dashboard fast, clean and secure:
+Admin Clean Kit helps you keep your WordPress dashboard fast, clean and secure:
 
 * Clean up redundant admin menus and features.
 * Optimize admin loading performance (scripts, styles, embeds, REST restrictions).
@@ -29,9 +29,9 @@ https://github.com/sutchan/WP-Clean-Admin
 
 == Installation ==
 
-1. Upload the `wp-clean-admin` folder to the `/wp-content/plugins/` directory.
-2. Activate "WP Clean Admin" through the "Plugins" menu in WordPress.
-3. Configure the plugin from the "WP Clean Admin" settings page.
+1. Upload the `admin-clean-kit` folder to the `/wp-content/plugins/` directory.
+2. Activate "Admin Clean Kit" through the "Plugins" menu in WordPress.
+3. Configure the plugin from the "Admin Clean Kit" settings page.
 
 == Frequently Asked Questions ==
 
@@ -46,51 +46,41 @@ it never deletes posts, comments or media. Dashboard statistics are read-only
 (database size, transients, orphaned postmeta/termmeta). Use your own backup and
 database tooling for any cleanup outside the plugin.
 
+== Privacy ==
+
+Admin Clean Kit does not send any data to external servers and does not include
+tracking, analytics or third-party scripts. Everything it records stays on your
+own site:
+
+* Login attempt counters (IP address and username) and CAPTCHA state are stored
+  in WordPress transients with a fixed expiry.
+* Two-factor secrets and per-user preferences are stored in user meta.
+* Optional error logs are written to `wp-content/uploads/wpca-logs` and are never
+  transmitted anywhere.
+
+All options, transients, user meta and log/cache directories are removed when the
+plugin is uninstalled.
+
 == Changelog ==
+
+= 1.11.1 =
+* Changed: plugin renamed to Admin Clean Kit; slug and text domain are now `admin-clean-kit`.
+* Fix: error logs are written to `uploads/wpca-logs`, file cache falls back to the system temp directory, and the plugin no longer writes inside its own folder; uninstall cleans both new and legacy locations.
+* Fix: removed the deprecated Google Charts QR helper, so no external URL is generated and TOTP secrets never leave the site.
+* Fix: health-check notice is limited to the plugin settings screen, is dismissible and links to the Diagnostics tab.
+* Fix: translation calls use the literal `admin-clean-kit` text domain.
 
 = 1.10.7 =
 * Fix: plugin-header description translation, numeric setting validation, login isolation (IP + username attempts and IP + fingerprint captcha), prepared SQL in the uninstaller, and URL/version fallbacks.
 * Docs: clarified that database management is read-only dashboard statistics; no backup, restore or table optimization is provided.
 
-= 1.10.6 =
-* Changed: settings page now uses native WordPress admin tabs, form tables and buttons; the Simplified Chinese display name is now 后台优化.
-
-= 1.10.5 =
-* Changed: settings page responsive layout refined with native style and stable semantic IDs.
-
-= 1.10.4 =
-* Release preparation: WordPress.org readme metadata and an opt-in SVN deployment workflow.
-
-= 1.10.3 =
-* Fix: hidden submenu items in the Menu tab can be saved again.
-
-For the full changelog, see CHANGELOG.md in the plugin repository:
+For older releases and the full changelog, see CHANGELOG.md in the plugin repository:
 https://github.com/sutchan/WP-Clean-Admin/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
 
+= 1.11.1 =
+Renamed to Admin Clean Kit with a new slug and text domain; logs move to uploads and the external QR helper is removed. Update bookmarks to the new settings URL.
+
 = 1.10.7 =
 Recommended: fixes login isolation, numeric setting validation and plugin-header translation; database features remain read-only statistics.
-
-= 1.10.4 =
-Includes the 1.10.3 submenu-save fix and WordPress.org release metadata.
-
-= 1.10.3 =
-Fixes saving hidden submenu items in the Menu tab.
-
-= 1.10.2 =
-全功能审查与安全加固：修复安全响应头、XML-RPC、验证码 GD 兜底、2FA 密钥与提示、设置部分更新、缓存清理与 500 错误；建议所有站点升级。
-
-= 1.9.18 =
-E-2 闭环：恢复活设置页内联资源抽离（CSS/JS 抽离至 assets），CI 增加 PHP 7.4 语法 lint。
-
-= 1.9.16 =
-Completes the >200-line split of active modules via trait extraction; no public API changes.
-
-= 1.9.15 =
-Releases are now published automatically by CI after all checks pass on main;
-adds an authoritative contribution specification and documentation index.
-
-= 1.9.0 =
-Fixes a module autoloading fatal error, hardens two-factor authentication and
-AJAX handlers, adds uninstall data cleanup and a WordPress.org readme.

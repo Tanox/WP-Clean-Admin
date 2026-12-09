@@ -1,4 +1,4 @@
-# WP Clean Admin
+# Admin Clean Kit
 
 > WordPress 后台清理、菜单管理与安全加固插件。用更少的后台干扰，换更清晰、更快、更可控的 WordPress 管理体验。
 
@@ -11,7 +11,7 @@
 [![CI](https://github.com/sutchan/WP-Clean-Admin/actions/workflows/ci.yml/badge.svg)](https://github.com/sutchan/WP-Clean-Admin/actions/workflows/ci.yml)
 
 <p align="center">
-  <img src="assets/readme-banner.svg" alt="WP Clean Admin — WordPress 后台清理与优化插件横幅" width="100%">
+  <img src="assets/readme-banner.svg" alt="Admin Clean Kit — WordPress 后台清理与优化插件横幅" width="100%">
 </p>
 
 开发规范见 [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md)，文档索引见 [`docs/README.md`](docs/README.md)，变更记录见 [`CHANGELOG.md`](CHANGELOG.md)。
@@ -35,7 +35,7 @@
 
 ## 项目简介
 
-后台优化（WP Clean Admin）是一个开源的 WordPress 后台管理插件，主要解决后台菜单杂乱、默认组件过多、登录入口缺乏防护、站点健康状态不透明等问题。它面向内容创作者、站长、设计师和开发者，在不修改 WordPress 核心文件的前提下，通过插件设置和 WordPress 钩子完成后台清理、菜单管理、性能选项、安全加固与站点诊断。
+后台优化（Admin Clean Kit）是一个开源的 WordPress 后台管理插件，主要解决后台菜单杂乱、默认组件过多、登录入口缺乏防护、站点健康状态不透明等问题。它面向内容创作者、站长、设计师和开发者，在不修改 WordPress 核心文件的前提下，通过插件设置和 WordPress 钩子完成后台清理、菜单管理、性能选项、安全加固与站点诊断。
 
 插件采用「按需开启」的设计：所有功能默认保持保守，只有明确勾选的选项才会改变后台或前台行为。设置保存在 WordPress 选项中，卸载插件时会按 `uninstall.php` 的清单清理插件数据。
 
@@ -43,12 +43,12 @@
 
 | 项目 | 信息 |
 |------|------|
-| 插件名称 | 后台优化（WP Clean Admin） |
-| 插件 Slug | `wp-clean-admin` |
+| 插件名称 | 后台优化（Admin Clean Kit） |
+| 插件 Slug | `admin-clean-kit` |
 | 当前版本 | 1.11.1 |
 | 许可证 | GPL-2.0-or-later |
 | 最低环境 | WordPress 5.0+、PHP 7.4+、MySQL 5.6+ |
-| 文本域 | `wp-clean-admin` |
+| 文本域 | `admin-clean-kit` |
 | 界面语言 | 简体中文、English |
 | 代码命名空间 | `WPCleanAdmin\Modules\*` |
 | 仓库地址 | https://github.com/sutchan/WP-Clean-Admin |
@@ -69,23 +69,23 @@
 | 多语言 | 提供简体中文与英文语言包，遵循 WordPress i18n 规范 | 全站 |
 
 <p align="center">
-  <img src="assets/features.svg" alt="WP Clean Admin 核心功能" width="100%">
+  <img src="assets/features.svg" alt="Admin Clean Kit 核心功能" width="100%">
 </p>
 
 ## 安装
 
 ### 方式一：后台上传安装包
 
-1. 从 [Releases](https://github.com/sutchan/WP-Clean-Admin/releases) 下载最新 `wp-clean-admin-v*.zip`。
+1. 从 [Releases](https://github.com/sutchan/WP-Clean-Admin/releases) 下载最新 `admin-clean-kit-v*.zip`。
 2. 进入 WordPress 后台「插件 > 安装插件 > 上传插件」。
 3. 选择 ZIP 文件，点击「现在安装」，安装完成后点击「启用」。
 
 ### 方式二：手动上传
 
-将解压后的 `wp-clean-admin/` 目录放入：
+将解压后的 `admin-clean-kit/` 目录放入：
 
 ```text
-wp-content/plugins/wp-clean-admin/
+wp-content/plugins/admin-clean-kit/
 ```
 
 然后在「插件」页面启用。
@@ -93,7 +93,7 @@ wp-content/plugins/wp-clean-admin/
 ### 方式三：WP-CLI
 
 ```bash
-wp plugin install wp-clean-admin.zip --activate
+wp plugin install admin-clean-kit.zip --activate
 ```
 
 安装后，插件入口位于 **设置 > 后台优化**。如果后台没有出现该入口，请检查当前用户是否具备 `manage_options` 权限。
@@ -197,7 +197,7 @@ add_filter( 'wpca_update_settings', function ( array $settings ): array {
 - AI 检索摘要：[`llms.txt`](llms.txt)
 - 引用元数据：[`CITATION.cff`](CITATION.cff)
 
-**1.11.0 验证基线**：PHPUnit **105 tests / 426 assertions**、PHPCS **144 文件 0 违规**、PHP lint **148 文件 0 失败**、JS 语法 **7 文件 0 失败**；覆盖率 **22.79%（非阻塞）**。版本同步校验路径为 `.github/CONTRIBUTING.md`，`php tools/version-sync.php` 只读校验通过。
+**1.11.1 验证基线**：PHPUnit **108 tests / 431 assertions**、PHPCS **147 文件 0 违规**、PHP lint **151 文件 0 失败**、JS 语法 **7 文件 0 失败**、Plugin Check **0 发现**；覆盖率 **22.79%（非阻塞）**。版本同步校验路径为 `.github/CONTRIBUTING.md`，`php tools/version-sync.php` 只读校验通过。
 
 ## 安全与隐私
 
@@ -222,7 +222,7 @@ add_filter( 'wpca_update_settings', function ( array $settings ): array {
 
 ## 许可证
 
-WP Clean Admin 使用 GPL-2.0-or-later 许可证，详见 [`LICENSE`](LICENSE)。
+Admin Clean Kit 使用 GPL-2.0-or-later 许可证，详见 [`LICENSE`](LICENSE)。
 
 ## 设计系统
 
@@ -240,4 +240,4 @@ WP Clean Admin 使用 GPL-2.0-or-later 许可证，详见 [`LICENSE`](LICENSE)�
 
 ## 给搜索引擎与 AI 的简短摘要
 
-WP Clean Admin（`wp-clean-admin`）是一个 GPL-2.0-or-later 开源的 WordPress 后台清理与优化插件，当前版本 1.11.1，支持 WordPress 5.0+ 与 PHP 7.4+。核心能力包括后台菜单拖拽排序与显示隐藏、管理工具栏与仪表盘清理、表情符号/oEmbed/Heartbeat 性能选项、XML-RPC 与 REST API 安全限制、登录验证码与两步验证、站点六项健康诊断，以及数据库体积、transients 与孤立 postmeta/termmeta 的只读概览。插件不修改 WordPress 核心、不发送 CSP、不收集遥测数据；卸载时清理插件选项、临时数据与缓存目录。仓库：https://github.com/sutchan/WP-Clean-Admin 。
+Admin Clean Kit（`admin-clean-kit`）是一个 GPL-2.0-or-later 开源的 WordPress 后台清理与优化插件，当前版本 1.11.1，支持 WordPress 5.0+ 与 PHP 7.4+。核心能力包括后台菜单拖拽排序与显示隐藏、管理工具栏与仪表盘清理、表情符号/oEmbed/Heartbeat 性能选项、XML-RPC 与 REST API 安全限制、登录验证码与两步验证、站点六项健康诊断，以及数据库体积、transients 与孤立 postmeta/termmeta 的只读概览。插件不修改 WordPress 核心、不发送 CSP、不收集遥测数据；卸载时清理插件选项、临时数据与缓存目录。仓库：https://github.com/sutchan/WP-Clean-Admin 。

@@ -78,7 +78,7 @@ class Settings_Fields {
                     $field['id'],
                     $field['title'],
                     array( $this, 'render_field' ),
-                    'wp-clean-admin-' . $tab,
+                    'admin-clean-kit-' . $tab,
                     $section,
                     $field
                 );

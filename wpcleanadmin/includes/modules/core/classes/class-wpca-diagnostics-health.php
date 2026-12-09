@@ -118,6 +118,11 @@ class Diagnostics_Health {
             return;
         }
 
+        // 仅在插件设置页展示：健康告警属「按情境」通知，避免全站常驻（Guideline 11）。
+        if ( function_exists( '\wpca_is_settings_page' ) && ! \wpca_is_settings_page() ) {
+            return;
+        }
+
         $report = $this->get_report();
         $issues = $this->filter_by_severity( $report, (string) $this->settings['severity_filter'] );
 
@@ -128,14 +133,22 @@ class Diagnostics_Health {
         $severity = isset( $issues[0]['severity'] ) ? (string) $issues[0]['severity'] : 'medium';
         $class    = ( 'critical' === $severity ) ? 'notice-error' : 'notice-warning';
 
-        echo '<div class="notice ' . \esc_attr( $class ) . ' wpca-health-notice" id="wpca-health-notice">';
-        echo '<p><strong>' . \esc_html( \__( 'WP Clean Admin health check', 'wp-clean-admin' ) ) . '</strong></p><ul>';
+        echo '<div class="notice ' . \esc_attr( $class ) . ' is-dismissible wpca-health-notice" id="wpca-health-notice">';
+        echo '<p><strong>' . \esc_html( \__( 'Admin Clean Kit health check', 'admin-clean-kit' ) ) . '</strong></p><ul>';
 
         foreach ( $issues as $issue ) {
             echo '<li>' . \esc_html( isset( $issue['message'] ) ? (string) $issue['message'] : '' ) . '</li>';
         }
 
-        echo '</ul></div>';
+        echo '</ul>';
+
+        // 给出解决入口，避免只报问题不给操作路径。
+        $url = function_exists( '\wpca_get_settings_url' ) ? \wpca_get_settings_url( 'diagnostics' ) : '';
+        if ( '' !== $url ) {
+            echo '<p><a class="button" href="' . \esc_url( $url ) . '">' . \esc_html( \__( 'Diagnostics', 'admin-clean-kit' ) ) . '</a></p>';
+        }
+
+        echo '</div>';
     }
 
     /**

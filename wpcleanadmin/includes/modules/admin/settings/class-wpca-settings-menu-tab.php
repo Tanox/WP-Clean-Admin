@@ -32,7 +32,7 @@ class Settings_Menu_Tab {
         $customizer = '\WPCleanAdmin\Modules\Admin\Classes\Menu_Customizer';
 
         if ( ! class_exists( $customizer ) || ! method_exists( $customizer, 'getInstance' ) ) {
-            echo '<p class="wpca-menu-empty">' . \esc_html__( 'Menu customizer is not available.', 'wp-clean-admin' ) . '</p>';
+            echo '<p class="wpca-menu-empty">' . \esc_html__( 'Menu customizer is not available.', 'admin-clean-kit' ) . '</p>';
             return;
         }
 
@@ -46,19 +46,19 @@ class Settings_Menu_Tab {
         <div class="wpca-menu-manager" id="wpca-menu-manager">
             <div class="wpca-menu-manager-header">
                 <div>
-                    <h2><?php echo \esc_html__( 'Admin Menu Manager', 'wp-clean-admin' ); ?></h2>
+                    <h2><?php echo \esc_html__( 'Admin Menu Manager', 'admin-clean-kit' ); ?></h2>
                     <p class="description">
-                        <?php echo \esc_html__( 'Drag to reorder top-level menus, then uncheck items to hide them. Settings and this plugin page are protected from being hidden.', 'wp-clean-admin' ); ?>
+                        <?php echo \esc_html__( 'Drag to reorder top-level menus, then uncheck items to hide them. Settings and this plugin page are protected from being hidden.', 'admin-clean-kit' ); ?>
                     </p>
                 </div>
                 <div class="wpca-menu-manager-tools">
-                    <button type="button" class="button" id="wpca-menu-expand-all"><?php echo \esc_html__( 'Expand all', 'wp-clean-admin' ); ?></button>
-                    <button type="button" class="button" id="wpca-menu-collapse-all"><?php echo \esc_html__( 'Collapse all', 'wp-clean-admin' ); ?></button>
+                    <button type="button" class="button" id="wpca-menu-expand-all"><?php echo \esc_html__( 'Expand all', 'admin-clean-kit' ); ?></button>
+                    <button type="button" class="button" id="wpca-menu-collapse-all"><?php echo \esc_html__( 'Collapse all', 'admin-clean-kit' ); ?></button>
                 </div>
             </div>
 
             <?php if ( empty( $structure ) ) : ?>
-                <p class="wpca-menu-empty" id="wpca-menu-empty"><?php echo \esc_html__( 'No admin menu items were found. Open this page after the admin menu is initialized.', 'wp-clean-admin' ); ?></p>
+                <p class="wpca-menu-empty" id="wpca-menu-empty"><?php echo \esc_html__( 'No admin menu items were found. Open this page after the admin menu is initialized.', 'admin-clean-kit' ); ?></p>
             <?php else : ?>
                 <ul class="wpca-menu-list" id="wpca-menu-list">
                     <?php foreach ( $structure as $index => $item ) : ?>
@@ -72,18 +72,18 @@ class Settings_Menu_Tab {
                         $sub_id        = $item_id . '-submenu';
                         $display_title = \wp_strip_all_tags( $title );
                         /* translators: %s: admin menu item title. */
-                        $show_label = sprintf( __( 'Show %s', 'wp-clean-admin' ), $display_title );
+                        $show_label = sprintf( __( 'Show %s', 'admin-clean-kit' ), $display_title );
                         /* translators: %d: number of submenu items. */
-                        $submenu_label = sprintf( __( '%d submenus', 'wp-clean-admin' ), count( $children ) );
+                        $submenu_label = sprintf( __( '%d submenus', 'admin-clean-kit' ), count( $children ) );
                         ?>
                         <li class="wpca-menu-item<?php echo $is_hidden ? ' is-hidden' : ''; ?>"
                             id="<?php echo \esc_attr( $item_id ); ?>"
                             data-slug="<?php echo \esc_attr( $slug ); ?>"
                             draggable="true">
                             <div class="wpca-menu-item-main">
-                                <span class="wpca-menu-drag" aria-hidden="true" title="<?php echo \esc_attr__( 'Drag to reorder', 'wp-clean-admin' ); ?>">⋮⋮</span>
+                                <span class="wpca-menu-drag" aria-hidden="true" title="<?php echo \esc_attr__( 'Drag to reorder', 'admin-clean-kit' ); ?>">⋮⋮</span>
                                 <?php if ( ! empty( $children ) ) : ?>
-                                    <button type="button" class="wpca-menu-toggle-submenu" aria-expanded="false" aria-controls="<?php echo \esc_attr( $sub_id ); ?>" aria-label="<?php echo \esc_attr__( 'Toggle submenu', 'wp-clean-admin' ); ?>">▸</button>
+                                    <button type="button" class="wpca-menu-toggle-submenu" aria-expanded="false" aria-controls="<?php echo \esc_attr( $sub_id ); ?>" aria-label="<?php echo \esc_attr__( 'Toggle submenu', 'admin-clean-kit' ); ?>">▸</button>
                                 <?php else : ?>
                                     <span class="wpca-menu-toggle-placeholder" aria-hidden="true"></span>
                                 <?php endif; ?>
@@ -92,19 +92,19 @@ class Settings_Menu_Tab {
                                         <?php echo \checked( ! $is_hidden, true, false ); ?>
                                         <?php echo $is_protected ? \disabled( true, true, false ) : ''; ?>
                                         aria-label="<?php echo \esc_attr( $show_label ); ?>">
-                                    <span><?php echo \esc_html__( 'Show', 'wp-clean-admin' ); ?></span>
+                                    <span><?php echo \esc_html__( 'Show', 'admin-clean-kit' ); ?></span>
                                 </label>
                                 <span class="wpca-menu-title"><?php echo \esc_html( $display_title ); ?></span>
                                 <code class="wpca-menu-slug"><?php echo \esc_html( $slug ); ?></code>
                                 <?php if ( $is_protected ) : ?>
-                                    <span class="wpca-menu-protected"><?php echo \esc_html__( 'Protected', 'wp-clean-admin' ); ?></span>
+                                    <span class="wpca-menu-protected"><?php echo \esc_html__( 'Protected', 'admin-clean-kit' ); ?></span>
                                 <?php endif; ?>
                                 <?php if ( ! empty( $children ) ) : ?>
                                     <span class="wpca-menu-count"><?php echo \esc_html( $submenu_label ); ?></span>
                                 <?php endif; ?>
                                 <span class="wpca-menu-move">
-                                    <button type="button" class="button-link wpca-menu-move-up" aria-label="<?php echo \esc_attr__( 'Move up', 'wp-clean-admin' ); ?>">↑</button>
-                                    <button type="button" class="button-link wpca-menu-move-down" aria-label="<?php echo \esc_attr__( 'Move down', 'wp-clean-admin' ); ?>">↓</button>
+                                    <button type="button" class="button-link wpca-menu-move-up" aria-label="<?php echo \esc_attr__( 'Move up', 'admin-clean-kit' ); ?>">↑</button>
+                                    <button type="button" class="button-link wpca-menu-move-down" aria-label="<?php echo \esc_attr__( 'Move down', 'admin-clean-kit' ); ?>">↓</button>
                                 </span>
                             </div>
 
@@ -120,7 +120,7 @@ class Settings_Menu_Tab {
                                         $child_display   = \wp_strip_all_tags( $child_title );
                                         $is_parent_entry = ( $child_slug === $slug ); // 父项自身条目恒定置顶，不提供移动按钮。
                                         /* translators: %s: admin submenu item title. */
-                                        $child_label = sprintf( __( 'Show %s', 'wp-clean-admin' ), $child_display );
+                                        $child_label = sprintf( __( 'Show %s', 'admin-clean-kit' ), $child_display );
                                         ?>
                                         <li class="wpca-menu-subitem<?php echo $child_hidden ? ' is-hidden' : ''; ?>"
                                             id="<?php echo \esc_attr( $child_id ); ?>"
@@ -131,17 +131,17 @@ class Settings_Menu_Tab {
                                                     <?php echo \checked( ! $child_hidden, true, false ); ?>
                                                     <?php echo $child_protected ? \disabled( true, true, false ) : ''; ?>
                                                     aria-label="<?php echo \esc_attr( $child_label ); ?>">
-                                                <span><?php echo \esc_html__( 'Show', 'wp-clean-admin' ); ?></span>
+                                                <span><?php echo \esc_html__( 'Show', 'admin-clean-kit' ); ?></span>
                                             </label>
                                             <span class="wpca-menu-title"><?php echo \esc_html( $child_display ); ?></span>
                                             <code class="wpca-menu-slug"><?php echo \esc_html( $child_slug ); ?></code>
                                             <?php if ( $child_protected ) : ?>
-                                                <span class="wpca-menu-protected"><?php echo \esc_html__( 'Protected', 'wp-clean-admin' ); ?></span>
+                                                <span class="wpca-menu-protected"><?php echo \esc_html__( 'Protected', 'admin-clean-kit' ); ?></span>
                                             <?php endif; ?>
                                             <?php if ( ! $is_parent_entry ) : ?>
                                                 <span class="wpca-menu-move">
-                                                    <button type="button" class="button-link wpca-menu-sub-move-up" aria-label="<?php echo \esc_attr__( 'Move up', 'wp-clean-admin' ); ?>">↑</button>
-                                                    <button type="button" class="button-link wpca-menu-sub-move-down" aria-label="<?php echo \esc_attr__( 'Move down', 'wp-clean-admin' ); ?>">↓</button>
+                                                    <button type="button" class="button-link wpca-menu-sub-move-up" aria-label="<?php echo \esc_attr__( 'Move up', 'admin-clean-kit' ); ?>">↑</button>
+                                                    <button type="button" class="button-link wpca-menu-sub-move-down" aria-label="<?php echo \esc_attr__( 'Move down', 'admin-clean-kit' ); ?>">↓</button>
                                                 </span>
                                             <?php endif; ?>
                                         </li>
@@ -154,8 +154,8 @@ class Settings_Menu_Tab {
             <?php endif; ?>
 
             <div class="wpca-menu-manager-actions">
-                <button type="button" class="button button-primary" id="wpca-menu-save"><?php echo \esc_html__( 'Save menu settings', 'wp-clean-admin' ); ?></button>
-                <button type="button" class="button" id="wpca-menu-reset"><?php echo \esc_html__( 'Reset menu settings', 'wp-clean-admin' ); ?></button>
+                <button type="button" class="button button-primary" id="wpca-menu-save"><?php echo \esc_html__( 'Save menu settings', 'admin-clean-kit' ); ?></button>
+                <button type="button" class="button" id="wpca-menu-reset"><?php echo \esc_html__( 'Reset menu settings', 'admin-clean-kit' ); ?></button>
                 <span class="wpca-menu-message" id="wpca-menu-message" role="status" aria-live="polite"></span>
             </div>
         </div>
@@ -172,7 +172,7 @@ class Settings_Menu_Tab {
 
         return array(
             'menu'    => class_exists( $tree ) ? $tree::PROTECTED_MENU_SLUGS : array( 'options-general.php' ),
-            'submenu' => class_exists( $tree ) ? $tree::PROTECTED_SUBMENU_SLUGS : array( 'wp-clean-admin' ),
+            'submenu' => class_exists( $tree ) ? $tree::PROTECTED_SUBMENU_SLUGS : array( 'admin-clean-kit' ),
         );
     }
 

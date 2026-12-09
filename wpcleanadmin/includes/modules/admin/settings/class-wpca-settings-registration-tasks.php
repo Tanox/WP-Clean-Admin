@@ -31,10 +31,10 @@ trait SettingsRegistrationTasks {
     public function register_settings_page() {
         if ( function_exists( 'add_options_page' ) ) {
             \add_options_page(
-                \__( 'WP Clean Admin', 'wp-clean-admin' ),
-                \__( 'Clean Admin', 'wp-clean-admin' ),
+                \__( 'Admin Clean Kit', 'admin-clean-kit' ),
+                \__( 'Clean Admin', 'admin-clean-kit' ),
                 'manage_options',
-                'wp-clean-admin',
+                'admin-clean-kit',
                 array( $this, 'render_settings_page' )
             );
         }
@@ -51,37 +51,37 @@ trait SettingsRegistrationTasks {
         $sections = array(
             'general' => array(
                 'id' => 'wpca_general_settings',
-                'title' => \__( 'General Settings', 'wp-clean-admin' ),
+                'title' => \__( 'General Settings', 'admin-clean-kit' ),
                 'callback' => array( $this, 'render_general_settings_section' ),
             ),
             'cleanup' => array(
                 'id' => 'wpca_cleanup_settings',
-                'title' => \__( 'Cleanup Settings', 'wp-clean-admin' ),
+                'title' => \__( 'Cleanup Settings', 'admin-clean-kit' ),
                 'callback' => array( $this, 'render_cleanup_settings_section' ),
             ),
             'performance' => array(
                 'id' => 'wpca_performance_settings',
-                'title' => \__( 'Performance Settings', 'wp-clean-admin' ),
+                'title' => \__( 'Performance Settings', 'admin-clean-kit' ),
                 'callback' => array( $this, 'render_performance_settings_section' ),
             ),
             'access' => array(
                 'id' => 'wpca_access_settings',
-                'title' => \__( 'Access Settings', 'wp-clean-admin' ),
+                'title' => \__( 'Access Settings', 'admin-clean-kit' ),
                 'callback' => array( $this, 'render_access_settings_section' ),
             ),
             'security' => array(
                 'id' => 'wpca_security_settings',
-                'title' => \__( 'Security Settings', 'wp-clean-admin' ),
+                'title' => \__( 'Security Settings', 'admin-clean-kit' ),
                 'callback' => array( $this, 'render_security_settings_section' ),
             ),
             'login' => array(
                 'id' => 'wpca_login_settings',
-                'title' => \__( 'Login Settings', 'wp-clean-admin' ),
+                'title' => \__( 'Login Settings', 'admin-clean-kit' ),
                 'callback' => array( $this, 'render_login_settings_section' ),
             ),
             'diagnostics' => array(
                 'id' => 'wpca_diagnostics_settings',
-                'title' => \__( 'Diagnostics Settings', 'wp-clean-admin' ),
+                'title' => \__( 'Diagnostics Settings', 'admin-clean-kit' ),
                 'callback' => array( $this, 'render_diagnostics_settings_section' ),
             ),
         );
@@ -92,7 +92,7 @@ trait SettingsRegistrationTasks {
                     $section['id'],
                     $section['title'],
                     $section['callback'],
-                    'wp-clean-admin-' . $tab
+                    'admin-clean-kit-' . $tab
                 );
             }
         }
@@ -102,7 +102,7 @@ trait SettingsRegistrationTasks {
 
         // Register setting
         if ( function_exists( 'register_setting' ) ) {
-            \register_setting( 'wp-clean-admin', 'wpca_settings', array( $this, 'validate_settings' ) );
+            \register_setting( 'admin-clean-kit', 'wpca_settings', array( $this, 'validate_settings' ) );
         }
     }
 

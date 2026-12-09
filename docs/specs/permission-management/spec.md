@@ -1,4 +1,4 @@
-# WP Clean Admin 权限管理规范
+# Admin Clean Kit 权限管理规范
 
 > **状态**：历史/设计层规范　|　**适用基线**：1.10.7　|　**更新日期**：2026-12-09
 > **现行边界**：本文保留当时需求正文；当前设置键以 `permissions.*` 为准，包括 `restrict_admin_access`、`restrict_specific_pages`、`restricted_pages` 与 `restrict_features`。旧键 `feature_restrictions` 不存在；所有写操作仍要求 `manage_options`。
@@ -14,7 +14,7 @@
 系统SHALL提供过滤用户权限的功能，允许根据设置修改用户的权限
 
 #### Scenario: 成功过滤用户权限
-- **WHEN** 管理员在WP Clean Admin设置页面启用了权限过滤功能
+- **WHEN** 管理员在Admin Clean Kit设置页面启用了权限过滤功能
 - **THEN** 系统将根据设置过滤用户的权限
 - **AND** 非管理员用户将被限制访问某些功能
 
@@ -38,7 +38,7 @@
 系统SHALL提供限制管理后台访问的功能，允许管理员控制哪些用户可以访问后台
 
 #### Scenario: 成功限制管理后台访问
-- **WHEN** 管理员在WP Clean Admin设置页面启用了管理后台访问限制
+- **WHEN** 管理员在Admin Clean Kit设置页面启用了管理后台访问限制
 - **THEN** 只有具有管理权限的用户才能访问WordPress后台
 - **AND** 未授权用户将被重定向到网站首页
 
@@ -46,7 +46,7 @@
 系统SHALL提供限制特定管理页面访问的功能，允许管理员控制哪些用户可以访问特定的管理页面
 
 #### Scenario: 成功限制特定管理页面访问
-- **WHEN** 管理员在WP Clean Admin设置页面设置了特定管理页面的访问限制
+- **WHEN** 管理员在Admin Clean Kit设置页面设置了特定管理页面的访问限制
 - **THEN** 只有具有管理权限的用户才能访问被限制的管理页面
 - **AND** 未授权用户将被重定向到管理仪表盘
 
@@ -56,7 +56,7 @@
 系统SHALL允许为不同功能设置访问限制，基于用户角色和权限
 
 #### Scenario: 成功设置功能访问限制
-- **WHEN** 管理员在WP Clean Admin设置页面为某个功能设置了访问限制
+- **WHEN** 管理员在Admin Clean Kit设置页面为某个功能设置了访问限制
 - **THEN** 系统将根据设置限制用户对该功能的访问
 - **AND** 只有具有所需角色或权限的用户才能访问该功能
 

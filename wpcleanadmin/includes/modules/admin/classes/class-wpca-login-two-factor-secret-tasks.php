@@ -101,25 +101,6 @@ trait LoginTwoFactorSecretTasks {
     }
 
     /**
-     * Generate QR code URL for two-factor authentication
-     *
-     * @deprecated 1.9.18 chart.googleapis.com 已停止服务，二维码地址大概率不可用；
-     *             资料页改用 {@see get_otpauth_uri()} 展示 otpauth 串与密钥。
-     *
-     * @param int $user_id 参数说明.
-     * @return string
-     */
-    public function get_qr_code_url( $user_id ): string {
-        $otpauth_url = $this->get_otpauth_uri( $user_id );
-        if ( '' === $otpauth_url ) {
-            return '';
-        }
-
-        // Return QR code URL
-        return 'https://chart.googleapis.com/chart?chs=200x200&chld=M|0&cht=qr&chl=' . urlencode( $otpauth_url );
-    }
-
-    /**
      * 生成 otpauth:// 校验串（可交给本地二维码工具或手动录入密钥）
      *
      * @param int $user_id 用户 ID.

@@ -1,4 +1,4 @@
-# WP Clean Admin 开发指南（快速上手）
+# Admin Clean Kit 开发指南（快速上手）
 
 > **适用基线**：1.10.7　|　**更新日期**：2026-12-09
 > 本文只提供环境搭建、常用命令与原型预览。**完整开发规范（编码风格、命名约定、目录组织、提交格式、分支管理、代码审查、版本与发布）见 [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md)**，两者冲突时以 `.github/CONTRIBUTING.md` 为准。
@@ -15,7 +15,7 @@
 ```
 仓库根/
 ├── wpcleanadmin/          # 插件运行时代码（唯一可部署目录）
-│   ├── wp-clean-admin.php # 引导主文件：常量、autoload、初始化钩子
+│   ├── admin-clean-kit.php # 引导主文件：常量、autoload、初始化钩子
 │   ├── includes/
 │   │   ├── autoload.php   # 主自动加载器
 │   │   ├── wpca-*.php     # 核心函数库与 CLI 函数桩（6 个活文件）
@@ -30,7 +30,7 @@
 └── AGENTS.md  README.md  README.en.md  CHANGELOG.md  LICENSE
 ```
 
-> **架构定论**：`WPCleanAdmin\Modules\*` 是运行期唯一权威体系；根 `includes/` 旧类已归档至 `archive/legacy-includes-1.9.12/`，只读且不得引用或复制回插件目录。入口为 `wp-clean-admin.php` → `plugins_loaded` → `WPCleanAdmin\Modules\Core\Classes\Core::init`；Core 直接注册 `Security_Headers`、`Security_Hardening`、`Diagnostics_Health`，另由 `Module_Loader` 加载 `includes/modules/`。完整目录约束见 `.github/CONTRIBUTING.md` §2。
+> **架构定论**：`WPCleanAdmin\Modules\*` 是运行期唯一权威体系；根 `includes/` 旧类已归档至 `archive/legacy-includes-1.9.12/`，只读且不得引用或复制回插件目录。入口为 `admin-clean-kit.php` → `plugins_loaded` → `WPCleanAdmin\Modules\Core\Classes\Core::init`；Core 直接注册 `Security_Headers`、`Security_Hardening`、`Diagnostics_Health`，另由 `Module_Loader` 加载 `includes/modules/`。完整目录约束见 `.github/CONTRIBUTING.md` §2。
 
 ## 3. 常用命令
 

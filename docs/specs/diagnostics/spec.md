@@ -1,4 +1,4 @@
-# WP Clean Admin 诊断规范
+# Admin Clean Kit 诊断规范
 
 > **状态**：历史/设计层规范　|　**适用基线**：1.10.7　|　**更新日期**：2026-12-09
 > **现行边界**：本文保留当时需求正文；当前 `Diagnostics_Health` 仅实现 6 项检查：`php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open`，报告缓存 12 小时（transient `wpca_health_report`）。MySQL、内存、文件权限、SSL、缓存状态及单项手动检查未实现。
@@ -14,12 +14,12 @@
 系统SHALL提供WordPress系统诊断功能
 
 #### Scenario: 运行完整诊断
-- **WHEN** 管理员在WP Clean Admin诊断页面点击"运行完整诊断"按钮
+- **WHEN** 管理员在Admin Clean Kit诊断页面点击"运行完整诊断"按钮
 - **THEN** 系统将运行所有诊断检查
 - **AND** 系统将显示诊断结果，包括通过、警告和失败的检查
 
 #### Scenario: 运行单个诊断检查
-- **WHEN** 管理员在WP Clean Admin诊断页面选择了特定的诊断检查
+- **WHEN** 管理员在Admin Clean Kit诊断页面选择了特定的诊断检查
 - **THEN** 系统将只运行选定的诊断检查
 - **AND** 系统将显示该检查的详细结果
 
@@ -27,7 +27,7 @@
 系统SHALL将诊断检查分类为不同的类别
 
 #### Scenario: 显示诊断检查分类
-- **WHEN** 管理员访问WP Clean Admin诊断页面
+- **WHEN** 管理员访问Admin Clean Kit诊断页面
 - **THEN** 系统将按类别显示诊断检查
 - **AND** 类别包括核心、服务器、数据库、安全、性能、插件、主题
 

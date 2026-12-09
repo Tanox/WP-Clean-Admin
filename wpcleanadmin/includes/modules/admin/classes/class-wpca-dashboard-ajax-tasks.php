@@ -35,12 +35,12 @@ trait DashboardAjaxTasks {
         $nonce = isset( $_POST['_wpnonce'] ) ? \sanitize_text_field( \wp_unslash( $_POST['_wpnonce'] ) ) : '';
 
         if ( ! function_exists( '\wp_verify_nonce' ) || '' === $nonce || ! \wp_verify_nonce( $nonce, 'wpca_ajax_nonce' ) ) {
-            Response::error( WPCA_Errors::ERROR_AUTH, \__( 'Invalid nonce', 'wp-clean-admin' ) );
+            Response::error( WPCA_Errors::ERROR_AUTH, \__( 'Invalid nonce', 'admin-clean-kit' ) );
             return false;
         }
 
         if ( ! function_exists( '\current_user_can' ) || ! \current_user_can( 'manage_options' ) ) {
-            Response::error( WPCA_Errors::ERROR_PERMISSION, \__( 'Insufficient permissions', 'wp-clean-admin' ) );
+            Response::error( WPCA_Errors::ERROR_PERMISSION, \__( 'Insufficient permissions', 'admin-clean-kit' ) );
             return false;
         }
 

@@ -1,4 +1,4 @@
-# WP Clean Admin Project Overview (English)
+# Admin Clean Kit Project Overview (English)
 
 > **Applies to**: 1.11.1  |  **Last updated**: 2026-12-02  |  **Status**: Current document
 > Authoritative standards: [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) (the former root `CONTRIBUTING.md` has been removed); version history: [`CHANGELOG.md`](../CHANGELOG.md); documentation index: [`docs/README.md`](README.md). This document describes only what the current code actually implements; forward-looking material lives in [`优化建议.md`](优化建议.md). The version comes solely from the root `VERSION`; documentation-only changes go to `CHANGELOG.md [Unreleased]` without a version bump.
@@ -17,9 +17,9 @@
 
 ## 1. Background
 
-A default WordPress admin area contains a large number of low-adaptability elements (dashboard widgets, admin bar links, emoji, heartbeats, an open REST surface), and site administrators usually have to clean them up one by one using several plugins or scattered code snippets. WP Clean Admin (WPCA) consolidates **admin cleanup, performance optimization, login security, roles and permissions, and diagnostics** into a single plugin, avoiding the maintenance cost and conflict risk of stacking multiple plugins.
+A default WordPress admin area contains a large number of low-adaptability elements (dashboard widgets, admin bar links, emoji, heartbeats, an open REST surface), and site administrators usually have to clean them up one by one using several plugins or scattered code snippets. Admin Clean Kit (WPCA) consolidates **admin cleanup, performance optimization, login security, roles and permissions, and diagnostics** into a single plugin, avoiding the maintenance cost and conflict risk of stacking multiple plugins.
 
-The project introduced the modular `modules/` structure in 1.8.0; 1.9.12–1.9.13 settled the architecture (E-1): `WPCleanAdmin\Modules\*` is the single authoritative runtime system, and the dead legacy classes under the root `includes/class-wpca-*.php` were archived into `archive/legacy-includes-1.9.12/` (read-only); 1.9.17 completed the settings-page asset extraction (E-2) and the >200-line file governance (A-3). The current version is **1.10.7** (root `VERSION` is the single source); the Chinese display name is 「后台优化」 and the English brand is WP Clean Admin.
+The project introduced the modular `modules/` structure in 1.8.0; 1.9.12–1.9.13 settled the architecture (E-1): `WPCleanAdmin\Modules\*` is the single authoritative runtime system, and the dead legacy classes under the root `includes/class-wpca-*.php` were archived into `archive/legacy-includes-1.9.12/` (read-only); 1.9.17 completed the settings-page asset extraction (E-2) and the >200-line file governance (A-3). The current version is **1.10.7** (root `VERSION` is the single source); the Chinese display name is 「后台优化」 and the English brand is Admin Clean Kit.
 
 ## 2. Goals and Non-Goals
 
@@ -50,7 +50,7 @@ The project introduced the modular `modules/` structure in 1.8.0; 1.9.12–1.9.1
 | Autoloading | `includes/autoload.php` (kebab-case → file name) | `WPCleanAdmin\Modules\*` → `includes/modules/{admin,core,utilities}/...`; `WPCleanAdmin\AJAX\Response` → `includes/ajax/response-ajax.php`; the bootstrap only requires this loader, with no fallback |
 | Code organization | Namespaces + task traits + composed traits | No source file exceeds 200 lines (except registered exemptions); public APIs stay stable; see `.github/CONTRIBUTING.md` §4.5 |
 | Front end | Native admin jQuery and plain CSS, no build step | Assets are injected through `wp_enqueue_script`/`wp_enqueue_style`; settings page assets live in `modules/admin/settings/assets/` |
-| Internationalization | `WPCA_TEXT_DOMAIN = 'wp-clean-admin'`, POT/PO/MO | Translation files live in `wpcleanadmin/languages/` |
+| Internationalization | `WPCA_TEXT_DOMAIN = 'admin-clean-kit'`, POT/PO/MO | Translation files live in `wpcleanadmin/languages/` |
 | Tooling | Composer + PHPUnit + PHPCS | Configuration files are ready (`phpunit.xml.dist`, `phpcs.xml.dist`); 1.10.7 verified: PHPUnit 96/404, PHPCS 140/0, lint 144/0, JS 7/0, coverage 22.79% (non-blocking) |
 | Release | GitHub Actions CI green → automatic Release via `release.yml` | Single long-lived branch `main`; see `.github/CONTRIBUTING.md` §9.4 |
 | License | GPLv2 or later | See [`LICENSE`](../LICENSE) |
@@ -61,7 +61,7 @@ The project introduced the modular `modules/` structure in 1.8.0; 1.9.12–1.9.1
 
 ```mermaid
 flowchart TD
-    A[wp-clean-admin.php<br/>bootstrap main file] --> B[includes/autoload.php<br/>PSR-4 autoloading]
+    A[admin-clean-kit.php<br/>bootstrap main file] --> B[includes/autoload.php<br/>PSR-4 autoloading]
     A --> C[wpca_init @ plugins_loaded]
     C --> D[Modules\\Core\\Classes\\Core]
     D --> E[Security_Headers / Security_Hardening / Diagnostics_Health<br/>directly instantiated and registered by Core::init]
@@ -76,12 +76,12 @@ flowchart TD
 
 | Step | Location | Behaviour |
 |------|----------|-----------|
-| Constant definitions | `wpcleanadmin/wp-clean-admin.php:23-26` | `WPCA_VERSION`, `WPCA_PLUGIN_DIR`, `WPCA_PLUGIN_URL`, `WPCA_TEXT_DOMAIN` |
-| Autoload registration | `wp-clean-admin.php:29-31`, `includes/autoload.php:32-105` | PSR-4 mapping for the module classes and `WPCleanAdmin\AJAX\Settings`; fallback loader at `:40-60` |
-| Initialization hook | `wp-clean-admin.php:70-101` | `plugins_loaded` → `wpca_init()`: loads the textdomain (`:76`) and instantiates `Core::getInstance()` (`:81-83`); exceptions are logged |
+| Constant definitions | `wpcleanadmin/admin-clean-kit.php:23-26` | `WPCA_VERSION`, `WPCA_PLUGIN_DIR`, `WPCA_PLUGIN_URL`, `WPCA_TEXT_DOMAIN` |
+| Autoload registration | `admin-clean-kit.php:29-31`, `includes/autoload.php:32-105` | PSR-4 mapping for the module classes and `WPCleanAdmin\AJAX\Settings`; fallback loader at `:40-60` |
+| Initialization hook | `admin-clean-kit.php:70-101` | `plugins_loaded` → `wpca_init()`: loads the textdomain (`:76`) and instantiates `Core::getInstance()` (`:81-83`); exceptions are logged |
 | Core assembly | `modules/core/classes/class-wpca-core.php:97-112` | Includes core functions and default settings; `Core::init()` **directly instantiates and registers** `Security_Headers`, `Security_Hardening`, `Diagnostics_Health` (each gated by its settings), then `Module_Loader` loads `modules/`; never loads `archive/` legacy code |
 | Module loading | `modules/core/classes/class-wpca-module-loader.php:90-120` | `safe_init()` catches `Throwable`; order: `Settings` → `Error_Handler` → `Dashboard/Menu_Manager/Menu_Customizer/Permissions/User_Roles/Login` → `Cache/Helpers/i18n/Resources` |
-| Activation / deactivation | `wp-clean-admin.php` | Activation merges the default settings and calls `flush_rewrite_rules()`; deactivation only flushes; no data is deleted |
+| Activation / deactivation | `admin-clean-kit.php` | Activation merges the default settings and calls `flush_rewrite_rules()`; deactivation only flushes; no data is deleted |
 | Uninstall | `uninstall.php` | Deletes `wpca_*` options/transients/usermeta; clears WP-Cron events and the file cache directory (`uploads/wpca-cache`); since 1.10.7 all DELETE statements use `$wpdb->prepare()` |
 
 ### 4.3 Configuration and data flow
@@ -97,7 +97,7 @@ flowchart LR
     H --> W[Admin interface / login page / database and cache behaviour]
 ```
 
-- **Write path**: the settings page uses `register_setting('wp-clean-admin', 'wpca_settings')` and the menu customizer AJAX writes `wpca_menu_customizer_settings`; both go through recursive sanitization. The `wpca_update_settings` filter allows third-party intervention before the write (`includes/wpca-core-settings-functions.php`). The three handler methods in `includes/ajax/settings-ajax.php` that were never registered were removed in 1.9.18; only the backward-compatible `Settings::sanitize_settings()` proxy remains (the single sanitization implementation is `Helpers::sanitize_settings()`).
+- **Write path**: the settings page uses `register_setting('admin-clean-kit', 'wpca_settings')` and the menu customizer AJAX writes `wpca_menu_customizer_settings`; both go through recursive sanitization. The `wpca_update_settings` filter allows third-party intervention before the write (`includes/wpca-core-settings-functions.php`). The three handler methods in `includes/ajax/settings-ajax.php` that were never registered were removed in 1.9.18; only the backward-compatible `Settings::sanitize_settings()` proxy remains (the single sanitization implementation is `Helpers::sanitize_settings()`).
 - **Read path**: `wpca_get_settings()` (`wpca-core-settings-functions.php`) reads the option; since 1.9.18 it is memoized per request (`$GLOBALS['wpca_settings_cache']`), and the write path `wpca_update_settings()` invalidates that cache automatically (OPT-008).
 - **Cache**: `Utilities\Classes\Cache` provides `get/set/delete/clear` and dispatches to the `memory` / `database` / `file` backends; the file backend uses JSON (PHP `serialize` is no longer used).
 
@@ -114,7 +114,7 @@ flowchart LR
 
 ```text
 wpcleanadmin/
-├── wp-clean-admin.php              # Bootstrap main file: constants, autoload, init, activation/deactivation
+├── admin-clean-kit.php              # Bootstrap main file: constants, autoload, init, activation/deactivation
 ├── uninstall.php                   # Uninstall cleanup
 ├── includes/
 │   ├── autoload.php                # kebab-case class → file name autoloading

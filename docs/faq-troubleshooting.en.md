@@ -1,4 +1,4 @@
-# WP Clean Admin FAQ and Troubleshooting Guide (English)
+# Admin Clean Kit FAQ and Troubleshooting Guide (English)
 
 > **Applies to**: 1.11.1  |  **Last updated**: 2026-12-09  |  **Status**: User documentation
 > The Chinese display name is 「后台优化」 and the settings entry is **Settings > Clean Admin / 后台优化**. Read first: [`installation-guide.en.md`](installation-guide.en.md), [`user-guide.en.md`](user-guide.en.md). This document lists **known behaviours of the current version**; defect tracking lives in [`优化建议.md`](优化建议.md) and [`tasks.md`](tasks.md).
@@ -18,7 +18,7 @@
 ## 1. Frequently Asked Questions
 
 **Q1: Where do I configure the plugin after activation?**
-Admin → **Settings > Clean Admin / 后台优化**, with eight tabs: General / Menu / Cleanup / Performance / Access / Security / Login / Diagnostics. The seven settings tabs contain 32 fields; Menu is an independently rendered menu manager. The plugin list also shows a Settings shortcut link (`wp-clean-admin.php`).
+Admin → **Settings > Clean Admin / 后台优化**, with eight tabs: General / Menu / Cleanup / Performance / Access / Security / Login / Diagnostics. The seven settings tabs contain 32 fields; Menu is an independently rendered menu manager. The plugin list also shows a Settings shortcut link (`admin-clean-kit.php`).
 
 **Q2: Why do I see no change after enabling menu customization?**
 First open **Settings > Clean Admin / 后台优化 → Menu** and confirm the target menu's "Show" checkbox is ticked and the order was saved. The Settings top-level menu and the plugin's own page are protected and cannot be hidden. Of the five AJAX actions, the four menu customizer actions (`wpca_save_menu_customizer`, `wpca_reset_menu_customizer`, `wpca_export_menu_customizer`, `wpca_import_menu_customizer`) are registered unconditionally; `wpca_dashboard_stats` is the fifth. Menu data uses `wpca_menu_customizer_settings` as its **single data source**, and legacy `wpca_settings.menu_customizer` data is migrated idempotently on first read. If nothing changes, confirm that the `admin-ajax.php` request in your browser's Network panel returns `success:true`, then flush your object cache and retry.
@@ -63,7 +63,7 @@ No. The runtime does not emit Content-Security-Policy. Do not treat CSP as an im
 
 | Symptom | Likely cause | How to check | Remedy | Reference |
 |---------|--------------|--------------|--------|-----------|
-| Settings page blank / JS errors | Assets not loaded | In Network, check that `assets/js/wpca-settings.js` and `assets/css/wpca-settings.css` return 200 | Make sure the plugin directory is named `wp-clean-admin` and re-upload the complete package | Installation §2 |
+| Settings page blank / JS errors | Assets not loaded | In Network, check that `assets/js/wpca-settings.js` and `assets/css/wpca-settings.css` return 200 | Make sure the plugin directory is named `admin-clean-kit` and re-upload the complete package | Installation §2 |
 | Save AJAX returns `Invalid nonce` | Expired nonce, or `_wpnonce` not sent | Inspect the request payload in Network | Reload the settings page to obtain a fresh nonce | API docs §2 |
 | Save AJAX returns `Insufficient permissions` | The current user lacks `manage_options` | Check the user role | Use an administrator account | User guide §1 |
 | Menu customization saves but has no effect | Object cache not flushed / migrated data not written | Compare `wpca_menu_customizer_settings` with `wpca_settings`; inspect the Network response | Four menu actions are registered unconditionally with a single data source; flush the object cache and retry | Q2 |
@@ -83,13 +83,13 @@ No. The runtime does not emit Content-Security-Policy. Do not treat CSP as an im
 3. **Browser developer tools**: check console errors, the `admin-ajax.php` requests and responses in Network, and the settings page semantic IDs (`wpca-settings-tabs` and so on).
 4. **Database verification**: query `wpca_%` in `wp_options`; the cache entry prefix is `wpca_cache_%`; user meta uses the `wpca_` prefix; 2FA uses `wpca_two_factor_enabled` / `wpca_two_factor_secret`.
 5. **Autoload smoke test**: `tests/PluginAutoloadSmokeTest.php` verifies that the classes load (requires a PHP environment; executed by CI).
-6. **Version verification**: the root `VERSION` file is the single source of truth; `Version:` and `WPCA_VERSION` in `wpcleanadmin/wp-clean-admin.php` are synchronized by `tools/version-sync.php --write`. Run `php tools/version-sync.php` to verify consistency. Version history lives in `CHANGELOG.md`.
+6. **Version verification**: the root `VERSION` file is the single source of truth; `Version:` and `WPCA_VERSION` in `wpcleanadmin/admin-clean-kit.php` are synchronized by `tools/version-sync.php --write`. Run `php tools/version-sync.php` to verify consistency. Version history lives in `CHANGELOG.md`.
 
 ## 4. Emergency Recovery
 
 | Scenario | Steps |
 |----------|-------|
-| The plugin makes the admin unusable | Rename the `wp-content/plugins/wp-clean-admin` directory (for example to `wp-clean-admin.disabled`); WordPress deactivates it automatically. Then investigate |
+| The plugin makes the admin unusable | Rename the `wp-content/plugins/admin-clean-kit` directory (for example to `admin-clean-kit.disabled`); WordPress deactivates it automatically. Then investigate |
 | Unexpected database writes | Restore the `wpca_%` rows in `wp_options` from a site backup, or run `DELETE FROM wp_options WHERE option_name LIKE 'wpca_%'` (**back up with operations tools first**). The plugin does not provide database backup/restore |
 | Locked out by 2FA | Clear that user's `wpca_two_factor_enabled` / `wpca_two_factor_secret` through the database (back up first), or restore a site backup |
 | All AJAX calls fail | Check that `admin-ajax.php` is reachable, that the nonce field name is `_wpnonce`, the action string is `wpca_ajax_nonce`, and that you are using an administrator account |
@@ -109,7 +109,7 @@ No. The runtime does not emit Content-Security-Policy. Do not treat CSP as an im
 |------------------|---------------------------|------|------------|---------|
 | 1.5 | 1.10.7 | 2026-12-09 | Tanox | Corrected GD-absent behaviour, CSP boundary, 2FA meta, uninstall cleanup, multisite, read-only database statistics and the five AJAX actions |
 | 1.4 | 1.10.0 | 2026-12-07 | Tanox | Documented the Menu tab, hidden-item recovery and protected menus; aligned with `FAQ与故障排除.md` v1.5 |
-| 1.3 | 1.9.19 | 2026-12-02 | Tanox | Diagnostics tab delivered (switch, 12-hour report cache, `#wpca-health-notice`); settings entry corrected to `options-general.php?page=wp-clean-admin` |
+| 1.3 | 1.9.19 | 2026-12-02 | Tanox | Diagnostics tab delivered (switch, 12-hour report cache, `#wpca-health-notice`); settings entry corrected to `options-general.php?page=admin-clean-kit` |
 | 1.2 | 1.9.18 | 2026-12-01 | Tanox | Synced the login protection wording: Q4/Q5 and the matrix now reflect switches that are off by default and 2FA binding on the profile page; aligned with `FAQ与故障排除.md` v1.3 |
 | 1.1 | 1.9.18 | 2026-11-25 | Tanox | Added the post-upgrade data migration entry (Q13); corrected the 2FA recovery-code statement; aligned with `FAQ与故障排除.md` v1.2 |
 | 1.0 | 1.9.18 | 2026-11-25 | Tanox | English mirror of `FAQ与故障排除.md`: 12 FAQ entries, troubleshooting matrix, diagnostics, emergency recovery and the pre-submission checklist |

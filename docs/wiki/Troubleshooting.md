@@ -1,11 +1,11 @@
 # 故障排除
 
 > **适用基线**：1.10.7　|　**更新日期**：2026-12-09　|　**状态**：Wiki 排障页
-> 中文显示名为「后台优化」，英文品牌为 WP Clean Admin；设置入口为 **设置 > Clean Admin / 后台优化**。
+> 中文显示名为「后台优化」，英文品牌为 Admin Clean Kit；设置入口为 **设置 > Clean Admin / 后台优化**。
 
 ## 插件列表名称为空
 
-确认 `wpcleanadmin/languages/wp-clean-admin-zh_CN.mo` 未把英文品牌名 `WP Clean Admin` 翻译为空字符串。中文显示名「后台优化」可翻译，品牌名按约定保留原文。
+确认 `wpcleanadmin/languages/admin-clean-kit-zh_CN.mo` 未把英文品牌名 `Admin Clean Kit` 翻译为空字符串。中文显示名「后台优化」可翻译，品牌名按约定保留原文。
 
 ## 设置页空白或页签不切换
 
@@ -17,7 +17,7 @@
 
 ## 菜单隐藏后无法恢复
 
-1. 直接访问 `wp-admin/options-general.php?page=wp-clean-admin`。
+1. 直接访问 `wp-admin/options-general.php?page=admin-clean-kit`。
 2. 进入「菜单」页签重新勾选并保存。
 3. 如仍无法进入，停用插件，或删除数据库选项 `wpca_menu_customizer_settings`。
 

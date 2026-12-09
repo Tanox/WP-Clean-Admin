@@ -1,4 +1,4 @@
-# WP Clean Admin 安全增强规范
+# Admin Clean Kit 安全增强规范
 
 > **状态**：历史/设计层规范　|　**适用基线**：1.10.7　|　**更新日期**：2026-12-09
 > **现行边界**：本文保留当时需求正文；当前实现包括隐藏版本号、XML-RPC 关闭、REST 匿名请求限制、后台/指定页面访问限制与 `permissions.restrict_features`。REST 限制不是完整关闭；运行期不发送 CSP；GD 缺失时验证码钩子不注册；2FA user meta 为 `wpca_two_factor_enabled` / `wpca_two_factor_secret`。
@@ -14,7 +14,7 @@
 系统SHALL提供隐藏WordPress版本信息的功能
 
 #### Scenario: 成功隐藏WordPress版本信息
-- **WHEN** 管理员在WP Clean Admin设置页面启用了隐藏WordPress版本信息的选项
+- **WHEN** 管理员在Admin Clean Kit设置页面启用了隐藏WordPress版本信息的选项
 - **THEN** 网站的前端和后端将不再显示WordPress版本信息
 - **AND** 网站的HTTP响应头中将不再包含WordPress版本信息
 
@@ -22,7 +22,7 @@
 系统SHALL提供禁用XML-RPC的功能
 
 #### Scenario: 成功禁用XML-RPC
-- **WHEN** 管理员在WP Clean Admin设置页面禁用了XML-RPC
+- **WHEN** 管理员在Admin Clean Kit设置页面禁用了XML-RPC
 - **THEN** 网站的XML-RPC功能将被禁用
 - **AND** 外部服务将无法通过XML-RPC访问网站
 
@@ -30,7 +30,7 @@
 系统SHALL提供限制REST API访问的功能
 
 #### Scenario: 成功限制REST API访问
-- **WHEN** 管理员在WP Clean Admin设置页面启用了REST API访问限制
+- **WHEN** 管理员在Admin Clean Kit设置页面启用了REST API访问限制
 - **THEN** 只有认证用户才能访问网站的REST API
 - **AND** 未认证用户将无法访问REST API
 
@@ -38,7 +38,7 @@
 系统SHALL提供限制管理后台访问的功能
 
 #### Scenario: 成功限制管理后台访问
-- **WHEN** 管理员在WP Clean Admin设置页面启用了管理后台访问限制
+- **WHEN** 管理员在Admin Clean Kit设置页面启用了管理后台访问限制
 - **THEN** 只有具有管理权限的用户才能访问WordPress后台
 - **AND** 未授权用户将被重定向到网站首页
 
@@ -46,7 +46,7 @@
 系统SHALL提供限制特定管理页面访问的功能
 
 #### Scenario: 成功限制特定管理页面访问
-- **WHEN** 管理员在WP Clean Admin设置页面设置了特定管理页面的访问限制
+- **WHEN** 管理员在Admin Clean Kit设置页面设置了特定管理页面的访问限制
 - **THEN** 只有具有管理权限的用户才能访问被限制的管理页面
 - **AND** 未授权用户将被重定向到管理仪表盘
 
@@ -54,7 +54,7 @@
 系统SHALL提供过滤用户权限的功能
 
 #### Scenario: 成功过滤用户权限
-- **WHEN** 管理员在WP Clean Admin设置页面启用了权限过滤功能
+- **WHEN** 管理员在Admin Clean Kit设置页面启用了权限过滤功能
 - **THEN** 系统将根据设置过滤用户的权限
 - **AND** 非管理员用户将被限制访问某些功能
 
@@ -64,7 +64,7 @@
 系统SHALL允许配置各个安全功能的启用状态
 
 #### Scenario: 成功配置安全功能
-- **WHEN** 管理员在WP Clean Admin设置页面配置了各个安全功能
+- **WHEN** 管理员在Admin Clean Kit设置页面配置了各个安全功能
 - **THEN** 系统将只应用启用的安全功能
 - **AND** 管理员可以根据网站需求调整安全设置
 

@@ -115,13 +115,13 @@ class Login_Captcha {
         ?>
         <div class="wpca-captcha-form">
             <p>
-                <label for="wpca_captcha"><?php echo \esc_html( \__( 'CAPTCHA', 'wp-clean-admin' ) ); ?></label>
+                <label for="wpca_captcha"><?php echo \esc_html( \__( 'CAPTCHA', 'admin-clean-kit' ) ); ?></label>
                 <br />
                 <img src="<?php echo \esc_url( $captcha_url ); ?>" alt="CAPTCHA" class="wpca-captcha-image" />
                 <br />
-                <input type="text" name="wpca_captcha" id="wpca_captcha" class="input" value="" size="20" maxlength="6" autocomplete="off" placeholder="<?php echo \esc_attr( \__( 'Enter CAPTCHA code', 'wp-clean-admin' ) ); ?>" />
+                <input type="text" name="wpca_captcha" id="wpca_captcha" class="input" value="" size="20" maxlength="6" autocomplete="off" placeholder="<?php echo \esc_attr( \__( 'Enter CAPTCHA code', 'admin-clean-kit' ) ); ?>" />
                 <br />
-                <small><a href="<?php echo \esc_url( $current_url ); ?>" class="wpca-refresh-captcha"><?php echo \esc_html( \__( 'Refresh CAPTCHA', 'wp-clean-admin' ) ); ?></a></small>
+                <small><a href="<?php echo \esc_url( $current_url ); ?>" class="wpca-refresh-captcha"><?php echo \esc_html( \__( 'Refresh CAPTCHA', 'admin-clean-kit' ) ); ?></a></small>
             </p>
         </div>
         <?php
@@ -144,7 +144,7 @@ class Login_Captcha {
         // 该过滤器仅在验证码启用时注册，因此此处必须校验验证码：
         // 若请求未携带 wpca_captcha 字段，直接拒绝，避免“不提交字段即绕过验证码”。
         if ( ! isset( $_POST['wpca_captcha'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
-            return new \WP_Error( 'invalid_captcha', \__( 'Invalid CAPTCHA code. Please try again.', 'wp-clean-admin' ) );
+            return new \WP_Error( 'invalid_captcha', \__( 'Invalid CAPTCHA code. Please try again.', 'admin-clean-kit' ) );
         }
 
         $raw_code       = ( function_exists( '\wp_unslash' ) && is_scalar( $_POST['wpca_captcha'] ) ) // phpcs:ignore WordPress.Security.NonceVerification.Missing -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
@@ -167,7 +167,7 @@ class Login_Captcha {
             || '' === (string) $stored_code
             || ! hash_equals( strtoupper( (string) $stored_code ), strtoupper( (string) $submitted_code ) )
         ) {
-            return new \WP_Error( 'invalid_captcha', \__( 'Invalid CAPTCHA code. Please try again.', 'wp-clean-admin' ) );
+            return new \WP_Error( 'invalid_captcha', \__( 'Invalid CAPTCHA code. Please try again.', 'admin-clean-kit' ) );
         }
 
         // 校验通过后立即失效，防止同一验证码被重放

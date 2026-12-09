@@ -1,6 +1,6 @@
 <?php
 /**
- * WP Clean Admin uninstall routine
+ * Admin Clean Kit uninstall routine
  *
  * Removes all plugin data (options, transients, user meta) when the plugin
  * is deleted through the WordPress admin. Triggered by WordPress core only.

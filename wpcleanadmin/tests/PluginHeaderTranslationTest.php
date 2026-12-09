@@ -2,7 +2,7 @@
 /**
  * Plugin header translation tests
  *
- * 插件列表读取 wp-clean-admin.php 的插件头 Description，而非 readme.txt。
+ * 插件列表读取 admin-clean-kit.php 的插件头 Description，而非 readme.txt。
  * 本测试锁定该描述在 POT / PO / MO 三处均有对应译文，避免语言包升级时漏译。
  *
  * @package WPCleanAdmin
@@ -41,9 +41,9 @@ class PluginHeaderTranslationTest extends TestCase {
      */
     public function test_catalogs_contain_plugin_header_description( string $source, string $zh_text ): void {
         $dir  = dirname( __DIR__ ) . '/languages/';
-        $pot  = (string) file_get_contents( $dir . 'wp-clean-admin.pot' );
-        $zh   = (string) file_get_contents( $dir . 'wp-clean-admin-zh_CN.po' );
-        $en   = (string) file_get_contents( $dir . 'wp-clean-admin-en_US.po' );
+        $pot  = (string) file_get_contents( $dir . 'admin-clean-kit.pot' );
+        $zh   = (string) file_get_contents( $dir . 'admin-clean-kit-zh_CN.po' );
+        $en   = (string) file_get_contents( $dir . 'admin-clean-kit-en_US.po' );
         $line = 'msgid "' . $source . '"';
 
         $this->assertStringContainsString( $line, $pot );
@@ -64,7 +64,7 @@ class PluginHeaderTranslationTest extends TestCase {
     public function test_compiled_zh_mo_contains_translation( string $source, string $zh_text ): void {
         unset( $source );
 
-        $mo = (string) file_get_contents( dirname( __DIR__ ) . '/languages/wp-clean-admin-zh_CN.mo' );
+        $mo = (string) file_get_contents( dirname( __DIR__ ) . '/languages/admin-clean-kit-zh_CN.mo' );
         $this->assertStringContainsString( $zh_text, $mo );
     }
 }

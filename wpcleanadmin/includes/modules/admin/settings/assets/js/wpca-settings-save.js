@@ -1,5 +1,5 @@
 /**
- * WP Clean Admin Settings — 保存提示与 AJAX
+ * Admin Clean Kit Settings — 保存提示与 AJAX
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
  * @version 1.11.1

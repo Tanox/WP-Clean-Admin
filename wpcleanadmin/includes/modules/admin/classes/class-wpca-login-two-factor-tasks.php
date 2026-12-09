@@ -62,16 +62,6 @@ trait LoginTwoFactorTasks {
     }
 
     /**
-     * Get QR code URL (delegated)
-     *
-     * @param int $user_id 参数说明.
-     * @return string
-     */
-    public function get_qr_code_url( $user_id ) {
-        return $this->two_factor->get_qr_code_url( $user_id );
-    }
-
-    /**
      * Render two-factor form (delegated)
      *
      * @return void

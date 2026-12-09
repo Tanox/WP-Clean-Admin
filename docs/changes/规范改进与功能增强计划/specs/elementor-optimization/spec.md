@@ -9,7 +9,7 @@
 系统SHALL提供清理 Elementor 缓存数据的功能
 
 #### Scenario: 清理 Elementor 缓存
-- **WHEN** 管理员在 WP Clean Admin 清理页面点击了清理 Elementor 缓存
+- **WHEN** 管理员在 Admin Clean Kit 清理页面点击了清理 Elementor 缓存
 - **THEN** 系统将清理 Elementor 的所有缓存数据
 - **AND** 缓存包括：CSS 缓存、字体缓存、数据缓存
 - **AND** 系统将显示清理结果
