@@ -34,8 +34,8 @@ trait SettingsEnqueueTasks {
             return;
         }
 
-        $plugin_url     = defined( 'WPCA_PLUGIN_URL' ) ? WPCA_PLUGIN_URL : '';
-        $plugin_version = defined( 'WPCA_VERSION' ) ? WPCA_VERSION : '1.8.0';
+        $plugin_url     = function_exists( '\wpca_get_plugin_url' ) ? \wpca_get_plugin_url() : ( defined( 'WPCA_PLUGIN_URL' ) ? WPCA_PLUGIN_URL : '' );
+        $plugin_version = function_exists( '\wpca_get_version' ) ? \wpca_get_version() : ( defined( 'WPCA_VERSION' ) ? WPCA_VERSION : '0.0.0' );
 
         if ( function_exists( 'wp_enqueue_style' ) ) {
             \wp_enqueue_style(

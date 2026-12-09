@@ -23,7 +23,7 @@
 | 接口类型 | 当前状态 | 依据 |
 |----------|----------|------|
 | REST API | **不存在**：运行时代码无 `register_rest_route` / `rest_api_init` 注册 | 全仓运行时扫描为 0 匹配 |
-| AJAX | **4 个已注册**（均登录用户可用，无 `wp_ajax_nopriv_*`；1.9.18 起无条件注册） | `modules/admin/classes/class-wpca-menu-customizer.php` |
+| AJAX | **5 个已注册**（均登录用户可用，无 `wp_ajax_nopriv_*`）：菜单定制器 4 个（1.9.18 起无条件注册）+ 仪表盘统计 1 个（`wpca_dashboard_stats`） | `modules/admin/classes/class-wpca-menu-customizer.php`、`modules/admin/classes/class-wpca-dashboard.php` |
 | 设置 AJAX 处理器 | 原 3 个方法已于 1.9.18 移除，仅保留消毒代理 | `includes/ajax/settings-ajax.php` |
 | 全局 `wpca_*` 函数 | 运行期加载，供插件内部与扩展代码调用 | `includes/wpca-core-*-functions.php` |
 | 对外过滤器 | 1 个：`wpca_update_settings` | `includes/wpca-core-settings-functions.php:73` |
@@ -39,13 +39,13 @@
 | Nonce | 字段 `_wpnonce`，动作串 `wpca_ajax_nonce`；菜单定制器用 `wp_verify_nonce()` 手动校验（非 `check_ajax_referer`） |
 | 能力 | `current_user_can('manage_options')`，不满足返回 `{success:false, error_code:1002, ...}` |
 | 内容类型 | `application/x-www-form-urlencoded` |
-| 统一响应 DTO | `WPCleanAdmin\AJAX\Response`（`includes/ajax/response-ajax.php`）：成功 `{success:true, message, data}`；失败 `{success:false, error_code, message, data}`；4 个 handler 全部使用 |
+| 统一响应 DTO | `WPCleanAdmin\AJAX\Response`（`includes/ajax/response-ajax.php`）：成功 `{success:true, message, data}`；失败 `{success:false, error_code, message, data}`；5 个 handler 全部使用 |
 
 Nonce 生成示例（后台页面内）：`wp_create_nonce( 'wpca_ajax_nonce' )`；渲染处见 `modules/admin/classes/class-wpca-dashboard-widget-tasks.php:108`。
 
 ## 3. 已注册 AJAX 接口
 
-四个接口共用私有校验 `MenuCustomizerAjaxTasks::verify_ajax_request()`（`modules/admin/classes/class-wpca-menu-customizer-ajax-tasks.php:31-49`）：nonce 失败 → `{success:false, error_code:1007, message:"Invalid nonce"}`；权限不足 → `{success:false, error_code:1002, message:"Insufficient permissions"}`。响应统一经 `WPCleanAdmin\AJAX\Response` 输出。
+菜单定制器四个接口共用私有校验 `MenuCustomizerAjaxTasks::verify_ajax_request()`（`modules/admin/classes/class-wpca-menu-customizer-ajax-tasks.php:31-49`）：nonce 失败 → `{success:false, error_code:1007, message:"Invalid nonce"}`；权限不足 → `{success:false, error_code:1002, message:"Insufficient permissions"}`。响应统一经 `WPCleanAdmin\AJAX\Response` 输出。
 
 ### 3.1 保存菜单定制设置
 
@@ -98,6 +98,17 @@ jQuery.post( ajaxurl, {
 | 失败响应 | `{"success":false,"error_code":1005,"message":"Failed to import menu customizer settings","data":{}}` |
 | 实现 | `class-wpca-menu-customizer-ajax-tasks.php` |
 
+### 3.5 仪表盘统计数据（骨架异步填充）
+
+| 项目 | 内容 |
+|------|------|
+| 路径 / 方法 | `POST /wp-admin/admin-ajax.php` |
+| `action` | `wpca_dashboard_stats` |
+| 参数 | `_wpnonce`（string，必填） |
+| 成功响应 | `{"success":true,"message":"","data":{...}}`，`data` 为仪表盘统计项数组 |
+| 失败响应 | nonce 失败 → `{"success":false,"error_code":1007,"message":"Invalid nonce"}`；权限不足 → `{"success":false,"error_code":1002,"message":"Insufficient permissions"}` |
+| 代码 | 注册 `class-wpca-dashboard.php`；实现 `class-wpca-dashboard-ajax-tasks.php`（校验 `DashboardAjaxTasks::verify_dashboard_ajax_request()`） |
+
 ## 4. 已移除的设置处理器
 
 `WPCleanAdmin\AJAX\Settings`（`includes/ajax/settings-ajax.php`）原定义 `save_settings()` / `get_settings()` / `reset_settings()` 三个方法，但从未注册 `wp_ajax_*`，且其写入路径绕过 `register_setting` 的验证白名单。**1.9.18 起已移除这三个处理器**，文件仅保留向后兼容的消毒代理：
@@ -124,7 +135,7 @@ WPCleanAdmin\AJAX\Settings::sanitize_settings( $value ); // 委托 Helpers::getI
 | `ERROR_AUTH` | 1007 | Authentication failed. Please log in again. |
 | `ERROR_UNKNOWN` | 9999 | An unknown error occurred. Please try again.（兜底） |
 
-> 说明：1.9.18 起 4 个 handler 的错误响应统一携带 `error_code`（`WPCA_Errors`），客户端可直接按错误码分支处理。
+> 说明：1.9.18 起 handler 的错误响应统一携带 `error_code`（`WPCA_Errors`），客户端可直接按错误码分支处理。
 
 ## 6. 全局函数 API
 
@@ -167,7 +178,7 @@ WPCleanAdmin\AJAX\Settings::sanitize_settings( $value ); // 委托 Helpers::getI
 
 | 问题 | 状态（1.9.18） | 说明 |
 |------|---------------|------|
-| 响应载荷不统一 | **已修复** | 4 个 handler 统一经 `WPCleanAdmin\AJAX\Response` 输出，错误响应携带 `error_code` |
+| 响应载荷不统一 | **已修复** | 5 个 handler 统一经 `WPCleanAdmin\AJAX\Response` 输出，错误响应携带 `error_code` |
 | 设置 AJAX 死 handler | **已移除** | 删除 3 个未注册处理器，`sanitize_settings()` 下沉至 `Helpers` 并保留静态代理 |
 | 菜单定制 option 键不一致 / AJAX 未注册 | **已修复** | 统一 `wpca_menu_customizer_settings` 单一数据源，4 个 action 无条件注册，并提供 legacy 迁移 |
 | 无 REST 端点 | 仍为设计取舍 | 本插件对外仅提供 AJAX；如需 REST 可按 `docs/优化建议.md` OPT-012 提案新增 `wpca/v1` 命名空间 |

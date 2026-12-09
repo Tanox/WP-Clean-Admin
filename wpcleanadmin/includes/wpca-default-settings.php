@@ -51,6 +51,7 @@ if ( ! function_exists( 'wpca_default_settings' ) ) {
                 'restrict_admin_access'  => 0,
                 'restrict_specific_pages' => 0,
                 'restricted_pages'        => '',
+                'restrict_features'       => 0,
             ),
             'security'    => array(
                 'hide_wp_version'   => 1,

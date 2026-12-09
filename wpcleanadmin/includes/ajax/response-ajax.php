@@ -66,6 +66,9 @@ final class Response {
     /**
      * 发送 JSON 并终止请求
      *
+     * 优先使用 WordPress 的 `wp_send_json()`；仅在 WordPress 运行时不可用时
+     * （CLI / 单元测试等）走本地兜底路径，兜底路径同样保证输出为合法 JSON。
+     *
      * @param array $dto 响应结构.
      * @return void
      */
@@ -75,8 +78,21 @@ final class Response {
             return;
         }
 
-        header( 'Content-Type: application/json' );
-        echo json_encode( $dto );
+        $json = function_exists( '\wp_json_encode' )
+            ? \wp_json_encode( $dto )
+            : json_encode( $dto ); // phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_encode -- wp_json_encode 不可用时的等价兜底
+
+        if ( ! is_string( $json ) || '' === $json ) {
+            // 编码失败（非法 UTF-8 等）时返回结构完整的降级响应，
+            // 避免前端拿到空响应体后解析失败。
+            $json = '{"success":false,"error_code":9999,"message":"Response encoding failed","data":{}}';
+        }
+
+        if ( ! headers_sent() ) {
+            header( 'Content-Type: application/json; charset=UTF-8' );
+        }
+
+        echo $json; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON 响应体，非 HTML 上下文
         exit;
     }
 }

@@ -20,13 +20,15 @@ tags:
 paths:
   /admin-ajax.php:
     post:
-      tags: [MenuCustomizer]
+      tags: [MenuCustomizer, Dashboard]
       operationId: wpcaAdminAjax
-      summary: 通过 action 字段分发的菜单定制器接口
+      summary: 通过 action 字段分发的后台 AJAX 接口
       description: |
-        四个已注册 action：`wpca_save_menu_customizer`、`wpca_reset_menu_customizer`、
-        `wpca_export_menu_customizer`、`wpca_import_menu_customizer`。
-        注册位置：`wpcleanadmin/includes/modules/admin/classes/class-wpca-menu-customizer.php:95-100`。
+        五个已注册 action：菜单定制器 4 个（`wpca_save_menu_customizer`、
+        `wpca_reset_menu_customizer`、`wpca_export_menu_customizer`、`wpca_import_menu_customizer`）
+        与仪表盘统计 1 个（`wpca_dashboard_stats`）。
+        注册位置：`wpcleanadmin/includes/modules/admin/classes/class-wpca-menu-customizer.php:103-106`、
+        `wpcleanadmin/includes/modules/admin/classes/class-wpca-dashboard.php:82`。
       security:
         - wpcaNonce: []
       requestBody:
@@ -39,6 +41,7 @@ paths:
                 - $ref: '#/components/schemas/ResetMenuCustomizerRequest'
                 - $ref: '#/components/schemas/ExportMenuCustomizerRequest'
                 - $ref: '#/components/schemas/ImportMenuCustomizerRequest'
+                - $ref: '#/components/schemas/DashboardStatsRequest'
               discriminator:
                 propertyName: action
                 mapping:
@@ -46,6 +49,7 @@ paths:
                   wpca_reset_menu_customizer: '#/components/schemas/ResetMenuCustomizerRequest'
                   wpca_export_menu_customizer: '#/components/schemas/ExportMenuCustomizerRequest'
                   wpca_import_menu_customizer: '#/components/schemas/ImportMenuCustomizerRequest'
+                  wpca_dashboard_stats: '#/components/schemas/DashboardStatsRequest'
             examples:
               save:
                 summary: 保存菜单定制设置
@@ -112,6 +116,7 @@ components:
             - wpca_reset_menu_customizer
             - wpca_export_menu_customizer
             - wpca_import_menu_customizer
+            - wpca_dashboard_stats
           description: 分发动作（由 WordPress admin-ajax 读取）
         _wpnonce:
           type: string
@@ -143,6 +148,10 @@ components:
                 - type: object
                 - type: string
               description: JSON 字符串或已解析数组，写入 wpca_menu_customizer_settings
+    DashboardStatsRequest:
+      allOf:
+        - $ref: '#/components/schemas/RequestBase'
+      description: 仪表盘骨架异步填充请求，无额外参数
     AjaxSuccess:
       type: object
       required: [success, message, data]

@@ -66,9 +66,9 @@ class Permissions {
      * @return void
      */
     public function init() {
-        // Add permissions hooks
-        if ( function_exists( 'add_filter' ) ) {
-            \add_filter( 'user_has_cap', array( $this, 'filter_user_capabilities' ), 10, 3 );
+        // 权限过滤按设置开关注册（默认关闭），避免在每次能力检查时执行无谓的过滤。
+        if ( $this->is_feature_restriction_enabled() && function_exists( 'add_filter' ) ) {
+            \add_filter( 'user_has_cap', array( $this, 'filter_user_capabilities' ) );
         }
         // 后台访问限制按设置开关注册（默认关闭，避免影响订阅者等角色的正常后台访问）
         $settings = function_exists( '\wpca_get_settings' ) ? \wpca_get_settings() : array();
@@ -81,7 +81,20 @@ class Permissions {
         }
     }
     /**
+     * 判断是否启用了特权功能限制
+     *
+     * @return bool
+     */
+    private function is_feature_restriction_enabled(): bool {
+        $settings = function_exists( '\wpca_get_settings' ) ? \wpca_get_settings() : array();
+
+        return ! empty( $settings['permissions']['restrict_features'] );
+    }
+    /**
      * Filter user capabilities
+     *
+     * 仅在 `permissions.restrict_features` 开启时生效：移除非管理员用户的
+     * 插件、主题与导入导出能力。管理员以 `manage_options` 能力识别。
      *
      * @param array $allcaps All capabilities assigned to the user.
      * @return array Modified capabilities
@@ -94,9 +107,9 @@ class Permissions {
         if ( isset( $settings['permissions'] ) ) {
             // Restrict access to certain features
             if ( isset( $settings['permissions']['restrict_features'] ) && $settings['permissions']['restrict_features'] ) {
-                // Restrict access to specific capabilities
+                // Restrict access to specific capabilities.
+                // `manage_options` 不在列表内：它是管理员判定依据，缺失时本就无需再次移除。
                 $restricted_caps = array(
-                    'manage_options',
                     'edit_theme_options',
                     'install_plugins',
                     'update_plugins',

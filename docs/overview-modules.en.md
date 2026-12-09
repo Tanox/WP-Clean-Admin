@@ -24,7 +24,7 @@
 | Dashboard | `Admin\Classes\Dashboard` | Stats widget, quick actions (database cleanup/optimization) | `general` / `diagnostics` |
 | Menu management | `Admin\Classes\Menu_Manager` | Remove widgets, simplify menus, clean admin bar, role restrictions | `menu.*`, `general.clean_admin_bar` |
 | Menu customization | `Admin\Classes\Menu_Customizer` | Hide/rename/reorder/group menu items, admin bar nodes, import/export | `wpca_menu_customizer_settings` |
-| Permissions | `Admin\Classes\Permissions` | Feature permissions, admin page access restriction | `permissions.restrict_admin_access`, `permissions.restrict_specific_pages/restricted_pages` |
+| Permissions | `Admin\Classes\Permissions` | Feature permissions, admin page access restriction | `permissions.restrict_admin_access`, `permissions.restrict_specific_pages/restricted_pages`, `permissions.restrict_features` |
 | Roles | `Admin\Classes\User_Roles` | Custom role CRUD, capability adjustment and reset | `user_roles.custom_roles` |
 | Login security | `Admin\Classes\Login*` | CAPTCHA, failure lockout, TOTP 2FA, login page styling (each gated by a setting, off by default) | `login.*`, `security.two_factor_auth` |
 | Performance resources | `Utilities\Classes\Resources` | Emoji/embed/heartbeat/toolbar optimization, REST restriction | `performance.*`, `resources.*` |

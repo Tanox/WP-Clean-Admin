@@ -101,16 +101,20 @@
             不额外要求 @package 标签。
         -->
         <exclude name="Squiz.Commenting.FileComment.MissingPackageTag"/>
-        <!--
-            CLI 覆盖率脚本通过 printf 向 STDOUT 输出纯文本指标，
-            不存在 HTML 输出场景，无需按 HTML 上下文转义。
-        -->
-        <exclude name="WordPress.Security.EscapeOutput.OutputNotEscaped"/>
     </rule>
 
     <!-- Keep security-relevant sniffs enabled -->
     <rule ref="WordPress.Security.EscapeOutput"/>
     <rule ref="WordPress.Security.NonceVerification"/>
     <rule ref="WordPress.Security.SafeRedirect"/>
+
+    <!--
+        按路径限定豁免：CLI 覆盖率脚本通过 printf 向 STDOUT 输出纯文本指标，
+        不存在 HTML 输出场景。该豁免仅作用于 tools/ 目录，
+        插件运行期代码仍受 WordPress.Security.EscapeOutput 全量约束。
+    -->
+    <rule ref="WordPress.Security.EscapeOutput.OutputNotEscaped">
+        <exclude-pattern>*/tools/*</exclude-pattern>
+    </rule>
 
 </ruleset>

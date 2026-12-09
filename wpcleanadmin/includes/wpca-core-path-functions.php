@@ -18,12 +18,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Get plugin URL
  *
+ * 常量缺失时回退到 `plugin_dir_url()`；两者都不可用时返回空串，
+ * 避免拼出 `/assets/...` 这类指向站点根目录的无效 URL。
+ *
  * @param string $path Path relative to plugin directory.
  * @return string Full plugin URL
  */
 function wpca_get_plugin_url( $path = '' ) {
-    $base_url = defined( 'WPCA_PLUGIN_URL' ) ? WPCA_PLUGIN_URL : '';
-    $url      = rtrim( $base_url, '/' );
+    $base_url = defined( 'WPCA_PLUGIN_URL' ) ? (string) WPCA_PLUGIN_URL : '';
+
+    if ( '' === $base_url && function_exists( '\plugin_dir_url' ) ) {
+        $base_url = (string) \plugin_dir_url( dirname( __DIR__ ) . '/' );
+    }
+
+    if ( '' === $base_url ) {
+        return '';
+    }
+
+    $url = rtrim( $base_url, '/' );
     return $url . '/' . ltrim( $path, '/' );
 }
 

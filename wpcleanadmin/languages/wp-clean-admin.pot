@@ -835,7 +835,9 @@ msgid "Not available"
 msgstr ""
 
 #: includes/modules/core/classes/class-wpca-diagnostics-health-checks-tasks.php:56
-msgid "Login CAPTCHA is enabled but the GD extension is unavailable; CAPTCHA enforcement is skipped to avoid locking users out."
+msgid ""
+"Login CAPTCHA is enabled but the GD extension is unavailable; CAPTCHA "
+"enforcement is skipped to avoid locking users out."
 msgstr ""
 
 #: includes/modules/admin/classes/class-wpca-user-roles-data-crud-tasks.php:51
@@ -845,3 +847,13 @@ msgstr ""
 #: includes/modules/admin/classes/class-wpca-user-roles-data-crud-tasks.php:91
 msgid "Built-in roles cannot be deleted"
 msgstr ""
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:112
+msgid "Restrict Privileged Features"
+msgstr "限制特权功能"
+
+#: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:112
+msgid ""
+"Remove plugin, theme and import/export capabilities from users who cannot "
+"manage options."
+msgstr "对不具备管理选项权限的用户移除插件、主题及导入导出能力。"
