@@ -3,32 +3,47 @@
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `WPCA_VERSION` 为派生声明。
 > 变更格式见 `CONTRIBUTING.md` §5；版本更新与同步流程见 `CONTRIBUTING.md` §9 与 [`docs/版本管理规范.md`](docs/版本管理规范.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。
 
+## [Unreleased]
+
+### 修复（Fixed）
+
+- fix(settings): 数值字段校验改为无条件按声明的 `min` / `max` 钳制，非法输入回退字段默认值；此前 `0` 与负数绕过下限，`max_login_attempts=-5`、`lockout_duration=0` 会被原样写入 `wpca_settings`
+- test(settings): 新增低于下限与非法数值输入的回归断言，覆盖 `max_login_attempts` / `lockout_duration` / `cache_expiration`
+
+### 文档（Docs）
+
+- docs(changelog): 合并重复的 `1.10.6` 段落，并将错置于 `1.10.2` 与 `1.10.1` 之间的 `[Unreleased]` 复位至文件顶部
+- docs(install): 中英文安装指南的包校验示例由 `Version: 1.9.18` 更新为当前 `Version: 1.10.6`
+- docs(faq): 中英文 FAQ 的验证码条目与 1.10.2 实现对齐——GD 缺失时 `Login_Captcha::init()` 不注册 `login_form` / `authenticate` 钩子，既不显示也不强制校验，不再错误描述为「拒绝未提供验证码的请求」
+- docs(seo): 重构中英文 README（项目速览、功能矩阵、安装示例、FAQ、相关链接、AI 摘要），新增 `llms.txt`、`CITATION.cff`、`docs/SEO-GEO.md`、`tools/repo_seo_check.py` 与 `tools/repo_seo_lib.py`。
+- docs(seo): 更新 GitHub 仓库 description、20 个 Topics、Homepage 与 Wiki 开关；`assets/social-preview.jpg`（1280×640）已上传并核验 `og:image`。
+- build(release): Release 工作流改为从 `CHANGELOG.md` 提取当前版本段落生成结构化说明；当前 v1.10.1 Release 正文已同步补全（948 字符）。
+- docs(community): 同步 `.github/CONTRIBUTING.md`、`.github/SECURITY.md`、`.github/SUPPORT.md` 的适用基线与安全支持版本表至 1.10.1。
+- docs(wiki): 新增 `docs/wiki/` 首页、安装、配置、FAQ、故障排除页面源文件；GitHub Wiki 首页待网页端初始化。
+- build(version): `version-sync` 覆盖 `CITATION.cff` 与 `llms.txt` 的版本声明。
+- docs(intro): 新增仓库根 `index.html` 项目介绍页与 `assets/intro-*.css` 响应式样式，集中呈现项目定位、功能边界、实现路径、界面预览占位、快速上手与贡献入口；功能描述以当前 README 为准。
+- docs(banner): 中英文 README 横幅改用 `assets/readme-banner.svg`，以浅色留白、细线卡片与薄荷绿点缀替换暗色复杂插画，风格更极简清新。
+- docs(repo): 项目仓库地址统一更新为 `https://github.com/sutchan/WP-Clean-Admin`，覆盖中英文 README、项目介绍页、文档、OpenSpec、插件元数据、语言包与 SEO 检查配置；本地 `origin` 同步指向新地址。作者署名、归档层与历史变更记录保持不变。
+- docs(tasks): 按状态字段复核任务清单，已完成 0 项、迁移 0 项；依据当前 HEAD CI 重评 11 项状态并同步 `tasks-done.md` 归档说明，纯文档变更不提升插件版本。
+- build(ci): PHPCS 清理至 132 文件 0 违规并移除 `continue-on-error`，转为阻塞门禁；覆盖率仍为非阻塞基线。
+- refactor(quality): 补齐 PHPDoc 与安全注释，修复 CAPTCHA 随机数、受限页安全重定向、输出回退转义与严格比较；按职责拆分超限 stub/测试文件，保持 0 个 >200 行 PHP 文件。
+
 ## [1.10.6] - 2026-12-09
 
 ### 变更（Changed）
 
 - ui(settings): 设置页改为继承 WordPress 后台原生风格——水平 nav-tab 式分组、核心 `form-table` 与 `button-primary`，强调色与焦点框跟随 `--wp-admin-theme-color` 等后台配色变量；移除自定义绿色、卡片阴影、左侧轨与 sticky 保存栏
 - refactor(css): 重置 `wpca-admin.css` 遗留的卡片边框与内边距，避免非原生外观；两份设置样式收敛为 118 / 47 行
-- build: 根 `VERSION` 同步至 `1.10.6`，全部受管声明一致
+- i18n: 简体中文显示名由「后台清理」改为「后台优化」；`wp-clean-admin-zh_CN.po` 新增 `WP Clean Admin` 条目并译为「后台优化」，同步仪表盘、设置、健康检查与设置页说明中的品牌名，重新编译 `wp-clean-admin-zh_CN.mo`
+- docs: `README.md`、`docs/项目概述.md` 与 `wpcleanadmin/languages/README.md` 标注中文名「后台优化」；英文品牌名 `WP Clean Admin` 在插件头、`.pot` 与 `en_US` 镜像中保持不变
+- build: 根 `VERSION` 提升至 `1.10.6`，运行 `php tools/version-sync.php --write` 同步全部受管版本声明
 
 ### 验证（Verification）
 
 - 真实 WordPress 7.1.5 + SQLite：1440px 与 390px 视口复验原生水平 Tabs、表单表格块级堆叠与全宽原生按钮；Tab 切换正常、控制台 0 错误，保存按钮继承后台主题色 `rgb(56, 88, 233)`
+- `wp-clean-admin-zh_CN.mo` 实测：`WP Clean Admin` / `Clean Admin` → `后台优化`，`WP Clean Admin Dashboard` / `Settings` / `health check` → `后台优化仪表盘` / `后台优化设置` / `后台优化健康检查`，共 201 条（含 header）
 - `php tools/version-sync.php` 只读校验通过；PHPUnit **78 tests / 344 assertions** 全绿、PHPCS **132 文件 0 违规**、PHP lint **138 文件 0 失败**（含 `tools/`，排除 `vendor/`）、JS 语法 **7 文件 0 失败**、`git diff --check` 通过
 - 覆盖率基线未变，仍为 **22.79%（862/3783 statements）**，低于 70% 阈值，继续作为非阻塞基线保留
-
-## [1.10.6] - 2026-12-09
-
-### 变更（Changed）
-
-- i18n: 简体中文显示名由「后台清理」改为「后台优化」；`wp-clean-admin-zh_CN.po` 新增 `WP Clean Admin` 条目并译为「后台优化」，同步仪表盘、设置、健康检查与设置页说明中的品牌名，重新编译 `wp-clean-admin-zh_CN.mo`
-- docs: `README.md`、`docs/项目概述.md` 与 `wpcleanadmin/languages/README.md` 标注中文名「后台优化」；英文品牌名 `WP Clean Admin` 在插件头、`.pot` 与 `en_US` 镜像中保持不变
-- build: 根 `VERSION` 提升至 `1.10.6`，运行 `php tools/version-sync.php --write` 同步 157 个受管版本声明
-
-### 验证（Verification）
-
-- `wp-clean-admin-zh_CN.mo` 实测：`WP Clean Admin` / `Clean Admin` → `后台优化`，`WP Clean Admin Dashboard` / `Settings` / `health check` → `后台优化仪表盘` / `后台优化设置` / `后台优化健康检查`，共 201 条（含 header）
-- `php tools/version-sync.php` 与 `git diff --check` 通过；PHP lint **135 文件 0 失败**、JS `node --check` **6 文件 0 失败**、PHPUnit **78 tests / 344 assertions** 全绿
 
 ## [1.10.5] - 2026-12-09
 
@@ -115,23 +130,6 @@
 - 便携 PHP 8.3.37：全量 PHP lint **124 文件 0 失败**；JS `node --check` **6 文件 0 失败**
 - 真实 WordPress 7.1.5 + SQLite：设置保存、六个 Tab 页面、安全响应头、XML-RPC 403、验证码 PNG、登录失败锁定、2FA 正确/错误登录、仪表盘 AJAX、菜单排序/隐藏、缓存保护文件、异常 HTTP 500、停用清理 cron 均已实测
 - 兼容边界：未实测 PHP 7.4 / WordPress 5.0 / MySQL 5.6 / 多站点 / Nginx；相关回归仍以 CI 为准
-
-## [Unreleased]
-
-### 文档（Docs）
-
-- docs(seo): 重构中英文 README（项目速览、功能矩阵、安装示例、FAQ、相关链接、AI 摘要），新增 `llms.txt`、`CITATION.cff`、`docs/SEO-GEO.md`、`tools/repo_seo_check.py` 与 `tools/repo_seo_lib.py`。
-- docs(seo): 更新 GitHub 仓库 description、20 个 Topics、Homepage 与 Wiki 开关；`assets/social-preview.jpg`（1280×640）已上传并核验 `og:image`。
-- build(release): Release 工作流改为从 `CHANGELOG.md` 提取当前版本段落生成结构化说明；当前 v1.10.1 Release 正文已同步补全（948 字符）。
-- docs(community): 同步 `.github/CONTRIBUTING.md`、`.github/SECURITY.md`、`.github/SUPPORT.md` 的适用基线与安全支持版本表至 1.10.1。
-- docs(wiki): 新增 `docs/wiki/` 首页、安装、配置、FAQ、故障排除页面源文件；GitHub Wiki 首页待网页端初始化。
-- build(version): `version-sync` 覆盖 `CITATION.cff` 与 `llms.txt` 的版本声明。
-- docs(intro): 新增仓库根 `index.html` 项目介绍页与 `assets/intro-*.css` 响应式样式，集中呈现项目定位、功能边界、实现路径、界面预览占位、快速上手与贡献入口；功能描述以当前 README 为准。
-- docs(banner): 中英文 README 横幅改用 `assets/readme-banner.svg`，以浅色留白、细线卡片与薄荷绿点缀替换暗色复杂插画，风格更极简清新。
-- docs(repo): 项目仓库地址统一更新为 `https://github.com/sutchan/WP-Clean-Admin`，覆盖中英文 README、项目介绍页、文档、OpenSpec、插件元数据、语言包与 SEO 检查配置；本地 `origin` 同步指向新地址。作者署名、归档层与历史变更记录保持不变。
-- docs(tasks): 按状态字段复核任务清单，已完成 0 项、迁移 0 项；依据当前 HEAD CI 重评 11 项状态并同步 `tasks-done.md` 归档说明，纯文档变更不提升插件版本。
-- build(ci): PHPCS 清理至 132 文件 0 违规并移除 `continue-on-error`，转为阻塞门禁；覆盖率仍为非阻塞基线。
-- refactor(quality): 补齐 PHPDoc 与安全注释，修复 CAPTCHA 随机数、受限页安全重定向、输出回退转义与严格比较；按职责拆分超限 stub/测试文件，保持 0 个 >200 行 PHP 文件。
 
 ## [1.10.1] - 2026-12-07
 

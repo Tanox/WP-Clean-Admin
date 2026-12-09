@@ -72,7 +72,7 @@ class SettingsValidationDefaultsTest extends TestCase {
             'general' => array(
             'a' => 1,
             'b' => 2,
-			),
+            ),
             ),
             array( 'general' => array( 'b' => 9 ) )
         );

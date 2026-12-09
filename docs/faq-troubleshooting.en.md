@@ -27,7 +27,7 @@ First open **Settings → Clean Admin → Menu** and confirm the target menu's "
 Settings are written to `wpca_settings` and read on the next request through `wpca_get_settings()` (request-level memoization since 1.9.18; write paths invalidate the cache automatically). If your site uses an object-cache plugin, flush its cache. Field echo was also fixed in 1.9.18: rendering now reads the nested `wpca_settings[group][id]` first and falls back to the standalone option, and the form `name` attribute matches (OPT-003).
 
 **Q4: The login captcha image does not show.**
-Check whether the PHP GD extension is installed. Without it, image generation is skipped safely and login validation rejects requests that carry no captcha. Install GD, restart the web server and retry (see `modules/admin/classes/class-wpca-login-captcha.php`).
+Check whether the PHP GD extension is installed. Since 1.10.2, when GD is unavailable `Login_Captcha::init()` registers neither `login_form` nor `authenticate`, so the captcha is neither displayed nor enforced — this prevents users from being locked out of the login page. Install GD, restart the web server and retry (see `modules/admin/classes/class-wpca-login-captcha.php`).
 
 **Q5: I enabled 2FA and can no longer log in.**
 Use the 6-digit rotating code from your authenticator app; the form nonce field is `wpca_nonce`. If the binding is lost, clear that user's 2FA user meta through the database (back up first) or ask an administrator to help restore access. **Recovery codes are not provided in the current release**; file a request in [`tasks.md`](tasks.md) if you need that capability.

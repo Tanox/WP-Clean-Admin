@@ -26,7 +26,7 @@
 设置写入 `wpca_settings`，由下一次请求通过 `wpca_get_settings()` 读取（1.9.18 起请求级记忆化，写路径自动失效缓存）。若站点使用对象缓存插件，请刷新其缓存。字段回显已在 1.9.18 修复：渲染优先读取嵌套 `wpca_settings[group][id]`，缺失时回退独立 option，表单 `name` 亦同步为 `wpca_settings[group][id]`（OPT-003）。
 
 **Q4：登录验证码图片不显示？**
-先确认 Security 选项卡已勾选「Login CAPTCHA」（1.9.18 起默认关闭，未开启时登录页不出现验证码）。已开启仍不显示，则检查 PHP GD 扩展：缺失时图片生成被安全跳过，同时登录校验会拒绝未提供验证码的请求。安装 GD 后重启 Web 服务并重试（见 `modules/admin/classes/class-wpca-login-captcha.php`）。
+先确认 Security 选项卡已勾选「Login CAPTCHA」（1.9.18 起默认关闭，未开启时登录页不出现验证码）。已开启仍不显示，则检查 PHP GD 扩展：**1.10.2 起 GD 不可用时 `Login_Captcha::init()` 不注册 `login_form` 与 `authenticate` 钩子**，验证码既不会显示也不会强制校验，避免把用户锁在登录页外。安装 GD 后重启 Web 服务并重试（见 `modules/admin/classes/class-wpca-login-captcha.php`）。
 
 **Q5：开启 2FA 后无法登录怎么办？**
 先确认该用户已在个人资料页完成绑定（保存资料生成密钥 → 录入当前 6 位动态码启用）。登录时输入密码后按提示填入验证器 App 的 6 位动态码；表单 nonce 字段为 `wpca_nonce`。若丢失绑定，通过数据库清除该用户的 `wpca_two_factor_enabled` 与 `wpca_two_factor_secret` user meta（先备份），或由管理员协助恢复。**当前版本不提供恢复码**；如需该能力请按 [`tasks.md`](tasks.md) 登记需求。

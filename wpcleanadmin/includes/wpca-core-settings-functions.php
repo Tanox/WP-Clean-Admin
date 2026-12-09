@@ -96,6 +96,8 @@ function wpca_update_settings( $settings ) {
     }
 
     // 合并现有设置：update API 允许只提交部分分组，不能因缺失分组而清空其它设置。
+    // wpca_merge_settings( $defaults, $current ) 的语义是「$current 覆盖 $defaults」，
+    // 因此新值必须放在第二参数，缺失分组才会保留既有值。
     $existing = function_exists( 'wpca_get_settings' )
         ? \wpca_get_settings()
         : ( function_exists( 'get_option' ) ? \get_option( 'wpca_settings', array() ) : array() );

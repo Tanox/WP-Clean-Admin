@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // Define plugin constants
 define( 'WPCA_VERSION', '1.10.6' );
-define( 'WPCA_PLUGIN_DIR', ( \function_exists( '\plugin_dir_path' ) ? \plugin_dir_path( __FILE__ ) : \dirname( __FILE__ ) . '/' ) );
+define( 'WPCA_PLUGIN_DIR', ( \function_exists( '\plugin_dir_path' ) ? \plugin_dir_path( __FILE__ ) : __DIR__ . '/' ) );
 define( 'WPCA_PLUGIN_URL', ( \function_exists( '\plugin_dir_url' ) ? \plugin_dir_url( __FILE__ ) : '' ) );
 define( 'WPCA_TEXT_DOMAIN', 'wp-clean-admin' );
 
@@ -35,11 +35,9 @@ if ( \file_exists( $defaults_path ) ) {
 $autoloader_path = WPCA_PLUGIN_DIR . 'includes/autoload.php';
 if ( \file_exists( $autoloader_path ) ) {
     require_once $autoloader_path;
-} else {
+} elseif ( \function_exists( '\error_log' ) ) {
     // Log error if autoloader not found
-    if ( \function_exists( '\error_log' ) ) {
-        \error_log( 'WP Clean Admin Error: Autoloader file not found at ' . $autoloader_path );
-    }
+    \error_log( 'WP Clean Admin Error: Autoloader file not found at ' . $autoloader_path );
 }
 
 /**
@@ -59,16 +57,14 @@ function wpca_init() {
                 \load_plugin_textdomain( WPCA_TEXT_DOMAIN, false, \dirname( $plugin_basename ) . '/languages/' );
             }
         }
-        
+
         // Initialize the plugin using modular architecture
         $core_class = 'WPCleanAdmin\Modules\Core\Classes\Core';
         if ( \class_exists( $core_class ) ) {
             $core_class::getInstance();
-        } else {
+        } elseif ( \function_exists( '\error_log' ) ) {
             // Log error if core class not found
-            if ( \function_exists( '\error_log' ) ) {
-                \error_log( 'WP Clean Admin Error: Core class not found - ' . $core_class );
-            }
+            \error_log( 'WP Clean Admin Error: Core class not found - ' . $core_class );
         }
     } catch ( \Throwable $e ) {
         // Log any exceptions during initialization
@@ -86,67 +82,73 @@ if ( \function_exists( '\add_action' ) ) {
 
 // Register activation hook
 if ( \function_exists( '\register_activation_hook' ) ) {
-    \register_activation_hook( __FILE__, function() {
-        try {
-            // 默认设置来自 includes/wpca-default-settings.php（唯一来源）
-            $default_settings = ( \function_exists( '\wpca_default_settings' ) ? \wpca_default_settings() : array() );
+    \register_activation_hook(
+        __FILE__,
+        function () {
+            try {
+                // 默认设置来自 includes/wpca-default-settings.php（唯一来源）
+                $default_settings = ( \function_exists( '\wpca_default_settings' ) ? \wpca_default_settings() : array() );
 
-            // Update settings if they don't exist
-            if ( \function_exists( '\get_option' ) && \function_exists( '\update_option' ) ) {
-                $current_settings = \get_option( 'wpca_settings', array() );
-                $current_settings = \is_array( $current_settings ) ? $current_settings : array();
-                $updated_settings = ( \function_exists( '\wpca_merge_settings' ) ? \wpca_merge_settings( $default_settings, $current_settings ) : $current_settings );
-                \update_option( 'wpca_settings', $updated_settings );
-            }
-            
-            // Flush rewrite rules
-            if ( \function_exists( '\flush_rewrite_rules' ) ) {
-                \flush_rewrite_rules();
-            }
-        } catch ( \Throwable $e ) {
-            // Log error if activation fails
-            if ( \function_exists( '\error_log' ) ) {
-                \error_log( 'WP Clean Admin Activation Error: ' . $e->getMessage() );
-                \error_log( 'WP Clean Admin Activation Error Trace: ' . $e->getTraceAsString() );
+                // Update settings if they don't exist
+                if ( \function_exists( '\get_option' ) && \function_exists( '\update_option' ) ) {
+                    $current_settings = \get_option( 'wpca_settings', array() );
+                    $current_settings = \is_array( $current_settings ) ? $current_settings : array();
+                    $updated_settings = ( \function_exists( '\wpca_merge_settings' ) ? \wpca_merge_settings( $default_settings, $current_settings ) : $current_settings );
+                    \update_option( 'wpca_settings', $updated_settings );
+                }
+
+                // Flush rewrite rules
+                if ( \function_exists( '\flush_rewrite_rules' ) ) {
+                    \flush_rewrite_rules();
+                }
+            } catch ( \Throwable $e ) {
+                // Log error if activation fails
+                if ( \function_exists( '\error_log' ) ) {
+                    \error_log( 'WP Clean Admin Activation Error: ' . $e->getMessage() );
+                    \error_log( 'WP Clean Admin Activation Error Trace: ' . $e->getTraceAsString() );
+                }
             }
         }
-    });
+    );
 }
 
 // Register deactivation hook
 if ( \function_exists( '\register_deactivation_hook' ) ) {
-    \register_deactivation_hook( __FILE__, function() {
-        try {
-            // 停用后不再执行插件自己的定时清理任务，避免“已停用仍在跑”的隐性行为。
-            if ( \function_exists( '\wp_clear_scheduled_hook' ) ) {
-                \wp_clear_scheduled_hook( 'wpca_cache_cleanup' );
-            }
+    \register_deactivation_hook(
+        __FILE__,
+        function () {
+            try {
+                // 停用后不再执行插件自己的定时清理任务，避免“已停用仍在跑”的隐性行为。
+                if ( \function_exists( '\wp_clear_scheduled_hook' ) ) {
+                    \wp_clear_scheduled_hook( 'wpca_cache_cleanup' );
+                }
 
-            // Flush rewrite rules
-            if ( \function_exists( '\flush_rewrite_rules' ) ) {
-                \flush_rewrite_rules();
-            }
-        } catch ( \Throwable $e ) {
-            // Log error if deactivation fails
-            if ( \function_exists( '\error_log' ) ) {
-                \error_log( 'WP Clean Admin Deactivation Error: ' . $e->getMessage() );
-                \error_log( 'WP Clean Admin Deactivation Error Trace: ' . $e->getTraceAsString() );
+                // Flush rewrite rules
+                if ( \function_exists( '\flush_rewrite_rules' ) ) {
+                    \flush_rewrite_rules();
+                }
+            } catch ( \Throwable $e ) {
+                // Log error if deactivation fails
+                if ( \function_exists( '\error_log' ) ) {
+                    \error_log( 'WP Clean Admin Deactivation Error: ' . $e->getMessage() );
+                    \error_log( 'WP Clean Admin Deactivation Error Trace: ' . $e->getTraceAsString() );
+                }
             }
         }
-    });
+    );
 }
 
 /**
  * Add settings link to plugin management page
  *
- * @param array $links Existing plugin action links
- * @return array Modified plugin action links with settings link
+ * @param array $links Existing plugin action links.
+ * @return array Modified plugin action links with settings link.
  * @since 1.8.0
  */
 function wpca_add_plugin_action_links( $links ) {
     if ( \function_exists( '\admin_url' ) && \function_exists( '\esc_url' ) && \function_exists( '\esc_html' ) && \function_exists( '\__' ) ) {
         $settings_link = array(
-            '<a id="wpca-plugin-settings-link" href="' . \esc_url( \admin_url( 'options-general.php?page=wp-clean-admin' ) ) . '">' . \esc_html( \__( 'Settings', WPCA_TEXT_DOMAIN ) ) . '</a>'
+            '<a id="wpca-plugin-settings-link" href="' . \esc_url( \admin_url( 'options-general.php?page=wp-clean-admin' ) ) . '">' . \esc_html( \__( 'Settings', WPCA_TEXT_DOMAIN ) ) . '</a>',
         );
         return \array_merge( $settings_link, $links );
     }
@@ -160,5 +162,3 @@ if ( \function_exists( '\add_filter' ) && \function_exists( '\plugin_basename' )
         \add_filter( 'plugin_action_links_' . $plugin_basename, 'wpca_add_plugin_action_links' );
     }
 }
-
-

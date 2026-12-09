@@ -67,7 +67,7 @@ class Login_Captcha {
     }
 
     /**
-     * Generate CAPTCHA code
+     * 生成验证码码
      *
      * @return string
      */
@@ -82,12 +82,45 @@ class Login_Captcha {
         }
 
         // Store in transient (wp_session doesn't exist in WordPress core)
+        // 键包含 IP 与浏览器会话指纹：同一出口 IP 下的多个用户不会互相覆盖验证码，
+        // 同一用户在不同 IP 下也不会共享验证码。
         $user_ip = $this->get_captcha_user_key();
         if ( function_exists( '\set_transient' ) && '' !== $user_ip ) {
-            \set_transient( 'wpca_captcha_' . $user_ip, $code, 300 ); // 5 minutes
+            \set_transient( $this->get_captcha_transient_key( $user_ip ), $code, 300 ); // 5 minutes
         }
 
         return $code;
+    }
+
+    /**
+     * 获取验证码 transient 键
+     *
+     * 由 IP 与浏览器会话指纹组合派生。指纹取自 User-Agent 与 Accept-Language：
+     * 同一浏览器在 5 分钟内刷新验证码时指纹保持稳定，可正常覆盖旧码；
+     * 不同浏览器/用户的指纹不同，避免共用同一验证码或互相覆盖。
+     *
+     * @param string $user_ip 已校验的访问者 IP.
+     * @return string transient 键.
+     */
+    private function get_captcha_transient_key( string $user_ip ): string {
+        return 'wpca_captcha_' . md5( $user_ip . '|' . $this->get_browser_fingerprint() );
+    }
+
+    /**
+     * 获取浏览器会话指纹
+     *
+     * @return string 指纹字符串.
+     */
+    private function get_browser_fingerprint(): string {
+        $parts = array();
+
+        foreach ( array( 'HTTP_USER_AGENT', 'HTTP_ACCEPT_LANGUAGE' ) as $key ) {
+            $parts[] = isset( $_SERVER[ $key ] ) && is_string( $_SERVER[ $key ] )
+                ? substr( sanitize_text_field( wp_unslash( $_SERVER[ $key ] ) ), 0, 200 )
+                : '';
+        }
+
+        return implode( '|', $parts );
     }
 
     /**
@@ -175,7 +208,7 @@ class Login_Captcha {
 
         // Use transient for storage (wp_session doesn't exist in WordPress core)
         if ( function_exists( '\get_transient' ) && '' !== $user_ip ) {
-            $stored_code = \get_transient( 'wpca_captcha_' . $user_ip );
+            $stored_code = \get_transient( $this->get_captcha_transient_key( $user_ip ) );
         }
 
         // Verify CAPTCHA code with a constant-time comparison
@@ -189,7 +222,7 @@ class Login_Captcha {
 
         // 校验通过后立即失效，防止同一验证码被重放
         if ( function_exists( '\delete_transient' ) && '' !== $user_ip ) {
-            \delete_transient( 'wpca_captcha_' . $user_ip );
+            \delete_transient( $this->get_captcha_transient_key( $user_ip ) );
         }
 
         return $user;

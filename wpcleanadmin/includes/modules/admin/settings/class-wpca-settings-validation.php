@@ -104,14 +104,16 @@ class Settings_Validation {
                 return ( '' !== $checkbox_value && '0' !== $checkbox_value ) ? 1 : 0;
 
             case 'number':
-                $value = is_numeric( $raw ) ? (int) $raw : 0;
-                if ( $value > 0 ) {
-                    if ( isset( $field['min'] ) && $value < (int) $field['min'] ) {
-                        $value = (int) $field['min'];
-                    }
-                    if ( isset( $field['max'] ) && $value > (int) $field['max'] ) {
-                        $value = (int) $field['max'];
-                    }
+                // 非法输入回退到字段声明的默认值，再无条件按声明区间钳制。
+                // 旧实现仅在 $value > 0 时钳制，导致 0 / 负数绕过 min（如 max_login_attempts=-5）。
+                $default = isset( $field['value'] ) && is_numeric( $field['value'] ) ? (int) $field['value'] : 0;
+                $value   = is_numeric( $raw ) ? (int) $raw : $default;
+
+                if ( isset( $field['min'] ) && is_numeric( $field['min'] ) ) {
+                    $value = max( $value, (int) $field['min'] );
+                }
+                if ( isset( $field['max'] ) && is_numeric( $field['max'] ) ) {
+                    $value = min( $value, (int) $field['max'] );
                 }
 
                 return $value;

@@ -13,7 +13,7 @@
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
-	exit;
+    exit;
 }
 
 use PHPUnit\Framework\TestCase;
@@ -23,42 +23,42 @@ use PHPUnit\Framework\TestCase;
  */
 class PluginAutoloadSmokeTest extends TestCase {
 
-	/**
+    /**
 	 * 提供应由 autoloader 加载成功的类清单。
 	 *
 	 * @return array
 	 */
-	public function classProvider(): array {
-		return array(
-			// modules 子命名空间（modular 类体系）。
-			array( 'WPCleanAdmin\\Modules\\Core\\Classes\\Core' ),
-			array( 'WPCleanAdmin\\Modules\\Core\\Classes\\Module_Loader' ),
-			array( 'WPCleanAdmin\\Modules\\Core\\Classes\\Error_Handler' ),
-			array( 'WPCleanAdmin\\Modules\\Admin\\Classes\\Dashboard' ),
-			array( 'WPCleanAdmin\\Modules\\Admin\\Classes\\Login' ),
-			array( 'WPCleanAdmin\\Modules\\Admin\\Classes\\Menu_Customizer' ),
-			array( 'WPCleanAdmin\\Modules\\Admin\\Classes\\Menu_Manager' ),
-			array( 'WPCleanAdmin\\Modules\\Admin\\Classes\\Permissions' ),
-			array( 'WPCleanAdmin\\Modules\\Admin\\Classes\\User_Roles' ),
-			array( 'WPCleanAdmin\\Modules\\Admin\\Settings\\Settings' ),
-			array( 'WPCleanAdmin\\Modules\\Utilities\\Classes\\Helpers' ),
-			array( 'WPCleanAdmin\\Modules\\Utilities\\Classes\\Cache' ),
-			array( 'WPCleanAdmin\\Modules\\Utilities\\Classes\\Resources' ),
-			array( 'WPCleanAdmin\\Modules\\Utilities\\Classes\\I18n' ),
-		);
-	}
+    public function classProvider(): array {
+        return array(
+            // modules 子命名空间（modular 类体系）。
+            array( 'WPCleanAdmin\\Modules\\Core\\Classes\\Core' ),
+            array( 'WPCleanAdmin\\Modules\\Core\\Classes\\Module_Loader' ),
+            array( 'WPCleanAdmin\\Modules\\Core\\Classes\\Error_Handler' ),
+            array( 'WPCleanAdmin\\Modules\\Admin\\Classes\\Dashboard' ),
+            array( 'WPCleanAdmin\\Modules\\Admin\\Classes\\Login' ),
+            array( 'WPCleanAdmin\\Modules\\Admin\\Classes\\Menu_Customizer' ),
+            array( 'WPCleanAdmin\\Modules\\Admin\\Classes\\Menu_Manager' ),
+            array( 'WPCleanAdmin\\Modules\\Admin\\Classes\\Permissions' ),
+            array( 'WPCleanAdmin\\Modules\\Admin\\Classes\\User_Roles' ),
+            array( 'WPCleanAdmin\\Modules\\Admin\\Settings\\Settings' ),
+            array( 'WPCleanAdmin\\Modules\\Utilities\\Classes\\Helpers' ),
+            array( 'WPCleanAdmin\\Modules\\Utilities\\Classes\\Cache' ),
+            array( 'WPCleanAdmin\\Modules\\Utilities\\Classes\\Resources' ),
+            array( 'WPCleanAdmin\\Modules\\Utilities\\Classes\\I18n' ),
+        );
+    }
 
-	/**
+    /**
 	 * 断言类可被 autoloader 加载且声明成功。
 	 *
 	 * @dataProvider classProvider
 	 * @param string $fqcn 完整类名.
 	 * @return void
 	 */
-	public function test_class_is_autoloadable( string $fqcn ): void {
-		$this->assertTrue(
-			class_exists( $fqcn, true ),
-			sprintf( 'Autoloader failed to load class: %s', $fqcn )
-		);
-	}
+    public function test_class_is_autoloadable( string $fqcn ): void {
+        $this->assertTrue(
+            class_exists( $fqcn, true ),
+            sprintf( 'Autoloader failed to load class: %s', $fqcn )
+        );
+    }
 }

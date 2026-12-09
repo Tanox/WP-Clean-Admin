@@ -89,20 +89,20 @@ class DiagnosticsHealthTest extends TestCase {
     public function test_severity_filter_uses_threshold_semantics(): void {
         $issues = array(
             array(
-		'id' => 'a',
-		'severity' => 'critical',
-		'message' => 'a',
-		),
+        'id' => 'a',
+        'severity' => 'critical',
+        'message' => 'a',
+        ),
             array(
-		'id' => 'b',
-		'severity' => 'high',
-		'message' => 'b',
-		),
+        'id' => 'b',
+        'severity' => 'high',
+        'message' => 'b',
+        ),
             array(
-		'id' => 'c',
-		'severity' => 'medium',
-		'message' => 'c',
-		),
+        'id' => 'c',
+        'severity' => 'medium',
+        'message' => 'c',
+        ),
         );
 
         $health = new Diagnostics_Health();

@@ -148,6 +148,29 @@ class SettingsValidationTest extends TestCase {
     }
 
     /**
+     * 数值字段低于下限与非数值输入必须回退到声明的 min / 默认值。
+     *
+     * @return void
+     */
+    public function test_numeric_fields_are_clamped_to_min_and_default(): void {
+        $validated = Settings_Validation::getInstance()->validate(
+            array(
+                'login'       => array(
+                    'max_login_attempts' => '-5',
+                    'lockout_duration'   => 'abc',
+                ),
+                'performance' => array(
+                    'cache_expiration' => '0',
+                ),
+            )
+        );
+
+        $this->assertSame( 1, $validated['login']['max_login_attempts'] );
+        $this->assertSame( 300, $validated['login']['lockout_duration'] );
+        $this->assertSame( 60, $validated['performance']['cache_expiration'] );
+    }
+
+    /**
      * 执行 test_diagnostics_fields_validate_and_fall_back。
      *
      * @return void

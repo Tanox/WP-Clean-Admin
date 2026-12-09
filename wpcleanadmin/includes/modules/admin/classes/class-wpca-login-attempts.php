@@ -56,7 +56,7 @@ class Login_Attempts {
     }
 
     /**
-     * Check login attempts
+     * 检查登录尝试次数
      *
      * @param object $user 参数说明.
      * @param string $username 参数说明.
@@ -74,7 +74,7 @@ class Login_Attempts {
             $max_attempts = self::DEFAULT_MAX_ATTEMPTS;
         }
 
-        $login_attempts = ( function_exists( '\get_transient' ) ? \get_transient( $this->get_key( $user_ip ) ) : 0 );
+        $login_attempts = ( function_exists( '\get_transient' ) ? \get_transient( $this->get_key( $user_ip, $username ) ) : 0 );
 
         if ( is_numeric( $login_attempts ) && (int) $login_attempts >= $max_attempts ) {
             return new \WP_Error( 'too_many_attempts', \__( 'Too many login attempts. Please try again later.', WPCA_TEXT_DOMAIN ) );
@@ -84,7 +84,7 @@ class Login_Attempts {
     }
 
     /**
-     * Log failed login attempts
+     * 记录登录失败
      *
      * @param string $username 参数说明.
      * @return void
@@ -100,11 +100,30 @@ class Login_Attempts {
             $lockout_duration = self::DEFAULT_LOCKOUT_DURATION;
         }
 
-        $login_attempts = ( function_exists( '\get_transient' ) ? \get_transient( $this->get_key( $user_ip ) ) : 0 );
+        $key = $this->get_key( $user_ip, $username );
+
+        $login_attempts = ( function_exists( '\get_transient' ) ? \get_transient( $key ) : 0 );
         $login_attempts = is_numeric( $login_attempts ) ? (int) $login_attempts + 1 : 1;
 
         if ( function_exists( '\set_transient' ) ) {
-            \set_transient( $this->get_key( $user_ip ), $login_attempts, $lockout_duration );
+            // 固定窗口：首次失败时写入锁定窗口，之后不再刷新 TTL。
+            // 旧实现每次失败都刷新 TTL，攻击者可持续续期导致计数永不过期、正常用户被永久锁定。
+            if ( 1 === $login_attempts ) {
+                \set_transient( $key, $login_attempts, $lockout_duration );
+                return;
+            }
+
+            // 续期失败不改变过期时间，但需要刷新值；set_transient 会重置 TTL，
+            // 因此改为仅更新值并恢复原有到期时间。
+            if ( function_exists( '\get_option' ) && function_exists( '\update_option' ) ) {
+                $expiry = (int) \get_option( '_transient_timeout_' . $key, 0 );
+                \set_transient( $key, $login_attempts, $lockout_duration );
+                if ( $expiry > 0 ) {
+                    \update_option( '_transient_timeout_' . $key, $expiry );
+                }
+            } else {
+                \set_transient( $key, $login_attempts, $lockout_duration );
+            }
         }
     }
 
@@ -122,7 +141,7 @@ class Login_Attempts {
         }
 
         if ( function_exists( '\delete_transient' ) ) {
-            \delete_transient( $this->get_key( $user_ip ) );
+            \delete_transient( $this->get_key( $user_ip, $user_login ) );
         }
     }
 
@@ -159,10 +178,16 @@ class Login_Attempts {
     /**
      * Transient 键
      *
-     * @param string $user_ip 参数说明.
+     * 由 IP 与用户名共同派生：同一出口 IP 下的不同账号互不影响，
+     * 避免共享网络（公司代理 / 校园网）中的正常用户被他人失败次数连坐锁定。
+     *
+     * @param string $user_ip 访问者 IP.
+     * @param string $username 登录名.
      * @return string
      */
-    private function get_key( string $user_ip ): string {
-        return 'wpca_login_attempts_' . $user_ip;
+    private function get_key( string $user_ip, string $username = '' ): string {
+        $normalized = is_string( $username ) ? strtolower( trim( $username ) ) : '';
+
+        return 'wpca_login_attempts_' . md5( $user_ip . '|' . $normalized );
     }
 }

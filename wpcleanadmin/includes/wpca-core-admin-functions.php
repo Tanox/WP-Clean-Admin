@@ -121,10 +121,10 @@ function wpca_get_text_domain() {
  */
 function wpca_get_admin_page_title( $tab = '' ) {
     $translate = function_exists( '__' ) ? function ( $text, $domain ) {
-		return __( $text, $domain );
-	} : function ( $text, $domain ) {
-		return $text;
-	};
+        return __( $text, $domain );
+    } : function ( $text, $domain ) {
+        return $text;
+    };
 
     $text_domain = defined( 'WPCA_TEXT_DOMAIN' ) ? WPCA_TEXT_DOMAIN : 'wp-clean-admin';
     $titles      = array(

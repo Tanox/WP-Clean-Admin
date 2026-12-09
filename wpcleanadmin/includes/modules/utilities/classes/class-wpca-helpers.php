@@ -138,6 +138,9 @@ class Helpers {
             }
         }
 
+        // 断开引用：否则 $value 仍指向数组末元素，调用方复用同名变量时会被意外改写。
+        unset( $value );
+
         return $data;
     }
 }

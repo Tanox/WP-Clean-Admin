@@ -35,7 +35,7 @@
 
 1. Recommended: download `wp-clean-admin.zip` from GitHub Releases (published automatically by `release.yml` once CI is green).
 2. Development/testing: check out the `main` branch and run `composer install --no-dev` inside `wpcleanadmin/` (requires a local PHP/Composer setup).
-3. Validation: confirm the package contains `wp-clean-admin.php` (`Version: 1.9.18`), `includes/autoload.php`, `includes/modules/` and `uninstall.php`. A package missing any of these is incomplete.
+3. Validation: confirm the package contains `wp-clean-admin.php` (`Version: 1.10.6`), `includes/autoload.php`, `includes/modules/` and `uninstall.php`. A package missing any of these is incomplete.
 
 ## 3. Standard Installation
 
