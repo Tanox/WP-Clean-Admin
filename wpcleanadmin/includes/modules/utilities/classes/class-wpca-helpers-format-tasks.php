@@ -22,6 +22,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 trait HelpersFormatTasks {
 
+    use HelpersFormatTimeTasks;
+
     /**
      * Format bytes to human readable size
      *
@@ -39,36 +41,6 @@ trait HelpersFormatTasks {
         $bytes /= pow( 1024, $pow );
 
         return round( $bytes, $precision ) . ' ' . $units[ $pow ];
-    }
-
-    /**
-     * Format seconds to human readable time
-     *
-     * @param int $seconds Seconds to format.
-     * @return string Human readable time
-     */
-    public function format_seconds( int $seconds ): string {
-        $days    = floor( $seconds / 86400 );
-        $hours   = floor( ( $seconds % 86400 ) / 3600 );
-        $minutes = floor( ( $seconds % 3600 ) / 60 );
-        $seconds = $seconds % 60;
-
-        $result = array();
-
-        if ( $days > 0 ) {
-            $result[] = sprintf( \_n( '%d day', '%d days', $days, \WPCA_TEXT_DOMAIN ), $days );
-        }
-        if ( $hours > 0 ) {
-            $result[] = sprintf( \_n( '%d hour', '%d hours', $hours, \WPCA_TEXT_DOMAIN ), $hours );
-        }
-        if ( $minutes > 0 ) {
-            $result[] = sprintf( \_n( '%d minute', '%d minutes', $minutes, \WPCA_TEXT_DOMAIN ), $minutes );
-        }
-        if ( $seconds > 0 ) {
-            $result[] = sprintf( \_n( '%d second', '%d seconds', $seconds, \WPCA_TEXT_DOMAIN ), $seconds );
-        }
-
-        return implode( ', ', $result );
     }
 
     /**

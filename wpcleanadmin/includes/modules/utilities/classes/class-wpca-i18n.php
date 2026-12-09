@@ -72,6 +72,8 @@ class i18n {
     public function load_textdomain() {
         if ( function_exists( 'load_plugin_textdomain' ) ) {
             $plugin_dir = defined( 'WPCA_PLUGIN_DIR' ) ? \WPCA_PLUGIN_DIR : \dirname( __DIR__, 4 );
+            // GitHub 分发的站点不会由 WP.org 平台自动加载翻译，需保留手动加载。
+            // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound
             \load_plugin_textdomain(
                 \WPCA_TEXT_DOMAIN,
                 false,

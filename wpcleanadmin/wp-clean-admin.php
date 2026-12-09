@@ -25,19 +25,34 @@ define( 'WPCA_PLUGIN_DIR', ( \function_exists( '\plugin_dir_path' ) ? \plugin_di
 define( 'WPCA_PLUGIN_URL', ( \function_exists( '\plugin_dir_url' ) ? \plugin_dir_url( __FILE__ ) : '' ) );
 define( 'WPCA_TEXT_DOMAIN', 'wp-clean-admin' );
 
+/**
+ * Log a bootstrap-stage error to the PHP error log.
+ *
+ * 引导阶段插件日志类尚未加载，只能直接写 error_log；此处集中一处，
+ * 其余引导代码统一调用本函数，避免散落的 error_log 调用。
+ *
+ * @param string $message Error message.
+ * @return void
+ */
+function wpca_log_error( $message ) {
+    if ( \function_exists( '\error_log' ) ) {
+        // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- 引导阶段兜底日志，插件日志器尚未可用
+        \error_log( $message );
+    }
+}
+
 // Load default settings definition (shared by activation hook and settings validation)
-$defaults_path = WPCA_PLUGIN_DIR . 'includes/wpca-default-settings.php';
-if ( \file_exists( $defaults_path ) ) {
-    require_once $defaults_path;
+$wpca_defaults_path = WPCA_PLUGIN_DIR . 'includes/wpca-default-settings.php';
+if ( \file_exists( $wpca_defaults_path ) ) {
+    require_once $wpca_defaults_path;
 }
 
 // Load autoloader
-$autoloader_path = WPCA_PLUGIN_DIR . 'includes/autoload.php';
-if ( \file_exists( $autoloader_path ) ) {
-    require_once $autoloader_path;
-} elseif ( \function_exists( '\error_log' ) ) {
-    // Log error if autoloader not found
-    \error_log( 'WP Clean Admin Error: Autoloader file not found at ' . $autoloader_path );
+$wpca_autoloader_path = WPCA_PLUGIN_DIR . 'includes/autoload.php';
+if ( \file_exists( $wpca_autoloader_path ) ) {
+    require_once $wpca_autoloader_path;
+} else {
+    wpca_log_error( 'WP Clean Admin Error: Autoloader file not found at ' . $wpca_autoloader_path );
 }
 
 /**
@@ -54,6 +69,8 @@ function wpca_init() {
         if ( function_exists( '\load_plugin_textdomain' ) && function_exists( '\plugin_basename' ) ) {
             $plugin_basename = \plugin_basename( __FILE__ );
             if ( \is_string( $plugin_basename ) ) {
+                // GitHub 分发的站点不会由 WP.org 平台自动加载翻译，需保留手动加载。
+                // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound
                 \load_plugin_textdomain( WPCA_TEXT_DOMAIN, false, \dirname( $plugin_basename ) . '/languages/' );
             }
         }
@@ -62,16 +79,13 @@ function wpca_init() {
         $core_class = 'WPCleanAdmin\Modules\Core\Classes\Core';
         if ( \class_exists( $core_class ) ) {
             $core_class::getInstance();
-        } elseif ( \function_exists( '\error_log' ) ) {
-            // Log error if core class not found
-            \error_log( 'WP Clean Admin Error: Core class not found - ' . $core_class );
+        } else {
+            wpca_log_error( 'WP Clean Admin Error: Core class not found - ' . $core_class );
         }
     } catch ( \Throwable $e ) {
         // Log any exceptions during initialization
-        if ( \function_exists( '\error_log' ) ) {
-            \error_log( 'WP Clean Admin Error during initialization: ' . $e->getMessage() );
-            \error_log( 'WP Clean Admin Error trace: ' . $e->getTraceAsString() );
-        }
+        wpca_log_error( 'WP Clean Admin Error during initialization: ' . $e->getMessage() );
+        wpca_log_error( 'WP Clean Admin Error trace: ' . $e->getTraceAsString() );
     }
 }
 
@@ -103,10 +117,8 @@ if ( \function_exists( '\register_activation_hook' ) ) {
                 }
             } catch ( \Throwable $e ) {
                 // Log error if activation fails
-                if ( \function_exists( '\error_log' ) ) {
-                    \error_log( 'WP Clean Admin Activation Error: ' . $e->getMessage() );
-                    \error_log( 'WP Clean Admin Activation Error Trace: ' . $e->getTraceAsString() );
-                }
+                wpca_log_error( 'WP Clean Admin Activation Error: ' . $e->getMessage() );
+                wpca_log_error( 'WP Clean Admin Activation Error Trace: ' . $e->getTraceAsString() );
             }
         }
     );

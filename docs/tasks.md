@@ -33,7 +33,7 @@
 | VERIFY-006 | 验证 | 多站点逐站配置与卸载残留复核；需 WordPress 多站点环境 | P2 | 阻塞（缺 WP 多站点） | Tanox | 2027-01-15 |
 | VERIFY-008 | 验证 | 大表站点压测：缓存清理耗时、仪表盘首屏时间实测基线；需大表 WordPress 环境 | P2 | 阻塞（缺 WP 大表环境） | Tanox | 2027-01-15 |
 | B-T015 | 文档 | 视频教程 EP1–EP5 录制与剪辑（脚本与分镜已交付，见 [`video-tutorial.md`](video-tutorial.md)） | P2 | 阻塞（待录制资源） | 待指派 | 2027-01-31 |
-| WPORG-001 | 发布 | WordPress.org 首次提交与审核：确认 `Contributors: tanox` 为 WordPress.org 账号、准备 banner/icon/screenshot 素材、提交 zip 并通过审核；审核通过后配置 secrets `SVN_USERNAME` / `SVN_PASSWORD` 与仓库变量 `WPORG_ENABLED=true`（当前 API 未收录、SVN 404） | P1 | 阻塞（待官方审核/SVN） | Tanox | 2026-12-31 |
+| WPORG-001 | 发布 | WordPress.org 首次提交与审核：先按 [`插件提交规范.md`](插件提交规范.md) §2.3 / §5 清零 Plugin Check ERROR（当前 318 条：170 ERROR / 148 WARNING）并解决受限词 `wp` 的命名政策（§4）；再确认 `Contributors: tanox` 为 WordPress.org 账号、准备 banner/icon/screenshot 素材、提交 zip 并通过审核；审核通过后配置 secrets `SVN_USERNAME` / `SVN_PASSWORD` 与仓库变量 `WPORG_ENABLED=true`（当前 API 未收录、SVN 404） | P1 | 阻塞（待官方审核/SVN） | Tanox | 2026-12-31 |
 | VERIFY-010 | 验证 | 1.11.0 设置页八 Tab（general/menu/cleanup/performance/access/security/login/diagnostics）与 7 个 settings section 在真实 WordPress + SQLite 下逐项保存/回显、1440px / 390px 视口与语义 ID 复验 | P1 | 待办 | Tanox / CI | 2026-12-16 |
 
 > 详细背景、实施方案、量化预期与优先级分析见 [`优化建议.md`](优化建议.md) §3–§8；完成后从本表移出并归档至 [`tasks-done.md`](tasks-done.md)。
@@ -75,6 +75,7 @@
 
 | 时间 | 版本 | 内容 |
 |------|------|------|
+| 2026-12-09 14:00 +0800 | 1.11.0 | 插件提交规范文档：新增 [`插件提交规范.md`](插件提交规范.md)——提交包口径与 `export-ignore` 缺口、`readme.txt` 元数据（Tags ≤5、升级通知 ≤300 字节）、受限词 `wp` 命名政策、Plugin Check 2.2.0 实测基线（318 条：170 ERROR / 148 WARNING，运行时代码 176 条）与处置分级；登记 `docs/README.md` §1.2/§5/§8、`CHANGELOG.md [Unreleased]`，`.github/CONTRIBUTING.md` §9.4 与 `AGENTS.md` §9 增加指向，WPORG-001 补充前置条件；纯文档变更不提升版本；剩余 8 项 |
 | 2026-12-09 13:55 +0800 | 1.11.0 | 全功能实测后的缺陷修复：「禁用心跳」改为注销 `heartbeat` 句柄（WP 6.3+ 已移除 `wp_enqueue_heartbeat` 入队钩子，旧 `remove_action` 失效）；「清理仪表盘」补入 `dashboard_quick_press` / `dashboard_site_health` / `dashboard_php_nag`；删除 `Menu_Manager` 三条无调用方的死代码链（含读取未声明 `menu.dashboard_widgets` 的方法）；新增 `ResourcesOptimizationTest` 回归。真实 WordPress 7.1.5 复验开/关两态；PHPUnit 105/426、PHPCS 144/0、PHP lint 145/0；剩余 8 项 |
 | 2026-12-09 13:35 +0800 | 1.11.0 | 设置页按方案 B 重排为八 Tab / 7 个 settings section：新增 Access 与 Login，权限与登录限流字段迁入 Access，登录页外观与验证码保留在 Login；字段存储键与 32 个字段总数不变。真实 WordPress 视口复验登记 VERIFY-010 |
 | 2026-12-09 11:48 +08:00 | 1.10.7 | 修复插件列表中文显示：补齐插件头 `Description` 的 POT / 中英文 PO 条目并重新编译 MO，新增 `PluginHeaderTranslationTest` 回归；真实 WordPress 7.1.5 插件列表显示「后台优化 / 一个全面的 WordPress 后台清理与优化插件 / 1.10.7 版本」；PHPUnit 96/404、PHPCS 140/0、PHP lint 144/0、JS 7/0、覆盖率 22.79% 仍未达标；剩余 7 项 |

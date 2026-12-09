@@ -38,13 +38,13 @@ trait CacheFileTasks {
 
             // 旧格式（PHP 序列化）或非数组数据视为无效，安全丢弃
             if ( ! \is_array( $cache ) ) {
-                \unlink( $cache_file );
+                \wp_delete_file( $cache_file );
                 return $default;
             }
 
             // Check if cache has expired
             if ( ! isset( $cache['value'] ) || ( isset( $cache['expiration'] ) && $cache['expiration'] < \time() ) ) {
-                \unlink( $cache_file );
+                \wp_delete_file( $cache_file );
                 return $default;
             }
 
@@ -84,8 +84,9 @@ trait CacheFileTasks {
             return false;
         }
 
-        if ( ! \rename( $temp_file, $cache_file ) ) {
-            \unlink( $temp_file );
+        // WP_Filesystem::move() 需要初始化且非原子，这里保留 rename 以保证替换原子性
+        if ( ! \rename( $temp_file, $cache_file ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename
+            \wp_delete_file( $temp_file );
             return false;
         }
 
@@ -102,7 +103,7 @@ trait CacheFileTasks {
         $cache_file = $this->get_cache_file_path( $key );
 
         if ( \file_exists( $cache_file ) ) {
-            return \unlink( $cache_file );
+            return \wp_delete_file( $cache_file );
         }
 
         return false;
@@ -133,7 +134,7 @@ trait CacheFileTasks {
                     continue;
                 }
 
-                \unlink( $file );
+                \wp_delete_file( $file );
             }
         }
 

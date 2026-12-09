@@ -1,6 +1,6 @@
 === WP Clean Admin ===
 Contributors: tanox
-Tags: admin, cleanup, optimization, performance, security, menu
+Tags: admin, cleanup, performance, security, menu
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -79,7 +79,7 @@ Includes the 1.10.3 submenu-save fix and WordPress.org release metadata.
 Fixes saving hidden submenu items in the Menu tab.
 
 = 1.10.2 =
-全功能审查与安全加固：修复安全响应头作用域、XML-RPC 403、验证码 GD 缺失、两步验证重复提示与密钥强度、设置部分更新、菜单排序 hookname、缓存保护文件与清理死循环、异常 HTTP 500、停用定时任务等问题；建议所有站点升级。
+全功能审查与安全加固：修复安全响应头、XML-RPC、验证码 GD 兜底、2FA 密钥与提示、设置部分更新、缓存清理与 500 错误；建议所有站点升级。
 
 = 1.9.18 =
 E-2 闭环：恢复活设置页内联资源抽离（CSS/JS 抽离至 assets），CI 增加 PHP 7.4 语法 lint。

@@ -137,6 +137,17 @@ if ( ! function_exists( 'wp_mkdir_p' ) ) {
         return false;
     }
 }
+if ( ! function_exists( 'wp_delete_file' ) ) {
+    /**
+     * 执行 wp_delete_file。
+     *
+     * @param mixed $file 参数说明.
+     * @return bool
+     */
+    function wp_delete_file( $file ) {
+        return true;
+    }
+}
 if ( ! function_exists( 'apply_filters' ) ) {
     /**
      * 执行 apply_filters。

@@ -345,6 +345,8 @@ class Dashboard {
 4. 从 `CHANGELOG.md` 提取 `## [<版本>]` 段落，拼接安装说明、本版本变更与 Full Changelog，生成结构化 `release-body.md`；再用 `gh release create v<版本> --notes-file release-body.md` 创建 GitHub Release 并上传 zip。
 5. WordPress.org（opt-in）：**仅当**仓库变量 `WPORG_ENABLED=true` 且 secrets `SVN_USERNAME` / `SVN_PASSWORD` 已配置时，`wporg` job 才会执行，用 `10up/action-wordpress-plugin-deploy@stable` 把同一份干净构建目录提交到 `plugins.svn.wordpress.org/wp-clean-admin` 的 `trunk` 与 `tags/<版本>`（Action 自带 tag 幂等）。默认关闭，首次审核前不会触发。
 
+> 本节只描述流水线行为。提交包内容、`readme.txt` 元数据、WordPress.org 命名政策与 Plugin Check 处置口径见 [`docs/插件提交规范.md`](../docs/插件提交规范.md)。
+
 人工职责（发布前完成，无需手动打 tag / 传包）：
 
 1. 只修改根 `VERSION`，运行 `php tools/version-sync.php --write`，更新 `CHANGELOG.md`（将 `[Unreleased]` 归入新版本小节）。

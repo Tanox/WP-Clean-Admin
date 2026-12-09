@@ -56,3 +56,16 @@ if ( ! class_exists( 'WPCA_Errors' ) ) {
         }
     }
 }
+
+if ( ! function_exists( 'wp_strip_all_tags' ) ) {
+    /**
+     * 执行 wp_strip_all_tags。
+     *
+     * @param mixed $text 参数说明.
+     * @param mixed $remove_breaks 参数说明.
+     * @return string
+     */
+    function wp_strip_all_tags( $text, $remove_breaks = false ) {
+        return (string) $text;
+    }
+}

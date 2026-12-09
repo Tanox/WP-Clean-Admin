@@ -56,28 +56,19 @@ $wpca_cache_dirs = array(
     __DIR__ . '/logs',
 );
 
-foreach ( $wpca_cache_dirs as $wpca_cache_dir ) {
-    if ( ! is_dir( $wpca_cache_dir ) ) {
-        continue;
+// 目录内还含 index.php / .htaccess 保护文件，统一交由 WP_Filesystem 递归删除。
+if ( ! function_exists( 'WP_Filesystem' ) ) {
+    require_once ABSPATH . 'wp-admin/includes/file.php';
+}
+
+global $wp_filesystem;
+
+if ( ! $wp_filesystem ) {
+    WP_Filesystem();
+}
+
+if ( $wp_filesystem instanceof WP_Filesystem_Base ) {
+    foreach ( $wpca_cache_dirs as $wpca_cache_dir ) {
+        $wp_filesystem->delete( $wpca_cache_dir, true );
     }
-
-    $wpca_items = scandir( $wpca_cache_dir );
-
-    if ( ! is_array( $wpca_items ) ) {
-        continue;
-    }
-
-    foreach ( $wpca_items as $wpca_item ) {
-        if ( '.' === $wpca_item || '..' === $wpca_item ) {
-            continue;
-        }
-
-        $wpca_path = $wpca_cache_dir . '/' . $wpca_item;
-
-        if ( is_file( $wpca_path ) ) {
-            unlink( $wpca_path );
-        }
-    }
-
-    @rmdir( $wpca_cache_dir ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
 }

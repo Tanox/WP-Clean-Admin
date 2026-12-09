@@ -23,6 +23,7 @@
 - docs(governance): 全部开发规范引用改为 `.github/CONTRIBUTING.md`，版本同步声明校验路径同步修正；根 `CONTRIBUTING.md` 不恢复。
 - docs(changelog): 将误置于 1.10.7 的历史条目按事实回归 1.10.2 / 1.10.3 / 1.10.6 段落；纯文档变更不提升插件版本。
 - docs(specs): 全部功能规范统一历史/设计层状态头与 1.10.7 适用基线，补充现行实现边界；修正文档索引中的 specs 基线标注与测试计划权限键 `permissions.restrict_features`。
+- docs(submission): 新增 [`docs/插件提交规范.md`](docs/插件提交规范.md)——提交包口径与 `export-ignore` 缺口、`readme.txt` 元数据规则、WordPress.org 命名政策、Plugin Check 2.2.0 基线（318 条：170 ERROR / 148 WARNING，运行时代码 176 条）与处置分级；`docs/README.md` §1.2/§5/§8 登记，`.github/CONTRIBUTING.md` §9.4 增加指向。
 
 ## [1.11.0] - 2026-12-09
 

@@ -70,7 +70,11 @@ class Settings_Menu_Tab {
                         $is_hidden     = ! $is_protected && ! empty( $menu_items[ $slug ]['hidden'] );
                         $item_id       = $this->dom_id( 'wpca-menu-item', $slug, $index );
                         $sub_id        = $item_id . '-submenu';
-                        $display_title = function_exists( '\wp_strip_all_tags' ) ? \wp_strip_all_tags( $title ) : strip_tags( $title );
+                        $display_title = \wp_strip_all_tags( $title );
+                        /* translators: %s: admin menu item title. */
+                        $show_label    = sprintf( __( 'Show %s', 'wp-clean-admin' ), $display_title );
+                        /* translators: %d: number of submenu items. */
+                        $submenu_label = sprintf( __( '%d submenus', 'wp-clean-admin' ), count( $children ) );
                         ?>
                         <li class="wpca-menu-item<?php echo $is_hidden ? ' is-hidden' : ''; ?>"
                             id="<?php echo \esc_attr( $item_id ); ?>"
@@ -87,7 +91,7 @@ class Settings_Menu_Tab {
                                     <input type="checkbox" class="wpca-menu-visible"
                                         <?php echo \checked( ! $is_hidden, true, false ); ?>
                                         <?php echo $is_protected ? \disabled( true, true, false ) : ''; ?>
-                                        aria-label="<?php echo \esc_attr( sprintf( __( 'Show %s', 'wp-clean-admin' ), $display_title ) ); ?>">
+                                        aria-label="<?php echo \esc_attr( $show_label ); ?>">
                                     <span><?php echo \esc_html__( 'Show', 'wp-clean-admin' ); ?></span>
                                 </label>
                                 <span class="wpca-menu-title"><?php echo \esc_html( $display_title ); ?></span>
@@ -96,7 +100,7 @@ class Settings_Menu_Tab {
                                     <span class="wpca-menu-protected"><?php echo \esc_html__( 'Protected', 'wp-clean-admin' ); ?></span>
                                 <?php endif; ?>
                                 <?php if ( ! empty( $children ) ) : ?>
-                                    <span class="wpca-menu-count"><?php echo \esc_html( sprintf( __( '%d submenus', 'wp-clean-admin' ), count( $children ) ) ); ?></span>
+                                    <span class="wpca-menu-count"><?php echo \esc_html( $submenu_label ); ?></span>
                                 <?php endif; ?>
                                 <span class="wpca-menu-move">
                                     <button type="button" class="button-link wpca-menu-move-up" aria-label="<?php echo \esc_attr__( 'Move up', 'wp-clean-admin' ); ?>">↑</button>
@@ -113,7 +117,9 @@ class Settings_Menu_Tab {
                                         $child_protected = in_array( $child_slug, $protected['submenu'], true );
                                         $child_hidden    = ! $child_protected && ! empty( $sub_items[ $slug ][ $child_slug ]['hidden'] );
                                         $child_id        = $this->dom_id( $item_id . '-sub', $child_slug, $child_index );
-                                        $child_display   = function_exists( '\wp_strip_all_tags' ) ? \wp_strip_all_tags( $child_title ) : strip_tags( $child_title );
+                                        $child_display   = \wp_strip_all_tags( $child_title );
+                                        /* translators: %s: admin submenu item title. */
+                                        $child_label     = sprintf( __( 'Show %s', 'wp-clean-admin' ), $child_display );
                                         ?>
                                         <li class="wpca-menu-subitem<?php echo $child_hidden ? ' is-hidden' : ''; ?>"
                                             id="<?php echo \esc_attr( $child_id ); ?>"
@@ -123,7 +129,7 @@ class Settings_Menu_Tab {
                                                 <input type="checkbox" class="wpca-menu-sub-visible"
                                                     <?php echo \checked( ! $child_hidden, true, false ); ?>
                                                     <?php echo $child_protected ? \disabled( true, true, false ) : ''; ?>
-                                                    aria-label="<?php echo \esc_attr( sprintf( __( 'Show %s', 'wp-clean-admin' ), $child_display ) ); ?>">
+                                                    aria-label="<?php echo \esc_attr( $child_label ); ?>">
                                                 <span><?php echo \esc_html__( 'Show', 'wp-clean-admin' ); ?></span>
                                             </label>
                                             <span class="wpca-menu-title"><?php echo \esc_html( $child_display ); ?></span>

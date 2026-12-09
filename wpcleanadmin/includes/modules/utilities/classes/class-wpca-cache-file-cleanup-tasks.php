@@ -61,7 +61,7 @@ trait CacheFileCleanupTasks {
 
             // 清理写入中断留下的临时文件
             if ( '.part' === substr( $path, -5 ) ) {
-                \unlink( $path );
+                \wp_delete_file( $path );
                 continue;
             }
 
@@ -74,12 +74,12 @@ trait CacheFileCleanupTasks {
 
             // 无效（含旧序列化格式）文件直接清理
             if ( ! \is_array( $cache ) || ! isset( $cache['value'] ) ) {
-                \unlink( $path );
+                \wp_delete_file( $path );
                 continue;
             }
 
             if ( isset( $cache['expiration'] ) && $cache['expiration'] < \time() ) {
-                \unlink( $path );
+                \wp_delete_file( $path );
             }
         }
     }

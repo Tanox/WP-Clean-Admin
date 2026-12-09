@@ -40,6 +40,11 @@ wpcleanadmin/composer.json       export-ignore
 wpcleanadmin/composer.lock       export-ignore
 wpcleanadmin/phpunit.xml.dist    export-ignore
 wpcleanadmin/phpcs.xml.dist      export-ignore
+wpcleanadmin/phpstan.neon.dist   export-ignore
+wpcleanadmin/.gitignore          export-ignore
+wpcleanadmin/tools/              export-ignore
+# 函数桩仅在 CLI/PHPUnit（ABSPATH 未定义）时由 autoload.php 加载，不随包发布
+wpcleanadmin/includes/wpca-wordpress-stubs*.php export-ignore
 CONTRIBUTING.md     export-ignore
 DEVELOPMENT.md      export-ignore
 AGENTS.md           export-ignore

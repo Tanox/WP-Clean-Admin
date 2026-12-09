@@ -40,6 +40,7 @@
 | [`api-reference.md`](api-reference.md) / [`api-reference.en.md`](api-reference.en.md) | 全局函数、过滤器、选项与核心类速查（T014） | 快速参考；HTTP 契约以上方 OpenAPI 文档为准 |
 | [`版本管理规范.md`](版本管理规范.md) | 根 `VERSION` 单一版本源、受管声明矩阵、更新流程、冻结范围与校验机制 | 权威 |
 | [`测试计划.md`](测试计划.md) | 完整测试策略：范围、分层、环境与工具、功能/兼容/安全/性能、边界、验收标准、缺陷与回归、用例组织与报告 | 权威 |
+| [`插件提交规范.md`](插件提交规范.md) | WordPress.org 提交包口径与 `export-ignore` 缺口、`readme.txt` 元数据规则、命名政策、Plugin Check 基线与处置分级、提交清单 | 权威（英文镜像未翻译） |
 | [`临时文件管理规范.md`](临时文件管理规范.md) | 仓库临时文件目录、命名与清理约定 | 快速参考 |
 | [`SEO-GEO.md`](SEO-GEO.md) | GitHub 仓库 SEO/GEO 基线、关键词策略、结构化内容、检查方法与效果评估 | 现行文档 |
 | [`seo-after-20261207.json`](seo-after-20261207.json) | 仓库 SEO/GEO 优化后检查结果快照 | 证据快照 |
@@ -123,6 +124,7 @@
 | 新增/修改公开 API | `CHANGELOG.md`、对应 `docs/specs/<功能>/spec.md` |
 | 治理拆分完成 | `docs/tasks.md`（移出）→ `docs/tasks-done.md`（归档）、`CHANGELOG.md` |
 | CI / 分支策略变化 | `.github/workflows/ci.yml`、`.github/CONTRIBUTING.md` §6/§7、`docs/tasks.md` |
+| 提交包内容 / Plugin Check 基线变化 | [`插件提交规范.md`](插件提交规范.md)（§2 打包口径、§5 基线与处置分级）、`.gitattributes`、`.github/CONTRIBUTING.md` §9.4 |
 | 原型结构变化 | `prototype/index.html`、`DEVELOPMENT.md`、本文 §1.3 |
 
 ---
@@ -182,6 +184,7 @@
 
 | 文档版本 | 适用插件版本 | 日期 | 维护人 | 变更摘要 |
 |----------|--------------|------|--------|----------|
+| 1.7 | 1.11.0 | 2026-12-09 | Tanox | 登记 `插件提交规范.md`（§1.2 文档地图 + §5 同步清单新增「提交包内容 / Plugin Check 基线变化」行）（纯文档变更，不 bump 版本） |
 | 1.6 | 1.10.7 | 2026-12-09 | Tanox | 全部功能规范统一历史/设计层状态头、适用基线与现行实现边界；修正 specs 基线标注与测试计划权限键（纯文档变更，不 bump 版本） |
 | 1.5 | 1.10.7 | 2026-12-09 | Tanox | 规范唯一来源改为 `.github/CONTRIBUTING.md`（根副本删除）；去重文档地图、登记 8 份英文镜像与版本/临时文件规范行；同步 1.10.7 验证口径（纯文档变更，不 bump 版本） |
 | 1.4 | 1.10.6 | 2026-12-09 | Tanox | 合并原 `openspec/` 到 `docs/specs`、`docs/changes`、`docs/archive`，废止 OPENSPEC 标记；新增 §6 规范与提案流程 |

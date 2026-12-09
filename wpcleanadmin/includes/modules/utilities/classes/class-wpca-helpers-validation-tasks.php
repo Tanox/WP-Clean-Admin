@@ -62,6 +62,7 @@ trait HelpersValidationTasks {
 
         foreach ( $required as $param_name ) {
             if ( ! isset( $params[ $param_name ] ) || empty( $params[ $param_name ] ) ) {
+                /* translators: %s: request parameter name. */
                 $errors[ $param_name ] = sprintf(
                     \__( 'The %s parameter is required.', \WPCA_TEXT_DOMAIN ),
                     $param_name
@@ -89,7 +90,7 @@ trait HelpersValidationTasks {
 
         if ( is_string( $value ) ) {
             $func = function_exists( '\sanitize_text_field' ) ? '\sanitize_text_field' : null;
-            return $func ? $func( $value ) : strip_tags( trim( $value ) );
+            return $func ? $func( $value ) : \wp_strip_all_tags( trim( $value ) );
         }
 
         return $value;

@@ -34,13 +34,9 @@ class File_Logger {
         $plugin_dir = defined( 'WPCA_PLUGIN_DIR' ) ? WPCA_PLUGIN_DIR : dirname( __DIR__, 2 ) . '/';
         $log_dir    = $plugin_dir . 'logs';
 
-        // 创建日志目录（优先使用 WordPress 辅助函数）
+        // 创建日志目录（wp_mkdir_p 为 WordPress 提供的递归建目录实现）
         if ( ! \is_dir( $log_dir ) ) {
-            if ( function_exists( 'wp_mkdir_p' ) ) {
-                \wp_mkdir_p( $log_dir );
-            } else {
-                \mkdir( $log_dir, 0755, true );
-            }
+            \wp_mkdir_p( $log_dir );
         }
 
         // 日志目录禁止 Web 直接访问，并放置 index.php 防止目录列表。
