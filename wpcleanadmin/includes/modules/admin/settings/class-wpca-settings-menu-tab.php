@@ -118,8 +118,7 @@ class Settings_Menu_Tab {
                                         $child_hidden    = ! $child_protected && ! empty( $sub_items[ $slug ][ $child_slug ]['hidden'] );
                                         $child_id        = $this->dom_id( $item_id . '-sub', $child_slug, $child_index );
                                         $child_display   = \wp_strip_all_tags( $child_title );
-                                        // 父项自身条目恒定置顶，不提供上下移动按钮，避免保存后位置被强制回退。
-                                        $is_parent_entry = ( $child_slug === $slug );
+                                        $is_parent_entry = ( $child_slug === $slug ); // 父项自身条目恒定置顶，不提供移动按钮。
                                         /* translators: %s: admin submenu item title. */
                                         $child_label = sprintf( __( 'Show %s', 'wp-clean-admin' ), $child_display );
                                         ?>

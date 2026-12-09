@@ -120,24 +120,18 @@ function wpca_get_text_domain() {
  * @return string Admin page title
  */
 function wpca_get_admin_page_title( $tab = '' ) {
-    $translate = function_exists( '__' ) ? function ( $text, $domain ) {
-        return __( $text, $domain );
-    } : function ( $text, $domain ) {
-        return $text;
-    };
-
-    $titles      = array(
-        'dashboard' => $translate( 'WP Clean Admin Dashboard', 'wp-clean-admin' ),
-        'settings' => $translate( 'WP Clean Admin Settings', 'wp-clean-admin' ),
-        'database' => $translate( 'Database Optimization', 'wp-clean-admin' ),
-        'performance' => $translate( 'Performance Settings', 'wp-clean-admin' ),
-        'menu' => $translate( 'Menu Management', 'wp-clean-admin' ),
-        'permissions' => $translate( 'Permissions', 'wp-clean-admin' ),
-        'login' => $translate( 'Login Customization', 'wp-clean-admin' ),
-        'cleanup' => $translate( 'Cleanup', 'wp-clean-admin' ),
-        'resources' => $translate( 'Resource Optimization', 'wp-clean-admin' ),
-        'reset' => $translate( 'Reset Settings', 'wp-clean-admin' ),
+    $titles = array(
+        'dashboard' => \__( 'WP Clean Admin Dashboard', 'wp-clean-admin' ),
+        'settings' => \__( 'WP Clean Admin Settings', 'wp-clean-admin' ),
+        'database' => \__( 'Database Optimization', 'wp-clean-admin' ),
+        'performance' => \__( 'Performance Settings', 'wp-clean-admin' ),
+        'menu' => \__( 'Menu Management', 'wp-clean-admin' ),
+        'permissions' => \__( 'Permissions', 'wp-clean-admin' ),
+        'login' => \__( 'Login Customization', 'wp-clean-admin' ),
+        'cleanup' => \__( 'Cleanup', 'wp-clean-admin' ),
+        'resources' => \__( 'Resource Optimization', 'wp-clean-admin' ),
+        'reset' => \__( 'Reset Settings', 'wp-clean-admin' ),
     );
 
-    return isset( $titles[ $tab ] ) ? $titles[ $tab ] : $translate( 'WP Clean Admin', 'wp-clean-admin' );
+    return isset( $titles[ $tab ] ) ? $titles[ $tab ] : \__( 'WP Clean Admin', 'wp-clean-admin' );
 }
