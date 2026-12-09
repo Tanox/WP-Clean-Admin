@@ -9,9 +9,31 @@
 
 - fix(settings): 数值字段校验改为无条件按声明的 `min` / `max` 钳制，非法输入回退字段默认值；此前 `0` 与负数绕过下限，`max_login_attempts=-5`、`lockout_duration=0` 会被原样写入 `wpca_settings`
 - test(settings): 新增低于下限与非法数值输入的回归断言，覆盖 `max_login_attempts` / `lockout_duration` / `cache_expiration`
+- fix(security): 验证码 transient 键改为「IP + 浏览器指纹」复合键——此前同 IP 下任意用户刷新登录页都会覆盖他人验证码，导致正常用户反复失败
+- fix(security): 登录失败计数改为「IP + 用户名」复合键——此前共享出口 IP（公司代理 / 校园网）下他人失败会使正常用户被连坐锁定
+- fix(security): 登录失败计数改为固定窗口（首次失败写入锁定窗口，后续失败只更新计数不刷新 TTL）——此前每次失败都续期，攻击者可让计数永不过期、正常用户被永久锁定
+- fix(security): `uninstall.php` 的 3 条 `DELETE` 语句改用 `$wpdb->prepare()` 绑定，移除直接插值的 SQL
+- fix(core): `wpca_get_plugin_url()` 在常量缺失时回退到 `plugin_dir_url()`，两者都不可用时返回空串——此前会拼出 `/assets/...` 这类指向站点根目录的无效 URL
+- fix(core): `wpca_get_version()` 兜底值改为解析引导主文件插件头的 `Version:`，移除已过期的硬编码 `1.8.0`
+- fix(core): `Helpers::sanitize_array()` 与 `wpca_sanitize_array()` 在递归引用遍历后补 `unset( $value )`，消除引用泄漏
+- fix(permissions): `permissions.restrict_features` 补齐字段声明与默认值（此前只有读取方、没有声明与默认值，是永远不可达的死设置键），并改为按设置开关注册 `user_has_cap` 过滤器，默认关闭时不产生钩子开销
+- fix(ajax): `Response::send()` 兜底路径改用 `wp_json_encode()` 并在编码失败时返回结构完整的降级响应，避免前端拿到空响应体
+- fix(build): PHPCS 门禁纳入此前从未被扫描的 `wp-clean-admin.php` 与 `uninstall.php`，修复引导主文件的 16 项格式违规
+
+### 变更（Changed）
+
+- refactor(style): 全仓 PHP 文件的缩进统一为 4 空格（CONTRIBUTING §4 约定），消除 8 个文件中的 Tab / 空格混用
+- refactor(build): `phpcs.xml.dist` 的 `WordPress.Security.EscapeOutput.OutputNotEscaped` 豁免改为按路径限定（仅 `tools/`），插件运行期代码仍受该安全 sniff 全量约束
 
 ### 文档（Docs）
 
+- docs(api): 中英文 API 文档与 `docs/openapi.yaml` 的已注册 AJAX 接口由 4 个更正为 5 个（补 `wpca_dashboard_stats`），并补充该接口的请求 / 响应契约
+- docs(permissions): 中英文模块说明补录 `permissions.restrict_features` 设置键
+
+### 验证（Verification）
+
+- PHPUnit **94 tests / 398 assertions** 全绿（新增 15 项回归测试：验证码指纹隔离、登录复合键与固定窗口、权限过滤门控、版本 / URL 兜底、引用泄漏）
+- PHPCS **135 文件 0 违规**（较此前 132 文件新增纳入 3 个文件）；PHP lint 全仓 0 失败；`php tools/version-sync.php` 只读校验通过
 - docs(changelog): 合并重复的 `1.10.6` 段落，并将错置于 `1.10.2` 与 `1.10.1` 之间的 `[Unreleased]` 复位至文件顶部
 - docs(install): 中英文安装指南的包校验示例由 `Version: 1.9.18` 更新为当前 `Version: 1.10.6`
 - docs(faq): 中英文 FAQ 的验证码条目与 1.10.2 实现对齐——GD 缺失时 `Login_Captcha::init()` 不注册 `login_form` / `authenticate` 钩子，既不显示也不强制校验，不再错误描述为「拒绝未提供验证码的请求」

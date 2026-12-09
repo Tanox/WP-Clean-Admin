@@ -134,8 +134,14 @@ class CoreFunctionsTest extends TestCase {
     public function test_sanitize_array_does_not_leak_reference(): void {
         $helpers = \WPCleanAdmin\Modules\Utilities\Classes\Helpers::getInstance();
 
-        $data     = array( 'first' => 'a', 'nested' => array( 'second' => 'b' ) );
-        $expected = array( 'first' => 'a', 'nested' => array( 'second' => 'b' ) );
+        $data     = array(
+		'first' => 'a',
+		'nested' => array( 'second' => 'b' ),
+		);
+        $expected = array(
+		'first' => 'a',
+		'nested' => array( 'second' => 'b' ),
+		);
 
         $sanitized = $helpers->sanitize_array( $data );
 
@@ -153,8 +159,14 @@ class CoreFunctionsTest extends TestCase {
      * @return void
      */
     public function test_wpca_sanitize_array_does_not_leak_reference(): void {
-        $data     = array( 'first' => 'a', 'nested' => array( 'second' => 'b' ) );
-        $expected = array( 'first' => 'a', 'nested' => array( 'second' => 'b' ) );
+        $data     = array(
+		'first' => 'a',
+		'nested' => array( 'second' => 'b' ),
+		);
+        $expected = array(
+		'first' => 'a',
+		'nested' => array( 'second' => 'b' ),
+		);
 
         $sanitized = wpca_sanitize_array( $data );
 

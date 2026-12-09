@@ -18,6 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once __DIR__ . '/class-wpca-login-captcha-image-tasks.php';
+require_once __DIR__ . '/class-wpca-login-captcha-storage-tasks.php';
 
 /**
  * 登录验证码类
@@ -25,6 +26,7 @@ require_once __DIR__ . '/class-wpca-login-captcha-image-tasks.php';
 class Login_Captcha {
 
     use LoginCaptchaImageTasks;
+    use LoginCaptchaStorageTasks;
 
     /**
      * 当前环境是否具备生成 PNG 验证码所需的 GD 能力
@@ -90,58 +92,6 @@ class Login_Captcha {
         }
 
         return $code;
-    }
-
-    /**
-     * 获取验证码 transient 键
-     *
-     * 由 IP 与浏览器会话指纹组合派生。指纹取自 User-Agent 与 Accept-Language：
-     * 同一浏览器在 5 分钟内刷新验证码时指纹保持稳定，可正常覆盖旧码；
-     * 不同浏览器/用户的指纹不同，避免共用同一验证码或互相覆盖。
-     *
-     * @param string $user_ip 已校验的访问者 IP.
-     * @return string transient 键.
-     */
-    private function get_captcha_transient_key( string $user_ip ): string {
-        return 'wpca_captcha_' . md5( $user_ip . '|' . $this->get_browser_fingerprint() );
-    }
-
-    /**
-     * 获取浏览器会话指纹
-     *
-     * @return string 指纹字符串.
-     */
-    private function get_browser_fingerprint(): string {
-        $parts = array();
-
-        foreach ( array( 'HTTP_USER_AGENT', 'HTTP_ACCEPT_LANGUAGE' ) as $key ) {
-            $parts[] = isset( $_SERVER[ $key ] ) && is_string( $_SERVER[ $key ] )
-                ? substr( sanitize_text_field( wp_unslash( $_SERVER[ $key ] ) ), 0, 200 )
-                : '';
-        }
-
-        return implode( '|', $parts );
-    }
-
-    /**
-     * Get a sanitized per-visitor key used to store the CAPTCHA code
-     *
-     * @return string Visitor key, or empty string when unavailable
-     */
-    private function get_captcha_user_key(): string {
-        if ( ! isset( $_SERVER['REMOTE_ADDR'] ) || ! is_string( $_SERVER['REMOTE_ADDR'] ) ) {
-            return '';
-        }
-
-        $raw = function_exists( '\wp_unslash' ) ? \wp_unslash( $_SERVER['REMOTE_ADDR'] ) : $_SERVER['REMOTE_ADDR']; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- 已 wp_unslash 并按类型 sanitize/absint/filter_var 校验
-        $ip  = filter_var( $raw, FILTER_VALIDATE_IP );
-
-        // 非法 IP 不参与存储，避免任意字符串污染 transient 键
-        if ( false === $ip ) {
-            return '';
-        }
-
-        return function_exists( '\sanitize_text_field' ) ? \sanitize_text_field( $ip ) : $ip;
     }
 
     /**
