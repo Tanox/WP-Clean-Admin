@@ -52,7 +52,7 @@ class Security_Hardening {
 
                 if ( function_exists( '\wp_die' ) ) {
                     \wp_die(
-                        \esc_html__( 'XML-RPC services are disabled.', WPCA_TEXT_DOMAIN ),
+                        \esc_html__( 'XML-RPC services are disabled.', 'wp-clean-admin' ),
                         '',
                         array( 'response' => 403 )
                     );

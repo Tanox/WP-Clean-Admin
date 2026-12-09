@@ -126,19 +126,18 @@ function wpca_get_admin_page_title( $tab = '' ) {
         return $text;
     };
 
-    $text_domain = defined( 'WPCA_TEXT_DOMAIN' ) ? WPCA_TEXT_DOMAIN : 'wp-clean-admin';
     $titles      = array(
-        'dashboard' => $translate( 'WP Clean Admin Dashboard', $text_domain ),
-        'settings' => $translate( 'WP Clean Admin Settings', $text_domain ),
-        'database' => $translate( 'Database Optimization', $text_domain ),
-        'performance' => $translate( 'Performance Settings', $text_domain ),
-        'menu' => $translate( 'Menu Management', $text_domain ),
-        'permissions' => $translate( 'Permissions', $text_domain ),
-        'login' => $translate( 'Login Customization', $text_domain ),
-        'cleanup' => $translate( 'Cleanup', $text_domain ),
-        'resources' => $translate( 'Resource Optimization', $text_domain ),
-        'reset' => $translate( 'Reset Settings', $text_domain ),
+        'dashboard' => $translate( 'WP Clean Admin Dashboard', 'wp-clean-admin' ),
+        'settings' => $translate( 'WP Clean Admin Settings', 'wp-clean-admin' ),
+        'database' => $translate( 'Database Optimization', 'wp-clean-admin' ),
+        'performance' => $translate( 'Performance Settings', 'wp-clean-admin' ),
+        'menu' => $translate( 'Menu Management', 'wp-clean-admin' ),
+        'permissions' => $translate( 'Permissions', 'wp-clean-admin' ),
+        'login' => $translate( 'Login Customization', 'wp-clean-admin' ),
+        'cleanup' => $translate( 'Cleanup', 'wp-clean-admin' ),
+        'resources' => $translate( 'Resource Optimization', 'wp-clean-admin' ),
+        'reset' => $translate( 'Reset Settings', 'wp-clean-admin' ),
     );
 
-    return isset( $titles[ $tab ] ) ? $titles[ $tab ] : $translate( 'WP Clean Admin', $text_domain );
+    return isset( $titles[ $tab ] ) ? $titles[ $tab ] : $translate( 'WP Clean Admin', 'wp-clean-admin' );
 }

@@ -45,35 +45,35 @@ trait LoginTwoFactorProfileTasks {
         ?>
         <table class="form-table" role="presentation">
             <tr>
-                <th scope="row"><?php echo \esc_html( \__( 'Two-Factor Authentication', WPCA_TEXT_DOMAIN ) ); ?></th>
+                <th scope="row"><?php echo \esc_html( \__( 'Two-Factor Authentication', 'wp-clean-admin' ) ); ?></th>
                 <td>
                     <?php if ( $enabled ) : ?>
-                        <p><strong><?php echo \esc_html( \__( 'Enabled', WPCA_TEXT_DOMAIN ) ); ?></strong></p>
+                        <p><strong><?php echo \esc_html( \__( 'Enabled', 'wp-clean-admin' ) ); ?></strong></p>
                         <p>
-                            <label for="wpca_two_factor_code"><?php echo \esc_html( \__( 'Authentication Code', WPCA_TEXT_DOMAIN ) ); ?></label><br />
+                            <label for="wpca_two_factor_code"><?php echo \esc_html( \__( 'Authentication Code', 'wp-clean-admin' ) ); ?></label><br />
                             <input type="text" class="small-text" id="wpca_two_factor_code" name="wpca_two_factor_code" maxlength="6" autocomplete="off" inputmode="numeric" value="" />
                         </p>
                         <label>
                             <input type="checkbox" name="wpca_two_factor_disable" value="1" />
-                            <?php echo \esc_html( \__( 'Disable two-factor authentication for this account (current code required).', WPCA_TEXT_DOMAIN ) ); ?>
+                            <?php echo \esc_html( \__( 'Disable two-factor authentication for this account (current code required).', 'wp-clean-admin' ) ); ?>
                         </label>
                     <?php else : ?>
                         <label>
                             <input type="checkbox" name="wpca_two_factor_enable" value="1" />
-                            <?php echo \esc_html( \__( 'Enable two-factor authentication for this account.', WPCA_TEXT_DOMAIN ) ); ?>
+                            <?php echo \esc_html( \__( 'Enable two-factor authentication for this account.', 'wp-clean-admin' ) ); ?>
                         </label>
                         <p class="description">
-                            <?php echo \esc_html( \__( 'First save the profile to generate your secret, then add it to your authenticator app and enter the current 6-digit code to finish enabling.', WPCA_TEXT_DOMAIN ) ); ?>
+                            <?php echo \esc_html( \__( 'First save the profile to generate your secret, then add it to your authenticator app and enter the current 6-digit code to finish enabling.', 'wp-clean-admin' ) ); ?>
                         </p>
                         <p>
-                            <label for="wpca_two_factor_code"><?php echo \esc_html( \__( 'Authentication Code', WPCA_TEXT_DOMAIN ) ); ?></label><br />
+                            <label for="wpca_two_factor_code"><?php echo \esc_html( \__( 'Authentication Code', 'wp-clean-admin' ) ); ?></label><br />
                             <input type="text" class="small-text" id="wpca_two_factor_code" name="wpca_two_factor_code" maxlength="6" autocomplete="off" inputmode="numeric" value="" />
                         </p>
                     <?php endif; ?>
 
                     <?php if ( '' !== $secret ) : ?>
                         <p>
-                            <?php echo \esc_html( \__( 'Secret:', WPCA_TEXT_DOMAIN ) ); ?>
+                            <?php echo \esc_html( \__( 'Secret:', 'wp-clean-admin' ) ); ?>
                             <code><?php echo \esc_html( $secret ); ?></code>
                         </p>
                         <?php if ( '' !== $otpauth ) : ?>

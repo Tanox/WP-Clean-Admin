@@ -158,7 +158,7 @@ if ( \function_exists( '\register_deactivation_hook' ) ) {
 function wpca_add_plugin_action_links( $links ) {
     if ( \function_exists( '\admin_url' ) && \function_exists( '\esc_url' ) && \function_exists( '\esc_html' ) && \function_exists( '\__' ) ) {
         $settings_link = array(
-            '<a id="wpca-plugin-settings-link" href="' . \esc_url( \admin_url( 'options-general.php?page=wp-clean-admin' ) ) . '">' . \esc_html( \__( 'Settings', WPCA_TEXT_DOMAIN ) ) . '</a>',
+            '<a id="wpca-plugin-settings-link" href="' . \esc_url( \admin_url( 'options-general.php?page=wp-clean-admin' ) ) . '">' . \esc_html( \__( 'Settings', 'wp-clean-admin' ) ) . '</a>',
         );
         return \array_merge( $settings_link, $links );
     }

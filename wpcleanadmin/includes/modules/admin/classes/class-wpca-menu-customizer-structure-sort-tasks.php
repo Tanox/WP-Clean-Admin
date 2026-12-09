@@ -107,7 +107,22 @@ trait MenuCustomizerStructureSortTasks {
                 }
             );
 
-            $structure[ $index ]['submenu'] = array_values( $children );
+            // 父级自身条目固定首位：WordPress 以首个子菜单项作为顶级菜单链接目标。
+            $parent_entries = array();
+            $child_entries  = array();
+            foreach ( $children as $child ) {
+                $child_slug = isset( $child['slug'] ) ? (string) $child['slug'] : '';
+
+                if ( '' !== $child_slug && $child_slug === $parent_slug ) {
+                    $parent_entries[] = $child;
+                } else {
+                    $child_entries[] = $child;
+                }
+            }
+
+            $structure[ $index ]['submenu'] = array_values(
+                ! empty( $parent_entries ) ? array_merge( $parent_entries, $child_entries ) : $child_entries
+            );
         }
 
         return $structure;

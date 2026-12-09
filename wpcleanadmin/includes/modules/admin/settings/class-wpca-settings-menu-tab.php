@@ -118,6 +118,8 @@ class Settings_Menu_Tab {
                                         $child_hidden    = ! $child_protected && ! empty( $sub_items[ $slug ][ $child_slug ]['hidden'] );
                                         $child_id        = $this->dom_id( $item_id . '-sub', $child_slug, $child_index );
                                         $child_display   = \wp_strip_all_tags( $child_title );
+                                        // 父项自身条目恒定置顶，不提供上下移动按钮，避免保存后位置被强制回退。
+                                        $is_parent_entry = ( $child_slug === $slug );
                                         /* translators: %s: admin submenu item title. */
                                         $child_label = sprintf( __( 'Show %s', 'wp-clean-admin' ), $child_display );
                                         ?>
@@ -137,10 +139,12 @@ class Settings_Menu_Tab {
                                             <?php if ( $child_protected ) : ?>
                                                 <span class="wpca-menu-protected"><?php echo \esc_html__( 'Protected', 'wp-clean-admin' ); ?></span>
                                             <?php endif; ?>
-                                            <span class="wpca-menu-move">
-                                                <button type="button" class="button-link wpca-menu-sub-move-up" aria-label="<?php echo \esc_attr__( 'Move up', 'wp-clean-admin' ); ?>">↑</button>
-                                                <button type="button" class="button-link wpca-menu-sub-move-down" aria-label="<?php echo \esc_attr__( 'Move down', 'wp-clean-admin' ); ?>">↓</button>
-                                            </span>
+                                            <?php if ( ! $is_parent_entry ) : ?>
+                                                <span class="wpca-menu-move">
+                                                    <button type="button" class="button-link wpca-menu-sub-move-up" aria-label="<?php echo \esc_attr__( 'Move up', 'wp-clean-admin' ); ?>">↑</button>
+                                                    <button type="button" class="button-link wpca-menu-sub-move-down" aria-label="<?php echo \esc_attr__( 'Move down', 'wp-clean-admin' ); ?>">↓</button>
+                                                </span>
+                                            <?php endif; ?>
                                         </li>
                                     <?php endforeach; ?>
                                 </ul>

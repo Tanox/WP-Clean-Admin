@@ -38,19 +38,19 @@ trait HelpersFormatTimeTasks {
 
         if ( $days > 0 ) {
             /* translators: %d: number of days. */
-            $result[] = sprintf( \_n( '%d day', '%d days', $days, \WPCA_TEXT_DOMAIN ), $days );
+            $result[] = sprintf( \_n( '%d day', '%d days', $days, 'wp-clean-admin' ), $days );
         }
         if ( $hours > 0 ) {
             /* translators: %d: number of hours. */
-            $result[] = sprintf( \_n( '%d hour', '%d hours', $hours, \WPCA_TEXT_DOMAIN ), $hours );
+            $result[] = sprintf( \_n( '%d hour', '%d hours', $hours, 'wp-clean-admin' ), $hours );
         }
         if ( $minutes > 0 ) {
             /* translators: %d: number of minutes. */
-            $result[] = sprintf( \_n( '%d minute', '%d minutes', $minutes, \WPCA_TEXT_DOMAIN ), $minutes );
+            $result[] = sprintf( \_n( '%d minute', '%d minutes', $minutes, 'wp-clean-admin' ), $minutes );
         }
         if ( $seconds > 0 ) {
             /* translators: %d: number of seconds. */
-            $result[] = sprintf( \_n( '%d second', '%d seconds', $seconds, \WPCA_TEXT_DOMAIN ), $seconds );
+            $result[] = sprintf( \_n( '%d second', '%d seconds', $seconds, 'wp-clean-admin' ), $seconds );
         }
 
         return implode( ', ', $result );

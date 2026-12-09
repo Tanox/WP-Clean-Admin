@@ -80,15 +80,14 @@ trait SettingsEnqueueTasks {
 
             // Localize script for translations
             if ( function_exists( 'wp_localize_script' ) ) {
-                $text_domain = defined( 'WPCA_TEXT_DOMAIN' ) ? WPCA_TEXT_DOMAIN : 'wp-clean-admin';
                 \wp_localize_script(
                     'wpca-settings',
                     'wpcaSettingsLocalize',
                     array(
-                    'savingText' => \__( 'Saving...', $text_domain ),
-                    'successText' => \__( 'Settings saved successfully.', $text_domain ),
-                    'errorText' => \__( 'Error saving settings.', $text_domain ),
-                    'ajax_error' => \__( 'An AJAX request failed. Please try again.', $text_domain ),
+                    'savingText' => \__( 'Saving...', 'wp-clean-admin' ),
+                    'successText' => \__( 'Settings saved successfully.', 'wp-clean-admin' ),
+                    'errorText' => \__( 'Error saving settings.', 'wp-clean-admin' ),
+                    'ajax_error' => \__( 'An AJAX request failed. Please try again.', 'wp-clean-admin' ),
                     )
                 );
             }
@@ -140,13 +139,13 @@ trait SettingsEnqueueTasks {
                             'nonce'    => function_exists( 'wp_create_nonce' ) ? \wp_create_nonce( 'wpca_ajax_nonce' ) : '',
                             'ajaxUrl'  => function_exists( 'admin_url' ) ? \admin_url( 'admin-ajax.php' ) : '',
                             'messages' => array(
-                                'saving'      => \__( 'Saving menu settings...', $text_domain ),
-                                'saved'       => \__( 'Menu settings saved. Reloading...', $text_domain ),
-                                'error'       => \__( 'Failed to save menu settings.', $text_domain ),
-                                'confirmReset' => \__( 'Reset all menu customizations? This cannot be undone.', $text_domain ),
-                                'resetting'   => \__( 'Resetting menu settings...', $text_domain ),
-                                'reset'       => \__( 'Menu settings reset. Reloading...', $text_domain ),
-                                'resetError'  => \__( 'Failed to reset menu settings.', $text_domain ),
+                                'saving'      => \__( 'Saving menu settings...', 'wp-clean-admin' ),
+                                'saved'       => \__( 'Menu settings saved. Reloading...', 'wp-clean-admin' ),
+                                'error'       => \__( 'Failed to save menu settings.', 'wp-clean-admin' ),
+                                'confirmReset' => \__( 'Reset all menu customizations? This cannot be undone.', 'wp-clean-admin' ),
+                                'resetting'   => \__( 'Resetting menu settings...', 'wp-clean-admin' ),
+                                'reset'       => \__( 'Menu settings reset. Reloading...', 'wp-clean-admin' ),
+                                'resetError'  => \__( 'Failed to reset menu settings.', 'wp-clean-admin' ),
                             ),
                         )
                     );

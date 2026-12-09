@@ -91,9 +91,9 @@ class i18n {
      */
     public function translate( $string, $context = '' ) {
         if ( ! empty( $context ) ) {
-            return ( function_exists( '_x' ) ? \_x( $string, $context, \WPCA_TEXT_DOMAIN ) : $string );
+            return ( function_exists( '_x' ) ? \_x( $string, $context, 'wp-clean-admin' ) : $string );
         }
-        return ( function_exists( '__' ) ? \__( $string, \WPCA_TEXT_DOMAIN ) : $string );
+        return ( function_exists( '__' ) ? \__( $string, 'wp-clean-admin' ) : $string );
     }
 
     /**
@@ -105,7 +105,7 @@ class i18n {
      * @return string Translated string
      */
     public function translate_plural( string $single, string $plural, int $number ): string {
-        return ( function_exists( '_n' ) ? \_n( $single, $plural, $number, \WPCA_TEXT_DOMAIN ) : ( $number === 1 ? $single : $plural ) );
+        return ( function_exists( '_n' ) ? \_n( $single, $plural, $number, 'wp-clean-admin' ) : ( $number === 1 ? $single : $plural ) );
     }
 
     /**
@@ -118,7 +118,7 @@ class i18n {
      * @return string Translated string
      */
     public function translate_plural_with_context( $single, $plural, $number, $context ) {
-        return ( function_exists( '_nx' ) ? \_nx( $single, $plural, $number, $context, \WPCA_TEXT_DOMAIN ) : ( $number === 1 ? $single : $plural ) );
+        return ( function_exists( '_nx' ) ? \_nx( $single, $plural, $number, $context, 'wp-clean-admin' ) : ( $number === 1 ? $single : $plural ) );
     }
 
     /**

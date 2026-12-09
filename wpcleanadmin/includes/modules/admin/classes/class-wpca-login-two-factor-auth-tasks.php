@@ -44,10 +44,10 @@ trait LoginTwoFactorAuthTasks {
         $user_id     = function_exists( '\absint' ) ? (int) \absint( $raw_user_id ) : (int) $raw_user_id;
         ?>
         <div class="wpca-two-factor-form">
-            <h2><?php echo \esc_html( \__( 'Two-Factor Authentication', WPCA_TEXT_DOMAIN ) ); ?></h2>
-            <p><?php echo \esc_html( \__( 'Please enter the 6-digit code from your authenticator app, together with your username and password.', WPCA_TEXT_DOMAIN ) ); ?></p>
+            <h2><?php echo \esc_html( \__( 'Two-Factor Authentication', 'wp-clean-admin' ) ); ?></h2>
+            <p><?php echo \esc_html( \__( 'Please enter the 6-digit code from your authenticator app, together with your username and password.', 'wp-clean-admin' ) ); ?></p>
 
-            <label for="wpca_two_factor_code"><?php echo \esc_html( \__( 'Authentication Code', WPCA_TEXT_DOMAIN ) ); ?></label>
+            <label for="wpca_two_factor_code"><?php echo \esc_html( \__( 'Authentication Code', 'wp-clean-admin' ) ); ?></label>
             <input type="text" name="wpca_two_factor_code" id="wpca_two_factor_code" class="input" value="" size="20" maxlength="6" autocomplete="off" inputmode="numeric" placeholder="123456" />
 
             <input type="hidden" name="wpca_user_id" value="<?php echo \esc_attr( (string) $user_id ); ?>" />
@@ -80,7 +80,7 @@ trait LoginTwoFactorAuthTasks {
             return $user;
         }
 
-        $message = \__( 'Two-factor authentication is required for this account.', WPCA_TEXT_DOMAIN );
+        $message = \__( 'Two-factor authentication is required for this account.', 'wp-clean-admin' );
 
         if ( function_exists( '\add_query_arg' ) && function_exists( '\wp_login_url' ) && function_exists( '\wp_create_nonce' ) && function_exists( '\esc_url' ) ) {
             $form_url = \add_query_arg(
@@ -90,7 +90,7 @@ trait LoginTwoFactorAuthTasks {
                 ),
                 \wp_login_url()
             );
-            $message .= ' <a href="' . \esc_url( $form_url ) . '">' . \esc_html( \__( 'Enter your authentication code.', WPCA_TEXT_DOMAIN ) ) . '</a>';
+            $message .= ' <a href="' . \esc_url( $form_url ) . '">' . \esc_html( \__( 'Enter your authentication code.', 'wp-clean-admin' ) ) . '</a>';
         }
 
         return new \WP_Error( 'wpca_two_factor_required', $message );
@@ -124,12 +124,12 @@ trait LoginTwoFactorAuthTasks {
      */
     private function verify_submitted_code( $user ) {
         if ( ! isset( $_POST['wpca_user_id'], $_POST['wpca_nonce'] ) ) {
-            return new \WP_Error( 'invalid_request', \__( 'Authentication request is incomplete.', WPCA_TEXT_DOMAIN ) );
+            return new \WP_Error( 'invalid_request', \__( 'Authentication request is incomplete.', 'wp-clean-admin' ) );
         }
 
         $nonce = \sanitize_text_field( \wp_unslash( $_POST['wpca_nonce'] ) );
         if ( ! function_exists( '\wp_verify_nonce' ) || ! \wp_verify_nonce( $nonce, 'wpca_two_factor' ) ) {
-            return new \WP_Error( 'invalid_nonce', \__( 'Invalid nonce.', WPCA_TEXT_DOMAIN ) );
+            return new \WP_Error( 'invalid_nonce', \__( 'Invalid nonce.', 'wp-clean-admin' ) );
         }
 
         $raw_user_id = is_scalar( $_POST['wpca_user_id'] ) ? \wp_unslash( $_POST['wpca_user_id'] ) : 0; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- 已 wp_unslash 并按类型 sanitize/absint/filter_var 校验
@@ -137,7 +137,7 @@ trait LoginTwoFactorAuthTasks {
 
         // 身份一致性校验：验证码必须属于本次通过用户名/密码校验的账号
         if ( ! is_object( $user ) || ! isset( $user->ID ) || (int) $user->ID !== $user_id ) {
-            return new \WP_Error( 'invalid_credentials', \__( 'Invalid username or password.', WPCA_TEXT_DOMAIN ) );
+            return new \WP_Error( 'invalid_credentials', \__( 'Invalid username or password.', 'wp-clean-admin' ) );
         }
 
         $secret = $this->get_two_factor_secret( $user_id );
@@ -153,7 +153,7 @@ trait LoginTwoFactorAuthTasks {
             : '';
 
         if ( ! $this->totp->verify( $code, $secret ) ) {
-            return new \WP_Error( 'invalid_code', \__( 'Invalid authentication code.', WPCA_TEXT_DOMAIN ) );
+            return new \WP_Error( 'invalid_code', \__( 'Invalid authentication code.', 'wp-clean-admin' ) );
         }
 
         return $user;

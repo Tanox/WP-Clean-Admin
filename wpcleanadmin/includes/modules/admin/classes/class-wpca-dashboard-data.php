@@ -86,8 +86,8 @@ class Dashboard_Data {
         $info['wordpress'] = array(
             'version'      => $wp_version,
             'language'     => ( function_exists( '\get_locale' ) ? \get_locale() : 'en_US' ),
-            'multisite'    => ( function_exists( '\is_multisite' ) && \is_multisite() ) ? \__( 'Yes', WPCA_TEXT_DOMAIN ) : \__( 'No', WPCA_TEXT_DOMAIN ),
-            'debug_mode'   => defined( 'WP_DEBUG' ) && WP_DEBUG ? \__( 'Yes', WPCA_TEXT_DOMAIN ) : \__( 'No', WPCA_TEXT_DOMAIN ),
+            'multisite'    => ( function_exists( '\is_multisite' ) && \is_multisite() ) ? \__( 'Yes', 'wp-clean-admin' ) : \__( 'No', 'wp-clean-admin' ),
+            'debug_mode'   => defined( 'WP_DEBUG' ) && WP_DEBUG ? \__( 'Yes', 'wp-clean-admin' ) : \__( 'No', 'wp-clean-admin' ),
         );
 
         $server_software = '';
@@ -107,7 +107,7 @@ class Dashboard_Data {
         // Plugin information
         $info['plugin'] = array(
             'version' => WPCA_VERSION,
-            'active'  => ( function_exists( '\is_plugin_active' ) && function_exists( '\plugin_basename' ) && \is_plugin_active( \plugin_basename( WPCA_PLUGIN_DIR . 'wp-clean-admin.php' ) ) ) ? \__( 'Yes', WPCA_TEXT_DOMAIN ) : \__( 'No', WPCA_TEXT_DOMAIN ),
+            'active'  => ( function_exists( '\is_plugin_active' ) && function_exists( '\plugin_basename' ) && \is_plugin_active( \plugin_basename( WPCA_PLUGIN_DIR . 'wp-clean-admin.php' ) ) ) ? \__( 'Yes', 'wp-clean-admin' ) : \__( 'No', 'wp-clean-admin' ),
         );
 
         return $info;

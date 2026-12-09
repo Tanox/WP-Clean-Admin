@@ -29,11 +29,10 @@ trait SettingsRegistrationTasks {
      * @return void
      */
     public function register_settings_page() {
-        $text_domain = defined( 'WPCA_TEXT_DOMAIN' ) ? WPCA_TEXT_DOMAIN : 'wp-clean-admin';
         if ( function_exists( 'add_options_page' ) ) {
             \add_options_page(
-                \__( 'WP Clean Admin', $text_domain ),
-                \__( 'Clean Admin', $text_domain ),
+                \__( 'WP Clean Admin', 'wp-clean-admin' ),
+                \__( 'Clean Admin', 'wp-clean-admin' ),
                 'manage_options',
                 'wp-clean-admin',
                 array( $this, 'render_settings_page' )
@@ -47,43 +46,42 @@ trait SettingsRegistrationTasks {
      * @return void
      */
     public function register_settings() {
-        $text_domain = defined( 'WPCA_TEXT_DOMAIN' ) ? WPCA_TEXT_DOMAIN : 'wp-clean-admin';
 
         // Register settings sections（每个 Tab 使用独立页面标识，避免字段重复渲染）
         $sections = array(
             'general' => array(
                 'id' => 'wpca_general_settings',
-                'title' => \__( 'General Settings', $text_domain ),
+                'title' => \__( 'General Settings', 'wp-clean-admin' ),
                 'callback' => array( $this, 'render_general_settings_section' ),
             ),
             'cleanup' => array(
                 'id' => 'wpca_cleanup_settings',
-                'title' => \__( 'Cleanup Settings', $text_domain ),
+                'title' => \__( 'Cleanup Settings', 'wp-clean-admin' ),
                 'callback' => array( $this, 'render_cleanup_settings_section' ),
             ),
             'performance' => array(
                 'id' => 'wpca_performance_settings',
-                'title' => \__( 'Performance Settings', $text_domain ),
+                'title' => \__( 'Performance Settings', 'wp-clean-admin' ),
                 'callback' => array( $this, 'render_performance_settings_section' ),
             ),
             'access' => array(
                 'id' => 'wpca_access_settings',
-                'title' => \__( 'Access Settings', $text_domain ),
+                'title' => \__( 'Access Settings', 'wp-clean-admin' ),
                 'callback' => array( $this, 'render_access_settings_section' ),
             ),
             'security' => array(
                 'id' => 'wpca_security_settings',
-                'title' => \__( 'Security Settings', $text_domain ),
+                'title' => \__( 'Security Settings', 'wp-clean-admin' ),
                 'callback' => array( $this, 'render_security_settings_section' ),
             ),
             'login' => array(
                 'id' => 'wpca_login_settings',
-                'title' => \__( 'Login Settings', $text_domain ),
+                'title' => \__( 'Login Settings', 'wp-clean-admin' ),
                 'callback' => array( $this, 'render_login_settings_section' ),
             ),
             'diagnostics' => array(
                 'id' => 'wpca_diagnostics_settings',
-                'title' => \__( 'Diagnostics Settings', $text_domain ),
+                'title' => \__( 'Diagnostics Settings', 'wp-clean-admin' ),
                 'callback' => array( $this, 'render_diagnostics_settings_section' ),
             ),
         );

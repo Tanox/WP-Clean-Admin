@@ -77,7 +77,25 @@ trait MenuCustomizerTreeSubmenuOrderTasks {
                 }
             );
 
-            $submenu[ $parent_slug ] = array_values( array_column( $sorted_items, 'item' ) );
+            $ordered_items = array_column( $sorted_items, 'item' );
+
+            // WordPress 用首个子菜单项决定顶级菜单的链接目标（wp-admin/menu-header.php），
+            // 父级自身条目必须固定在首位，否则点击顶级菜单会跳到其它页面。
+            $parent_items = array();
+            $child_items  = array();
+            foreach ( $ordered_items as $submenu_item ) {
+                $slug = ( isset( $submenu_item[2] ) && is_scalar( $submenu_item[2] ) ) ? (string) $submenu_item[2] : '';
+
+                if ( '' !== $slug && $slug === $parent_slug ) {
+                    $parent_items[] = $submenu_item;
+                } else {
+                    $child_items[] = $submenu_item;
+                }
+            }
+
+            $submenu[ $parent_slug ] = array_values(
+                ! empty( $parent_items ) ? array_merge( $parent_items, $child_items ) : $child_items
+            );
         }
     }
 }
