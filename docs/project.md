@@ -1,8 +1,7 @@
-<!-- OPENSPEC:START -->
 # 项目上下文
 
-> **适用基线**：1.9.17　|　**更新日期**：2026-11-07
-> 本文为 OpenSpec 需求/设计层的项目上下文。**开发规范（编码风格、命名、目录、提交、分支、审查）以根 `CONTRIBUTING.md` 为唯一权威来源；版本变更历史以根 `CHANGELOG.md` 为准**；两者与本文冲突时以权威来源为准。
+> **适用基线**：1.10.6　|　**更新日期**：2026-11-07
+> 本文为原 OpenSpec 需求/设计层的项目上下文（已并入 docs）。**开发规范（编码风格、命名、目录、提交、分支、审查）以根 `CONTRIBUTING.md` 为唯一权威来源；版本变更历史以根 `CHANGELOG.md` 为准**；两者与本文冲突时以权威来源为准。
 > 架构定论：`WPCleanAdmin\Modules\*` 为运行期唯一权威体系，根 `includes/` legacy 类已归档至 `archive/`（只读）。
 
 ## 目的
@@ -93,9 +92,9 @@ wpcleanadmin/
 ```
 > 完整目录约束见根 `CONTRIBUTING.md` §2；归档的 legacy 代码位于仓库根 `archive/`（只读）。
 
-### OpenSpec 目录结构
+### docs 规范文档结构（原 OpenSpec）
 ```
-openspec/
+docs/
 ├── project.md              # 项目约定
 ├── specs/                  # 当前规范 - 已构建的内容
 │   └── [capability]/       # 单个聚焦功能
@@ -347,7 +346,7 @@ openspec/
 ### [1.8.1] - 2026-05-17
 - 修复了诊断模块 AJAX 类引用错误
 - 添加了完整的诊断模块翻译文件（支持中文和英文）
-- 在 openspec 中添加了诊断模块的完整规范文档
+- 在 docs/specs 中添加了诊断模块的完整规范文档
 - 优化了模块化架构的一致性和完整性
 
 ### [1.8.0] - 2026-01-02
@@ -457,4 +456,3 @@ openspec/
 
 WP Clean Admin 插件遵循 GPLv2 或更高版本许可证。
 
-<!-- OPENSPEC:END -->
