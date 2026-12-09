@@ -51,7 +51,7 @@ Nonce 生成示例（后台页面内）：`wp_create_nonce( 'wpca_ajax_nonce' )`
 |----------|------|----------|------------------|------------------|
 | `wpca_save_menu_customizer` | 保存菜单定制 | `_wpnonce`、`settings` | `{"success":true,"message":"Menu customizer settings saved successfully","data":{}}` | `{"success":false,"error_code":1005,"message":"Failed to save menu customizer settings","data":{}}` |
 | `wpca_reset_menu_customizer` | 重置菜单定制 | `_wpnonce` | `{"success":true,"message":"Menu customizer settings reset to default","data":{}}` | `{"success":false,"error_code":1005,"message":"Failed to reset menu customizer settings","data":{}}` |
-| `wpca_export_menu_customizer` | 导出菜单定制 | `_wpnonce` | `{"success":true,"message":"","data":{"menu_items":{},"submenu_items":{},"admin_bar_items":{},"menu_order":[],"menu_groups":{}}}` | nonce 失败 `1007` / 权限不足 `1002` |
+| `wpca_export_menu_customizer` | 导出菜单定制 | `_wpnonce` | `{"success":true,"message":"","data":{"menu_items":{},"submenu_items":{},"submenu_order":{},"admin_bar_items":{},"menu_order":[],"menu_groups":{}}}` | nonce 失败 `1007` / 权限不足 `1002` |
 | `wpca_import_menu_customizer` | 导入菜单定制 | `_wpnonce`、`import_data` | `{"success":true,"message":"Menu customizer settings imported successfully","data":{}}` | `{"success":false,"error_code":1005,"message":"Failed to import menu customizer settings","data":{}}` |
 | `wpca_dashboard_stats` | 异步读取只读仪表盘统计 | `_wpnonce` | `{"success":true,"message":"","data":{"database_size":"12.5 MB","transients":4,"orphaned_postmeta":0,"orphaned_termmeta":0}}` | nonce 失败 `1007` / 权限不足 `1002` |
 
@@ -112,7 +112,7 @@ jQuery.post( ajaxurl, { ...base, action: 'wpca_dashboard_stats' } );
 | 保存参数 | `_wpnonce`（string，必填）；`settings`（array，必填，递归消毒；非数组置空） |
 | 保存存储 | `wpca_menu_customizer_settings`（单一数据源） |
 | 重置参数 | `_wpnonce` |
-| 导出参数 | `_wpnonce`；返回 `menu_items`、`submenu_items`、`admin_bar_items`、`menu_order`、`menu_groups` |
+| 导出参数 | `_wpnonce`；返回 `menu_items`、`submenu_items`、`submenu_order`、`admin_bar_items`、`menu_order`、`menu_groups` |
 | 导入参数 | `_wpnonce`；`import_data`（JSON 字符串或数组，解码后写入 `wpca_menu_customizer_settings`） |
 | 仪表盘参数 | `_wpnonce`；不写入数据库，仅返回只读统计 |
 | 代码 | 注册 `class-wpca-menu-customizer.php` / `class-wpca-dashboard.php`；实现 `class-wpca-menu-customizer-ajax-tasks.php` / `class-wpca-dashboard-ajax-tasks.php` |

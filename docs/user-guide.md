@@ -99,7 +99,7 @@ sequenceDiagram
 | 选项卡 | 操作步骤 | 关键配置项 | 生效范围 |
 |--------|----------|------------|----------|
 | General（常规） | 选择日志级别 → 保存 | `general.log_level` | 插件错误日志 |
-| Menu（菜单） | 拖拽调整后台顶级菜单顺序 → 勾选/取消各菜单与子菜单的「显示」→ 点击「保存菜单设置」 | `wpca_menu_customizer_settings.menu_order` / `menu_items.*.hidden` / `submenu_items.*.*.hidden` | 后台左侧菜单；即时生效；独立渲染 |
+| Menu（菜单） | 拖拽或 ↑/↓ 调整后台顶级菜单顺序 → 展开子菜单后用 ↑/↓ 在组内调整二级菜单顺序 → 勾选/取消各菜单与子菜单的「显示」→ 点击「保存菜单设置」 | `wpca_menu_customizer_settings.menu_order` / `submenu_order.*` / `menu_items.*.hidden` / `submenu_items.*.*.hidden` | 后台左侧菜单；即时生效；独立渲染 |
 | Cleanup（清理） | 勾选后台清理项 → 保存 | `general.clean_admin_bar` / `clean_dashboard` / `remove_wp_logo` / `resources.remove_admin_toolbar` | 后台界面与前台工具栏 |
 | Performance（性能） | 逐项启用 emoji/oEmbed/心跳 → 设置缓存开关与 TTL → 保存 | `resources.disable_emojis` / `disable_embed` / `disable_heartbeat`；`performance.cache_enabled` / `cache_expiration`（60–86400 秒，默认 3600） | 前台请求与缓存 |
 | Access（访问控制） | 设置后台访问范围、受限页面与登录失败锁定 → 保存 | `permissions.restrict_admin_access` / `restrict_specific_pages` / `restricted_pages` / `restrict_features`；`login.restrict_login_attempts` / `max_login_attempts` / `lockout_duration` | 后台访问与登录尝试限制 |
@@ -115,11 +115,11 @@ sequenceDiagram
 ## 5. 菜单定制器操作
 
 1. 进入 **设置 > Clean Admin / 后台优化 → Menu**，页面列出当前用户可访问的后台顶级菜单与子菜单。
-2. 拖拽行首的 `⋮⋮` 手柄调整顶级菜单顺序；也可用行尾 `↑` / `↓` 按钮微调。顺序会保存到 `menu_order`。
+2. 拖拽行首的 `⋮⋮` 手柄调整顶级菜单顺序；也可用行尾 `↑` / `↓` 按钮微调。顺序会保存到 `menu_order`。子菜单展开后，行尾同样提供 `↑` / `↓`，只在当前父菜单组内调整二级菜单顺序，保存到 `submenu_order`。
 3. 取消「显示」复选框即可隐藏对应菜单；子菜单需先点击行首的 `▸` 展开。隐藏只影响后台菜单显示，不删除菜单注册与权限。
 4. 点击「保存菜单设置」（AJAX action `wpca_save_menu_customizer`）；成功后页面自动刷新，设置即时生效。点击「重置菜单设置」会删除全部菜单定制数据。
 5. **受保护项**：「设置」顶级菜单与插件自身设置页 `wp-clean-admin` 标记为 Protected，不能隐藏，防止锁死插件入口。
-6. **限制**：当前界面支持顶级菜单排序与顶级/子菜单显示隐藏；子菜单仅支持显示隐藏，不支持独立排序。菜单定制统一使用 `wpca_menu_customizer_settings` 单一数据源，旧版遗留数据首次打开时自动迁移。
+6. **限制**：顶级菜单支持拖拽与上下移动；二级菜单仅能在所属父菜单组内上下移动，不支持跨父菜单移动，也不支持拖拽。菜单定制统一使用 `wpca_menu_customizer_settings` 单一数据源，旧版遗留数据首次打开时自动迁移。
 
 ## 6. 数据库、缓存与安全操作
 

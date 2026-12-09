@@ -101,7 +101,7 @@ sequenceDiagram
 | Tab | Steps | Key settings | Effect scope |
 |-----|-------|--------------|--------------|
 | General | Pick the log level → Save | `general.log_level` | Plugin error log |
-| Menu | Drag top-level menus into order → tick/un-tick "Show" for menus and submenus → click "Save menu settings" | `wpca_menu_customizer_settings.menu_order` / `menu_items.*.hidden` / `submenu_items.*.*.hidden` | Admin menu, applied immediately; independently rendered |
+| Menu | Drag top-level menus into order (or use `↑` / `↓`), then use `↑` / `↓` on a submenu row to reorder it within its group → tick/un-tick "Show" for menus and submenus → click "Save menu settings" | `wpca_menu_customizer_settings.menu_order` / `submenu_order.*` / `menu_items.*.hidden` / `submenu_items.*.*.hidden` | Admin menu, applied immediately; independently rendered |
 | Cleanup | Tick the admin-cleaning switches → Save | `general.clean_admin_bar` / `clean_dashboard` / `remove_wp_logo` / `resources.remove_admin_toolbar` | Admin interface and front-end toolbar |
 | Performance | Enable emoji/oEmbed/heartbeat switches one by one → set the cache switch and TTL → Save | `resources.disable_emojis` / `disable_embed` / `disable_heartbeat`; `performance.cache_enabled` / `cache_expiration` (60–86400 seconds, default 3600) | Front-end requests and cache |
 | Access | Configure admin access scope, restricted pages and login lockout → Save | `permissions.restrict_admin_access` / `restrict_specific_pages` / `restricted_pages` / `restrict_features`; `login.restrict_login_attempts` / `max_login_attempts` / `lockout_duration` | Admin access and login throttling |
@@ -117,11 +117,11 @@ sequenceDiagram
 ## 5. Menu manager
 
 1. Open **Settings > Clean Admin / 后台优化 → Menu**. The tab lists the admin menus and submenus available to the current user.
-2. Drag the `⋮⋮` handle to reorder top-level menus, or use the `↑` / `↓` buttons for fine adjustment. The order is stored in `menu_order`.
+2. Drag the `⋮⋮` handle to reorder top-level menus, or use the `↑` / `↓` buttons for fine adjustment. The order is stored in `menu_order`. Expanded submenu rows also expose `↑` / `↓`; they reorder the item inside its own parent group and are stored in `submenu_order`.
 3. Untick "Show" to hide a menu. Expand a top-level row with `▸` to manage its submenus. Hiding only affects the admin menu display; registrations and capabilities are untouched.
 4. Click "Save menu settings" (AJAX action `wpca_save_menu_customizer`); the page reloads after success. "Reset menu settings" deletes all menu customization data.
 5. **Protected items**: the Settings top-level menu and the plugin's own `wp-clean-admin` page are marked Protected and cannot be hidden, preventing lock-out.
-6. **Limitations**: top-level reordering plus top-level/submenu visibility are supported; submenus can be hidden but do not have independent sorting. All data uses the single `wpca_menu_customizer_settings` source, with legacy data migrated on first read.
+6. **Limitations**: top-level menus support dragging and `↑` / `↓` reordering; submenus can be reordered only inside their own parent group (no cross-group moves, no dragging). All data uses the single `wpca_menu_customizer_settings` source, with legacy data migrated on first read.
 
 ## 6. Database, Cache and Security Operations
 

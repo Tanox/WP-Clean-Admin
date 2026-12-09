@@ -27,7 +27,7 @@
 |----|------|
 | `wpca_settings` | 主设置：`general` / `resources` / `performance` / `menu` / `permissions` / `security` / `login` / `diagnostics` / `user_roles`；七个设置 Tab 共 32 个字段，`menu` Tab 独立渲染 |
 | `wpca_menu_items` | 菜单管理器菜单项配置 |
-| `wpca_menu_customizer_settings` | 菜单定制配置（`menu_items` / `submenu_items` / `admin_bar_items` / `menu_order` / `menu_groups`），单一数据源 |
+| `wpca_menu_customizer_settings` | 菜单定制配置（`menu_items` / `submenu_items` / `submenu_order` / `admin_bar_items` / `menu_order` / `menu_groups`），单一数据源 |
 | `wpca_cache_{key}` | 数据库缓存后端的缓存项（`clear( 'database' )` 按此前缀批量清理） |
 
 ## AJAX 约定
@@ -40,7 +40,7 @@
 |----------|--------------|--------------|
 | `wpca_save_menu_customizer` | `_wpnonce`、`settings` | `{"success":true,"message":"Menu customizer settings saved successfully","data":{}}` |
 | `wpca_reset_menu_customizer` | `_wpnonce` | `{"success":true,"message":"Menu customizer settings reset to default","data":{}}` |
-| `wpca_export_menu_customizer` | `_wpnonce` | `{"success":true,"message":"","data":{"menu_items":{},"submenu_items":{},"admin_bar_items":{},"menu_order":[],"menu_groups":{}}}` |
+| `wpca_export_menu_customizer` | `_wpnonce` | `{"success":true,"message":"","data":{"menu_items":{},"submenu_items":{},"submenu_order":{},"admin_bar_items":{},"menu_order":[],"menu_groups":{}}}` |
 | `wpca_import_menu_customizer` | `_wpnonce`、`import_data` | `{"success":true,"message":"Menu customizer settings imported successfully","data":{}}` |
 | `wpca_dashboard_stats` | `_wpnonce` | `{"success":true,"message":"","data":{"database_size":"12.5 MB","transients":4,"orphaned_postmeta":0,"orphaned_termmeta":0}}` |
 

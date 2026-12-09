@@ -128,7 +128,7 @@ class SettingsValidationDefaultsTest extends TestCase {
         foreach ( Settings_Field_Definitions::fields() as $group => $fields ) {
             foreach ( $fields as $field ) {
                 $tab = isset( $field['tab'] ) ? $field['tab'] : $groups[ $group ]['tab'];
-                $counts[ $tab ]++;
+                ++$counts[ $tab ];
                 $tabs_by_id[ $field['id'] ] = $tab;
             }
         }

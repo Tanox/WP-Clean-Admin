@@ -28,7 +28,7 @@ Defined in `includes/wpca-core-functions.php` and its split libraries (`-setting
 |-----|-----------|
 | `wpca_settings` | Main settings: `general` / `resources` / `performance` / `menu` / `permissions` / `security` / `login` / `diagnostics` / `user_roles`; the five settings tabs hold 32 fields, and `menu` is rendered independently |
 | `wpca_menu_items` | Menu manager item configuration |
-| `wpca_menu_customizer_settings` | Menu customizer configuration (`menu_items` / `submenu_items` / `admin_bar_items` / `menu_order` / `menu_groups`) — the single data source |
+| `wpca_menu_customizer_settings` | Menu customizer configuration (`menu_items` / `submenu_items` / `submenu_order` / `admin_bar_items` / `menu_order` / `menu_groups`) — the single data source |
 | `wpca_cache_{key}` | Cache entries of the database backend (`clear( 'database' )` purges them by prefix in batches) |
 
 ## AJAX Conventions
@@ -41,7 +41,7 @@ Defined in `includes/wpca-core-functions.php` and its split libraries (`-setting
 |----------|------------------------|--------------------------|
 | `wpca_save_menu_customizer` | `_wpnonce`, `settings` | `{"success":true,"message":"Menu customizer settings saved successfully","data":{}}` |
 | `wpca_reset_menu_customizer` | `_wpnonce` | `{"success":true,"message":"Menu customizer settings reset to default","data":{}}` |
-| `wpca_export_menu_customizer` | `_wpnonce` | `{"success":true,"message":"","data":{"menu_items":{},"submenu_items":{},"admin_bar_items":{},"menu_order":[],"menu_groups":{}}}` |
+| `wpca_export_menu_customizer` | `_wpnonce` | `{"success":true,"message":"","data":{"menu_items":{},"submenu_items":{},"submenu_order":{},"admin_bar_items":{},"menu_order":[],"menu_groups":{}}}` |
 | `wpca_import_menu_customizer` | `_wpnonce`, `import_data` | `{"success":true,"message":"Menu customizer settings imported successfully","data":{}}` |
 | `wpca_dashboard_stats` | `_wpnonce` | `{"success":true,"message":"","data":{"database_size":"12.5 MB","transients":4,"orphaned_postmeta":0,"orphaned_termmeta":0}}` |
 
