@@ -1,6 +1,6 @@
 # WP Clean Admin 贡献与开发规范
 
-> **状态**：权威（本项目开发规范的唯一来源）　|　**适用基线**：1.10.4　|　**生效日期**：2026-11-07
+> **状态**：权威（本项目开发规范的唯一来源）　|　**适用基线**：1.10.5　|　**生效日期**：2026-11-07
 > **维护者**：Tanox　|　**仓库**：https://github.com/sutchan/WP-Clean-Admin
 
 本文档定义 WP Clean Admin 的编码风格、命名约定、目录组织、提交信息格式、分支管理、代码审查流程、测试、版本管理与发布流程。**所有贡献者（含 AI 助手）在修改代码或文档前必须阅读本文**。
@@ -44,7 +44,7 @@
 
 | 项 | 值 | 来源 |
 |----|-----|------|
-| 插件版本 | `1.10.4` | 根 `VERSION`（派生到插件头 `Version:` 与 `WPCA_VERSION`） |
+| 插件版本 | `1.10.5` | 根 `VERSION`（派生到插件头 `Version:` 与 `WPCA_VERSION`） |
 | 最低 PHP | 7.4 | 插件头 `Requires PHP` / `composer.json` |
 | 最低 WordPress | 5.0 | 插件头 `Requires at least` |
 | Text Domain | `wp-clean-admin` | 插件头 / 常量 `WPCA_TEXT_DOMAIN` |
@@ -347,16 +347,20 @@ class Dashboard {
 2. 幂等检查：tag `v<版本>` 已存在则跳过（同版本不重复发布）。
 3. `git archive` 打包 `wpcleanadmin/` 为 `wp-clean-admin-v<版本>.zip`（目录重命名为 `wp-clean-admin`；`.gitattributes` 的 `export-ignore` 自动排除 `tests/`、`.github/`、`docs/`、`openspec/`、`prototype/`、`archive/`、`composer.*` 等非运行时文件）。
 4. 用 `gh release create v<版本> --generate-notes` 创建 GitHub Release 并上传 zip。
+5. WordPress.org（opt-in）：**仅当**仓库变量 `WPORG_ENABLED=true` 且 secrets `SVN_USERNAME` / `SVN_PASSWORD` 已配置时，`wporg` job 才会执行，用 `10up/action-wordpress-plugin-deploy@stable` 把同一份干净构建目录提交到 `plugins.svn.wordpress.org/wp-clean-admin` 的 `trunk` 与 `tags/<版本>`（Action 自带 tag 幂等）。默认关闭，首次审核前不会触发。
 
 人工职责（发布前完成，无需手动打 tag / 传包）：
 
 1. 只修改根 `VERSION`，运行 `php tools/version-sync.php --write`，更新 `CHANGELOG.md`（将 `[Unreleased]` 归入新版本小节）。
 2. 运行 `php tools/version-sync.php` 与 §7.1 全部自检项，确认零漂移。
-3. 推送 `main`，等待 CI 全绿——其中 `version-consistency` 与 `phpcs` job 为阻断门禁，**CI 失败则不会发布**；`coverage` 仍为非阻塞基线。
+3. 推送 `main`，等待 CI 全绿——其中 `version-consistency` 与 `phpcs` job 为阻断门禁，**CI 失败则不会发布**；`coverage` 与 `plugin-check` 为非阻塞基线。
 4. 生成翻译模板（`wp i18n make-pot`）并补齐 `zh_CN` 翻译（在 bump 同一提交内完成）。
 5. 在 GitHub Release 页面核对自动生成的发布说明与资产，必要时编辑补充。
+6. WordPress.org 首次上线（仅一次）：确认 `wpcleanadmin/readme.txt` 的 `Contributors` 为 WordPress.org 账号用户名，准备 banner/icon/screenshot 素材，提交 zip 并通过官方审核；拿到 SVN 权限后配置 secrets `SVN_USERNAME` / `SVN_PASSWORD`（建议 SVN 专用密码）与仓库变量 `WPORG_ENABLED=true`。
+7. WordPress.org 的 `assets/` 更新不需要发新版本；素材放 `.wordpress-org/` 后用官方 asset-update action 同步（尚未配置，见 `docs/tasks.md` 的 WPORG-001）。
 
 > 新增其他工作流时，若其结论也应作为发布门禁，需扩展 `release.yml` 的 `workflow_run` 监听列表或改用合并门禁 job；仅监听 `CI` 是当前约定。
+> `release.yml` 通过 `GITHUB_TOKEN` 创建 tag，不会再触发新的 `push: tags` workflow，因此 WordPress.org 部署必须放在同一 workflow 的 `wporg` job，不能依赖独立 tag 触发。
 
 ---
 

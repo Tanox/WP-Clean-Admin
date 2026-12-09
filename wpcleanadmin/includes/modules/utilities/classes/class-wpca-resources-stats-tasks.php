@@ -6,7 +6,7 @@
  * 组合，公开 API 不变。
  *
  * @package WPCleanAdmin
- * @version 1.10.4
+ * @version 1.10.5
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15

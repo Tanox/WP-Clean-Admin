@@ -2,73 +2,97 @@
  * WP Clean Admin — Settings Responsive / Animation / State Styles
  *
  * @package WPCA
- * @version 1.10.4
+ * @version 1.10.5
  */
 
-/* Responsive Design */
+/* 窄屏改为顶部横滑分组轨，字段面板与保存栏顺序堆叠。 */
+@media screen and (max-width: 960px) {
+    .wpca-settings-wrap .wpca-settings-form {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .wpca-settings-wrap .wpca-tabs-nav {
+        grid-column: 1;
+        grid-row: 1;
+        position: static;
+        flex-direction: row;
+        gap: 4px;
+        padding: 6px;
+        overflow-x: auto;
+        border-radius: 8px;
+        scrollbar-width: thin;
+    }
+
+    .wpca-settings-wrap .wpca-tab-button {
+        width: auto;
+        min-height: 38px;
+        flex: 0 0 auto;
+        padding: 8px 12px;
+        white-space: nowrap;
+    }
+
+    .wpca-settings-wrap .wpca-tab-button.active {
+        box-shadow: inset 0 -3px 0 var(--wpca-accent);
+    }
+
+    .wpca-settings-wrap .wpca-tabs-content {
+        grid-column: 1;
+        grid-row: 2;
+        padding: 22px 20px 24px;
+    }
+
+    .wpca-settings-wrap .wpca-settings-submit {
+        grid-column: 1;
+        grid-row: 3;
+        bottom: 8px;
+    }
+}
+
 @media screen and (max-width: 782px) {
     .wpca-settings-wrap {
         padding: 0 10px;
     }
 
-    .wpca-tabs-nav {
-        flex-direction: column;
-    }
-
-    .wpca-tab-button {
-        justify-content: flex-start;
-        border-bottom: 1px solid #e1e1e1;
-    }
-
-    .wpca-tab-button.active {
-        border-bottom: 1px solid #e1e1e1;
-        border-left: 3px solid #007cba;
-    }
-
-    .wpca-settings-section .form-table {
-        display: block;
-    }
-
-    .wpca-settings-section .form-table tr {
-        display: block;
-        border-bottom: 1px solid #f0f0f0;
-    }
-
-    .wpca-settings-section .form-table th,
-    .wpca-settings-section .form-table td {
-        display: block;
-        width: 100%;
-        border-right: none;
-        border-bottom: 1px solid #f0f0f0;
-    }
-
-    .wpca-settings-section .form-table th {
-        background: #fafafa;
-        padding-bottom: 8px;
-    }
-
-    .wpca-settings-section .form-table td {
-        padding-top: 8px;
-        padding-bottom: 12px;
-    }
-
-    .wpca-settings-submit {
-        flex-direction: column;
-        gap: 15px;
-        align-items: stretch;
-    }
-
-    #wpca-save-button {
-        width: 100%;
-        text-align: center;
+    .wpca-settings-wrap h1 {
+        font-size: 20px;
     }
 }
 
-/* Animation */
+@media screen and (max-width: 600px) {
+    .wpca-settings-wrap .wpca-tabs-content .form-table th,
+    .wpca-settings-wrap .wpca-tabs-content .form-table td {
+        display: block;
+        width: 100%;
+        padding: 0;
+    }
+
+    .wpca-settings-wrap .wpca-tabs-content .form-table tr {
+        padding: 16px 0;
+    }
+
+    .wpca-settings-wrap .wpca-tabs-content .form-table th {
+        padding-bottom: 8px;
+    }
+
+    .wpca-settings-wrap .wpca-tabs-content .form-table td {
+        padding-top: 4px;
+    }
+
+    .wpca-settings-wrap .wpca-settings-submit {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .wpca-settings-wrap #wpca-save-button.button-primary {
+        width: 100%;
+    }
+}
+
 @keyframes wpca-fade-in {
     from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(6px);
     }
     to {
         opacity: 1;
@@ -76,7 +100,28 @@
     }
 }
 
-/* Save message states (moved from inline <style> injection, OPT-011) */
-.wpca-saving { color: #007cba; font-weight: 500; }
-.wpca-success { color: #46b450; font-weight: 500; }
-.wpca-error { color: #dc3232; font-weight: 500; }
+@media (prefers-reduced-motion: reduce) {
+    .wpca-settings-wrap .wpca-tab-content.active {
+        animation: none;
+    }
+
+    .wpca-settings-wrap .wpca-tab-button {
+        transition: none;
+    }
+}
+
+/* 保存状态文案颜色，沿用同一强调色系。 */
+.wpca-settings-wrap .wpca-saving {
+    color: var(--wpca-accent);
+    font-weight: 600;
+}
+
+.wpca-settings-wrap .wpca-success {
+    color: var(--wpca-accent);
+    font-weight: 600;
+}
+
+.wpca-settings-wrap .wpca-error {
+    color: #a33a2b;
+    font-weight: 600;
+}

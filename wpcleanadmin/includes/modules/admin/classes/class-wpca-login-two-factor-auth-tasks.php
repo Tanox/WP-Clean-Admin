@@ -6,7 +6,7 @@
  * 主类 `Login_TwoFactor` 通过 `use LoginTwoFactorAuthTasks;` 组合。
  *
  * @package WPCleanAdmin
- * @version 1.10.4
+ * @version 1.10.5
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
