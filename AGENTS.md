@@ -1,6 +1,6 @@
 # WP Clean Admin AI 助手指令
 
-> **适用基线**：1.11.0　|　**更新日期**：2026-12-09
+> **适用基线**：1.11.1　|　**更新日期**：2026-12-09
 > 本文档为 AI 助手提供工作指南与目录边界。**编码风格、命名约定、提交格式、分支管理、代码审查、测试与版本管理的完整规范以 [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) 为唯一权威来源**；本文不重复其条文。
 
 ## 1. 何时参考本文件
@@ -28,7 +28,6 @@
 
 | 内容 | 位置 |
 |------|------|
-| 原型（4 个静态文件，无 PHP、无子目录） | `prototype/`： `index.html`、`app.js`、`wpca-admin.css`、`wpca-components.css` |
 | 工程文档、索引及规范/提案 | `docs/`（`specs/`、`changes/`、`archive/` 等） |
 | 只读 legacy 归档 | `archive/`（`legacy-includes-1.9.12/`） |
 | 项目级文档 | `README.md`、`README.en.md`、`CHANGELOG.md`、`DEVELOPMENT.md`、`AGENTS.md`、`LICENSE`；唯一开发规范为 `.github/CONTRIBUTING.md` |
@@ -38,7 +37,7 @@
 
 ## 3. 项目概述
 
-WP Clean Admin 是 WordPress 后台清理与优化插件，当前版本 **1.11.0**，最低 PHP 7.4 / WordPress 5.0，Text Domain `wp-clean-admin`。中文显示名为「后台优化」，英文品牌仍为 WP Clean Admin；设置入口为「设置 > 后台优化」（英文界面 Settings > Clean Admin）。
+WP Clean Admin 是 WordPress 后台清理与优化插件，当前版本 **1.11.1**，最低 PHP 7.4 / WordPress 5.0，Text Domain `wp-clean-admin`。中文显示名为「后台优化」，英文品牌仍为 WP Clean Admin；设置入口为「设置 > 后台优化」（英文界面 Settings > Clean Admin）。
 
 - **运行期唯一权威体系**：`WPCleanAdmin\Modules\*`（`admin/` / `core/` / `utilities/`）
 - **入口**：`wp-clean-admin.php` → `plugins_loaded` → `WPCleanAdmin\Modules\Core\Classes\Core::init`；Core 直接实例化并注册 `Security_Headers`、`Security_Hardening`、`Diagnostics_Health`，另实例化 `Module_Loader` 加载 `includes/modules/`
@@ -73,7 +72,7 @@ docs/
 1. 在 `docs/changes/<变更名>/` 创建 `proposal.md`、`tasks.md`（必要时 `design.md` 与 `specs/` 增量）
 2. 审批后在 `docs/specs/<功能>/` 建立/更新规范
 3. 按 `.github/CONTRIBUTING.md` §2–§5 实施代码变更（目录、命名、拆分、提交格式）
-4. 更新 `CHANGELOG.md`，必要时同步 `README.md` / `README.en.md` / `prototype/`
+4. 更新 `CHANGELOG.md`，必要时同步 `README.md` / `README.en.md`
 5. 归档变更提案至 `docs/archive/`
 
 ### 5.2 修改现有功能流程

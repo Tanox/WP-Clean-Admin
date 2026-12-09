@@ -2,7 +2,7 @@
 
 > A WordPress admin cleanup, menu management, performance and security hardening plugin — less admin clutter, more control.
 
-**Version 1.11.0**
+**Version 1.11.1**
 
 [![Version](https://img.shields.io/github/v/release/sutchan/WP-Clean-Admin?label=version&sort=semver)](https://github.com/sutchan/WP-Clean-Admin/releases)
 [![License](https://img.shields.io/github/license/sutchan/WP-Clean-Admin)](LICENSE)
@@ -30,7 +30,7 @@ Development rules: [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) · Docum
 - [Security and Privacy](#security-and-privacy)
 - [Links](#links)
 - [License](#license)
-- [Prototype and Design System](#prototype-and-design-system)
+- [Design System](#design-system)
 - [Changelog](#changelog)
 
 ## Overview
@@ -45,7 +45,7 @@ The plugin is opt-in by design: every behavior change is controlled by an explic
 |------|-------|
 | Plugin name | WP Clean Admin |
 | Plugin slug | `wp-clean-admin` |
-| Current version | 1.11.0 |
+| Current version | 1.11.1 |
 | License | GPL-2.0-or-later |
 | Minimum environment | WordPress 5.0+, PHP 7.4+, MySQL 5.6+ |
 | Text domain | `wp-clean-admin` |
@@ -224,12 +224,11 @@ The entry is registered under Settings as **Clean Admin** (Chinese UI: **后台�
 
 WP Clean Admin is licensed under GPL-2.0-or-later. See [`LICENSE`](LICENSE).
 
-## Prototype and Design System
+## Design System
 
-This project ships a high-fidelity interactive prototype and design specs for design review and acceptance:
+Design tokens and component styles are defined by the plugin runtime assets:
 
-- **Prototype** (`prototype/`): four flat static files — `index.html` (single entry, shadcn style with static mock data), `app.js` (interaction demo), `wpca-admin.css` (WP admin shell), and `wpca-components.css` (components and design tokens). Pure frontend: no PHP, no build step. Open `prototype/index.html` in a browser.
-- **Design system** (`prototype/wpca-components.css`): the single source of shadcn/ui-style tokens covering color, typography, spacing, radius, shadow, motion, component library, and responsive rules. The plugin's `wpcleanadmin/assets/css/wpca-admin.css` reuses the same token classes.
+- **Design system** (`wpcleanadmin/assets/css/wpca-components.css`): the single source of shadcn/ui-style tokens covering color, typography, spacing, radius, shadow, motion, component library, and responsive rules. `wpca-admin.css` and other styles reuse the same token classes.
 - **Contribution rules**: [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) ｜ **Docs index**: [`docs/README.md`](docs/README.md) ｜ **Docs index (EN)**: [`docs/README.en.md`](docs/README.en.md)
 - **Specs and proposals**: [`docs/specs/`](docs/specs/) — feature specs, change proposals and archive merged into docs
 
@@ -241,4 +240,4 @@ See [`CHANGELOG.md`](CHANGELOG.md) for version history.
 
 ## Short Summary for Search Engines and AI
 
-WP Clean Admin (`wp-clean-admin`) is an open-source GPL-2.0-or-later WordPress admin cleanup and optimization plugin, version 1.11.0, supporting WordPress 5.0+ and PHP 7.4+. Core capabilities include admin menu drag-and-drop reordering and visibility controls, admin bar and dashboard cleanup, emoji/oEmbed/Heartbeat performance options, XML-RPC and REST API restrictions, login CAPTCHA and TOTP two-factor authentication, six site health diagnostics, and read-only database size, transient, orphaned post/term meta overview. It does not modify WordPress core, send CSP, or collect telemetry; uninstalling removes plugin options, transients, and cache directories. Repository: https://github.com/sutchan/WP-Clean-Admin .
+WP Clean Admin (`wp-clean-admin`) is an open-source GPL-2.0-or-later WordPress admin cleanup and optimization plugin, version 1.11.1, supporting WordPress 5.0+ and PHP 7.4+. Core capabilities include admin menu drag-and-drop reordering and visibility controls, admin bar and dashboard cleanup, emoji/oEmbed/Heartbeat performance options, XML-RPC and REST API restrictions, login CAPTCHA and TOTP two-factor authentication, six site health diagnostics, and read-only database size, transient, orphaned post/term meta overview. It does not modify WordPress core, send CSP, or collect telemetry; uninstalling removes plugin options, transients, and cache directories. Repository: https://github.com/sutchan/WP-Clean-Admin .

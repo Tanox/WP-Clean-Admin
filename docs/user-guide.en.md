@@ -1,6 +1,6 @@
 # WP Clean Admin User Guide (English)
 
-> **Applies to**: 1.11.0  |  **Last updated**: 2026-12-09  |  **Status**: User documentation
+> **Applies to**: 1.11.1  |  **Last updated**: 2026-12-09  |  **Status**: User documentation
 > The Chinese display name is 「后台优化」; the English brand is WP Clean Admin. Open the settings at **Settings > Clean Admin / 后台优化**. This document is aimed at site administrators and editors. See [`installation-guide.en.md`](installation-guide.en.md) for installation and [`faq-troubleshooting.en.md`](faq-troubleshooting.en.md) for common questions.
 > The Simplified Chinese original is [`user-guide.md`](user-guide.md); when the two diverge, the Chinese original wins.
 

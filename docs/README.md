@@ -1,6 +1,6 @@
 # 文档索引与编写约定
 
-> **适用基线**：1.11.0　|　**更新日期**：2026-12-09
+> **适用基线**：1.11.1　|　**更新日期**：2026-12-09
 > 本文是 `docs/` 目录的索引与文档元规范。开发规范（编码、命名、提交、分支、审查）以 [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) 为唯一权威来源，本文不重复其条文；原根目录 `CONTRIBUTING.md` 已删除，不再恢复或引用。
 > 每份现行文档均含目录、适用基线、状态与文末版本控制表；历史快照除外。版本以根 `VERSION` 为唯一来源，纯文档变更只记入根 `CHANGELOG.md [Unreleased]`，不提升插件版本。
 
@@ -15,7 +15,7 @@
 | [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) | 贡献者 / AI 助手 | **开发规范唯一来源**：编码风格、命名约定、目录组织、提交格式、分支管理、代码审查、测试、版本与发布 | 权威 |
 | [`README.md`](../README.md) | 用户 | 功能介绍、安装、使用说明、FAQ | 用户文档 |
 | [`README.en.md`](../README.en.md) | 英文用户 | `README.md` 的英文镜像，功能列表与版本号须同步 | 用户文档 |
-| [`DEVELOPMENT.md`](../DEVELOPMENT.md) | 开发者 | 环境搭建、常用命令、原型预览（快速参考） | 快速参考 |
+| [`DEVELOPMENT.md`](../DEVELOPMENT.md) | 开发者 | 环境搭建、常用命令（快速参考） | 快速参考 |
 | [`AGENTS.md`](../AGENTS.md) | AI 助手 | 工作指南、目录边界、规范与提案流程 | 助手指令 |
 | [`CHANGELOG.md`](../CHANGELOG.md) | 所有人 | **唯一版本变更历史来源** | 权威 |
 | [`LICENSE`](../LICENSE) | 所有人 | GPLv2 或更高版本 | 权威 |
@@ -55,7 +55,6 @@
 | [`changes/`](changes/) | 变更提案（原 `openspec/changes/`） | 提案记录，完成后移入 `archive/` |
 | [`docs/archive/`](archive/) | 归档的规范文档与旧提案（原 `openspec/archive/`） | **只读历史归档**，不作为当前事实依据 |
 | [`project.md`](project.md) / [`spec-config.yaml`](spec-config.yaml) / [`spec-changelog.md`](spec-changelog.md) | 原 OpenSpec 项目上下文、工具配置、规范文档变更记录 | 历史快照/配置，规范文档变更记录已停更 |
-| [`prototype/`](../prototype/) | 纯静态原型 4 文件：`index.html`、`app.js`、`wpca-admin.css`、`wpca-components.css` | 无 PHP、无子目录、不参与运行时 |
 | [`archive/`](../archive/) | 1.9.12 归档的 legacy 死代码（`legacy-includes-1.9.12/`） | **只读**，禁止引用、修改、复制回插件 |
 | [`.github/`](../.github/) | CI 工作流、PR/Issue 模板、社区健康文件（`SECURITY.md`、`SUPPORT.md`、`CODE_OF_CONDUCT.md`、`FUNDING.yml`）、`CODEOWNERS`、`dependabot.yml`、`copilot-instructions.md` | 流程配置 |
 
@@ -76,7 +75,7 @@
 
 1. **标题**：ATX（`#`），章节连续编号，**同一文档内不得重复编号**；`##` 为一级章节，`###` 为子节。
 2. **语言**：简体中文为主；英文文档采用 `<原文件名>.en.md` 命名（如 `user-guide.en.md`），与中文原文逐节对应。技术标识符（类名、函数名、路径、命令）使用行内代码反引号。
-3. **路径引用**：使用仓库根相对路径，写成 `` `wpcleanadmin/includes/autoload.php:46` `` 形式（路径:行号）。禁止引用已不存在的路径（如 `prototype/ui/`、`prototype/php/`）。
+3. **路径引用**：使用仓库根相对路径，写成 `` `wpcleanadmin/includes/autoload.php:46` `` 形式（路径:行号）。禁止引用已不存在的路径。
 4. **表格**：用于清单、映射、状态对照；表头与分隔行齐全，状态值统一为 `待办` / `进行中` / `已完成` / `阻塞`。
 5. **任务清单**：使用 `- [ ]` / `- [x]`；`docs/tasks.md` 只放未完成项，完成项移入 `docs/tasks-done.md`。
 6. **代码块**：必须标注语言（`php`、`bash`、`json`、`text`）；命令默认在仓库根执行，若需在 `wpcleanadmin/` 执行须显式写出 `cd wpcleanadmin`。
@@ -106,7 +105,6 @@
 | 归档层（或 `archive/`） | 旧架构类文件（向后兼容）、传统层 |
 | 任务 trait / 组合 trait | 子模块、trait 套 trait |
 | 治理拆分 | 泛指的「重构」 |
-| 原型（4 个静态文件） | `prototype/ui/`、`prototype/php/`、双 UI 入口 |
 | 引导主文件 | 核心类 `Core`（指 `wp-clean-admin.php` 时） |
 | 版本源（根 `VERSION`；派生：插件头 `Version:` + `WPCA_VERSION`） | 各文件各自维护版本号 |
 
@@ -118,14 +116,13 @@
 
 | 变更类型 | 必须更新的文档 |
 |----------|----------------|
-| 版本号变化 | 只改根 `VERSION`，运行 `php tools/version-sync.php --write`；派生插件头/常量、`readme.txt`、`README.md`/`README.en.md`、原型、语言文件头、`@version`、治理文档适用基线；`CHANGELOG.md` 人工补版本小节；详见 [`版本管理规范.md`](版本管理规范.md) |
+| 版本号变化 | 只改根 `VERSION`，运行 `php tools/version-sync.php --write`；派生插件头/常量、`readme.txt`、`README.md`/`README.en.md`、语言文件头、`@version`、治理文档适用基线；`CHANGELOG.md` 人工补版本小节；详见 [`版本管理规范.md`](版本管理规范.md) |
 | 新增/变更英文镜像 | 对应中文原文的 `.en.md` 文件（含「适用基线」头与文末版本控制表）；新增中文文档时同步登记英文镜像状态（未翻译须在本文 §1.2 明确标注） |
 | 目录结构变化 | `.github/CONTRIBUTING.md` §2、`DEVELOPMENT.md`、`AGENTS.md` §2、本文 §1、`wpcleanadmin/includes/modules/README.md` |
 | 新增/修改公开 API | `CHANGELOG.md`、对应 `docs/specs/<功能>/spec.md` |
 | 治理拆分完成 | `docs/tasks.md`（移出）→ `docs/tasks-done.md`（归档）、`CHANGELOG.md` |
 | CI / 分支策略变化 | `.github/workflows/ci.yml`、`.github/CONTRIBUTING.md` §6/§7、`docs/tasks.md` |
 | 提交包内容 / Plugin Check 基线变化 | [`插件提交规范.md`](插件提交规范.md)（§2 打包口径、§5 基线与处置分级）、`.gitattributes`、`.github/CONTRIBUTING.md` §9.4 |
-| 原型结构变化 | `prototype/index.html`、`DEVELOPMENT.md`、本文 §1.3 |
 
 ---
 
@@ -176,7 +173,7 @@
 | `README.md` / `README.en.md` / `SECURITY.md` / 原 `openspec/AGENTS.md`（已删除，内容并入本文 §6） | 历史版本标注不一致（1.9.13 / 1.9.10 / 1.8.x / 1.8.5） | 2026-11-07 治理节点统一至 1.9.14，此后随根 `VERSION` 继续同步 |
 | `wpcleanadmin/includes/modules/README.md` | 描述不存在的 `frontend/`、`admin/ajax/` 与 `Core::init_modules()` | 已按实际目录重写 |
 | `.github/workflows/ci.yml` | 触发不存在的 `develop` 分支 | 已对齐为 `main` + PR |
-| `docs/设计规范_20260808.md`、`docs/审计报告_20260808.md` | 基于 1.8.3 基线，描述已废弃的原型目录结构 | 已于 2026-11-25 删除（内容已失效且与现行原型不符），本索引同步移除引用 |
+| `docs/设计规范_20260808.md`、`docs/审计报告_20260808.md` | 基于 1.8.3 基线，描述已废弃的原型目录结构 | 已于 2026-11-25 删除（内容已失效且与现行代码不符），本索引同步移除引用 |
 
 ---
 

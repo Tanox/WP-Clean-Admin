@@ -23,7 +23,6 @@
 │   │   └── modules/       # ★ 权威业务实现：admin / core / utilities
 │   ├── assets/ languages/ tests/
 │   └── composer.json  phpunit.xml.dist  phpcs.xml.dist  readme.txt  uninstall.php
-├── prototype/             # 纯静态原型：index.html + app.js + 2 个 CSS
 ├── docs/                   # 工程文档、规范 specs/、提案 changes/、归档 archive/
 ├── archive/               # 只读 legacy 归档（1.9.12 起，禁止引用）
 ├── .github/
@@ -53,21 +52,7 @@ find wpcleanadmin -type f -name '*.php' -print0 | xargs -0 -n1 php -l
 
 本机无全局 PHP 时，可临时使用 `.tmp/php/php.exe`（不入库）执行只读校验，例如 `.tmp/php/php.exe tools/version-sync.php`；不得据此声称完整测试通过。按 `.github/CONTRIBUTING.md` §8 在提交信息标注「待 CI/PHP 环境验证」，最终以 `.github/workflows/ci.yml` 全绿为准。
 
-## 4. 原型预览
-
-原型是**纯静态、无后端、无构建步骤**的高保真 UI，直接用浏览器打开：
-
-```
-prototype/index.html
-```
-
-四个文件平铺在 `prototype/`：`index.html`（结构）、`wpca-admin.css`（WP 后台外壳）、`wpca-components.css`（组件与设计令牌）、`app.js`（选项卡切换、菜单树、排序、保存演示）。所有数据为静态 mock，保存操作仅前端反馈，**不发送 AJAX、不含 `USE_MOCK` 开关、不需要 nonce**。
-
-- 设计令牌与组件类定义见 `docs/设计规范_20260808.md`（历史基线，路径映射以该文件 §7 当前版本为准）。
-- 原型新增交互元素时，须按 `.github/CONTRIBUTING.md` §3.3 使用语义化 `id`，并与插件渲染模板保持一致。
-- 原型目录禁止放入 PHP 文件或 `ui/`、`php/` 子目录。
-
-## 5. 添加一个新模块
+## 4. 添加一个新模块
 
 1. 在 `wpcleanadmin/includes/modules/{admin,core,utilities}/` 对应子目录创建 `class-wpca-<kebab-case>.php`。
 2. 命名空间使用 `WPCleanAdmin\Modules\<域>\<层>`；类名 PascalCase 且**不含下划线**（否则 autoload 会生成双连字符文件名而加载失败）。
@@ -77,12 +62,12 @@ prototype/index.html
 
 完整流程与审查要求见 `.github/CONTRIBUTING.md` §5–§8。
 
-## 6. 版本与发布
+## 5. 版本与发布
 
 版本号唯一来源为仓库根 `VERSION`（单行 `MAJOR.MINOR.PATCH`）；插件头 `Version:` 与 `WPCA_VERSION` 是派生声明。只改 `VERSION` 后运行 `php tools/version-sync.php --write`，再用 `php tools/version-sync.php` 校验；语义、发布步骤与冻结范围见 `.github/CONTRIBUTING.md` §9 与 `docs/版本管理规范.md`。变更记录写入根 `CHANGELOG.md`。
 
 > 根目录旧版 `update_versions.php` / `update_versions.ps1` 已移除，版本同步仅使用 `tools/version-sync.php`。
 
-## 7. 1.11.0 验证基线
+## 6. 验证基线
 
 发布记录中的基线数据：PHPUnit **105 tests / 426 assertions**、PHPCS **144 文件 0 违规**、PHP lint **148 文件 0 失败**（含 `tools/`，排除 `vendor/`）、JS 语法 **7 文件 0 失败**；覆盖率 **22.79%（非阻塞）**。版本校验路径修正为 `.github/CONTRIBUTING.md` 后，`php tools/version-sync.php` 只读校验应通过；`git diff --check` 也须通过。

@@ -1,6 +1,6 @@
 # Documentation Index and Writing Conventions (English)
 
-> **Applies to**: 1.11.0  |  **Last updated**: 2026-12-09  |  **Status**: Meta standard
+> **Applies to**: 1.11.1  |  **Last updated**: 2026-12-09  |  **Status**: Meta standard
 > This is the English mirror of [`README.md`](README.md), the index and metadata standard for the `docs/` directory. Development standards (coding, naming, commits, branching, review) live **solely** in [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md); this document does not duplicate them. The former root `CONTRIBUTING.md` has been removed and must not be restored or referenced.
 > Every current document carries a table of contents, an applicable baseline, a status label and a version-control table at the end; historical snapshots are the only exception. The version comes solely from the root `VERSION`; documentation-only changes go to the root `CHANGELOG.md [Unreleased]` and never bump the plugin version.
 > The Simplified Chinese originals remain the **authoritative** source. When the two diverge, the Chinese version wins; English mirrors must be updated in the same change that touches the Chinese original.
@@ -16,7 +16,7 @@
 | [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) | Contributors / AI assistants | **Single source of truth for development standards**: coding style, naming conventions, directory layout, commit format, branching, code review, testing, versioning and release | Authoritative |
 | [`README.md`](../README.md) | Users | Feature overview, installation, usage, FAQ | User documentation |
 | [`README.en.md`](../README.en.md) | English users | English mirror of `README.md`; feature list and version must stay in sync | User documentation |
-| [`DEVELOPMENT.md`](../DEVELOPMENT.md) | Developers | Environment setup, common commands, prototype preview (quick reference) | Quick reference |
+| [`DEVELOPMENT.md`](../DEVELOPMENT.md) | Developers | Environment setup and common commands (quick reference) | Quick reference |
 | [`AGENTS.md`](../AGENTS.md) | AI assistants | Working guidelines, directory boundaries, spec and proposal flow | Assistant instructions |
 | [`CHANGELOG.md`](../CHANGELOG.md) | Everyone | **Single source of truth for version history** | Authoritative |
 | [`LICENSE`](../LICENSE) | Everyone | GPLv2 or later | Authoritative |
@@ -55,7 +55,6 @@
 | [`changes/`](changes/) | Change proposals (formerly `openspec/changes/`) | Proposal records; move to `archive/` when complete |
 | [`docs/archive/`](archive/) | Archived specs and old proposals (formerly `openspec/archive/`) | **Read-only history** — not current facts |
 | [`project.md`](project.md) / [`spec-config.yaml`](spec-config.yaml) / [`spec-changelog.md`](spec-changelog.md) | Former OpenSpec project context, tool config and spec changelog | Historical snapshot/config; spec changelog no longer maintained |
-| [`prototype/`](../prototype/) | Four static prototype files: `index.html`, `app.js`, `wpca-admin.css`, `wpca-components.css` | No PHP, no subdirectories, never loaded at runtime |
 | [`archive/`](../archive/) | Legacy dead code archived in 1.9.12 (`legacy-includes-1.9.12/`) | **Read-only** — never reference, modify or copy back into the plugin |
 | [`.github/`](../.github/) | CI workflows, PR/Issue templates, community health files (`SECURITY.md`, `SUPPORT.md`, `CODE_OF_CONDUCT.md`, `FUNDING.yml`), `CODEOWNERS`, `dependabot.yml`, `copilot-instructions.md` | Process configuration |
 
@@ -76,7 +75,7 @@
 
 1. **Headings**: ATX (`#`), continuously numbered sections, **no duplicate numbering within one document**; `##` is a top-level section, `###` a subsection.
 2. **Language**: Simplified Chinese is primary. English documents use the `<original-name>.en.md` naming convention (e.g. `user-guide.en.md`) and mirror the Chinese original section by section. Technical identifiers (class names, function names, paths, commands) use inline code backticks.
-3. **Path references**: use repository-root-relative paths written as `` `wpcleanadmin/includes/autoload.php:46` `` (path:line). Never reference paths that no longer exist (e.g. `prototype/ui/`, `prototype/php/`).
+3. **Path references**: use repository-root-relative paths written as `` `wpcleanadmin/includes/autoload.php:46` `` (path:line). Never reference paths that no longer exist.
 4. **Tables**: used for lists, mappings and status comparisons; headers and separator rows must be complete; status values are standardized to `待办` / `进行中` / `已完成` / `阻塞` (todo / in progress / done / blocked).
 5. **Task lists**: use `- [ ]` / `- [x]`; `docs/tasks.md` holds unfinished items only, completed items move to `docs/tasks-done.md`.
 6. **Code blocks**: must declare a language (`php`, `bash`, `json`, `text`); commands run at the repository root by default, and must state `cd wpcleanadmin` explicitly when they need to run inside `wpcleanadmin/`.
@@ -106,7 +105,6 @@ The complete glossary lives in `.github/CONTRIBUTING.md` §10. Summary (left col
 | Archive layer (or `archive/`) | "legacy class files (backward compatible)", "traditional layer" |
 | Task trait / composed trait | "sub-modules", "trait inside trait" |
 | Governance split | the generic term "refactoring" |
-| Prototype (four static files) | `prototype/ui/`, `prototype/php/`, dual UI entry points |
 | Bootstrap main file | "Core class" (when referring to `wp-clean-admin.php`) |
 | Version source (root `VERSION`; derived: plugin header `Version:` + `WPCA_VERSION`) | each file maintaining its own version number |
 
@@ -118,12 +116,11 @@ After changing code, check whether documentation needs syncing using the table b
 
 | Change type | Documents that must be updated |
 |-------------|------------------------------|
-| Version bump | Edit only the root `VERSION`, then run `php tools/version-sync.php --write`; derived plugin header / `WPCA_VERSION`, `readme.txt`, `README.md`/`README.en.md`, prototype, language file headers, `@version` and governance-document baselines are synced automatically. Add a version section to `CHANGELOG.md` manually. Documentation-only changes do not bump the version. See [`版本管理规范.md`](版本管理规范.md) |
+| Version bump | Edit only the root `VERSION`, then run `php tools/version-sync.php --write`; derived plugin header / `WPCA_VERSION`, `readme.txt`, `README.md`/`README.en.md`, language file headers, `@version` and governance-document baselines are synced automatically. Add a version section to `CHANGELOG.md` manually. Documentation-only changes do not bump the version. See [`版本管理规范.md`](版本管理规范.md) |
 | Directory layout change | `.github/CONTRIBUTING.md` §2, `DEVELOPMENT.md`, `AGENTS.md` §2, this file §1, `wpcleanadmin/includes/modules/README.md` |
 | New or changed public API | `CHANGELOG.md`, the matching `docs/specs/<feature>/spec.md` |
 | Completed governance split | `docs/tasks.md` (move out) → `docs/tasks-done.md` (archive), `CHANGELOG.md` |
 | CI / branching policy change | `.github/workflows/ci.yml`, `.github/CONTRIBUTING.md` §6/§7, `docs/tasks.md` |
-| Prototype layout change | `prototype/index.html`, `DEVELOPMENT.md`, this file §1.3 |
 | New or changed English mirror | The matching `.en.md` file of the Chinese original (including the "applicable baseline" header and the trailing version-control table); when adding a Chinese document, register the English mirror status in this file §1.2 |
 
 ---
@@ -175,7 +172,7 @@ After changing code, check whether documentation needs syncing using the table b
 | `README.md` / `README.en.md` / `SECURITY.md` / former `openspec/AGENTS.md` (removed, content merged into §6) | Inconsistent historical version labels (1.9.13 / 1.9.10 / 1.8.x / 1.8.5) | Unified to 1.9.14 on 2026-11-07, then kept in sync with each release (current baseline 1.10.7) |
 | `wpcleanadmin/includes/modules/README.md` | Described non-existent `frontend/`, `admin/ajax/` and `Core::init_modules()` | Rewritten against the actual directories |
 | `.github/workflows/ci.yml` | Triggered on a non-existent `develop` branch | Aligned to `main` + PRs |
-| `docs/设计规范_20260808.md`, `docs/审计报告_20260808.md` | Based on the 1.8.3 baseline, describing an obsolete prototype layout | Deleted on 2026-11-25 (content had become invalid and no longer matched the current prototype); this index no longer references them |
+| `docs/设计规范_20260808.md`, `docs/审计报告_20260808.md` | Based on the 1.8.3 baseline, describing an obsolete prototype layout | Deleted on 2026-11-25 (content had become invalid and no longer matched the current code); this index no longer references them |
 
 ---
 
