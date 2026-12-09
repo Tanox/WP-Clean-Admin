@@ -1,7 +1,7 @@
 # WP Clean Admin — Functional Module Reference
 
 > **Applies to baseline**: 1.10.7 | **Updated**: 2026-12-03 | **Status**: current
-> Authoritative implementation: `wpcleanadmin/includes/modules/**` (legacy root classes are archived and are not an implementation reference). Terminology: `CONTRIBUTING.md` §10. Optimizations: [`optimizations.en.md`](optimizations.en.md).
+> Authoritative implementation: `wpcleanadmin/includes/modules/**` (legacy root classes are archived under `archive/`, read-only and not an implementation reference). Terminology: `.github/CONTRIBUTING.md` §10. Optimizations: [`optimizations.en.md`](optimizations.en.md). The Chinese display name is 「后台优化」 and the English brand is WP Clean Admin; the version comes solely from the root `VERSION` (currently 1.10.7) and documentation-only changes go to `CHANGELOG.md [Unreleased]` without a version bump.
 
 ## Contents
 
@@ -21,7 +21,7 @@
 
 | Domain | Entry class (`WPCleanAdmin\Modules\` prefix omitted) | User-visible capability | Configuration source |
 |--------|-----------------------------------------------------|-------------------------|----------------------|
-| Dashboard | `Admin\Classes\Dashboard` | Stats widget, quick actions (database cleanup/optimization) | `general` / `diagnostics` |
+| Dashboard | `Admin\Classes\Dashboard` | Read-only stats widget (database size, transients, orphaned postmeta/termmeta) filled asynchronously via AJAX; **no database cleanup/optimization quick actions** | `general` / `diagnostics` |
 | Menu management | `Admin\Classes\Menu_Manager` | Remove widgets, simplify menus, clean admin bar, role restrictions | `menu.*`, `general.clean_admin_bar` |
 | Menu customization | `Admin\Classes\Menu_Customizer` | Hide/rename/reorder/group menu items, admin bar nodes, import/export | `wpca_menu_customizer_settings` |
 | Permissions | `Admin\Classes\Permissions` | Feature permissions, admin page access restriction | `permissions.restrict_admin_access`, `permissions.restrict_specific_pages/restricted_pages`, `permissions.restrict_features` |
@@ -29,20 +29,21 @@
 | Login security | `Admin\Classes\Login*` | CAPTCHA, failure lockout, TOTP 2FA, login page styling (each gated by a setting, off by default) | `login.*`, `security.two_factor_auth` |
 | Performance resources | `Utilities\Classes\Resources` | Emoji/embed/heartbeat/toolbar optimization, REST restriction | `performance.*`, `resources.*` |
 | Cache | `Utilities\Classes\Cache` | Memory/database/file three-tier cache facade | `performance.cache_enabled/cache_expiration` |
-| Diagnostics | `Core\Classes\Diagnostics_Health`, `Admin\Classes\Dashboard_Data` | Health checks, system info, warning filtering | `diagnostics.*` |
-| Settings center | `Admin\Settings\Settings` | Five-tab settings page (General/Cleanup/Performance/Security/Diagnostics), 23 declaration-driven fields, asset injection | `wpca_settings` |
+| Diagnostics | `Core\Classes\Diagnostics_Health`, `Admin\Classes\Dashboard_Data` | 6 health checks (php_version / wp_version / debug_display / rest_api_open / captcha_gd_missing / xmlrpc_open), system info, warning filtering; report cached in transient `wpca_health_report` for 12h | `diagnostics.*` |
+| Settings center | `Admin\Settings\Settings` | Six-tab settings page (general/menu/cleanup/performance/security/diagnostics), **32 declaration-driven fields**, 5 settings sections (Menu rendered independently), asset injection | `wpca_settings` / `wpca_menu_customizer_settings` |
 
 > Class names and line-number evidence: `docs/specs/plugin-architecture/detailed-design.md` and repository code. This document describes only user-observable behavior.
 
 ## 2. Admin cleanup and dashboard
 
 - `Dashboard::init()` registers the widget and admin scripts (only on `index.php`).
-- `Dashboard_Data::get_dashboard_stats()` supplies statistics (database/transient/meta estimates, system info); `DashboardDataTasks::run_quick_action()` supports `cleanup_database` / `optimize_database`. As of 1.9.20 the widget renders a skeleton first and fills values through the nonce-guarded `wp_ajax_wpca_dashboard_stats` endpoint (DOC-010A).
+- `Dashboard_Data::get_dashboard_stats()` supplies **read-only** statistics: database size, transient count, orphaned postmeta/termmeta counts and system info. There are **no** `cleanup_database` / `optimize_database` quick actions — database backup, restore and table optimization are not implemented and are out of scope.
+- The widget renders a skeleton first and fills values through `wp_ajax_wpca_dashboard_stats` (nonce `_wpnonce` / action `wpca_ajax_nonce` / capability `manage_options`) (DOC-010A); results are cached via the `Cache` file backend.
 - `Menu_Manager::init()` conditionally hooks widget removal, admin-bar cleanup and role-based menu restrictions. Widget-level configuration lives in `menu.dashboard_widgets`.
 
-**Flow**: `admin_menu` / `wp_dashboard_setup` → `Menu_Manager` reads `wpca_settings` → applies widget/menu/admin-bar/role rules; the dashboard widget renders its skeleton → AJAX stats fill → quick actions.
+**Flow**: `admin_menu` / `wp_dashboard_setup` → `Menu_Manager` reads `wpca_settings` → applies widget/menu/admin-bar/role rules; the dashboard widget renders its skeleton → AJAX fills read-only stats.
 
-> Stats results are cached in a 15-minute transient (`wpca_dashboard_stats`); orphan-meta counts use index-friendly `NOT EXISTS` queries.
+> Stats results are cached via the `Cache` file backend (not a 15-minute `wpca_dashboard_stats` transient); orphan-meta counts use index-friendly `NOT EXISTS` queries.
 
 ## 3. Menu customizer
 
@@ -55,7 +56,7 @@
 - Admin bar nodes: hide and rename.
 - Menu groups: create/update/delete/list.
 - Import/export: `export_settings()` / `import_settings()`.
-- Four AJAX actions (save/reset/export/import), all verifying `_wpnonce` (`wpca_ajax_nonce`) and `manage_options`.
+- Four menu-customizer AJAX actions (save/reset/export/import), all verifying `_wpnonce` (action `wpca_ajax_nonce`) and `manage_options`. Together with `wpca_dashboard_stats`, there are **5 AJAX actions** at runtime.
 
 **Data flow**: settings Menu tab / customizer UI → `verify_ajax_request` → `Helpers::sanitize_settings` → `wpca_menu_customizer_settings` → Tree/Render unified read → menu/admin-bar output.
 
@@ -74,8 +75,10 @@
 **Login flow**: `wp-login.php` credentials → `Login_Attempts::check_login_attempts` (threshold/lockout) → `Login_Captcha::verify_captcha` (when enabled) → `Login_TwoFactor::check_two_factor_auth` (TOTP + nonce) → success redirect or retry.
 
 - `Login::init()` detects CAPTCHA image requests, registers login hooks and initializes four sub-components.
-- TOTP: `Login_TOTP::verify()/generate_otp()/base32_decode()`; secrets are stored in user meta.
-- Security headers: `Security_Headers::send_security_headers()` emits CSP/X-Frame-Options on `send_headers` (admin area only).
+- CAPTCHA: requires GD; when GD is unavailable `Login_Captcha::is_available()` returns false, `init()` registers no hooks and login is not forced through CAPTCHA (diagnostic check `captcha_gd_missing`). CAPTCHA transients use a composite "IP + browser fingerprint" key to avoid cross-user overwrite on a shared IP.
+- Failed-login counting uses a composite "IP + username" key with a fixed window (the first failure opens the lockout window, later failures only increment the counter without refreshing the TTL).
+- TOTP: `Login_TOTP::verify()/generate_otp()/base32_decode()`; the secret is stored in user meta `wpca_two_factor_secret` and the enable flag in `wpca_two_factor_enabled`. Generating a secret does not enable 2FA; the user must enter a current 6-digit code on the profile page to enable/disable it.
+- Security headers: `Security_Headers::send_security_headers()` emits X-Frame-Options, X-XSS-Protection, X-Content-Type-Options and Referrer-Policy; **no Content-Security-Policy is sent** (it would break admin inline scripts). `Core::init()` directly instantiates and registers `Security_Headers`, `Security_Hardening` and `Diagnostics_Health`, then `Module_Loader` loads `modules/`.
 - Error handling: `Error_Handler` is the single global registration point for `set_error_handler` / `set_exception_handler` / shutdown.
 
 ## 6. Performance, cache and resource optimization
@@ -88,7 +91,7 @@
 ## 7. Diagnostics, logging and settings center
 
 - **Settings center**: `Admin\Settings\Settings` registers `admin_menu`, `admin_init`, `admin_enqueue_scripts`; each tab uses its own settings-page slug to avoid duplicate rendering; styles/scripts are injected from `assets/`.
-- **Diagnostics**: `Diagnostics_Health` runs five checks; `diagnostics.*` settings control enablement, auto-run, warnings and severity filtering.
+- **Diagnostics**: `Diagnostics_Health` (directly assembled by `Core::init()`) runs 6 checks — `php_version`, `wp_version`, `debug_display`, `rest_api_open`, `captcha_gd_missing`, `xmlrpc_open` — with the report cached in transient `wpca_health_report` for 12 hours; `diagnostics.*` settings control enablement, auto-run, warnings and severity filtering.
 - **Logging**: errors are recorded by the single global `Error_Handler`; logs are written to `wpca-YYYY-MM-DD.log`.
 
 ## 8. Cross-module relationships and known limitations
@@ -98,12 +101,15 @@
 | Item | Status | Notes |
 |------|--------|-------|
 | OPT-001~012 | Fixed | See [`optimizations.en.md`](optimizations.en.md) |
-| Coverage gate | Baseline pending | CI coverage job is non-blocking until the measured baseline is confirmed ≥70% (VERIFY-005 / TASK-DOC-012A) |
-| PHPCS gate | Non-blocking | Baseline measured 827 errors / 178 warnings; cleanup in progress (TASK-DOC-012B) |
-| Real-site verification | Open | VERIFY-001~004/006/008/009 require a WordPress runtime |
+| DOC-010A | Implemented | Dashboard stats filled asynchronously via `wp_ajax_wpca_dashboard_stats` (not a residual item) |
+| `permissions.restrict_features` | Completed | Fields and defaults added in 1.10.7; hooks `user_has_cap` only when enabled, off by default |
+| PHPCS gate | Blocking | 1.10.7 verified 140 files / 0 violations |
+| Coverage gate | Below target (non-blocking) | 22.79% (862/3783 statements) < 70%; see VERIFY-005 / TASK-DOC-012A |
+| Real-site verification | Partially open | VERIFY-001~004 archived; VERIFY-006/008/009 still require the target environments |
 
 ## 9. Document version control
 
 | Doc version | Plugin version | Date | Maintainer | Change summary |
 |-------------|----------------|------|------------|----------------|
+| 1.1 | 1.10.7 | 2026-12-09 | Tanox | Point the standard to `.github/CONTRIBUTING.md`; sync 6 tabs / 32 fields / 5 sections, 5 AJAX / 6 diagnostics and the 12h report, no DB backup and no CSP, GD behavior and 2FA meta, Core::init direct assembly and the 1.10.7 verification baseline (documentation-only, no bump) |
 | 1.0 | 1.9.19 | 2026-12-03 | Tanox | First English mirror; covers five-tab settings, TASK-FEAT-007/008 closure, DOC-010A lazy skeleton |

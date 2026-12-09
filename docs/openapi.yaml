@@ -1,12 +1,12 @@
 openapi: 3.1.0
 info:
   title: WP Clean Admin HTTP API (WordPress admin-ajax)
-  version: 1.10.1
+  version: 1.10.7
   summary: 当前运行时真实存在的 AJAX 接口契约（无 REST 路由）
   description: |
     插件当前**不注册任何 REST 路由**；所有 HTTP 接口均为 WordPress 后台 `admin-ajax.php` 上的 AJAX action。
     请求须登录且具备 `manage_options`，并在表单字段中携带 `_wpnonce`（动作串 `wpca_ajax_nonce`）。
-    本文对应 `docs/API接口文档.md`；错误码取自 `WPCA_Errors`，但已注册 handler 当前多使用字符串错误载荷（见 x-known-issues）。
+    本文对应 `docs/API接口文档.md`；错误码取自 `WPCA_Errors`，已注册 handler 的响应结构见下方 schema 与 x-resolved-issues。
   license:
     name: GPL-2.0-or-later
 servers:
@@ -15,7 +15,9 @@ servers:
 
 tags:
   - name: MenuCustomizer
-    description: 菜单定制器（当前唯一注册 AJAX 的功能域）
+    description: 菜单定制器（保存 / 重置 / 导出 / 导入）
+  - name: Dashboard
+    description: 仪表盘只读统计
 
 paths:
   /admin-ajax.php:
@@ -27,8 +29,8 @@ paths:
         五个已注册 action：菜单定制器 4 个（`wpca_save_menu_customizer`、
         `wpca_reset_menu_customizer`、`wpca_export_menu_customizer`、`wpca_import_menu_customizer`）
         与仪表盘统计 1 个（`wpca_dashboard_stats`）。
-        注册位置：`wpcleanadmin/includes/modules/admin/classes/class-wpca-menu-customizer.php:103-106`、
-        `wpcleanadmin/includes/modules/admin/classes/class-wpca-dashboard.php:82`。
+        注册位置：`class-wpca-menu-customizer.php` 与 `class-wpca-dashboard.php`（均位于
+        `wpcleanadmin/includes/modules/admin/classes/`）。
       security:
         - wpcaNonce: []
       requestBody:
@@ -201,3 +203,6 @@ components:
     - id: OPT-002
       resolved_in: 1.9.18
       summary: 统一 WPCleanAdmin\AJAX\Response 契约（success/message/data 与 success/error_code/message/data），移除未挂载的 settings handler
+    - id: API-005
+      resolved_in: 1.10.3
+      summary: 新增 wpca_dashboard_stats 只读统计接口，已注册 AJAX action 由 4 个增至 5 个

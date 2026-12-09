@@ -1,7 +1,7 @@
 # Copilot 指令（GitHub Copilot）
 
 > **适用基线**：1.10.7　|　**更新日期**：2026-12-09　|　**状态**：快速参考
-> 本文只做入口与硬约束摘要。**编码、命名、目录、提交、分支、审查、测试、版本规范以根 [`CONTRIBUTING.md`](../CONTRIBUTING.md) 为唯一权威来源**，AI 工作流程与目录边界见根 [`AGENTS.md`](../AGENTS.md)。
+> 本文只做入口与硬约束摘要。**编码、命名、目录、提交、分支、审查、测试、版本规范以 [`CONTRIBUTING.md`](CONTRIBUTING.md) 为唯一权威来源**，AI 工作流程与目录边界见根 [`AGENTS.md`](../AGENTS.md)。
 
 ## 1. 硬约束（不可违反）
 
@@ -26,6 +26,6 @@ composer phpstan   # 静态分析
 
 ## 3. 提交与文档
 
-- 提交信息格式 `<type>: <描述>`（`feature`/`fix`/`docs`/`refactor`/`chore` 等，见 `CONTRIBUTING.md` §5）；分支命名见 §6。
-- PR 描述使用 [`.github/PULL_REQUEST_TEMPLATE.md`](PULL_REQUEST_TEMPLATE.md)。
-- 改动后按 `CONTRIBUTING.md` §9.2 同步清单检查 `CHANGELOG.md` 与相关文档；纯文档变更只记 `[Unreleased]`，不提升插件版本。
+- 提交信息格式 `<type>: <描述>`（`feat`/`fix`/`docs`/`refactor`/`chore` 等，见 [`CONTRIBUTING.md`](CONTRIBUTING.md) §5）；分支命名见 §6。
+- PR 描述使用 [`PULL_REQUEST_TEMPLATE.md`](PULL_REQUEST_TEMPLATE.md)。
+- 改动后按 [`CONTRIBUTING.md`](CONTRIBUTING.md) §9.2 同步清单检查 `CHANGELOG.md` 与相关文档；版本唯一源为根 `VERSION`，纯文档变更只记 `CHANGELOG.md` 的 `[Unreleased]`，不提升插件版本。

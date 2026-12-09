@@ -1,6 +1,6 @@
 # WP Clean Admin 贡献与开发规范
 
-> **状态**：权威（本项目开发规范的唯一来源）　|　**适用基线**：1.10.7　|　**生效日期**：2026-11-07
+> **状态**：权威（本项目开发规范的唯一来源）　|　**适用基线**：1.10.7　|　**生效日期**：2026-12-09
 > **维护者**：Tanox　|　**仓库**：https://github.com/sutchan/WP-Clean-Admin
 
 本文档定义 WP Clean Admin 的编码风格、命名约定、目录组织、提交信息格式、分支管理、代码审查流程、测试、版本管理与发布流程。**所有贡献者（含 AI 助手）在修改代码或文档前必须阅读本文**。
@@ -13,7 +13,7 @@
 
 | 文件 | 职责 | 权威性 |
 |------|------|--------|
-| `CONTRIBUTING.md`（本文） | 开发规范、流程、约定 | **唯一权威规范** |
+| `.github/CONTRIBUTING.md`（本文） | 开发规范、流程、约定 | **唯一权威规范** |
 | `README.md` / `README.en.md` | 面向用户的功能介绍、安装与使用 | 用户文档 |
 | `DEVELOPMENT.md` | 开发环境快速上手（命令、原型预览） | 快速参考，不重复规范 |
 | `AGENTS.md` | AI 助手工作指南、目录边界、规范提案流程 | 助手指令 |
@@ -30,7 +30,7 @@
 - 文件名：中文文档使用 `名称_YYYYMMDD.md`（如 `审计报告_20260808.md`）；规范类文档使用小写连字符英文或稳定中文名，不带日期。历史文件保留原名，不重命名。
 - 原 `<!-- OPENSPEC:START -->` / `<!-- OPENSPEC:END -->` 标记已废止；**所有文档均不得使用**。
 - Markdown 使用 ATX 标题（`#`）、四个空格或 `-` 列表、围栏代码块标注语言、表格对齐；**同一文档内章节编号不得重复**。
-- 每份文档须标注版本或基线；版本号必须与 `wpcleanadmin/wp-clean-admin.php` 的 `Version:` 一致。
+- 每份文档须标注版本或基线；当前版本号必须与根 `VERSION` 及 `wpcleanadmin/wp-clean-admin.php` 的 `Version:` 一致。
 
 ### 0.2 历史文档说明
 
@@ -45,15 +45,15 @@
 | 插件版本 | `1.10.7` | 根 `VERSION`（派生到插件头 `Version:` 与 `WPCA_VERSION`） |
 | 最低 PHP | 7.4 | 插件头 `Requires PHP` / `composer.json` |
 | 最低 WordPress | 5.0 | 插件头 `Requires at least` |
-| Text Domain | `wp-clean-admin` | 插件头 / 常量 `WPCA_TEXT_DOMAIN` |
-| 运行时入口 | `wp-clean-admin.php` → `plugins_loaded` → `WPCleanAdmin\Modules\Core\Classes\Core` | `wp-clean-admin.php:81,101` |
+| Text Domain | `wp-clean-admin`（统一通过常量 `WPCA_TEXT_DOMAIN` 引用） | 插件头 / 常量 `WPCA_TEXT_DOMAIN` |
+| 运行时入口 | `wp-clean-admin.php` → `plugins_loaded` → `Core::init`；`Core::init` 直接实例化并注册 `Security_Headers`、`Security_Hardening`、`Diagnostics_Health`，另由 `Module_Loader::safe_init()` 加载 `includes/modules/` 登记模块 | `wp-clean-admin.php` / `class-wpca-core.php` / `class-wpca-module-loader.php` |
 | 权威命名空间 | `WPCleanAdmin\Modules\*` | `class-wpca-module-loader.php` 实例化清单 |
 | 自动加载 | `includes/autoload.php`（主）+ 主文件 fallback | 见 §3.2 |
-| 测试 | PHPUnit 9，5 个测试文件 | `wpcleanadmin/tests/`、`phpunit.xml.dist` |
+| 测试 | PHPUnit 9，20 个测试文件；1.10.7 基线 96 tests / 404 assertions | `wpcleanadmin/tests/`、`phpunit.xml.dist` |
 | CI | `.github/workflows/ci.yml` | lint / phpcs / phpunit 矩阵 |
 | Release | `.github/workflows/release.yml` | CI 全绿后自动发布 GitHub Release（见 §9.4） |
 
-**架构定论（E-1）**：`WPCleanAdmin\Modules\*` 为**唯一权威体系**。原 `includes/` 根目录下的 legacy 类（115 个文件）已于 1.9.12 归档至 `archive/legacy-includes-1.9.12/`，运行期不加载、不引用。根 `includes/` 仅保留 9 个活文件（见 §2）。禁止在 `archive/` 基础上继续开发。
+**架构定论（E-1）**：`WPCleanAdmin\Modules\*` 为**唯一权威体系**。原 `includes/` 根目录下的 legacy 类（115 个文件）已于 1.9.12 归档至 `archive/legacy-includes-1.9.12/`，运行期不加载、不引用。根 `includes/` 仅保留自动加载、核心函数、助手类与已分区的函数桩等活文件（见 §2）。禁止在 `archive/` 基础上继续开发。
 
 ---
 
@@ -65,11 +65,12 @@
 │   ├── wp-clean-admin.php        # 插件主文件：常量、autoload 注册、初始化钩子
 │   ├── includes/
 │   │   ├── autoload.php          # 主自动加载器
-│   │   ├── wpca-wordpress-stubs.php      # CLI/PHPUnit 环境 WP 函数桩（禁止拆分）
+│   │   ├── wpca-wordpress-stubs.php / wpca-wordpress-stubs-*.php
+│   │   │                         # CLI/PHPUnit 环境 WP 函数桩（已拆分多分区）
 │   │   ├── wpca-core-functions.php       # 核心函数库入口
 │   │   ├── wpca-core-{admin,path,settings,util}-functions.php
 │   │   ├── class-wpca-helpers.php        # 兼容层助手类
-│   │   ├── ajax/                 # AJAX 命名空间处理器（当前仅 settings-ajax.php）
+│   │   ├── ajax/                 # settings-ajax.php + response-ajax.php；action 注册在 modules/
 │   │   └── modules/              # ★ 权威业务实现（见下）
 │   │       ├── admin/            # 后台：classes / settings
 │   │       ├── core/             # 核心：classes（Core、Module_Loader、Error_Handler）
@@ -82,8 +83,8 @@
 ├── prototype/                    # 纯静态原型：index.html / app.js / wpca-admin.css / wpca-components.css
 ├── docs/                         # 项目文档（索引、任务、规范 specs/、提案 changes/、归档 archive/ 等）
 ├── archive/                      # 只读历史代码归档
-├── .github/                      # CI、PR/Issue 模板、社区健康文件、CODEOWNERS、dependabot
-├── CONTRIBUTING.md  DEVELOPMENT.md  AGENTS.md
+├── .github/                      # CONTRIBUTING.md、CI、PR/Issue 模板、社区健康文件、CODEOWNERS、dependabot
+├── DEVELOPMENT.md  AGENTS.md
 ├── README.md  README.en.md  CHANGELOG.md  LICENSE
 ```
 
@@ -114,7 +115,7 @@
 | 方法 | 项目现状为 snake_case（`get_dashboard_stats()`）；**同一类内保持一致**，新增方法沿用所在类风格 | — | 混用 camelCase |
 | 文本域 | 统一使用常量 `WPCA_TEXT_DOMAIN` | `__('Save', WPCA_TEXT_DOMAIN)` | `__('Save', 'wp-clean-admin')` |
 | option / transient | `wpca_` 前缀 | `wpca_settings` | `settings` |
-| AJAX action | `wpca_` 前缀 + snake_case；nonce 字段固定 `_wpnonce`，nonce 名 `wpca_ajax_nonce` | `wpca_get_database_info` | `getInfo` |
+| AJAX action | `wpca_` 前缀 + snake_case；nonce 字段固定 `_wpnonce`，nonce 名 `wpca_ajax_nonce`，能力 `manage_options` | `wpca_dashboard_stats` | `getInfo` |
 | CSS 类 | `wpca-` 前缀 + BEM 风格 | `.wpca-menu-item__header` | `.menuItem` |
 | HTML id | `wpca-` 前缀 + 语义化名称，全站唯一 | `#wpca-settings-submit` | `#div1` |
 
@@ -149,7 +150,7 @@
 - 缩进 **4 个空格**，禁用 Tab；行尾 **LF**；文件编码 **UTF-8 无 BOM**；文件末尾保留一个换行。行尾由仓库根 `.gitattributes`（`* text=auto eol=lf`）强制，兼容 Windows 下 `core.autocrlf=true` 环境。
 - 每个 PHP 文件开头必须有 `ABSPATH` 守卫：`if ( ! defined( 'ABSPATH' ) ) { exit; }`。
 - WordPress 全局函数调用统一加 `\` 前缀（`\get_option()`、`\wp_send_json_success()`），避免被命名空间内同名函数遮蔽。
-- 禁止在命名空间内声明与 WordPress 全局函数同名的空函数桩；CLI 需要桩时统一使用 `includes/wpca-wordpress-stubs.php`。
+- 禁止在命名空间内声明与 WordPress 全局函数同名的空函数桩；CLI 需要桩时统一使用 `includes/wpca-wordpress-stubs.php` 与 `includes/wpca-wordpress-stubs-*.php` 分区，不得新增单文件大桩。
 
 ### 4.2 文件头模板
 
@@ -159,7 +160,7 @@
  * WPCleanAdmin <模块名> <职责>
  *
  * @package WPCleanAdmin
- * @version 1.9.17
+ * @version 1.10.7
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -193,12 +194,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 ### 4.5 单文件行数与拆分范式
 
-- **单个 PHP 源文件不得超过 200 行**（含注释与空行）。超出必须拆分。
-- 排除项（须在 `docs/tasks.md` 显式列为排除项，不计入达标统计）：
-  - `wpca-wordpress-stubs.php`（WordPress 函数桩集合）
-  - `wp-clean-admin.php`（引导主文件）
-  - `tests/wp-polyfill.php`（测试用 WordPress 函数桩集合）
-- 统计口径：按文件**实际行数**（换行符计数，含注释与空行）统计，覆盖 `wpcleanadmin/` 下全部 `.php`（含 `tests/`）。
+- **单个 PHP 源文件不得超过 200 行**（含注释与空行）。超出必须拆分；1.10.7 治理基线为 **0 个超限文件、0 个登记排除项**。
+- 历史排除项（函数桩、引导主文件、测试桩）已通过拆分或压缩达标，不再作为例外；新增排除项须在 `docs/tasks.md` 显式登记，但当前不得新增。
+- 统计口径：按文件**实际行数**（换行符计数，含注释与空行）统计，覆盖 `wpcleanadmin/` 与 `tools/` 下全部 `.php`（含 `tests/`），排除 `vendor/`。
 - 标准拆分：主类 `require_once` 引入 trait 文件 + `use XxxTasks;`，公开 API（单例与方法签名）保持不变。
 
 ```php
@@ -232,7 +230,7 @@ class Dashboard {
 - 正文要点用 `- ` 列表，说明「改了什么」「为什么」，避免粘贴 diff。
 - 破坏性变更在正文首行标注 `BREAKING CHANGE: <说明>`，并提升 MAJOR 版本。
 - 一次提交只做一件事；拆分、版本 bump、文档更新可合并为一次 `refactor` 提交，但不得与功能修复混在一起。
-- 示例：`refactor: 拆分 Dashboard 类为 3 个 trait 并升级至 1.9.5`
+- 示例：`docs: 同步 1.10.7 验证基线与规范链接`
 
 ---
 
@@ -248,7 +246,7 @@ class Dashboard {
 | `fix/<简述>` | bug 修复 | `fix/ajax-nonce` |
 | `docs/<简述>` | 文档批量更新 | `docs/dev-spec` |
 | `refactor/<简述>` | 重构/拆分 | `refactor/split-dashboard` |
-| `chore/<简述>` | 依赖、配置、版本 | `chore/bump-1.9.17` |
+| `chore/<简述>` | 依赖、配置、版本 | `chore/bump-1.10.7` |
 
 - 单人维护的日常小改动（含治理拆分）允许直接提交 `main`，但**每个提交必须可独立回滚**、必须通过 §7 自检清单、且提交后执行 `git push origin main` 同步远端。
 - 涉及公开 API、数据库结构、安全策略或大规模目录调整的变更，**必须**走 PR 流程（§7）。
@@ -261,10 +259,11 @@ class Dashboard {
 
 ### 7.1 提交前自检清单（必须逐项确认）
 
-- [ ] `cd wpcleanadmin && composer test` 通过（本机无 PHP 运行时则在提交信息标注「待 CI/PHP 环境验证」）
-- [ ] `composer phpcs` 无新增错误
-- [ ] 全量 PHP 语法检查：`find wpcleanadmin -name '*.php' -print0 | xargs -0 -n1 php -l`
-- [ ] 新增/修改的 PHP 文件 ≤ 200 行（排除项已登记）
+- [ ] `cd wpcleanadmin && composer test` 通过（1.10.7 基线 96 tests / 404 assertions；无全局 PHP 时可用临时 `.tmp/php/php.exe`，不可用时标注「待 CI/PHP 环境验证」）
+- [ ] `composer phpcs` 无新增错误（1.10.7 基线 140 文件 0 违规）
+- [ ] 全量 PHP 语法检查：`find wpcleanadmin tools -name '*.php' -print0 | xargs -0 -n1 php -l`（1.10.7 基线 144 文件 0 失败，排除 `vendor/`）
+- [ ] JS 语法检查：`node --check`（1.10.7 基线 7 文件 0 失败）
+- [ ] 新增/修改的 PHP 文件 ≤ 200 行（当前登记排除项为 0）
 - [ ] 所有新公开方法、类、trait 有 PHPDoc；文件头 `@version` 已更新
 - [ ] 写操作具备 nonce + capability 双校验；输出已转义；SQL 已 `prepare`
 - [ ] 文本域使用 `WPCA_TEXT_DOMAIN`，未新增硬编码 `'wp-clean-admin'`
@@ -277,7 +276,7 @@ class Dashboard {
 1. 从 `main` 创建短分支，按 §5 提交。
 2. 推送分支并创建 PR，**标题遵循 `<type>: <描述>`**，填写 `.github/PULL_REQUEST_TEMPLATE.md`（变更总结、动机、类型、测试说明）。
 3. CI 自动运行 `.github/workflows/ci.yml`：`php-lint`（PHP 8.1）、`phpcs`、`phpunit`（PHP 7.4/8.0/8.1/8.2/8.3 矩阵）；`main` 上全部 job 成功后由 `.github/workflows/release.yml` 自动发布 Release（见 §9.4）。
-   > `phpcs` 步骤已转为阻塞门禁（本地 132 文件 0 违规）；`coverage` 仍为非阻塞基线，达标后再转阻塞。
+   > `phpcs` 步骤已转为阻塞门禁（1.10.7 本地 140 文件 0 违规）；`coverage` 仍为非阻塞基线（22.79%），达标后再转阻塞。
 4. 审查者核对 §7.1 清单，重点关注：公开 API 兼容性、安全基线、与 `docs/specs/` 对应功能规范的一致性、文档同步。
 5. 至少一名维护者批准后合并到 `main`；合并后删除来源分支并 `git push origin main`（若为直推则跳过 PR 步骤）。
 6. 功能变更需在 `CHANGELOG.md` 追加条目；破坏性变更须同步 `docs/` 规范并提升 MAJOR。
@@ -296,7 +295,7 @@ class Dashboard {
 - 测试文件：`wpcleanadmin/tests/*Test.php`，bootstrap 为 `tests/bootstrap.php`；类名与文件同名，方法名 `test_<行为>`。
 - 新增业务模块须配套单元测试；AJAX 处理器须覆盖「无 nonce / 错 nonce / 无权限 / 有权限」四态。
 - 覆盖率配置见 `phpunit.xml.dist`；CI 的 PHP 矩阵见 §7.2。
-- 本机无 PHP/Composer 运行时时，不得伪造「测试通过」；应在提交信息与 `CHANGELOG.md` 标注「待 CI/PHP 环境验证」，并依靠 CI 结果确认。
+- 本机没有全局 `php` / `Composer`；临时便携运行时位于 `.tmp/php/php.exe`（不保证常驻）。无法执行时不得伪造「测试通过」，应在提交信息与 `CHANGELOG.md` 标注「待 CI/PHP 环境验证」，并依靠 CI 结果确认。
 
 ---
 
@@ -304,9 +303,9 @@ class Dashboard {
 
 ### 9.1 单一来源
 
-版本号唯一来源是仓库根目录 `VERSION`：UTF-8 无 BOM、LF、单行 `MAJOR.MINOR.PATCH`（如 `1.9.19`），不带 `v` 前缀与说明文字。插件头 `Version:`、`WPCA_VERSION`、`readme.txt`、语言文件、前端资产 `@version`、README、原型与治理文档中的当前版本均为**派生声明**，只能由同步工具写入，**禁止手工修改**。
+版本号唯一来源是仓库根目录 `VERSION`：UTF-8 无 BOM、LF、单行 `MAJOR.MINOR.PATCH`（如 `1.10.7`），不带 `v` 前缀与说明文字。插件头 `Version:`、`WPCA_VERSION`、`readme.txt`、语言文件、前端资产 `@version`、README、原型与治理文档中的当前版本均为**派生声明**，只能由同步工具写入，**禁止手工修改**。
 
-完整格式、受管矩阵、冻结范围与验收标准见 [`docs/版本管理规范.md`](docs/版本管理规范.md)。
+完整格式、受管矩阵、冻结范围与验收标准见 [`docs/版本管理规范.md`](../docs/版本管理规范.md)。
 
 ### 9.2 派生声明清单
 
@@ -322,7 +321,7 @@ class Dashboard {
 | `wpcleanadmin/languages/*.pot` / `*.po` | `Project-Id-Version` |
 | `wpcleanadmin/**/*.php` / `*.js` / `*.css` | 文件头 `@version`（运行期 PHP，排除 `vendor` 与 `tests`；引导主文件由插件头覆盖） |
 | `AGENTS.md` | 首部适用基线 + §3 当前版本 |
-| `CONTRIBUTING.md` | 首部适用基线 + §1 “插件版本”事实行 |
+| `.github/CONTRIBUTING.md` | 首部适用基线 + §1 “插件版本”事实行 |
 | `docs/*.md` | 首部适用基线 |
 
 `CHANGELOG.md` 的版本小节由人工按发布内容撰写，不参与自动同步；历史版本记录不得改写。
@@ -343,7 +342,7 @@ class Dashboard {
 1. 从根 `VERSION` 读取发布版本，并校验插件头 `Version:` 与 `WPCA_VERSION` 同值；读取或校验失败即失败，不发布。
 2. 幂等检查：tag `v<版本>` 已存在则跳过（同版本不重复发布）。
 3. `git archive` 打包 `wpcleanadmin/` 为 `wp-clean-admin-v<版本>.zip`（目录重命名为 `wp-clean-admin`；`.gitattributes` 的 `export-ignore` 自动排除 `tests/`、`.github/`、`docs/`、`prototype/`、`archive/`、`composer.*` 等非运行时文件）。
-4. 用 `gh release create v<版本> --generate-notes` 创建 GitHub Release 并上传 zip。
+4. 从 `CHANGELOG.md` 提取 `## [<版本>]` 段落，拼接安装说明、本版本变更与 Full Changelog，生成结构化 `release-body.md`；再用 `gh release create v<版本> --notes-file release-body.md` 创建 GitHub Release 并上传 zip。
 5. WordPress.org（opt-in）：**仅当**仓库变量 `WPORG_ENABLED=true` 且 secrets `SVN_USERNAME` / `SVN_PASSWORD` 已配置时，`wporg` job 才会执行，用 `10up/action-wordpress-plugin-deploy@stable` 把同一份干净构建目录提交到 `plugins.svn.wordpress.org/wp-clean-admin` 的 `trunk` 与 `tags/<版本>`（Action 自带 tag 幂等）。默认关闭，首次审核前不会触发。
 
 人工职责（发布前完成，无需手动打 tag / 传包）：
@@ -352,7 +351,7 @@ class Dashboard {
 2. 运行 `php tools/version-sync.php` 与 §7.1 全部自检项，确认零漂移。
 3. 推送 `main`，等待 CI 全绿——其中 `version-consistency` 与 `phpcs` job 为阻断门禁，**CI 失败则不会发布**；`coverage` 与 `plugin-check` 为非阻塞基线。
 4. 生成翻译模板（`wp i18n make-pot`）并补齐 `zh_CN` 翻译（在 bump 同一提交内完成）。
-5. 在 GitHub Release 页面核对自动生成的发布说明与资产，必要时编辑补充。
+5. 在 GitHub Release 页面核对结构化发布说明与资产，必要时编辑补充。
 6. WordPress.org 首次上线（仅一次）：确认 `wpcleanadmin/readme.txt` 的 `Contributors` 为 WordPress.org 账号用户名，准备 banner/icon/screenshot 素材，提交 zip 并通过官方审核；拿到 SVN 权限后配置 secrets `SVN_USERNAME` / `SVN_PASSWORD`（建议 SVN 专用密码）与仓库变量 `WPORG_ENABLED=true`。
 7. WordPress.org 的 `assets/` 更新不需要发新版本；素材放 `.wordpress-org/` 后用官方 asset-update action 同步（尚未配置，见 `docs/tasks.md` 的 WPORG-001）。
 

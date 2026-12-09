@@ -1,36 +1,41 @@
 # 故障排除
 
+> **适用基线**：1.10.7　|　**更新日期**：2026-12-09　|　**状态**：Wiki 排障页
+> 中文显示名为「后台优化」，英文品牌为 WP Clean Admin；设置入口为 **设置 > Clean Admin / 后台优化**。
+
 ## 插件列表名称为空
 
-确认 `wpcleanadmin/languages/wp-clean-admin-zh_CN.mo` 未把品牌名 `WP Clean Admin` 翻译为空字符串。品牌名按约定保留原文。
+确认 `wpcleanadmin/languages/wp-clean-admin-zh_CN.mo` 未把英文品牌名 `WP Clean Admin` 翻译为空字符串。中文显示名「后台优化」可翻译，品牌名按约定保留原文。
 
 ## 设置页空白或页签不切换
 
-1. 确认插件版本为 1.10.1。
+1. 确认插件版本为 1.10.7。
 2. 清理浏览器与缓存插件缓存。
 3. 检查浏览器控制台是否有 JS 报错。
-4. 临时停用其他后台定制插件，排除冲突。
+4. 确认六个 Tab（常规、菜单、清理、性能、安全、诊断）均加载；五个设置 Tab 共 32 个字段，Menu 独立渲染。
+5. 临时停用其他后台定制插件，排除冲突。
 
 ## 菜单隐藏后无法恢复
 
 1. 直接访问 `wp-admin/options-general.php?page=wp-clean-admin`。
-2. 进入「菜单」页签重新勾选。
+2. 进入「菜单」页签重新勾选并保存。
 3. 如仍无法进入，停用插件，或删除数据库选项 `wpca_menu_customizer_settings`。
 
 ## 登录验证码不显示
 
-- 确认已开启「登录验证码」。
-- 确认 PHP 已安装 GD 扩展。
+- 确认已开启「登录验证码」（`login.login_captcha`，默认关闭）。
+- 确认 PHP 已安装 GD 扩展。GD 缺失时验证码不显示也不强制校验，不会拒绝请求；诊断 `captcha_gd_missing` 仅提示。
 - 检查服务器是否拦截验证码图片请求。
 
 ## 2FA 无法登录
 
 - 确认服务器时间同步，TOTP 对时间敏感。
-- 如丢失验证器，可通过数据库删除对应用户的 `wpca_2fa_*` user meta 后重新登录。
+- 输入验证器 App 当前的 6 位动态码。
+- 如丢失验证器，可通过数据库删除对应用户的 `wpca_two_factor_enabled` / `wpca_two_factor_secret` user meta 后重新登录。当前版本不提供恢复码。
 
 ## 匿名 REST API 返回 403
 
-这是「限制 REST API」选项的预期行为。登录用户或携带有效认证的请求不受影响；如影响前台功能，请关闭该选项。
+这是「限制 REST API」（`security.restrict_rest_api`）的预期行为。登录用户或携带有效认证的请求不受影响；如影响前台功能，请关闭该选项。若需彻底关闭 REST，仍建议在服务器层额外限制。
 
 ## 诊断提示 WP_DEBUG_DISPLAY 开启
 
@@ -40,4 +45,12 @@
 define( 'WP_DEBUG_DISPLAY', false );
 ```
 
-并仅将错误写入日志。
+并仅将错误写入日志。诊断共 6 项：`php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open`；报告缓存 12 小时。
+
+## AJAX 请求失败
+
+检查 `admin-ajax.php` 是否可访问，请求字段 `action` 是否为 5 个 action 之一，nonce 字段名是否为 `_wpnonce`，nonce 动作串是否为 `wpca_ajax_nonce`，账号是否具备 `manage_options`。
+
+## 数据库统计与备份
+
+仪表盘仅异步读取数据库体积、transients、孤立 postmeta/termmeta 的只读统计。插件不提供数据库备份、恢复或表优化；这些操作请使用站点运维工具。运行期也不发送 CSP，不要将 CSP 当作已实现安全头。

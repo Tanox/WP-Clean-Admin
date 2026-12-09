@@ -1,48 +1,56 @@
 # 配置说明
 
-插件入口为「设置 > Clean Admin」，共六个页签。
+> **适用基线**：1.10.7　|　**更新日期**：2026-12-09　|　**状态**：Wiki 配置页
+> 中文显示名为「后台优化」，英文品牌为 WP Clean Admin；设置入口为 **设置 > Clean Admin / 后台优化**。
+
+设置页共六个 Tab：常规 `general`、菜单 `menu`、清理 `cleanup`、性能 `performance`、安全 `security`、诊断 `diagnostics`。其中 `menu` 为独立渲染的菜单管理界面，不属于 settings section；其余五个设置 Tab 合计 32 个字段。
 
 ## 常规
 
-- 日志级别：debug、info、notice、warning、error、critical。
+- 日志级别：debug、info、notice、warning、error、critical；默认 `notice`。
 - 控制插件日志的最小写入级别。
 
 ## 菜单
 
-- 拖拽顶级菜单调整顺序。
-- 使用上下按钮微调位置。
-- 取消勾选可隐藏顶级菜单或子菜单。
-- 「设置」和「Clean Admin」为受保护项，无法隐藏。
-- 支持展开/收起全部子菜单、保存与重置。
+- 拖拽顶级菜单调整顺序，也可用上下按钮微调。
+- 取消勾选可隐藏顶级菜单或子菜单；隐藏不影响菜单注册与权限。
+- 「设置」和插件自身的设置页为受保护项，无法隐藏。
+- 支持展开/收起子菜单、保存与重置；保存走 `wpca_save_menu_customizer`，配置写入 `wpca_menu_customizer_settings`。
 
 ## 清理
 
-- 清理管理工具栏节点。
-- 移除默认仪表盘小工具与欢迎面板。
-- 隐藏 WordPress 标志。
-- 隐藏前台管理工具栏。
+- 清理管理工具栏节点（`general.clean_admin_bar`）。
+- 移除默认仪表盘小工具与欢迎面板（`general.clean_dashboard`）。
+- 隐藏 WordPress 标志（`general.remove_wp_logo`）。
+- 隐藏前台管理工具栏（`resources.remove_admin_toolbar`）。
 
 ## 性能
 
-- 禁用 WordPress 表情符号脚本。
-- 禁用 oEmbed 前端脚本与发现链接。
-- 禁用 Heartbeat API 轮询。
-- 开启内置 API/文件缓存并设置缓存时长。
-
-如果站点已有页面缓存或对象缓存，建议关闭内置缓存，避免重复缓存。
+- 禁用 WordPress 表情符号脚本（`resources.disable_emojis`，默认开启）。
+- 禁用 oEmbed 前端脚本与发现链接（`resources.disable_embed`）。
+- 禁用 Heartbeat API 轮询（`resources.disable_heartbeat`）。
+- 开启内置缓存并设置缓存时长：`performance.cache_enabled`（默认开启）、`performance.cache_expiration`（60–86400 秒，默认 3600）。
+- 如果站点已有页面缓存或对象缓存，建议关闭内置缓存，避免重复缓存。
 
 ## 安全
 
-- 隐藏 WordPress 版本号。
-- 禁用 XML-RPC。
-- 限制匿名 REST API 请求，登录用户不受影响。
-- 按 `manage_options` 权限限制后台访问。
-- 限制指定后台页面，每行一个页面 slug，例如 `tools.php`。
-- 登录验证码、失败尝试锁定、TOTP 两步验证。
-- 登录 Logo、背景、头部链接、标题、页脚与 body class 定制。
+- 隐藏 WordPress 版本号（`security.hide_wp_version`，默认开启）。
+- 禁用 XML-RPC（`security.disable_xmlrpc`，默认开启）。
+- 限制匿名 REST API 请求（`security.restrict_rest_api`，默认开启），登录用户不受影响。
+- 权限项位于 `permissions.*`：`restrict_admin_access`（限制后台访问）、`restrict_specific_pages`（限制指定页面）、`restricted_pages`（每行一个页面 slug，如 `tools.php`）、`restrict_features`（限制特权功能），默认均关闭。
+- 登录验证码、失败尝试锁定、TOTP 两步验证位于 `login.*`；2FA 总开关为 `security.two_factor_auth`。
+- 图形验证码依赖 PHP GD；GD 缺失时 `Login_Captcha::init()` 不注册钩子，不显示也不强制校验，不会拒绝请求。
+- 登录 Logo、背景、头部链接、标题、页脚与 body class 定制位于 `login.login_*`。
+- 运行期不发送 CSP；不要将 CSP 当作已实现安全头。
 
 ## 诊断
 
-- 检查 PHP/WordPress 版本、`WP_DEBUG_DISPLAY`、匿名 REST、XML-RPC。
-- 设置严重级别过滤与后台提示。
-- 自动诊断结果缓存 12 小时。
+- 六项检查：`php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open`。
+- 设置严重级别过滤与后台提示（`diagnostics.severity_filter` / `show_warnings`）。
+- 自动诊断结果缓存 12 小时；`captcha_gd_missing` 仅提示 GD 缺失与验证码校验被跳过。
+
+## 数据库与 AJAX 边界
+
+- 仪表盘仅异步读取数据库体积、transients、孤立 postmeta/termmeta 的只读统计；不提供备份、恢复或表优化。
+- 共 5 个 AJAX action：`wpca_save_menu_customizer`、`wpca_reset_menu_customizer`、`wpca_export_menu_customizer`、`wpca_import_menu_customizer`、`wpca_dashboard_stats`。
+- 请求字段 `action`，nonce 字段名 `_wpnonce`，nonce 动作串 `wpca_ajax_nonce`，能力要求 `manage_options`。

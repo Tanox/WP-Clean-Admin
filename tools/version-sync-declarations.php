@@ -147,7 +147,7 @@ function wpca_sync_declarations( string $root, string $version, bool $write, arr
 	);
 
 	wpca_apply_patterns(
-		$root . '/CONTRIBUTING.md',
+		$root . '/.github/CONTRIBUTING.md',
 		array(
 			array( '/(?<prefix>\*\*适用基线\*\*：)(?<version>[0-9]+\.[0-9]+\.[0-9]+)/', 1 ),
 			array( '/(?<prefix>\|\s*插件版本\s*\|\s*`)(?<version>[0-9]+\.[0-9]+\.[0-9]+)(?<suffix>`)/', 1 ),

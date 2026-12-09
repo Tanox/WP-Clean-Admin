@@ -1,7 +1,7 @@
 # WP Clean Admin - Translation Guide
 
-> **适用基线**：1.10.6　|　**更新日期**：2026-12-09
-> 本文说明翻译文件结构、维护口径与编译方式；开发规范以根 [`CONTRIBUTING.md`](../../CONTRIBUTING.md) 为准。
+> **适用基线**：1.10.7　|　**更新日期**：2026-12-09
+> 本文说明翻译文件结构、维护口径与编译方式；开发规范以 [`.github/CONTRIBUTING.md`](../../.github/CONTRIBUTING.md) 为准。
 
 ## 当前语言包状态（2026-12-09）
 
@@ -47,7 +47,7 @@ WordPress 需要编译后的 `.mo` 文件来加载翻译，而不是 `.po` 文�
 
 1. 安装 "Loco Translate" 插件
 2. 在 WordPress 后台导航到 "Loco Translate" > "插件"
-3. 找到 "WP Clean Admin"
+3. 找到 "后台优化（WP Clean Admin）"
 4. 点击 "编辑" 按钮
 5. 点击 "保存" 按钮，Loco Translate 会自动编译 `.mo` 文件
 
@@ -109,7 +109,7 @@ wp-clean-admin-{locale}.mo
 3. **检查文件命名**：确保文件名符合 `wp-clean-admin-{locale}.mo` 格式
 4. **检查 WordPress 语言设置**：确保您的 WordPress 站点语言设置正确
 5. **清除缓存**：如果您使用了缓存插件，请清除缓存
-6. **检查文本域**：确保翻译函数中的文本域为 `'wp-clean-admin'`
+6. **检查文本域**：确保翻译函数中的文本域为 `WPCA_TEXT_DOMAIN`
 
 ### 示例翻译函数
 
@@ -117,19 +117,19 @@ wp-clean-admin-{locale}.mo
 
 ```php
 // 基本翻译
-__('Text to translate', 'wp-clean-admin');
+__('Text to translate', WPCA_TEXT_DOMAIN);
 
 // 直接输出翻译
-_e('Text to translate', 'wp-clean-admin');
+_e('Text to translate', WPCA_TEXT_DOMAIN);
 
 // 带上下文的翻译
-_x('Text to translate', 'Context description', 'wp-clean-admin');
+_x('Text to translate', 'Context description', WPCA_TEXT_DOMAIN);
 
 // 复数形式翻译
-_n('Singular text', 'Plural text', $count, 'wp-clean-admin');
+_n('Singular text', 'Plural text', $count, WPCA_TEXT_DOMAIN);
 
 // 带上下文的复数形式翻译
-_nx('Singular text', 'Plural text', $count, 'Context description', 'wp-clean-admin');
+_nx('Singular text', 'Plural text', $count, 'Context description', WPCA_TEXT_DOMAIN);
 ```
 
 ## 贡献翻译

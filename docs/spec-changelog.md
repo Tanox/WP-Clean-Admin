@@ -1,7 +1,7 @@
 # Changelog
 
-> **注意**：本文件记录 **原 OpenSpec 文档体系自身（已并入 docs）**的变更，且已停止维护（最后条目 1.8.0）。
-> 插件当前版本以根 `VERSION` 为准；版本变更历史以根 `CHANGELOG.md` 为唯一权威来源。请勿在此追加版本条目。
+> **注意**：本文件记录 **原 OpenSpec 文档体系自身（已并入 docs）**的变更，已停止维护（最后条目 1.8.0）；历史条目按当时事实保留，不追溯修正当前版本、能力边界或路径。
+> 插件当前版本以根 `VERSION` 为准；开发规范以 [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) 为唯一权威来源；版本变更历史以根 `CHANGELOG.md` 为唯一权威来源。请勿在此追加版本条目。
 
 All notable changes to WP Clean Admin will be documented in this file.
 

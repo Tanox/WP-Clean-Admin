@@ -1,8 +1,9 @@
 # GitHub 仓库 SEO/GEO 优化说明
 
-> **适用基线**：1.10.7　|　**更新日期**：2026-12-07　|　**状态**：进行中（Wiki 首页初始化待 GitHub 网页端）
+> **适用基线**：1.10.7　|　**更新日期**：2026-12-09　|　**状态**：进行中（Wiki 首页初始化待 GitHub 网页端）
 
 本文记录 `sutchan/WP-Clean-Admin` 仓库页面的搜索引擎优化（SEO）与生成式引擎优化（GEO）基线、实际改动、验收口径和可重复执行的检查方法。
+> §2–§5、§8 中标注 2026-12-07 的观测值是当时的历史快照，不追溯改写；当前版本以根 `VERSION` 与 `CHANGELOG.md` 为准，开发规范以 [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) 为准。
 
 ## 1. 目标与边界
 
@@ -31,7 +32,7 @@
 | GEO 文件 | 无 `llms.txt`、无 `CITATION.cff`、无 SEO/GEO 检查脚本 |
 | 社区健康文件 | 行为准则、贡献入口、安全政策、支持说明已存在，但基线仍写 1.9.17，安全支持表仍写 1.9.x |
 
-## 3. 优化后状态（2026-12-07）
+## 3. 优化后状态（2026-12-07，历史快照）
 
 | 项目 | 当前状态 | 验证方式 |
 |------|----------|----------|
@@ -48,7 +49,7 @@
 | Release 工作流 | 从 `CHANGELOG.md` 提取当前版本段落，生成结构化 notes；不再只靠 `--generate-notes` | `.github/workflows/release.yml` |
 | GEO 文件 | 新增 `llms.txt`、`CITATION.cff`、`docs/SEO-GEO.md`、`tools/repo_seo_check.py` 与 `tools/repo_seo_lib.py` | 本地文件 + 检查脚本 |
 | Wiki 内容源 | `docs/wiki/` 提供 Home、Installation、Configuration、FAQ、Troubleshooting 与发布说明 | 本地文件 |
-| 社区健康文件 | `.github/` 入口文件基线同步到 1.10.1，安全支持表改为 1.10.x | `git diff` |
+| 社区健康文件 | 历史快照：2026-12-07 同步到 1.10.1；当前已同步到 1.10.7，`.github/SECURITY.md` 支持表为 1.10.x | `git diff` / `.github/` 文件头 |
 
 ## 4. 仓库名称决策
 
@@ -76,10 +77,11 @@
 ### 6.1 稳定实体声明
 
 - 规范名称：WP Clean Admin
+- 中文显示名：后台优化
 - 别名：`wp-clean-admin`、WP Clean Admin WordPress plugin、WordPress 后台清理插件
 - 实体类型：WordPress admin cleanup and optimization plugin
 - 仓库：`https://github.com/sutchan/WP-Clean-Admin`
-- 版本：1.10.1
+- 版本：1.10.7
 - 许可证：GPL-2.0-or-later
 - 运行环境：WordPress 5.0+、PHP 7.4+、MySQL 5.6+
 
@@ -114,7 +116,7 @@ GitHub 会剥离 README 中的 `<script>`，因此不在 README 内联 JSON-LD�
   "name": "WP Clean Admin",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "WordPress 5.0+, PHP 7.4+",
-  "softwareVersion": "1.10.1",
+  "softwareVersion": "1.10.7",
   "license": "https://spdx.org/licenses/GPL-2.0-or-later.html",
   "url": "https://github.com/sutchan/WP-Clean-Admin",
   "description": "WordPress admin cleanup, menu management, performance, security hardening and diagnostics plugin."
@@ -195,3 +197,4 @@ GitHub 没有公开 social preview 上传 API。需打开 `https://github.com/su
 | `tools/repo_seo_lib.py` | 1.10.1 | 新建；SEO/GEO 检查逻辑 |
 | `README.md` | 1.10.1 | 重构用户入口与结构化事实 |
 | `README.en.md` | 1.10.1 | 英文镜像同步 |
+| `docs/SEO-GEO.md` | 1.10.7 | 复核当前版本基线、中文显示名与社区规范入口；1.10.1 行为历史快照 |

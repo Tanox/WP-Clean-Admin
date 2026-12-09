@@ -21,7 +21,7 @@ body:
       label: 复现步骤
       description: 一步步列出如何触发该问题
       placeholder: |
-        1. 进入 设置 → WP Clean Admin
+        1. 进入 设置 → 后台优化（Clean Admin）
         2. 开启 XX 选项
         3. 保存并刷新后台
         4. 观察到 XX
@@ -45,7 +45,7 @@ body:
     id: wp-version
     attributes:
       label: WordPress 版本
-      placeholder: "例如 6.6.1"
+      placeholder: "例如 7.1.5"
     validations:
       required: true
   - type: input
@@ -60,7 +60,7 @@ body:
     attributes:
       label: 插件版本
       description: 见插件主文件或后台「版本」信息
-      placeholder: "例如 1.8.5"
+      placeholder: "例如 1.10.7"
     validations:
       required: true
   - type: textarea

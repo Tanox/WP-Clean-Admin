@@ -1,8 +1,8 @@
 # Documentation Index and Writing Conventions (English)
 
 > **Applies to**: 1.10.7  |  **Last updated**: 2026-12-09  |  **Status**: Meta standard
-> This is the English mirror of [`README.md`](README.md), the index and metadata standard for the `docs/` directory. Development standards (coding, naming, commits, branching, review) live **solely** in the root [`CONTRIBUTING.md`](../CONTRIBUTING.md); this document does not duplicate them.
-> Every current document carries a table of contents, an applicable baseline, a status label and a version-control table at the end; historical snapshots are the only exception.
+> This is the English mirror of [`README.md`](README.md), the index and metadata standard for the `docs/` directory. Development standards (coding, naming, commits, branching, review) live **solely** in [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md); this document does not duplicate them. The former root `CONTRIBUTING.md` has been removed and must not be restored or referenced.
+> Every current document carries a table of contents, an applicable baseline, a status label and a version-control table at the end; historical snapshots are the only exception. The version comes solely from the root `VERSION`; documentation-only changes go to the root `CHANGELOG.md [Unreleased]` and never bump the plugin version.
 > The Simplified Chinese originals remain the **authoritative** source. When the two diverge, the Chinese version wins; English mirrors must be updated in the same change that touches the Chinese original.
 
 ---
@@ -13,7 +13,7 @@
 
 | File | Audience | Responsibility | Status |
 |------|----------|----------------|--------|
-| [`CONTRIBUTING.md`](../CONTRIBUTING.md) | Contributors / AI assistants | **Single source of truth for development standards**: coding style, naming conventions, directory layout, commit format, branching, code review, testing, versioning and release | Authoritative |
+| [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) | Contributors / AI assistants | **Single source of truth for development standards**: coding style, naming conventions, directory layout, commit format, branching, code review, testing, versioning and release | Authoritative |
 | [`README.md`](../README.md) | Users | Feature overview, installation, usage, FAQ | User documentation |
 | [`README.en.md`](../README.en.md) | English users | English mirror of `README.md`; feature list and version must stay in sync | User documentation |
 | [`DEVELOPMENT.md`](../DEVELOPMENT.md) | Developers | Environment setup, common commands, prototype preview (quick reference) | Quick reference |
@@ -23,21 +23,29 @@
 
 ### 1.2 `docs/` (Engineering Documentation)
 
+> There are **8** current `.en.md` mirrors: `README.en.md`, `user-guide.en.md`, `installation-guide.en.md`, `faq-troubleshooting.en.md`, `api-reference.en.md`, `overview.en.md`, `overview-modules.en.md` and `optimizations.en.md`. The Chinese originals are authoritative; each mirror follows its original section by section, and any change to a Chinese original must update the English mirror in the same change.
+
 | File | Responsibility | Status |
 |------|----------------|--------|
 | `README.md` (this file's Chinese original) | Documentation index, writing format, terminology and status-labeling rules | Meta standard |
-| `README.en.md` (this file) | English mirror of the documentation index | Meta standard (EN) |
-| `tasks.md` | Active / backlog task list | Unfinished items only |
+| `README.en.md` (this file) | English mirror of the documentation index | Meta standard (EN, 1 of 8) |
+| `tasks.md` | Active / backlog task list (7 open items) | Unfinished items only |
 | `tasks-done.md` | Archive of completed tasks | Append-only; keeps the main list compact |
 | [`项目概述.md`](项目概述.md) / [`overview.en.md`](overview.en.md) | Background, goals, technology stack, architecture design, directory tour | Current (ZH / EN) |
 | [`安装部署指南.md`](安装部署指南.md) / [`installation-guide.en.md`](installation-guide.en.md) | Environment requirements, installation and configuration, multi-environment setups, verification | Current (ZH / EN) |
-| [`功能模块说明.md`](功能模块说明.md) | Per-module core features, business flow diagrams and key logic | Current (ZH only) |
-| [`API接口文档.md`](API接口文档.md) / [`openapi.yaml`](openapi.yaml) | HTTP interface: path / method / parameters / responses / error codes / examples; OpenAPI 3.1 machine-readable contract | Current (ZH; `openapi.yaml` is language-neutral) |
+| [`功能模块说明.md`](功能模块说明.md) / [`overview-modules.en.md`](overview-modules.en.md) | Per-module core features, business flow diagrams and key logic | Current (ZH / EN) |
+| [`API接口文档.md`](API接口文档.md) / [`openapi.yaml`](openapi.yaml) | HTTP interface: path / method / parameters / responses / error codes / examples; OpenAPI 3.1 machine-readable contract (5 registered AJAX actions) | Current (ZH; `openapi.yaml` is language-neutral) |
 | [`user-guide.md`](user-guide.md) / [`user-guide.en.md`](user-guide.en.md) | Roles and capabilities, operation flow diagrams, step-by-step procedures | Current (ZH / EN) |
 | [`FAQ与故障排除.md`](FAQ与故障排除.md) / [`faq-troubleshooting.en.md`](faq-troubleshooting.en.md) | Frequently asked questions, troubleshooting matrix, diagnostics, emergency recovery | Current (ZH / EN) |
-| [`优化建议.md`](优化建议.md) | Code / architecture / performance / UX evaluation with 12 optimization proposals (background, plan, impact, priority, implementation status) | Evaluation (all 12 implemented in 1.9.18) — ZH only |
+| [`优化建议.md`](优化建议.md) / [`optimizations.en.md`](optimizations.en.md) | Code / architecture / performance / UX evaluation with 12 optimization proposals (background, plan, impact, priority, implementation status) | Evaluation (12 implemented; coverage/multisite verification still open) |
 | [`api-reference.md`](api-reference.md) / [`api-reference.en.md`](api-reference.en.md) | Quick reference for global functions, filters, options and core classes (T014) | Quick reference; the OpenAPI documents above are authoritative for the HTTP contract |
+| [`版本管理规范.md`](版本管理规范.md) | Root `VERSION` as single version source, managed declarations, update flow, freeze scope and validation | Authoritative |
+| [`测试计划.md`](测试计划.md) | Full test strategy: scope, layers, environment and tooling, functional/compatibility/security/performance, boundaries, acceptance, defects and regression, case organization and reporting | Authoritative |
 | [`临时文件管理规范.md`](临时文件管理规范.md) | Temporary-file directory, naming and cleanup conventions | Quick reference — ZH only |
+| [`SEO-GEO.md`](SEO-GEO.md) | GitHub repository SEO/GEO baseline, keywords, structured content, checks and impact evaluation | Current |
+| [`seo-after-20261207.json`](seo-after-20261207.json) | Post-optimization SEO/GEO check snapshot | Evidence snapshot |
+| [`releases/`](releases/) | Structured release-note sources for published versions | Release records |
+| [`wiki/`](wiki/) | GitHub Wiki content source (Home / Installation / Configuration / FAQ / Troubleshooting) | Wiki content source |
 
 ### 1.3 Other Directories
 
@@ -51,7 +59,7 @@
 | [`archive/`](../archive/) | Legacy dead code archived in 1.9.12 (`legacy-includes-1.9.12/`) | **Read-only** — never reference, modify or copy back into the plugin |
 | [`.github/`](../.github/) | CI workflows, PR/Issue templates, community health files (`SECURITY.md`, `SUPPORT.md`, `CODE_OF_CONDUCT.md`, `FUNDING.yml`), `CODEOWNERS`, `dependabot.yml`, `copilot-instructions.md` | Process configuration |
 
-> Directory boundaries and the hard constraint "the plugin directory holds runtime code only" are defined in `AGENTS.md` §2 and `CONTRIBUTING.md` §2.
+> Directory boundaries and the hard constraint "the plugin directory holds runtime code only" are defined in `AGENTS.md` §2 and `.github/CONTRIBUTING.md` §2.
 
 ### 1.4 Recommended Reading Paths
 
@@ -59,7 +67,7 @@
 |--------|------|
 | Site administrators | [`用户操作指南`](user-guide.md) → [`安装部署指南`](安装部署指南.md) → [`FAQ与故障排除`](FAQ与故障排除.md) |
 | Developers / extension authors | [`项目概述`](项目概述.md) → [`功能模块说明`](功能模块说明.md) → [`API接口文档`](API接口文档.md) + [`openapi.yaml`](openapi.yaml) |
-| Contributors / AI assistants | Root [`CONTRIBUTING.md`](../CONTRIBUTING.md) → this index → [`tasks.md`](tasks.md) → [`优化建议.md`](优化建议.md) |
+| Contributors / AI assistants | [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) → this index → [`tasks.md`](tasks.md) → [`优化建议.md`](优化建议.md) |
 | English readers | this file → [`user-guide.en.md`](user-guide.en.md) → [`installation-guide.en.md`](installation-guide.en.md) → [`faq-troubleshooting.en.md`](faq-troubleshooting.en.md) → [`api-reference.en.md`](api-reference.en.md) → [`overview.en.md`](overview.en.md) |
 
 ---
@@ -90,7 +98,7 @@
 
 ## 4. Terminology Consistency
 
-The complete glossary lives in `CONTRIBUTING.md` §10. Summary (left column is the required wording, right column lists outdated wording to avoid):
+The complete glossary lives in `.github/CONTRIBUTING.md` §10. Summary (left column is the required wording, right column lists outdated wording to avoid):
 
 | Required wording | Avoid / outdated wording |
 |------------------|--------------------------|
@@ -106,15 +114,15 @@ The complete glossary lives in `CONTRIBUTING.md` §10. Summary (left column is t
 
 ## 5. Documentation Update Sync Checklist
 
-After changing code, check whether documentation needs syncing using the table below (see `CONTRIBUTING.md` §9.2 for details):
+After changing code, check whether documentation needs syncing using the table below (see `.github/CONTRIBUTING.md` §9.2 for details):
 
 | Change type | Documents that must be updated |
 |-------------|------------------------------|
-| Version bump | Per the `CONTRIBUTING.md` §9.2 checklist: `wp-clean-admin.php`, `readme.txt`, `README.md`/`README.en.md`, `CHANGELOG.md`, `prototype/index.html`, `AGENTS.md` §3, language file headers, `CONTRIBUTING.md`/`docs/README.md`/`docs/tasks.md` applicable baselines, and the `@version` header of each changed PHP file |
-| Directory layout change | `CONTRIBUTING.md` §2, `DEVELOPMENT.md`, `AGENTS.md` §2, this file §1, `wpcleanadmin/includes/modules/README.md` |
+| Version bump | Edit only the root `VERSION`, then run `php tools/version-sync.php --write`; derived plugin header / `WPCA_VERSION`, `readme.txt`, `README.md`/`README.en.md`, prototype, language file headers, `@version` and governance-document baselines are synced automatically. Add a version section to `CHANGELOG.md` manually. Documentation-only changes do not bump the version. See [`版本管理规范.md`](版本管理规范.md) |
+| Directory layout change | `.github/CONTRIBUTING.md` §2, `DEVELOPMENT.md`, `AGENTS.md` §2, this file §1, `wpcleanadmin/includes/modules/README.md` |
 | New or changed public API | `CHANGELOG.md`, the matching `docs/specs/<feature>/spec.md` |
 | Completed governance split | `docs/tasks.md` (move out) → `docs/tasks-done.md` (archive), `CHANGELOG.md` |
-| CI / branching policy change | `.github/workflows/ci.yml`, `CONTRIBUTING.md` §6/§7, `docs/tasks.md` |
+| CI / branching policy change | `.github/workflows/ci.yml`, `.github/CONTRIBUTING.md` §6/§7, `docs/tasks.md` |
 | Prototype layout change | `prototype/index.html`, `DEVELOPMENT.md`, this file §1.3 |
 | New or changed English mirror | The matching `.en.md` file of the Chinese original (including the "applicable baseline" header and the trailing version-control table); when adding a Chinese document, register the English mirror status in this file §1.2 |
 
@@ -139,12 +147,12 @@ After changing code, check whether documentation needs syncing using the table b
 2. Put the applicable baseline and update date in a leading blockquote; mark historical baselines explicitly.
 3. Use lowercase hyphenated directory names; dated snapshots use `name_YYYYMMDD.md` and keep historical filenames.
 4. Use repository-root-relative paths; never present archived layers or deleted paths as current.
-5. Follow the terminology in [`CONTRIBUTING.md §10`](../CONTRIBUTING.md); full format rules are in §2 of this index.
+5. Follow the terminology in [`.github/CONTRIBUTING.md §10`](../.github/CONTRIBUTING.md); full format rules are in §2 of this index.
 
 ### 6.2 Change Flow
 
 1. For new features or breaking changes, create `proposal.md` and `tasks.md` under `docs/changes/<change-name>/`, adding `design.md` or spec increments when needed.
-2. After approval, write or update `docs/specs/<feature>/`; implement the change and run the [`CONTRIBUTING.md §7`](../CONTRIBUTING.md) checklist.
+2. After approval, write or update `docs/specs/<feature>/`; implement the change and run the [`.github/CONTRIBUTING.md §7`](../.github/CONTRIBUTING.md) checklist.
 3. Record functional changes in the root `CHANGELOG.md`; documentation-only changes do not bump the plugin version and go to `[Unreleased]`.
 4. Move completed proposals to `docs/archive/`; do not leave them in `changes/`.
 
@@ -163,8 +171,8 @@ After changing code, check whether documentation needs syncing using the table b
 |----------|----------------------|------------|
 | `DEVELOPMENT.md` | Referenced non-existent `prototype/php/`, `prototype/ui/`, `USE_MOCK`, `Core::init_modules()` | Rewritten against the current code |
 | `AGENTS.md` | Two `## 3.` headings, §5.2 claiming every document needs OPENSPEC markers, §7 module table listing archived legacy class names | Corrected |
-| `.github/PULL_REQUEST_TEMPLATE.md` | Referenced `CONTRIBUTING.md`, which did not exist at the time | File created |
-| `README.md` / `README.en.md` / `SECURITY.md` / former `openspec/AGENTS.md` (removed, content merged into §6) | Inconsistent historical version labels (1.9.13 / 1.9.10 / 1.8.x / 1.8.5) | Unified to 1.9.14 on 2026-11-07, then kept in sync with each release (currently 1.9.18) |
+| `.github/PULL_REQUEST_TEMPLATE.md` | Referenced `CONTRIBUTING.md`, which did not exist at the time | File created; the latest commit moved the standard to `.github/CONTRIBUTING.md` and deleted the root copy, and the template reference was synced |
+| `README.md` / `README.en.md` / `SECURITY.md` / former `openspec/AGENTS.md` (removed, content merged into §6) | Inconsistent historical version labels (1.9.13 / 1.9.10 / 1.8.x / 1.8.5) | Unified to 1.9.14 on 2026-11-07, then kept in sync with each release (current baseline 1.10.7) |
 | `wpcleanadmin/includes/modules/README.md` | Described non-existent `frontend/`, `admin/ajax/` and `Core::init_modules()` | Rewritten against the actual directories |
 | `.github/workflows/ci.yml` | Triggered on a non-existent `develop` branch | Aligned to `main` + PRs |
 | `docs/设计规范_20260808.md`, `docs/审计报告_20260808.md` | Based on the 1.8.3 baseline, describing an obsolete prototype layout | Deleted on 2026-11-25 (content had become invalid and no longer matched the current prototype); this index no longer references them |
@@ -175,6 +183,7 @@ After changing code, check whether documentation needs syncing using the table b
 
 | Document version | Applies to plugin version | Date | Maintainer | Summary |
 |------------------|---------------------------|------|------------|---------|
+| 1.3 | 1.10.7 | 2026-12-09 | Tanox | Authoritative standard changed to `.github/CONTRIBUTING.md` (root copy deleted); de-duplicated the document map, registered all 8 English mirrors and the version/temporary-file spec rows, and synced the 1.10.7 verification baseline (documentation-only, no version bump) |
 | 1.2 | 1.10.6 | 2026-12-09 | Tanox | Merged the former `openspec/` into `docs/specs`, `docs/changes` and `docs/archive`, retired OPENSPEC markers, and added §6 Spec and Proposal Flow |
 | 1.1 | 1.9.19 | 2026-12-06 | Tanox | Version labels and sync rules now derive from the root `VERSION`; document index records the version management specification |
 | 1.0 | 1.9.18 | 2026-11-25 | Tanox | English mirror of the documentation index: documentation map, writing format, version and status labels, terminology, sync checklist and historical deviations |

@@ -1,7 +1,7 @@
 # WP Clean Admin 模块结构
 
-> **适用基线**：1.9.17　|　**更新日期**：2026-11-07
-> 本文描述 `includes/modules/` 的**运行期唯一权威体系**。完整目录组织、命名与拆分规范见根 [`CONTRIBUTING.md`](../../../CONTRIBUTING.md)，环境命令见根 `DEVELOPMENT.md`。
+> **适用基线**：1.10.7　|　**更新日期**：2026-12-09
+> 本文描述 `includes/modules/` 的**运行期唯一权威体系**。完整目录组织、命名与拆分规范见 [`.github/CONTRIBUTING.md`](../../../.github/CONTRIBUTING.md)，环境命令见根 `DEVELOPMENT.md`。
 
 ## 1. 目录结构（实际）
 
@@ -11,7 +11,7 @@ includes/modules/
 │   ├── classes/       # 后台业务类：仪表盘、菜单管理、菜单定制、用户角色、登录相关
 │   └── settings/      # 设置页、字段渲染、样式、校验
 ├── core/
-│   └── classes/       # Core（入口）、Module_Loader（实例化清单）、Error_Handler
+│   └── classes/       # Core（入口，直接注册 Security_Headers / Security_Hardening / Diagnostics_Health）、Module_Loader（加载 modules/ 登记模块）、Error_Handler
 └── utilities/
     └── classes/       # Cache、Helpers、Resources、i18n
 ```
@@ -21,7 +21,7 @@ includes/modules/
 ## 2. 加载机制
 
 - 入口：`wp-clean-admin.php` 在 `plugins_loaded` 钩子实例化 `WPCleanAdmin\Modules\Core\Classes\Core`。
-- `includes/modules/core/classes/class-wpca-module-loader.php` 通过 `safe_init()` 按清单加载 Settings、Error_Handler、`Admin\Classes\*`、`Utilities\Classes\*`；**清单是运行期可达性的判定依据**。
+- `Core::init()` 直接实例化并注册 `Security_Headers`、`Security_Hardening`、`Diagnostics_Health`；`includes/modules/core/classes/class-wpca-module-loader.php` 通过 `safe_init()` 按清单加载 `includes/modules/` 下的登记模块；**清单是 modules 运行期可达性的判定依据**。
 - 类文件由 `includes/autoload.php` 自动加载：类名 kebab-case 映射为 `class-wpca-<kebab>.php`，`Modules` 命名空间段映射到 `includes/modules/` 下对应目录。
 - 根 `includes/` 下的 legacy 旧类已于 1.9.12 归档至 `archive/legacy-includes-1.9.12/`，**只读、不加载、不得引用**。
 
@@ -30,8 +30,8 @@ includes/modules/
 1. 在对应域目录创建 `class-wpca-<kebab-case>.php`，命名空间为 `WPCleanAdmin\Modules\<域>\<层>`（如 `WPCleanAdmin\Modules\Admin\Classes`）。
 2. 类名使用 PascalCase 且**禁止下划线**（`Menu_Manager` 会被 autoload 转成 `menu--manager` 而加载失败）。
 3. 在 `class-wpca-module-loader.php` 的 `safe_init()` 清单中登记。
-4. 文件超过 200 行时按 `CONTRIBUTING.md` §4.5 拆为任务 trait 或组合 trait，公开 API 保持不变。
-5. 配套 PHPDoc、`@version`、单元测试，并执行 `CONTRIBUTING.md` §7.1 自检清单。
+4. 文件超过 200 行时按 `.github/CONTRIBUTING.md` §4.5 拆为任务 trait 或组合 trait，公开 API 保持不变。
+5. 配套 PHPDoc、`@version`、单元测试，并执行 `.github/CONTRIBUTING.md` §7.1 自检清单。
 
 ## 4. 命名与风格速查
 

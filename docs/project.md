@@ -1,7 +1,7 @@
 # 项目上下文
 
 > **适用基线**：1.10.7　|　**更新日期**：2026-11-07
-> 本文为原 OpenSpec 需求/设计层的项目上下文（已并入 docs）。**开发规范（编码风格、命名、目录、提交、分支、审查）以根 `CONTRIBUTING.md` 为唯一权威来源；版本变更历史以根 `CHANGELOG.md` 为准**；两者与本文冲突时以权威来源为准。
+> 本文为原 OpenSpec 需求/设计层的项目上下文（已并入 docs）。**开发规范（编码风格、命名、目录、提交、分支、审查）以 `.github/CONTRIBUTING.md` 为唯一权威来源（原根 `CONTRIBUTING.md` 已删除）；版本变更历史以根 `CHANGELOG.md` 为准**；两者与本文冲突时以权威来源为准。
 > 架构定论：`WPCleanAdmin\Modules\*` 为运行期唯一权威体系，根 `includes/` legacy 类已归档至 `archive/`（只读）。
 
 ## 目的
@@ -17,7 +17,7 @@ WP Clean Admin 是一个全面的 WordPress 后台清理和优化插件，旨在
 ## 项目约定
 
 ### 代码风格
-> 完整规范见根 `CONTRIBUTING.md` §3–§4，以下为摘要。
+> 完整规范见 `.github/CONTRIBUTING.md` §3–§4，以下为摘要。
 
 - 采用 WordPress 编码规范（WPCS 3.x，`phpcs.xml.dist`）
 - 类名 PascalCase 且**禁止下划线**（下划线会被 autoload 转成双连字符而加载失败）
@@ -39,15 +39,15 @@ WP Clean Admin 是一个全面的 WordPress 后台清理和优化插件，旨在
 - 集成测试：测试模块之间的集成
 - 手动测试：验证用户界面和功能完整性
 - 兼容性测试：测试不同 WordPress 版本和主题的兼容性
-- 代码覆盖率：≥80% 为提案目标（待办，见 `docs/tasks.md` D 节），非现行强制门槛
+- 代码覆盖率：门禁阈值 70%，1.10.7 实测 22.79%（862/3783 statements），当前为非阻塞基线，须补测后转阻塞门禁（见 `docs/tasks.md` 的 VERIFY-005 / TASK-DOC-012A）
 
 ### Git 工作流程
-> 完整规范见根 `CONTRIBUTING.md` §5–§7。
+> 完整规范见 `.github/CONTRIBUTING.md` §5–§7。
 
 - **`main` 是唯一长期分支**，仓库不存在 `dev` / `develop` 分支
 - 短生命周期分支：`feature/<简述>`、`fix/<简述>`、`docs/<简述>`、`refactor/<简述>`、`chore/<简述>`
 - 涉及公开 API、数据库结构、安全策略的变更走 PR 流程；日常小改动可直接提交 `main` 并推送
-- 提交消息格式：`<type>: <描述>`（type 见 `CONTRIBUTING.md` §5），如 `fix: 修复 AJAX nonce 校验`
+- 提交消息格式：`<type>: <描述>`（type 见 `.github/CONTRIBUTING.md` §5），如 `fix: 修复 AJAX nonce 校验`
 
 ## 领域上下文
 WordPress 插件开发领域，专注于后台管理优化和性能提升。插件通过 WordPress 钩子系统扩展 WordPress 功能，无需修改核心文件。
@@ -69,7 +69,7 @@ WordPress 插件开发领域，专注于后台管理优化和性能提升。插�
 
 ## 目录结构
 
-### 插件主目录结构（当前 1.9.17）
+### 插件主目录结构（当前 1.10.7）
 ```
 wpcleanadmin/
 ├── wp-clean-admin.php         # 引导主文件（常量、autoload、初始化钩子）
@@ -90,7 +90,7 @@ wpcleanadmin/
 ├── composer.json  phpunit.xml.dist  phpcs.xml.dist
 └── readme.txt  uninstall.php
 ```
-> 完整目录约束见根 `CONTRIBUTING.md` §2；归档的 legacy 代码位于仓库根 `archive/`（只读）。
+> 完整目录约束见 `.github/CONTRIBUTING.md` §2；归档的 legacy 代码位于仓库根 `archive/`（只读）。
 
 ### docs 规范文档结构（原 OpenSpec）
 ```
@@ -141,11 +141,11 @@ docs/
 
 ### 5. 性能优化模块 (Performance)
 - 优化 WordPress 网站性能
-- 禁用不必要的功能（Emojis、XML-RPC、REST API、Heartbeat）
-- 优化数据库
-- 清理Transients
-- 提供缓存清理功能
+- 禁用不必要的功能（Emojis、Embed、XML-RPC、REST API、Heartbeat）
+- 清理 Transients（分批 + cron 兜底）
+- 提供缓存清理功能（memory / database / file 三级门面）
 - 提供性能统计信息
+- 数据库**备份 / 恢复 / 表优化：未实现，不做**（见 §11）
 
 ### 6. 权限管理模块 (Permissions)
 - 管理用户权限和访问控制
@@ -177,11 +177,9 @@ docs/
 - 增强登录页面安全性
 
 ### 11. 数据库管理模块 (Database)
-- 管理和优化 WordPress 数据库
-- 清理数据库
-- 优化数据库
-- 备份数据库
-- 恢复数据库
+- **未实现，不做**：1.10.7 运行期没有数据库备份、恢复或表优化功能；旧文档中相关描述已失效。
+- 当前仅提供**仪表盘只读统计**：数据库体积、transients 数量、孤立 postmeta / termmeta 数量（见 `Dashboard_Data::get_dashboard_stats()`），不做任何写操作。
+- 缓存清理中的 transients 回收属于缓存门面行为，不等于数据库表优化。
 
 ### 12. 资源管理模块 (Resources)
 - 管理和优化 WordPress 资源
@@ -241,7 +239,8 @@ docs/
 
 ### 安全头部
 - 添加安全 HTTP 头部：增强网站安全性
-- 头部：X-Frame-Options, X-XSS-Protection, X-Content-Type-Options, Strict-Transport-Security, Content-Security-Policy
+- 头部：X-Frame-Options、X-XSS-Protection、X-Content-Type-Options、Referrer-Policy 等
+- **不发送 Content-Security-Policy**：1.9.21 起已移除运行时 CSP（会破坏后台内联脚本），诊断项 `captcha_gd_missing` 用于提示 GD 缺失；验证码在 GD 缺失时不注册钩子、不强制校验
 
 ## 兼容性
 
@@ -283,13 +282,13 @@ docs/
 - 管理通知：使用 `wpca_admin_notice()` 函数显示通知
 
 ### 数据迁移
-- 设置迁移：支持设置的导入和导出
-- 数据库迁移：支持数据库备份和恢复
-- 升级迁移：处理版本升级时的数据迁移
+- 设置迁移：支持菜单定制器设置的导入和导出
+- 数据库备份 / 恢复：**未实现，不做**
+- 升级迁移：`wpca_get_settings()` 以默认设置递归补齐，升级站点无需重新激活即可获得新增默认键
 
 ## 开发指南
 
-> **本节为摘要，完整且权威的规范见根 `CONTRIBUTING.md`**（编码风格 §4、命名 §3、目录 §2、提交 §5、分支 §6、审查 §7、测试 §8、版本 §9）。以下仅列与本文上下文相关的要点。
+> **本节为摘要，完整且权威的规范见 `.github/CONTRIBUTING.md`**（编码风格 §4、命名 §3、目录 §2、提交 §5、分支 §6、审查 §7、测试 §8、版本 §9）。以下仅列与本文上下文相关的要点。
 
 ### 代码规范
 - 遵循 WordPress 编码规范（WPCS 3.x）；PHP 7.4+ 兼容
@@ -302,13 +301,13 @@ docs/
 - 根 `includes/` 仅保留自动加载器、核心函数库、函数桩与兼容层助手类
 
 ### 自动加载
-- 由 `includes/autoload.php` 注册（类名 kebab-case → `class-wpca-<kebab>.php`）；引导主文件另注册一个 fallback
+- 由 `includes/autoload.php` 注册（类名 kebab-case → `class-wpca-<kebab>.php`）；引导主文件只 `require_once` 该加载器，不再注册 fallback
 - `Modules` 命名空间段映射到 `includes/modules/` 对应目录；`AJAX` 段映射到 `includes/ajax/<kebab>-ajax.php`
 - 类名含下划线会生成双连字符文件名导致类不可加载，属历史缺陷，禁止使用
 - `composer.json` 的 PSR-4 声明 `WPCleanAdmin\ => includes/` 仅用于开发工具，运行时以插件自带 autoloader 为准
 
 ### 测试
-- 编写单元测试；提案目标为覆盖率 ≥ 80%（当前未达成，见 `docs/tasks.md` D 节）
+- 编写单元测试；覆盖率门禁阈值 70%，1.10.7 实测 22.79% 为非阻塞基线（见 `docs/tasks.md` 的 VERIFY-005 / TASK-DOC-012A）
 - 提交前运行 `composer test`、`composer phpcs` 与全量 `php -l`
 - 本机无 PHP 运行时不得声称测试通过，须标注「待 CI/PHP 环境验证」
 
@@ -336,7 +335,7 @@ docs/
 - 代码审查
 - 测试验证
 - 合并到唯一长期分支 `main`
-- CI 全绿后由 `release.yml` 自动发布（见 `CONTRIBUTING.md` §9.4）
+- CI 全绿后由 `release.yml` 自动发布（见 `.github/CONTRIBUTING.md` §9.4）
 
 ## 版本历史
 

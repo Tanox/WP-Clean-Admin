@@ -18,8 +18,8 @@ WP Clean Admin helps you keep your WordPress dashboard fast, clean and secure:
 * Optimize admin loading performance (scripts, styles, embeds, REST restrictions).
 * Enhance backend security (login hardening, captcha, two-factor authentication).
 * Flexible menu customization and user role/permission management.
-* Simplified database management and cleanup (revisions, transients, spam, media).
-* Diagnostics panel with module health and conflict checks.
+* Read-only dashboard statistics for database size, transients and orphaned metadata.
+* Diagnostics panel with six site-health checks and severity filtering.
 * Developer-friendly extension API.
 
 = Contribute =
@@ -41,11 +41,22 @@ The plugin is designed and tested for single-site installations.
 
 = Will cleanup delete content I need? =
 
-Cleanup actions are explicit and scoped (revisions, transients, spam comments,
-orphaned media). Always use the built-in backup option before running
-database cleanups.
+The plugin does not provide database backup, restore or table optimization, and
+it never deletes posts, comments or media. Dashboard statistics are read-only
+(database size, transients, orphaned postmeta/termmeta). Use your own backup and
+database tooling for any cleanup outside the plugin.
 
 == Changelog ==
+
+= 1.10.7 =
+* Fix: plugin-header description translation, numeric setting validation, login isolation (IP + username attempts and IP + fingerprint captcha), prepared SQL in the uninstaller, and URL/version fallbacks.
+* Docs: clarified that database management is read-only dashboard statistics; no backup, restore or table optimization is provided.
+
+= 1.10.6 =
+* Changed: settings page now uses native WordPress admin tabs, form tables and buttons; the Simplified Chinese display name is now 后台优化.
+
+= 1.10.5 =
+* Changed: settings page responsive layout refined with native style and stable semantic IDs.
 
 = 1.10.4 =
 * Release preparation: WordPress.org readme metadata and an opt-in SVN deployment workflow.
@@ -57,6 +68,9 @@ For the full changelog, see CHANGELOG.md in the plugin repository:
 https://github.com/sutchan/WP-Clean-Admin/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 1.10.7 =
+Recommended: fixes login isolation, numeric setting validation and plugin-header translation; database features remain read-only statistics.
 
 = 1.10.4 =
 Includes the 1.10.3 submenu-save fix and WordPress.org release metadata.

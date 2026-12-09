@@ -14,7 +14,7 @@
   <img src="assets/readme-banner.svg" alt="WP Clean Admin — WordPress admin cleanup and optimization plugin banner" width="100%">
 </p>
 
-Development rules: [`CONTRIBUTING.md`](CONTRIBUTING.md) · Documentation index: [`docs/README.md`](docs/README.md) · Changelog: [`CHANGELOG.md`](CHANGELOG.md).
+Development rules: [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) · Documentation index: [`docs/README.md`](docs/README.md) · Changelog: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Table of Contents
 
@@ -64,8 +64,8 @@ The plugin is opt-in by design: every behavior change is controlled by an explic
 | Performance options | Disable WordPress emoji scripts, front-end oEmbed scripts and discovery links, and Heartbeat API polling; built-in API/file cache layer with configurable lifetime | Settings > Clean Admin > Performance |
 | Security hardening | Hide WordPress version, disable XML-RPC, restrict anonymous REST API requests, restrict admin access by capability, restrict specific admin pages | Settings > Clean Admin > Security |
 | Login protection | Login CAPTCHA, failed-attempt lockout, TOTP two-factor authentication, login logo/background/footer/title/body class customization | Settings > Clean Admin > Security |
-| Site diagnostics | Checks PHP/WordPress versions, `WP_DEBUG_DISPLAY`, anonymous REST, XML-RPC and other health items; severity filter and admin notices | Settings > Clean Admin > Diagnostics |
-| Dashboard overview | Database size, transient count, orphaned post meta and orphaned term meta counts | WordPress Dashboard |
+| Site diagnostics | Six health rules: `php_version`, `wp_version`, `debug_display`, `rest_api_open`, `captcha_gd_missing`, `xmlrpc_open`; report cached in the `wpca_health_report` transient for 12 hours, with severity filter and admin notices | Settings > Clean Admin > Diagnostics |
+| Dashboard overview | Read-only database size, transient count, orphaned post meta and orphaned term meta counts | WordPress Dashboard |
 | Internationalization | Simplified Chinese and English language packs, following WordPress i18n conventions | Site-wide |
 
 <p align="center">
@@ -96,7 +96,7 @@ Then activate it from the Plugins screen.
 wp plugin install wp-clean-admin.zip --activate
 ```
 
-After activation, the plugin entry is available at **Settings > Clean Admin**. If the entry is missing, confirm the current user has the `manage_options` capability.
+After activation, the plugin entry is available at **Settings > Clean Admin** (Chinese UI: **设置 > 后台优化**). If the entry is missing, confirm the current user has the `manage_options` capability.
 
 ## Quick Start
 
@@ -104,6 +104,8 @@ After activation, the plugin entry is available at **Settings > Clean Admin**. I
 2. Open the Menu tab, drag admin menus into your preferred order, and uncheck items you want to hide.
 3. Enable the Cleanup, Performance, Security, and Diagnostics options you need, then click **Save Changes**.
 4. Open the WordPress Dashboard to see database size, transients, and orphaned metadata counts.
+
+The settings screen has 6 tabs: `general`, `menu`, `cleanup`, `performance`, `security`, and `diagnostics`. Five of them (`general`, `cleanup`, `performance`, `security`, `diagnostics`) are settings sections; Menu is rendered independently by the menu customizer. There are 32 settings fields in total.
 
 ## Usage Examples
 
@@ -150,7 +152,7 @@ See [`examples/sample-extension.php`](examples/sample-extension.php) for a compl
 - Admin cleanup, menu management, and login customization affect wp-admin or the login screen. Emoji, oEmbed, front-end toolbar, version hiding, and REST restrictions can affect the front end or APIs.
 - The plugin includes a built-in cache layer. If the site already uses page cache or object cache, disable the built-in cache first to avoid duplicate caching.
 - Multisite network activation is not part of the official test matrix; validate menu management and access restrictions on a staging network first.
-- The plugin does not provide database backup, restore, or table optimization. The dashboard only reports database size and orphaned-data counts; use your hosting or database tooling for cleanup.
+- The plugin does not provide database backup, restore, or table optimization. The dashboard only provides read-only statistics for database size, transients, and orphaned post/term meta; use your hosting or database tooling for cleanup.
 - No site data is sent to external services. Diagnostics run locally and are cached.
 
 ## FAQ
@@ -181,12 +183,12 @@ No. The plugin does not send site data to external services; logs and diagnostic
 
 ### Why can't I find the plugin menu?
 
-The entry is registered under Settings as **Clean Admin** (page title **WP Clean Admin**) and requires `manage_options`. If another menu plugin hides it, deactivate the conflicting plugin and reload wp-admin.
+The entry is registered under Settings as **Clean Admin** (Chinese UI: **后台优化**; page title **WP Clean Admin**) and requires `manage_options`. If another menu plugin hides it, deactivate the conflicting plugin and reload wp-admin.
 
 ## Developer Docs
 
 - Development guide: [`DEVELOPMENT.md`](DEVELOPMENT.md)
-- Contribution rules: [`CONTRIBUTING.md`](CONTRIBUTING.md)
+- Contribution rules: [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md)
 - Project instructions: [`AGENTS.md`](AGENTS.md)
 - Docs index: [`docs/README.md`](docs/README.md)
 - Specs and proposals: [`docs/specs/`](docs/specs/)
@@ -195,11 +197,16 @@ The entry is registered under Settings as **Clean Admin** (page title **WP Clean
 - AI-readable summary: [`llms.txt`](llms.txt)
 - Citation metadata: [`CITATION.cff`](CITATION.cff)
 
+**1.10.7 verification baseline (release record)**: PHPUnit **96 tests / 404 assertions**, PHPCS **140 files / 0 violations**, PHP lint **144 files / 0 failures**, JS syntax **7 files / 0 failures**; coverage **22.79% (non-blocking)**. The version-sync check path has been corrected to `.github/CONTRIBUTING.md` and should pass read-only validation after the fix.
+
 ## Security and Privacy
 
 - Security policy: [`.github/SECURITY.md`](.github/SECURITY.md)
 - Report vulnerabilities through GitHub Security Advisory or the private channel described in the security policy.
 - The plugin does not collect, upload, or sell site data; diagnostics and logs are generated locally.
+- Runtime sends no Content-Security-Policy (CSP), avoiding broken inline scripts in wp-admin.
+- Login CAPTCHA depends on GD; when GD is missing, the `login_form` / `authenticate` hooks are not registered, so no CAPTCHA is displayed or enforced. CAPTCHA transients are keyed by IP plus browser fingerprint; failed-login counters are keyed by IP plus username with a fixed TTL window and are not extended by later failures.
+- Two-factor user meta keys are `wpca_two_factor_enabled` / `wpca_two_factor_secret`.
 
 ## Links
 
@@ -208,7 +215,7 @@ The entry is registered under Settings as **Clean Admin** (page title **WP Clean
 - Releases: https://github.com/sutchan/WP-Clean-Admin/releases
 - Wiki: https://github.com/sutchan/WP-Clean-Admin/wiki
 - Changelog: [`CHANGELOG.md`](CHANGELOG.md)
-- Contributing: [`CONTRIBUTING.md`](CONTRIBUTING.md)
+- Contributing: [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md)
 - Code of Conduct: [`.github/CODE_OF_CONDUCT.md`](.github/CODE_OF_CONDUCT.md)
 - Security policy: [`.github/SECURITY.md`](.github/SECURITY.md)
 - Support: [`.github/SUPPORT.md`](.github/SUPPORT.md)
@@ -223,7 +230,7 @@ This project ships a high-fidelity interactive prototype and design specs for de
 
 - **Prototype** (`prototype/`): four flat static files — `index.html` (single entry, shadcn style with static mock data), `app.js` (interaction demo), `wpca-admin.css` (WP admin shell), and `wpca-components.css` (components and design tokens). Pure frontend: no PHP, no build step. Open `prototype/index.html` in a browser.
 - **Design system** (`prototype/wpca-components.css`): the single source of shadcn/ui-style tokens covering color, typography, spacing, radius, shadow, motion, component library, and responsive rules. The plugin's `wpcleanadmin/assets/css/wpca-admin.css` reuses the same token classes.
-- **Contribution rules**: [`CONTRIBUTING.md`](CONTRIBUTING.md) ｜ **Docs index**: [`docs/README.md`](docs/README.md) ｜ **Docs index (EN)**: [`docs/README.en.md`](docs/README.en.md)
+- **Contribution rules**: [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) ｜ **Docs index**: [`docs/README.md`](docs/README.md) ｜ **Docs index (EN)**: [`docs/README.en.md`](docs/README.en.md)
 - **Specs and proposals**: [`docs/specs/`](docs/specs/) — feature specs, change proposals and archive merged into docs
 
 ## Changelog
@@ -234,4 +241,4 @@ See [`CHANGELOG.md`](CHANGELOG.md) for version history.
 
 ## Short Summary for Search Engines and AI
 
-WP Clean Admin (`wp-clean-admin`) is an open-source GPL-2.0-or-later WordPress admin cleanup and optimization plugin, version 1.10.7, supporting WordPress 5.0+ and PHP 7.4+. Core capabilities include admin menu drag-and-drop reordering and visibility controls, admin bar and dashboard cleanup, emoji/oEmbed/Heartbeat performance options, XML-RPC and REST API restrictions, login CAPTCHA and TOTP two-factor authentication, site health diagnostics, and database size and orphaned metadata overview. It does not modify WordPress core or collect telemetry; uninstalling removes plugin options, transients, and cache directories. Repository: https://github.com/sutchan/WP-Clean-Admin .
+WP Clean Admin (`wp-clean-admin`) is an open-source GPL-2.0-or-later WordPress admin cleanup and optimization plugin, version 1.10.7, supporting WordPress 5.0+ and PHP 7.4+. Core capabilities include admin menu drag-and-drop reordering and visibility controls, admin bar and dashboard cleanup, emoji/oEmbed/Heartbeat performance options, XML-RPC and REST API restrictions, login CAPTCHA and TOTP two-factor authentication, six site health diagnostics, and read-only database size, transient, orphaned post/term meta overview. It does not modify WordPress core, send CSP, or collect telemetry; uninstalling removes plugin options, transients, and cache directories. Repository: https://github.com/sutchan/WP-Clean-Admin .

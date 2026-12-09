@@ -12,7 +12,7 @@ body:
     attributes:
       label: 问题背景
       description: 当前缺少什么能力，或遇到了什么不便？
-      placeholder: 例如：目前无法按文件大小阈值批量清理媒体库
+      placeholder: 例如：希望按用户角色批量导入菜单可见性配置
     validations:
       required: true
   - type: textarea

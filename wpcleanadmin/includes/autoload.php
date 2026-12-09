@@ -46,7 +46,7 @@ spl_autoload_register(
 
         // 历史类名含下划线（如 Security_Headers）时，先去除下划线再转 kebab-case，
         // 避免生成双连字符文件名（class-wpca-security--headers.php）导致类不可加载。
-        // 后续应按 CONTRIBUTING.md §3 将下划线类名统一改为 PascalCase（见 docs/tasks.md）。
+        // 新增类按 .github/CONTRIBUTING.md §3 使用 PascalCase，禁止下划线。
         $class_basename = str_replace( '_', '', $class_basename );
         $class_file     = strtolower( preg_replace( '/(?<!^)[A-Z]/', '-$0', $class_basename ) );
 

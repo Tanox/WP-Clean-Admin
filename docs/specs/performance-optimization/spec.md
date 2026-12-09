@@ -1,3 +1,5 @@
+> **历史/设计层规格提示（1.10.7）**：本文记录当时需求，不代表当前运行期；当前实现以 `wpcleanadmin/includes/modules/` 为准，机器可读接口契约以 [`docs/openapi.yaml`](../../openapi.yaml) 为准。数据库表优化与自定义 REST 路由均未实现；REST 访问限制通过现有 WordPress 钩子实现，不是新增路由。
+
 ## 设计参考
 
 ### 架构设计

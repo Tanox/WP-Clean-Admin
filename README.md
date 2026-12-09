@@ -14,7 +14,7 @@
   <img src="assets/readme-banner.svg" alt="WP Clean Admin — WordPress 后台清理与优化插件横幅" width="100%">
 </p>
 
-开发规范见 [`CONTRIBUTING.md`](CONTRIBUTING.md)，文档索引见 [`docs/README.md`](docs/README.md)，变更记录见 [`CHANGELOG.md`](CHANGELOG.md)。
+开发规范见 [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md)，文档索引见 [`docs/README.md`](docs/README.md)，变更记录见 [`CHANGELOG.md`](CHANGELOG.md)。
 
 ## 目录
 
@@ -59,13 +59,13 @@
 
 | 能力 | 具体内容 | 入口 |
 |------|----------|------|
-| 后台菜单管理 | 拖拽排序顶级菜单、调整上下顺序、显示或隐藏顶级菜单与子菜单；设置页和插件自身入口受保护，避免把自己隐藏 | 设置 > Clean Admin > 菜单 |
-| 后台清理 | 清理管理工具栏节点、移除默认仪表盘小工具与欢迎面板、隐藏 WordPress 标志、隐藏前台管理工具栏 | 设置 > Clean Admin > 清理 |
-| 性能选项 | 禁用 WordPress 表情符号脚本、oEmbed 前端脚本与发现链接、Heartbeat API 轮询；提供内置 API/文件缓存层与缓存时长 | 设置 > Clean Admin > 性能 |
-| 安全加固 | 隐藏 WordPress 版本号、禁用 XML-RPC、限制匿名 REST API 请求、按权限限制后台访问、限制指定后台页面 | 设置 > Clean Admin > 安全 |
-| 登录防护 | 登录页图形验证码、失败尝试锁定、TOTP 两步验证、登录 Logo/背景/页脚/标题与 body class 定制 | 设置 > Clean Admin > 安全 |
-| 站点诊断 | 检查 PHP/WordPress 版本、`WP_DEBUG_DISPLAY`、匿名 REST、XML-RPC 等健康项；支持严重级别过滤与后台提示 | 设置 > Clean Admin > 诊断 |
-| 仪表盘概览 | 展示数据库体积、临时数据数量、孤立文章元数据与孤立分类元数据数量 | WordPress 仪表盘 |
+| 后台菜单管理 | 拖拽排序顶级菜单、调整上下顺序、显示或隐藏顶级菜单与子菜单；设置页和插件自身入口受保护，避免把自己隐藏 | 设置 > 后台优化 > 菜单 |
+| 后台清理 | 清理管理工具栏节点、移除默认仪表盘小工具与欢迎面板、隐藏 WordPress 标志、隐藏前台管理工具栏 | 设置 > 后台优化 > 清理 |
+| 性能选项 | 禁用 WordPress 表情符号脚本、oEmbed 前端脚本与发现链接、Heartbeat API 轮询；提供内置 API/文件缓存层与缓存时长 | 设置 > 后台优化 > 性能 |
+| 安全加固 | 隐藏 WordPress 版本号、禁用 XML-RPC、限制匿名 REST API 请求、按权限限制后台访问、限制指定后台页面 | 设置 > 后台优化 > 安全 |
+| 登录防护 | 登录页图形验证码、失败尝试锁定、TOTP 两步验证、登录 Logo/背景/页脚/标题与 body class 定制 | 设置 > 后台优化 > 安全 |
+| 站点诊断 | 检查 `php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open` 六项健康规则；报告以 `wpca_health_report` transient 缓存 12 小时，支持严重级别过滤与后台提示 | 设置 > 后台优化 > 诊断 |
+| 仪表盘概览 | 只读展示数据库体积、transients 数量、孤立 postmeta 与孤立 termmeta 数量 | WordPress 仪表盘 |
 | 多语言 | 提供简体中文与英文语言包，遵循 WordPress i18n 规范 | 全站 |
 
 <p align="center">
@@ -96,28 +96,30 @@ wp-content/plugins/wp-clean-admin/
 wp plugin install wp-clean-admin.zip --activate
 ```
 
-安装后，插件入口位于 **设置 > Clean Admin**。如果后台没有出现该入口，请检查当前用户是否具备 `manage_options` 权限。
+安装后，插件入口位于 **设置 > 后台优化**。如果后台没有出现该入口，请检查当前用户是否具备 `manage_options` 权限。
 
 ## 快速上手
 
-1. 进入 **设置 > Clean Admin**，先浏览「常规」页签确认日志级别。
+1. 进入 **设置 > 后台优化**，先浏览「常规」页签确认日志级别。
 2. 打开「菜单」页签，拖拽调整后台菜单顺序，取消勾选需要隐藏的菜单。
 3. 按需开启「清理」「性能」「安全」「诊断」页签中的选项，点击「保存更改」。
-4. 打开 WordPress 仪表盘，查看数据库体积、临时数据和孤立元数据概览。
+4. 打开 WordPress 仪表盘，查看数据库体积、transients 与孤立元数据概览。
+
+设置页共 6 个页签：`general`（常规）、`menu`（菜单）、`cleanup`（清理）、`performance`（性能）、`security`（安全）、`diagnostics`（诊断）。其中 `general`、`cleanup`、`performance`、`security`、`diagnostics` 对应 5 个 settings section，Menu 由菜单定制器独立渲染；当前共 32 个设置字段。
 
 ## 使用示例
 
 ### 示例 1：精简后台菜单
 
-进入 **设置 > Clean Admin > 菜单**：
+进入 **设置 > 后台优化 > 菜单**：
 
 - 将「文章」「媒体」「页面」拖到常用位置。
 - 取消勾选不需要的顶级菜单或子菜单。
-- 「设置」和「WP Clean Admin」为受保护项，无法被隐藏，避免误操作后无法进入配置页。
+- 「设置」和「后台优化」为受保护项，无法被隐藏，避免误操作后无法进入配置页。
 
 ### 示例 2：限制后台访问
 
-进入 **设置 > Clean Admin > 安全**：
+进入 **设置 > 后台优化 > 安全**：
 
 - 开启「限制后台访问」，将没有 `manage_options` 权限的用户重定向到前台。
 - 如需只限制部分页面，开启「限制指定页面」，并按行填写页面 slug，例如：
@@ -150,7 +152,7 @@ add_filter( 'wpca_update_settings', function ( array $settings ): array {
 - 后台清理、菜单管理、登录定制只影响后台或登录页；表情符号、oEmbed、前台工具栏、版本号隐藏、REST 限制等选项会影响前台行为。
 - 插件提供内置缓存层。如果站点已使用页面缓存或对象缓存插件，建议先关闭内置缓存，避免重复缓存。
 - 多站点网络尚未列入官方测试矩阵；如需网络启用，请先在测试站验证菜单管理与权限限制。
-- 插件不提供数据库备份、恢复或表优化功能；仪表盘仅展示数据库体积与孤立数据统计，实际清理请使用站点运维工具或数据库管理工具。
+- 插件不提供数据库备份、恢复或表优化功能；仪表盘仅提供数据库体积、transients、孤立 postmeta/termmeta 的只读统计，实际清理请使用站点运维工具或数据库管理工具。
 - 插件不发送站点数据到外部服务；诊断结果在本地生成并缓存。
 
 ## 常见问题
@@ -165,7 +167,7 @@ add_filter( 'wpca_update_settings', function ( array $settings ): array {
 
 ### 隐藏菜单后如何恢复？
 
-进入 **设置 > Clean Admin > 菜单**，重新勾选被隐藏的菜单并保存。「设置」与插件自身入口受保护，不会被隐藏。若无法进入后台，可临时停用插件或通过数据库删除 `wpca_menu_customizer_settings` 选项恢复默认。
+进入 **设置 > 后台优化 > 菜单**，重新勾选被隐藏的菜单并保存。「设置」与插件自身入口受保护，不会被隐藏。若无法进入后台，可临时停用插件或通过数据库删除 `wpca_menu_customizer_settings` 选项恢复默认。
 
 ### 支持多站点吗？
 
@@ -186,7 +188,7 @@ add_filter( 'wpca_update_settings', function ( array $settings ): array {
 ## 开发者文档
 
 - 开发指南：[`DEVELOPMENT.md`](DEVELOPMENT.md)
-- 贡献规范：[`CONTRIBUTING.md`](CONTRIBUTING.md)
+- 贡献规范：[`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md)
 - 项目指令：[`AGENTS.md`](AGENTS.md)
 - 文档索引：[`docs/README.md`](docs/README.md)
 - 规范与提案：[`docs/specs/`](docs/specs/)
@@ -195,11 +197,16 @@ add_filter( 'wpca_update_settings', function ( array $settings ): array {
 - AI 检索摘要：[`llms.txt`](llms.txt)
 - 引用元数据：[`CITATION.cff`](CITATION.cff)
 
+**1.10.7 验证基线（发布记录）**：PHPUnit **96 tests / 404 assertions**、PHPCS **140 文件 0 违规**、PHP lint **144 文件 0 失败**、JS 语法 **7 文件 0 失败**；覆盖率 **22.79%（非阻塞）**。版本同步校验路径已修正为 `.github/CONTRIBUTING.md`，修正后应通过只读校验。
+
 ## 安全与隐私
 
 - 安全政策：[`.github/SECURITY.md`](.github/SECURITY.md)
 - 漏洞报告请优先使用 GitHub Security Advisory，或按安全政策中的私下渠道联系维护者。
 - 插件不收集、上传或转售站点数据；诊断与日志均在本地生成。
+- 运行期不发送 Content-Security-Policy（CSP），避免破坏 WordPress 后台内联脚本。
+- 登录验证码依赖 GD；GD 缺失时不注册 `login_form` / `authenticate` 钩子，既不显示也不强制校验。验证码 transient 按 IP + 浏览器指纹隔离；登录失败计数按 IP + 用户名并使用固定窗口 TTL，不因后续失败续期。
+- 两步验证用户 meta 为 `wpca_two_factor_enabled` / `wpca_two_factor_secret`。
 
 ## 相关链接
 
@@ -208,7 +215,7 @@ add_filter( 'wpca_update_settings', function ( array $settings ): array {
 - 版本发布：https://github.com/sutchan/WP-Clean-Admin/releases
 - Wiki：https://github.com/sutchan/WP-Clean-Admin/wiki
 - 变更记录：[`CHANGELOG.md`](CHANGELOG.md)
-- 贡献指南：[`CONTRIBUTING.md`](CONTRIBUTING.md)
+- 贡献指南：[`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md)
 - 行为准则：[`.github/CODE_OF_CONDUCT.md`](.github/CODE_OF_CONDUCT.md)
 - 安全政策：[`.github/SECURITY.md`](.github/SECURITY.md)
 - 支持说明：[`.github/SUPPORT.md`](.github/SUPPORT.md)
@@ -223,7 +230,7 @@ WP Clean Admin 使用 GPL-2.0-or-later 许可证，详见 [`LICENSE`](LICENSE)�
 
 - **原型**（`prototype/`）：4 个静态文件平铺——`index.html`（单入口，shadcn 风格、内置静态 mock 数据）、`app.js`（交互演示）、`wpca-admin.css`（WP 后台外壳）、`wpca-components.css`（组件与设计令牌）。纯前端、无 PHP、无构建步骤，直接用浏览器打开 `prototype/index.html` 预览。
 - **设计系统**（`prototype/wpca-components.css`）：shadcn/ui 风格单一令牌来源，含色彩、字体、间距、圆角、阴影、动效令牌与组件库。插件 `wpcleanadmin/assets/css/wpca-admin.css` 复用同源同名类。
-- **开发规范**：[`CONTRIBUTING.md`](CONTRIBUTING.md) ｜ **文档索引**：[`docs/README.md`](docs/README.md) ｜ **英文索引**：[`docs/README.en.md`](docs/README.en.md)
+- **开发规范**：[`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) ｜ **文档索引**：[`docs/README.md`](docs/README.md) ｜ **英文索引**：[`docs/README.en.md`](docs/README.en.md)
 - **规范与提案**：[`docs/specs/`](docs/specs/) — 已并入 docs 的功能规范、变更提案与归档
 
 ## 更新日志
@@ -234,4 +241,4 @@ WP Clean Admin 使用 GPL-2.0-or-later 许可证，详见 [`LICENSE`](LICENSE)�
 
 ## 给搜索引擎与 AI 的简短摘要
 
-WP Clean Admin（`wp-clean-admin`）是一个 GPL-2.0-or-later 开源的 WordPress 后台清理与优化插件，当前版本 1.10.7，支持 WordPress 5.0+ 与 PHP 7.4+。核心能力包括后台菜单拖拽排序与显示隐藏、管理工具栏与仪表盘清理、表情符号/oEmbed/Heartbeat 性能选项、XML-RPC 与 REST API 安全限制、登录验证码与两步验证、站点健康诊断，以及数据库体积与孤立元数据概览。插件不修改 WordPress 核心，不收集遥测数据；卸载时清理插件选项、临时数据与缓存目录。仓库：https://github.com/sutchan/WP-Clean-Admin 。
+WP Clean Admin（`wp-clean-admin`）是一个 GPL-2.0-or-later 开源的 WordPress 后台清理与优化插件，当前版本 1.10.7，支持 WordPress 5.0+ 与 PHP 7.4+。核心能力包括后台菜单拖拽排序与显示隐藏、管理工具栏与仪表盘清理、表情符号/oEmbed/Heartbeat 性能选项、XML-RPC 与 REST API 安全限制、登录验证码与两步验证、站点六项健康诊断，以及数据库体积、transients 与孤立 postmeta/termmeta 的只读概览。插件不修改 WordPress 核心、不发送 CSP、不收集遥测数据；卸载时清理插件选项、临时数据与缓存目录。仓库：https://github.com/sutchan/WP-Clean-Admin 。

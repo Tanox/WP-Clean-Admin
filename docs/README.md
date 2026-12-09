@@ -1,8 +1,8 @@
 # 文档索引与编写约定
 
 > **适用基线**：1.10.7　|　**更新日期**：2026-12-09
-> 本文是 `docs/` 目录的索引与文档元规范。开发规范（编码、命名、提交、分支、审查）以根 [`CONTRIBUTING.md`](../CONTRIBUTING.md) 为唯一权威来源，本文不重复其条文。
-> 每份现行文档均含目录、适用基线、状态与文末版本控制表；历史快照除外。
+> 本文是 `docs/` 目录的索引与文档元规范。开发规范（编码、命名、提交、分支、审查）以 [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) 为唯一权威来源，本文不重复其条文；原根目录 `CONTRIBUTING.md` 已删除，不再恢复或引用。
+> 每份现行文档均含目录、适用基线、状态与文末版本控制表；历史快照除外。版本以根 `VERSION` 为唯一来源，纯文档变更只记入根 `CHANGELOG.md [Unreleased]`，不提升插件版本。
 
 ---
 
@@ -12,7 +12,7 @@
 
 | 文件 | 读者 | 职责 | 状态 |
 |------|------|------|------|
-| [`CONTRIBUTING.md`](../CONTRIBUTING.md) | 贡献者 / AI 助手 | **开发规范唯一来源**：编码风格、命名约定、目录组织、提交格式、分支管理、代码审查、测试、版本与发布 | 权威 |
+| [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) | 贡献者 / AI 助手 | **开发规范唯一来源**：编码风格、命名约定、目录组织、提交格式、分支管理、代码审查、测试、版本与发布 | 权威 |
 | [`README.md`](../README.md) | 用户 | 功能介绍、安装、使用说明、FAQ | 用户文档 |
 | [`README.en.md`](../README.en.md) | 英文用户 | `README.md` 的英文镜像，功能列表与版本号须同步 | 用户文档 |
 | [`DEVELOPMENT.md`](../DEVELOPMENT.md) | 开发者 | 环境搭建、常用命令、原型预览（快速参考） | 快速参考 |
@@ -22,30 +22,29 @@
 
 ### 1.2 `docs/`（工程文档）
 
+> 现行 `.en.md` 英文镜像共 **8 份**：`README.en.md`、`user-guide.en.md`、`installation-guide.en.md`、`faq-troubleshooting.en.md`、`api-reference.en.md`、`overview.en.md`、`overview-modules.en.md`、`optimizations.en.md`。中文原文为权威，英文逐节对应；中文原文变更须同批同步英文镜像。
+
 | 文件 | 职责 | 说明 |
 |------|------|------|
 | `README.md`（本文） | 文档索引、编写格式、术语与状态标注规则 | 元规范 |
-| `README.en.md` | 本文的英文镜像（索引、格式约定与术语表） | 元规范（英） |
-| `tasks.md` | 进行中 / 待办任务清单 | 仅保留未完成项 |
+| `README.en.md` | 本文的英文镜像（索引、格式约定与术语表） | 元规范（英，8 份之一） |
+| `tasks.md` | 进行中 / 待办任务清单（当前 7 项） | 仅保留未完成项 |
 | `tasks-done.md` | 已完成任务归档 | 只增不改，保持主清单精简 |
 | [`项目概述.md`](项目概述.md) / [`overview.en.md`](overview.en.md) | 背景、目标、技术栈选型、架构设计与目录速览 | 现行文档（中/英） |
 | [`安装部署指南.md`](安装部署指南.md) / [`installation-guide.en.md`](installation-guide.en.md) | 环境依赖、安装配置、多环境方案与验证方法 | 现行文档（中/英） |
-| [`功能模块说明.md`](功能模块说明.md) | 按模块的核心功能、业务流程图与关键逻辑 | 现行文档 |
-| [`API接口文档.md`](API接口文档.md) / [`openapi.yaml`](openapi.yaml) | HTTP 接口：路径/方法/参数/响应/错误码/示例；OpenAPI 3.1 机器可读契约 | 现行文档 |
+| [`功能模块说明.md`](功能模块说明.md) / [`overview-modules.en.md`](overview-modules.en.md) | 按模块的核心功能、业务流程图与关键逻辑 | 现行文档（中/英） |
+| [`API接口文档.md`](API接口文档.md) / [`openapi.yaml`](openapi.yaml) | HTTP 接口：路径/方法/参数/响应/错误码/示例；OpenAPI 3.1 机器可读契约（含 5 个 AJAX action） | 现行文档 |
 | [`user-guide.md`](user-guide.md) / [`user-guide.en.md`](user-guide.en.md) | 角色权限、操作流程图与详细步骤（含 T013 内容） | 现行文档（中/英） |
 | [`FAQ与故障排除.md`](FAQ与故障排除.md) / [`faq-troubleshooting.en.md`](faq-troubleshooting.en.md) | 常见问题、排障矩阵、诊断方法与紧急恢复 | 现行文档（中/英） |
-| [`优化建议.md`](优化建议.md) | 代码/架构/性能/UX 评估结论与 12 项优化建议（背景/方案/效果/优先级/实施状态） | 评估结论（12 项已于 1.9.18 实施） |
+| [`优化建议.md`](优化建议.md) / [`optimizations.en.md`](optimizations.en.md) | 代码/架构/性能/UX 评估结论与 12 项优化建议（背景/方案/效果/优先级/实施状态） | 评估结论（12 项已实施；覆盖率、多站点等验证项未闭环） |
 | [`api-reference.md`](api-reference.md) / [`api-reference.en.md`](api-reference.en.md) | 全局函数、过滤器、选项与核心类速查（T014） | 快速参考；HTTP 契约以上方 OpenAPI 文档为准 |
-| [`临时文件管理规范.md`](临时文件管理规范.md) | 仓库临时文件目录、命名与清理约定 | 快速参考 |
-| [`SEO-GEO.md`](SEO-GEO.md) | GitHub 仓库 SEO/GEO 基线、关键词策略、结构化内容、检查方法与效果评估 | 进行中 |
-| [`seo-after-20261207.json`](seo-after-20261207.json) | 仓库 SEO/GEO 优化后检查结果快照 | 证据快照 |
-| [`wiki/`](wiki/) | GitHub Wiki 页面内容源（Home / Installation / Configuration / FAQ / Troubleshooting） | 内容源 |
 | [`版本管理规范.md`](版本管理规范.md) | 根 `VERSION` 单一版本源、受管声明矩阵、更新流程、冻结范围与校验机制 | 权威 |
 | [`测试计划.md`](测试计划.md) | 完整测试策略：范围、分层、环境与工具、功能/兼容/安全/性能、边界、验收标准、缺陷与回归、用例组织与报告 | 权威 |
-| [`SEO-GEO.md`](SEO-GEO.md) | GitHub 仓库 SEO/GEO 基线、改动、发布流程与可验证的检查方法 | 现行文档 |
+| [`临时文件管理规范.md`](临时文件管理规范.md) | 仓库临时文件目录、命名与清理约定 | 快速参考 |
+| [`SEO-GEO.md`](SEO-GEO.md) | GitHub 仓库 SEO/GEO 基线、关键词策略、结构化内容、检查方法与效果评估 | 现行文档 |
+| [`seo-after-20261207.json`](seo-after-20261207.json) | 仓库 SEO/GEO 优化后检查结果快照 | 证据快照 |
 | [`releases/`](releases/) | 已发布版本的结构化 Release notes 源文件 | 发布记录 |
-| [`wiki/`](wiki/) | GitHub Wiki 页面源文件（首页、安装、配置、FAQ、故障排除） | Wiki 内容源 |
-| [`overview-modules.en.md`](overview-modules.en.md) / [`optimizations.en.md`](optimizations.en.md) | `功能模块说明.md` / `优化建议.md` 的英文镜像（TASK-DOC-014） | 现行文档（英） |
+| [`wiki/`](wiki/) | GitHub Wiki 页面内容源（首页、安装、配置、FAQ、故障排除） | Wiki 内容源 |
 
 ### 1.3 其它目录
 
@@ -59,7 +58,7 @@
 | [`archive/`](../archive/) | 1.9.12 归档的 legacy 死代码（`legacy-includes-1.9.12/`） | **只读**，禁止引用、修改、复制回插件 |
 | [`.github/`](../.github/) | CI 工作流、PR/Issue 模板、社区健康文件（`SECURITY.md`、`SUPPORT.md`、`CODE_OF_CONDUCT.md`、`FUNDING.yml`）、`CODEOWNERS`、`dependabot.yml`、`copilot-instructions.md` | 流程配置 |
 
-> 目录边界与「插件目录只放运行时代码」的硬约束见 `AGENTS.md` §2 与 `CONTRIBUTING.md` §2。
+> 目录边界与「插件目录只放运行时代码」的硬约束见 `AGENTS.md` §2 与 `.github/CONTRIBUTING.md` §2。
 
 ### 1.4 推荐阅读路径
 
@@ -67,7 +66,7 @@
 |------|------|
 | 站点管理员 | [`用户操作指南`](user-guide.md) → [`安装部署指南`](安装部署指南.md) → [`FAQ与故障排除`](FAQ与故障排除.md) |
 | 开发者 / 扩展作者 | [`项目概述`](项目概述.md) → [`功能模块说明`](功能模块说明.md) → [`API接口文档`](API接口文档.md) + [`openapi.yaml`](openapi.yaml) |
-| 贡献者 / AI 助手 | 根 [`CONTRIBUTING.md`](../CONTRIBUTING.md) → 本文 → [`tasks.md`](tasks.md) → [`优化建议.md`](优化建议.md) |
+| 贡献者 / AI 助手 | [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) → 本文 → [`tasks.md`](tasks.md) → [`优化建议.md`](优化建议.md) |
 | 英文读者 | [`README.en.md`](README.en.md) → [`user-guide.en.md`](user-guide.en.md) → [`installation-guide.en.md`](installation-guide.en.md) → [`faq-troubleshooting.en.md`](faq-troubleshooting.en.md) → [`api-reference.en.md`](api-reference.en.md) → [`overview.en.md`](overview.en.md) |
 
 ---
@@ -98,7 +97,7 @@
 
 ## 4. 术语一致性
 
-完整术语表见 `CONTRIBUTING.md` §10。摘要（左侧为统一用语，右侧为禁止使用的过时说法）：
+完整术语表见 `.github/CONTRIBUTING.md` §10。摘要（左侧为统一用语，右侧为禁止使用的过时说法）：
 
 | 统一用语 | 禁止 / 过时说法 |
 |----------|-----------------|
@@ -114,16 +113,16 @@
 
 ## 5. 文档更新同步清单
 
-修改代码后，按下表检查文档是否需同步（详见 `CONTRIBUTING.md` §9.2）：
+修改代码后，按下表检查文档是否需同步（详见 `.github/CONTRIBUTING.md` §9.2）：
 
 | 变更类型 | 必须更新的文档 |
 |----------|----------------|
 | 版本号变化 | 只改根 `VERSION`，运行 `php tools/version-sync.php --write`；派生插件头/常量、`readme.txt`、`README.md`/`README.en.md`、原型、语言文件头、`@version`、治理文档适用基线；`CHANGELOG.md` 人工补版本小节；详见 [`版本管理规范.md`](版本管理规范.md) |
 | 新增/变更英文镜像 | 对应中文原文的 `.en.md` 文件（含「适用基线」头与文末版本控制表）；新增中文文档时同步登记英文镜像状态（未翻译须在本文 §1.2 明确标注） |
-| 目录结构变化 | `CONTRIBUTING.md` §2、`DEVELOPMENT.md`、`AGENTS.md` §2、本文 §1、`wpcleanadmin/includes/modules/README.md` |
+| 目录结构变化 | `.github/CONTRIBUTING.md` §2、`DEVELOPMENT.md`、`AGENTS.md` §2、本文 §1、`wpcleanadmin/includes/modules/README.md` |
 | 新增/修改公开 API | `CHANGELOG.md`、对应 `docs/specs/<功能>/spec.md` |
 | 治理拆分完成 | `docs/tasks.md`（移出）→ `docs/tasks-done.md`（归档）、`CHANGELOG.md` |
-| CI / 分支策略变化 | `.github/workflows/ci.yml`、`CONTRIBUTING.md` §6/§7、`docs/tasks.md` |
+| CI / 分支策略变化 | `.github/workflows/ci.yml`、`.github/CONTRIBUTING.md` §6/§7、`docs/tasks.md` |
 | 原型结构变化 | `prototype/index.html`、`DEVELOPMENT.md`、本文 §1.3 |
 
 ---
@@ -147,12 +146,12 @@
 2. 首部引用块标注适用基线与更新日期；历史基线须显式标注，不代表当前状态。
 3. 规范类目录使用小写连字符；带日期快照用 `名称_YYYYMMDD.md`，历史文件保留原名。
 4. 路径引用使用仓库根相对路径；不得把归档层或已删除路径写成现行实现。
-5. 术语遵循 [`CONTRIBUTING.md §10`](../CONTRIBUTING.md)；完整格式见本文 §2。
+5. 术语遵循 [`.github/CONTRIBUTING.md §10`](../.github/CONTRIBUTING.md)；完整格式见本文 §2。
 
 ### 6.2 变更流程
 
 1. 新增功能或破坏性变更：在 `docs/changes/<变更名>/` 创建 `proposal.md`、`tasks.md`，必要时补 `design.md` 与 `specs/` 增量。
-2. 提案确认后，将稳定内容写入或更新 `docs/specs/<功能>/`；实施代码变更并执行 [`CONTRIBUTING.md §7`](../CONTRIBUTING.md) 自检清单。
+2. 提案确认后，将稳定内容写入或更新 `docs/specs/<功能>/`；实施代码变更并执行 [`.github/CONTRIBUTING.md §7`](../.github/CONTRIBUTING.md) 自检清单。
 3. 功能变化写入根 `CHANGELOG.md`；纯文档变更不提升插件版本，仅记入 `[Unreleased]`。
 4. 提案完成后移入 `docs/archive/`，不留在 `changes/`。
 
@@ -171,7 +170,7 @@
 |------|----------|------|
 | `DEVELOPMENT.md` | 引用不存在的 `prototype/php/`、`prototype/ui/`、`USE_MOCK`、`Core::init_modules()` | 已按当前代码重写 |
 | `AGENTS.md` | 两个 `## 3.`、§5.2 声称所有文档须带 OPENSPEC 标记、§7 模块表为已归档 legacy 类名 | 已修正 |
-| `.github/PULL_REQUEST_TEMPLATE.md` | 引用当时不存在的 `CONTRIBUTING.md` | 已补建该文件 |
+| `.github/PULL_REQUEST_TEMPLATE.md` | 引用当时不存在的 `CONTRIBUTING.md` | 已补建；最新提交将规范迁至 `.github/CONTRIBUTING.md` 并删除根目录副本，模板引用已同步 |
 | `README.md` / `README.en.md` / `SECURITY.md` / 原 `openspec/AGENTS.md`（已删除，内容并入本文 §6） | 历史版本标注不一致（1.9.13 / 1.9.10 / 1.8.x / 1.8.5） | 2026-11-07 治理节点统一至 1.9.14，此后随根 `VERSION` 继续同步 |
 | `wpcleanadmin/includes/modules/README.md` | 描述不存在的 `frontend/`、`admin/ajax/` 与 `Core::init_modules()` | 已按实际目录重写 |
 | `.github/workflows/ci.yml` | 触发不存在的 `develop` 分支 | 已对齐为 `main` + PR |
@@ -183,6 +182,7 @@
 
 | 文档版本 | 适用插件版本 | 日期 | 维护人 | 变更摘要 |
 |----------|--------------|------|--------|----------|
+| 1.5 | 1.10.7 | 2026-12-09 | Tanox | 规范唯一来源改为 `.github/CONTRIBUTING.md`（根副本删除）；去重文档地图、登记 8 份英文镜像与版本/临时文件规范行；同步 1.10.7 验证口径（纯文档变更，不 bump 版本） |
 | 1.4 | 1.10.6 | 2026-12-09 | Tanox | 合并原 `openspec/` 到 `docs/specs`、`docs/changes`、`docs/archive`，废止 OPENSPEC 标记；新增 §6 规范与提案流程 |
 | 1.3 | 1.9.19 | 2026-12-06 | Tanox | 登记 `版本管理规范.md`；版本标注与同步规则改为根 `VERSION` 单一来源 |
 | 1.2 | 1.9.19 | 2026-12-03 | Tanox | 登记 `测试计划.md` 到 §1.2 文档地图 |

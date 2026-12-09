@@ -1,12 +1,13 @@
 # WP Clean Admin 详细设计文档
 
-> **状态**：设计基线快照（1.8.5 基线，2026-09 校正）　|　**适用基线**：1.9.17　|　**更新日期**：2026-11-07
-> 本文描述架构设计与历史方案，**不代表当前运行期实现**。当前实现以 `wpcleanadmin/includes/modules/` 为准；版本历史以根 `CHANGELOG.md` 为准；开发规范以根 `CONTRIBUTING.md` 为准。
-> 文中示例代码里的版本号、目录路径仅作示意，落地时按 `CONTRIBUTING.md` §3/§9 执行。
+> **状态**：设计基线快照（1.8.5 基线，2026-09 校正）　|　**适用基线**：1.10.7　|　**更新日期**：2026-12-09
+> **历史/设计层规格提示**：本文描述架构设计与历史方案，**不代表当前运行期实现**。当前实现以 `wpcleanadmin/includes/modules/` 为准，机器可读接口契约以 [`docs/openapi.yaml`](../../openapi.yaml) 为准；数据库备份、恢复、表优化、严格 CSP 与自定义 REST 路由均未实现或已移除。
+> 版本历史以根 `CHANGELOG.md` 为准；开发规范以 [`../../../.github/CONTRIBUTING.md`](../../../.github/CONTRIBUTING.md) 为准。
+> 文中示例代码里的版本号、目录路径仅作示意，落地时按 `../../../.github/CONTRIBUTING.md` §3/§9 执行。
 
 ## 1. 项目概述
 
-WP Clean Admin 是一个 WordPress 插件，用于管理后台清理和优化；当前版本见根 `CHANGELOG.md`（本文为历史设计基线，含已废弃结构描述）。运行期唯一权威实现为 `WPCleanAdmin\Modules\*`，遵循 WordPress 最佳实践，注重安全性、性能和用户体验。
+WP Clean Admin 是一个 WordPress 插件，用于管理后台清理和优化；当前版本以根 `VERSION` 为准（版本历史见根 `CHANGELOG.md`；本文为历史设计基线，含已废弃结构描述）。运行期唯一权威实现为 `WPCleanAdmin\Modules\*`，遵循 WordPress 最佳实践，注重安全性、性能和用户体验。
 
 **项目特点**：
 - 模块化设计，便于扩展和维护
