@@ -171,8 +171,13 @@ trait CacheFileTasks {
             }
         }
 
-        if ( empty( $cache_dir ) ) {
-            $cache_dir = ( defined( 'WPCA_PLUGIN_DIR' ) ? WPCA_PLUGIN_DIR : \dirname( __DIR__, 4 ) . '/' ) . 'cache';
+        // 兜底：内容目录 → 系统临时目录，均不写入插件目录（升级会删除插件目录）
+        if ( '' === $cache_dir && defined( 'WP_CONTENT_DIR' ) ) {
+            $cache_dir = \rtrim( WP_CONTENT_DIR, '/\\' ) . '/wpca-cache';
+        }
+
+        if ( '' === $cache_dir ) {
+            $cache_dir = \rtrim( \sys_get_temp_dir(), '/\\' ) . '/wpca-cache';
         }
 
         // Create cache directory if it doesn't exist

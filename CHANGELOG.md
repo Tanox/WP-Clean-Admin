@@ -7,6 +7,7 @@
 
 ### 修复（Fixed）
 
+- fix(menu): 二级菜单组内排序不再把父级自身条目排到后面——WordPress 以 `$submenu[父级][0]` 作为顶级菜单链接目标，父项被挤出首位会让点击顶级菜单跳到其它页面（如「页面」跳到「新增页面」）；运行期重排与设置页结构均将父项固定首位，设置页父项行不再显示 `↑` / `↓`，JS 移动同样不允许越过父项
 - fix(resources): 「禁用心跳」在 WP 6.3+ 失效——核心已移除 `wp_enqueue_heartbeat` 入队钩子，仅 `remove_action` 无法阻止 `autosave` / `wp-auth-check` 按需加载 `heartbeat.js`；改为在前后台优化路径同时注销 `heartbeat` 脚本句柄（保留旧版 `remove_action` 兼容），真实 WP 7.1.5 复验后台不再加载该脚本
 - fix(dashboard): 「清理仪表盘」补入 WP 5.3+ 新增的默认挂件 `dashboard_quick_press`、`dashboard_site_health`、`dashboard_php_nag`；此前开启后快速草稿与站点健康仍残留
 - refactor(menu-manager): 删除 `Menu_Manager` 的死代码链 `remove_dashboard_widgets_by_settings()` / `cleanup()` / `cleanup_admin_menu()`——前者读取从未声明的 `menu.dashboard_widgets` 键（恒不执行），后两者全仓无调用方
@@ -14,14 +15,18 @@
 - fix(package): `.gitattributes` 为 `wpcleanadmin/.gitignore`、`phpstan.neon.dist`、`tools/`、`includes/wpca-wordpress-stubs*.php` 增加 `export-ignore`，发布包不再携带测试桩与开发工具
 - fix(submission): `readme.txt` 的 `Tags` 由 6 个减至 5 个，`1.10.2` 升级通知压缩至 188 字节（Plugin Check 按字节计，上限 300）
 - fix(cache): 缓存与日志删除统一改用 `wp_delete_file()`，建目录改用 `wp_mkdir_p()`；`uninstall.php` 改用 `WP_Filesystem` 递归清理 `wpca-cache` / `cache` / `logs`，不再直接 `unlink()` / `rmdir()`
+- fix(log): 错误日志改写到 `uploads/wpca-logs`，文件缓存默认 `uploads/wpca-cache`、兜底 `wp-content/wpca-cache` 与系统临时目录，写入路径不再回落到插件目录；`uninstall.php` 同步清理新旧目录（Plugin Check `PluginDirectoryWrite` 3 条清零）
 - fix(bootstrap): 引导阶段 8 处 `error_log()` 收敛到 `wpca_log_error()`；2FA 跳过提示改走 `wpca_log()`；`wp-clean-admin.php` 三个全局变量改 `$wpca_*` 前缀
 - fix(i18n): 菜单 Tab 与参数校验的占位符文案补 `translators:` 注释，`strip_tags()` 全部改用 `wp_strip_all_tags()`，`load_plugin_textdomain()` 以 `phpcs:ignore` 注明 GitHub 分发理由
+- fix(i18n): 文本域由 `$text_domain` 变量改为字面量 `'wp-clean-admin'`（21 个文件、122 处），`I18n` 三个透传方法就地 `phpcs:ignore` 注明「参数由调用方以字面量传入」，`wpca_get_admin_page_title()` 删除冗余 `$translate` 闭包（Plugin Check `NonSingularStringLiteral*` 121 条清零）
 - refactor(helpers): `format_seconds()` 拆至 `HelpersFormatTimeTasks` 组合 trait，`class-wpca-helpers-format-tasks.php` 由 198 行降至 170 行；`xmlrpc_enabled` 与原子 `rename()` 等确认项改为就地 `phpcs:ignore` 并注明理由
 - test(helpers): 新增 `format_seconds()` 回归断言（`0` 与 `90061` 两态），并在测试 polyfill 与函数桩中补齐 `_n()` / `wp_strip_all_tags()` / `wp_delete_file()`
+- test(menu): 新增 `MenuCustomizerParentEntryTest`，并同步二级菜单排序断言为「父项恒在首位」，覆盖运行期重排与设置页结构两条链路
+- ci(plugin-check): ERROR 基线清零后移除 `plugin-check` job 的 `continue-on-error`，转为阻断门禁
 
 ### 新增（Added）
 
-- feat(menu): 「后台菜单管理」支持二级菜单在所属父菜单组内上下移动——设置页为每个子菜单新增 `↑` / `↓` 按钮，保存时按 DOM 顺序写入 `submenu_order`，运行期在 `admin_menu`（优先级 999）对 `$submenu` 按父级分别重排；未登记或新增的子项保持原有相对顺序排在末尾
+- feat(menu): 「后台菜单管理」支持二级菜单在所属父菜单组内上下移动——设置页为每个子菜单新增 `↑` / `↓` 按钮，保存时按 DOM 顺序写入 `submenu_order`，运行期在 `admin_menu`（优先级 999）对 `$submenu` 按父级分别重排；未登记或新增的子项保持原有相对顺序排在末尾；父级自身条目恒定置顶，不参与排序
 - feat(menu): 设置页菜单结构按已保存的 `submenu_order` 展示，保存后重新加载不再回落到 WordPress 注册顺序；导出/导入同步携带该字段
 
 ### 文档（Docs）

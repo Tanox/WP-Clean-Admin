@@ -55,6 +55,14 @@ msgstr "A database error occurred. Please check the logs for more details."
 msgid "A file operation failed. Please check file permissions and try again."
 msgstr "A file operation failed. Please check file permissions and try again."
 
+#: includes/modules/admin/settings/class-wpca-settings-page.php:65
+msgid "Access"
+msgstr "Access"
+
+#: includes/modules/admin/settings/class-wpca-settings-registration-tasks.php:69
+msgid "Access Settings"
+msgstr "Access Settings"
+
 #: includes/modules/admin/classes/class-wpca-menu-manager-restrict.php:114
 msgid "Admin menu cleaned successfully"
 msgstr "Admin menu cleaned successfully"
@@ -410,6 +418,10 @@ msgstr "Lockout Duration"
 msgid "Log Level"
 msgstr "Log Level"
 
+#: includes/modules/admin/settings/class-wpca-settings-page.php:73
+msgid "Login"
+msgstr "Login"
+
 #: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:114
 msgid "Login Background URL"
 msgstr "Login Background URL"
@@ -441,6 +453,10 @@ msgstr "Login Header URL"
 #: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:113
 msgid "Login Logo URL"
 msgstr "Login Logo URL"
+
+#: includes/modules/admin/settings/class-wpca-settings-registration-tasks.php:79
+msgid "Login Settings"
+msgstr "Login Settings"
 
 #: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:111
 msgid "Max Login Attempts"

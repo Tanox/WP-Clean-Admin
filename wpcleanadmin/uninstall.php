@@ -51,8 +51,11 @@ $wpca_upload_basedir = ( is_array( $wpca_uploads ) && ! empty( $wpca_uploads['ba
     : WP_CONTENT_DIR . '/uploads';
 
 $wpca_cache_dirs = array(
-    $wpca_upload_basedir . '/wpca-cache',
-    __DIR__ . '/cache',
+    $wpca_upload_basedir . '/wpca-cache',      // 文件缓存的默认位置
+    $wpca_upload_basedir . '/wpca-logs',       // 错误日志的默认位置
+    WP_CONTENT_DIR . '/wpca-cache',            // uploads 不可用时的缓存兜底
+    rtrim( sys_get_temp_dir(), '/\\' ) . '/wpca-cache', // 系统临时目录兜底
+    __DIR__ . '/cache',                        // 旧版本写在插件目录的遗留数据
     __DIR__ . '/logs',
 );
 

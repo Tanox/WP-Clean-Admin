@@ -77,7 +77,7 @@ class MenuCustomizerSubmenuOrderTest extends TestCase {
         ( new Menu_Customizer_Tree( $options ) )->customize_admin_menu();
 
         $this->assertSame(
-            array( 'options-permalink.php', 'options-writing.php', 'options-general.php' ),
+            array( 'options-general.php', 'options-permalink.php', 'options-writing.php' ),
             array_values( array_column( $GLOBALS['submenu']['options-general.php'], 2 ) )
         );
         // 其他父菜单顺序不受影响。
@@ -107,13 +107,13 @@ class MenuCustomizerSubmenuOrderTest extends TestCase {
         );
 
         $this->assertSame(
-            array( 'options-writing.php', 'options-general.php', 'new-plugin.php' ),
+            array( 'options-general.php', 'options-writing.php', 'new-plugin.php' ),
             array_column( $submenu['options-general.php'], 2 )
         );
     }
 
     /**
-     * 设置页结构按已保存的子菜单顺序展示。
+     * 设置页结构按已保存的子菜单顺序展示，父项自身条目恒在首位。
      *
      * @return void
      */
@@ -141,7 +141,7 @@ class MenuCustomizerSubmenuOrderTest extends TestCase {
 
         $this->assertSame( 'options-general.php', $structure[0]['slug'] );
         $this->assertSame(
-            array( 'options-writing.php', 'options-general.php' ),
+            array( 'options-general.php', 'options-writing.php' ),
             array_column( $structure[0]['submenu'], 'slug' )
         );
     }

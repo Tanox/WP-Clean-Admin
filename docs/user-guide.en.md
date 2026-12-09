@@ -117,11 +117,11 @@ sequenceDiagram
 ## 5. Menu manager
 
 1. Open **Settings > Clean Admin / 后台优化 → Menu**. The tab lists the admin menus and submenus available to the current user.
-2. Drag the `⋮⋮` handle to reorder top-level menus, or use the `↑` / `↓` buttons for fine adjustment. The order is stored in `menu_order`. Expanded submenu rows also expose `↑` / `↓`; they reorder the item inside its own parent group and are stored in `submenu_order`.
+2. Drag the `⋮⋮` handle to reorder top-level menus, or use the `↑` / `↓` buttons for fine adjustment. The order is stored in `menu_order`. Expanded submenu rows also expose `↑` / `↓`; they reorder the item inside its own parent group and are stored in `submenu_order`. The parent's own entry (e.g. "All Pages" under Pages) has no `↑` / `↓` and always stays first.
 3. Untick "Show" to hide a menu. Expand a top-level row with `▸` to manage its submenus. Hiding only affects the admin menu display; registrations and capabilities are untouched.
 4. Click "Save menu settings" (AJAX action `wpca_save_menu_customizer`); the page reloads after success. "Reset menu settings" deletes all menu customization data.
 5. **Protected items**: the Settings top-level menu and the plugin's own `wp-clean-admin` page are marked Protected and cannot be hidden, preventing lock-out.
-6. **Limitations**: top-level menus support dragging and `↑` / `↓` reordering; submenus can be reordered only inside their own parent group (no cross-group moves, no dragging). All data uses the single `wpca_menu_customizer_settings` source, with legacy data migrated on first read.
+6. **Limitations**: top-level menus support dragging and `↑` / `↓` reordering; submenus can be reordered only inside their own parent group (no cross-group moves, no dragging). The parent's own entry is pinned first and never reorderable — WordPress derives a top-level menu's link target from the first submenu item, so moving it would send the top-level menu to the wrong page. All data uses the single `wpca_menu_customizer_settings` source, with legacy data migrated on first read.
 
 ## 6. Database, Cache and Security Operations
 

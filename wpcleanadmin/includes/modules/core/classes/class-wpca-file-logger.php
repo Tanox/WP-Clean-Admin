@@ -31,8 +31,14 @@ class File_Logger {
      * @return void
      */
     public function log_to_file( array $error ): void {
-        $plugin_dir = defined( 'WPCA_PLUGIN_DIR' ) ? WPCA_PLUGIN_DIR : dirname( __DIR__, 2 ) . '/';
-        $log_dir    = $plugin_dir . 'logs';
+        // 日志只写入 uploads 目录：插件目录在升级时会被删除，WordPress.org 也不允许写入插件目录。
+        $upload_dir = function_exists( '\wp_upload_dir' ) ? \wp_upload_dir() : array();
+
+        if ( ! is_array( $upload_dir ) || empty( $upload_dir['basedir'] ) ) {
+            return;
+        }
+
+        $log_dir = \rtrim( $upload_dir['basedir'], '/\\' ) . '/wpca-logs';
 
         // 创建日志目录（wp_mkdir_p 为 WordPress 提供的递归建目录实现）
         if ( ! \is_dir( $log_dir ) ) {

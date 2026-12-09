@@ -111,9 +111,13 @@
             var $button = $(this);
             var $item = $button.closest('.wpca-menu-subitem');
 
-            // 只在同一父菜单的子列表内移动，避免跨组换位。
+            // 只在同一父菜单的子列表内移动，且不得越过父项自身条目（顶级菜单链接依赖它位于首位）。
             if ($button.hasClass('wpca-menu-sub-move-up')) {
-                $item.prev('.wpca-menu-subitem').before($item);
+                var $prev = $item.prev('.wpca-menu-subitem');
+
+                if ($prev.length && String($prev.data('slug')) !== String($prev.data('parent'))) {
+                    $prev.before($item);
+                }
             } else {
                 $item.next('.wpca-menu-subitem').after($item);
             }

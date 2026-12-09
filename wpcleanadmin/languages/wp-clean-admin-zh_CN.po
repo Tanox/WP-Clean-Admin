@@ -51,6 +51,14 @@ msgstr "数据库发生错误，请查看日志了解详情。"
 msgid "A file operation failed. Please check file permissions and try again."
 msgstr "文件操作失败，请检查文件权限后重试。"
 
+#: includes/modules/admin/settings/class-wpca-settings-page.php:65
+msgid "Access"
+msgstr "访问控制"
+
+#: includes/modules/admin/settings/class-wpca-settings-registration-tasks.php:69
+msgid "Access Settings"
+msgstr "访问控制设置"
+
 #: includes/modules/admin/classes/class-wpca-menu-manager-restrict.php:114
 msgid "Admin menu cleaned successfully"
 msgstr "后台菜单清理成功"
@@ -396,6 +404,10 @@ msgstr "锁定时长"
 msgid "Log Level"
 msgstr "日志级别"
 
+#: includes/modules/admin/settings/class-wpca-settings-page.php:73
+msgid "Login"
+msgstr "登录"
+
 #: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:114
 msgid "Login Background URL"
 msgstr "登录页背景地址"
@@ -427,6 +439,10 @@ msgstr "登录页头部链接"
 #: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:113
 msgid "Login Logo URL"
 msgstr "登录页 Logo 地址"
+
+#: includes/modules/admin/settings/class-wpca-settings-registration-tasks.php:79
+msgid "Login Settings"
+msgstr "登录设置"
 
 #: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:111
 msgid "Max Login Attempts"

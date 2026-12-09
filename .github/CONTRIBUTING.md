@@ -266,7 +266,7 @@ class Dashboard {
 - [ ] 新增/修改的 PHP 文件 ≤ 200 行（当前登记排除项为 0）
 - [ ] 所有新公开方法、类、trait 有 PHPDoc；文件头 `@version` 已更新
 - [ ] 写操作具备 nonce + capability 双校验；输出已转义；SQL 已 `prepare`
-- [ ] 文本域使用 `WPCA_TEXT_DOMAIN`，未新增硬编码 `'wp-clean-admin'`
+- [ ] 文本域使用字面量 `'wp-clean-admin'`（Plugin Check 不接受变量/常量透传；确需包装时在调用处 `phpcs:ignore` 并注明理由）
 - [ ] 未从 `archive/` 引用任何文件；未在 `wpcleanadmin/` 放入非运行时文件
 - [ ] 版本号、`CHANGELOG.md`、README 版本标注一致（见 §9）
 - [ ] 提交信息符合 §5 格式；原型/文档与代码同步更新
@@ -276,7 +276,7 @@ class Dashboard {
 1. 从 `main` 创建短分支，按 §5 提交。
 2. 推送分支并创建 PR，**标题遵循 `<type>: <描述>`**，填写 `.github/PULL_REQUEST_TEMPLATE.md`（变更总结、动机、类型、测试说明）。
 3. CI 自动运行 `.github/workflows/ci.yml`：`php-lint`（PHP 8.1）、`phpcs`、`phpunit`（PHP 7.4/8.0/8.1/8.2/8.3 矩阵）；`main` 上全部 job 成功后由 `.github/workflows/release.yml` 自动发布 Release（见 §9.4）。
-   > `phpcs` 步骤已转为阻塞门禁（1.11.0 本地 144 文件 0 违规）；`coverage` 仍为非阻塞基线（22.79%），达标后再转阻塞。
+   > `phpcs` 与 `plugin-check` 均为阻塞门禁（1.11.0 本地 PHPCS 147 文件 0 违规、Plugin Check 0 ERROR）；`coverage` 仍为非阻塞基线（22.79%），达标后再转阻塞。
 4. 审查者核对 §7.1 清单，重点关注：公开 API 兼容性、安全基线、与 `docs/specs/` 对应功能规范的一致性、文档同步。
 5. 至少一名维护者批准后合并到 `main`；合并后删除来源分支并 `git push origin main`（若为直推则跳过 PR 步骤）。
 6. 功能变更需在 `CHANGELOG.md` 追加条目；破坏性变更须同步 `docs/` 规范并提升 MAJOR。
@@ -351,7 +351,7 @@ class Dashboard {
 
 1. 只修改根 `VERSION`，运行 `php tools/version-sync.php --write`，更新 `CHANGELOG.md`（将 `[Unreleased]` 归入新版本小节）。
 2. 运行 `php tools/version-sync.php` 与 §7.1 全部自检项，确认零漂移。
-3. 推送 `main`，等待 CI 全绿——其中 `version-consistency` 与 `phpcs` job 为阻断门禁，**CI 失败则不会发布**；`coverage` 与 `plugin-check` 为非阻塞基线。
+3. 推送 `main`，等待 CI 全绿——其中 `version-consistency`、`phpcs` 与 `plugin-check` job 为阻断门禁，**CI 失败则不会发布**；`coverage` 仍为非阻塞基线。
 4. 生成翻译模板（`wp i18n make-pot`）并补齐 `zh_CN` 翻译（在 bump 同一提交内完成）。
 5. 在 GitHub Release 页面核对结构化发布说明与资产，必要时编辑补充。
 6. WordPress.org 首次上线（仅一次）：确认 `wpcleanadmin/readme.txt` 的 `Contributors` 为 WordPress.org 账号用户名，准备 banner/icon/screenshot 素材，提交 zip 并通过官方审核；拿到 SVN 权限后配置 secrets `SVN_USERNAME` / `SVN_PASSWORD`（建议 SVN 专用密码）与仓库变量 `WPORG_ENABLED=true`。
