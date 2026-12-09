@@ -3,6 +3,24 @@
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `WPCA_VERSION` 为派生声明。
 > 变更格式见 `CONTRIBUTING.md` §5；版本更新与同步流程见 `CONTRIBUTING.md` §9 与 [`docs/版本管理规范.md`](docs/版本管理规范.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。
 
+## [1.10.4] - 2026-12-09
+
+### 新增（Added）
+
+- feat(wporg): `release.yml` 增加 opt-in 的 WordPress.org SVN 部署 job——仅在仓库变量 `WPORG_ENABLED=true` 且 `SVN_USERNAME` / `SVN_PASSWORD` secrets 就绪后执行，复用 `10up/action-wordpress-plugin-deploy` 的 trunk/tag 幂等能力；GitHub Release 仍按原流程发布
+- ci(plugin-check): `ci.yml` 增加 `wordpress/plugin-check-action@v1` 非阻塞基线 job，对干净构建目录执行官方插件合规检查
+- docs(tasks): 新增 WPORG-001 阻塞任务，记录首次人工提交、官方审核与 SVN 凭据配置步骤
+
+### 变更（Changed）
+
+- docs(wporg): `wpcleanadmin/readme.txt` 修正 `Tested up to` 为 7.1、安装目录名统一为 `wp-clean-admin`，补齐 1.10.4 / 1.10.3 的 Changelog 与 Upgrade Notice
+- docs(release): `CONTRIBUTING.md` §9.4 与 `AGENTS.md` 同步 WordPress.org 发布模型、opt-in 开关与首次人工审核前提
+- build: 根 `VERSION` 提升至 `1.10.4`，运行 `php tools/version-sync.php --write` 同步 159 个受管版本声明
+
+### 验证（Verification）
+
+- `php tools/version-sync.php` 只读校验通过；WordPress.org API 返回 `Plugin not found`、`plugins.svn.wordpress.org/wp-clean-admin` 返回 404，据此将 SVN 部署设为 opt-in，避免审核前每次发布失败
+
 ## [1.10.3] - 2026-12-09
 
 ### 修复（Fixed）

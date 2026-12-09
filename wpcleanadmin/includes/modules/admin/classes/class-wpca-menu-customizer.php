@@ -3,7 +3,7 @@
  * WPCleanAdmin Menu Customizer Class
  *
  * @package WPCleanAdmin
- * @version 1.10.3
+ * @version 1.10.4
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15

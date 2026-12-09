@@ -145,3 +145,23 @@ jobs:
             echo "::error::coverage gate failed — $out"
           fi
           exit $s
+
+  plugin-check:
+    name: WordPress Plugin Check
+    runs-on: ubuntu-latest
+    # Non-blocking baseline: report WordPress.org compliance findings first,
+    # then remove `continue-on-error` once the reported issues are fixed.
+    continue-on-error: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Build clean plugin tree
+        # Match the release archive so Plugin Check sees exactly what users get.
+        run: |
+          mkdir -p build
+          git archive --format=tar HEAD wpcleanadmin | tar -x -C build
+          mv build/wpcleanadmin build/wp-clean-admin
+      - name: Run Plugin Check
+        uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: build/wp-clean-admin

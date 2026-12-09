@@ -20,6 +20,9 @@ jobs:
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.head_branch == 'main' &&
       github.event.workflow_run.head_repository.full_name == github.repository
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+      skip: ${{ steps.gate.outputs.skip }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -121,3 +124,41 @@ jobs:
             --title "WP Clean Admin v$VER — WordPress Admin Cleanup & Optimization" \
             --notes-file release-body.md \
             "wp-clean-admin-v$VER.zip"
+
+  wporg:
+    name: Deploy to WordPress.org (opt-in)
+    needs: release
+    # WordPress.org SVN is only available after the first submission is
+    # approved. Keep this job disabled until the SVN repo and secrets exist.
+    if: >-
+      needs.release.outputs.skip != 'true' &&
+      vars.WPORG_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: wordpress-org
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Build clean plugin tree
+        # The action deploys the contents of BUILD_DIR into SVN trunk, so the
+        # top level must be the plugin files, not a nested wp-clean-admin/.
+        run: |
+          mkdir -p build
+          git archive --format=tar "${{ github.event.workflow_run.head_sha }}" wpcleanadmin | tar -x -C build
+          mv build/wpcleanadmin build/wp-clean-admin
+
+      - name: Deploy to WordPress.org SVN
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: wp-clean-admin
+          BUILD_DIR: build/wp-clean-admin
+          VERSION: ${{ needs.release.outputs.version }}
+
+      - name: Verify published package
+        run: |
+          VERSION="${{ needs.release.outputs.version }}"
+          curl -fsSI "https://downloads.wordpress.org/plugin/wp-clean-admin.$VERSION.zip"

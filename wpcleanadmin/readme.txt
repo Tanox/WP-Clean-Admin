@@ -2,9 +2,9 @@
 Contributors: tanox
 Tags: admin, cleanup, optimization, performance, security, menu
 Requires at least: 5.0
-Tested up to: 6.7
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.10.3
+Stable tag: 1.10.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,7 +29,7 @@ https://github.com/sutchan/WP-Clean-Admin
 
 == Installation ==
 
-1. Upload the `wpcleanadmin` folder to the `/wp-content/plugins/` directory.
+1. Upload the `wp-clean-admin` folder to the `/wp-content/plugins/` directory.
 2. Activate "WP Clean Admin" through the "Plugins" menu in WordPress.
 3. Configure the plugin from the "WP Clean Admin" settings page.
 
@@ -47,10 +47,22 @@ database cleanups.
 
 == Changelog ==
 
+= 1.10.4 =
+* Release preparation: WordPress.org readme metadata and an opt-in SVN deployment workflow.
+
+= 1.10.3 =
+* Fix: hidden submenu items in the Menu tab can be saved again.
+
 For the full changelog, see CHANGELOG.md in the plugin repository:
 https://github.com/sutchan/WP-Clean-Admin/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 1.10.4 =
+Includes the 1.10.3 submenu-save fix and WordPress.org release metadata.
+
+= 1.10.3 =
+Fixes saving hidden submenu items in the Menu tab.
 
 = 1.10.2 =
 全功能审查与安全加固：修复安全响应头作用域、XML-RPC 403、验证码 GD 缺失、两步验证重复提示与密钥强度、设置部分更新、菜单排序 hookname、缓存保护文件与清理死循环、异常 HTTP 500、停用定时任务等问题；建议所有站点升级。

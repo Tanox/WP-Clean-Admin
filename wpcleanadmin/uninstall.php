@@ -6,7 +6,7 @@
  * is deleted through the WordPress admin. Triggered by WordPress core only.
  *
  * @package WPCleanAdmin
- * @version 1.10.3
+ * @version 1.10.4
  */
 
 // Exit if not uninstalling from WordPress admin.

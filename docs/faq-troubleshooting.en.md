@@ -1,6 +1,6 @@
 # WP Clean Admin FAQ and Troubleshooting Guide (English)
 
-> **Applies to**: 1.10.3  |  **Last updated**: 2026-12-02  |  **Status**: User documentation
+> **Applies to**: 1.10.4  |  **Last updated**: 2026-12-02  |  **Status**: User documentation
 > Read first: [`installation-guide.en.md`](installation-guide.en.md), [`user-guide.en.md`](user-guide.en.md). This document lists **known behaviours of the current version**; defect tracking lives in [`优化建议.md`](优化建议.md) and [`tasks.md`](tasks.md).
 > The Simplified Chinese original is [`FAQ与故障排除.md`](FAQ与故障排除.md); when the two diverge, the Chinese original wins.
 

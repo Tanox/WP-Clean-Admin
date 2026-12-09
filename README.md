@@ -2,7 +2,7 @@
 
 > WordPress 后台清理、菜单管理与安全加固插件。用更少的后台干扰，换更清晰、更快、更可控的 WordPress 管理体验。
 
-**版本 1.10.3**
+**版本 1.10.4**
 
 [![Version](https://img.shields.io/github/v/release/sutchan/WP-Clean-Admin?label=version&sort=semver)](https://github.com/sutchan/WP-Clean-Admin/releases)
 [![License](https://img.shields.io/github/license/sutchan/WP-Clean-Admin)](LICENSE)
@@ -45,7 +45,7 @@ WP Clean Admin 是一个开源的 WordPress 后台管理插件，主要解决后
 |------|------|
 | 插件名称 | WP Clean Admin |
 | 插件 Slug | `wp-clean-admin` |
-| 当前版本 | 1.10.3 |
+| 当前版本 | 1.10.4 |
 | 许可证 | GPL-2.0-or-later |
 | 最低环境 | WordPress 5.0+、PHP 7.4+、MySQL 5.6+ |
 | 文本域 | `wp-clean-admin` |
@@ -234,4 +234,4 @@ WP Clean Admin 使用 GPL-2.0-or-later 许可证，详见 [`LICENSE`](LICENSE)�
 
 ## 给搜索引擎与 AI 的简短摘要
 
-WP Clean Admin（`wp-clean-admin`）是一个 GPL-2.0-or-later 开源的 WordPress 后台清理与优化插件，当前版本 1.10.3，支持 WordPress 5.0+ 与 PHP 7.4+。核心能力包括后台菜单拖拽排序与显示隐藏、管理工具栏与仪表盘清理、表情符号/oEmbed/Heartbeat 性能选项、XML-RPC 与 REST API 安全限制、登录验证码与两步验证、站点健康诊断，以及数据库体积与孤立元数据概览。插件不修改 WordPress 核心，不收集遥测数据；卸载时清理插件选项、临时数据与缓存目录。仓库：https://github.com/sutchan/WP-Clean-Admin 。
+WP Clean Admin（`wp-clean-admin`）是一个 GPL-2.0-or-later 开源的 WordPress 后台清理与优化插件，当前版本 1.10.4，支持 WordPress 5.0+ 与 PHP 7.4+。核心能力包括后台菜单拖拽排序与显示隐藏、管理工具栏与仪表盘清理、表情符号/oEmbed/Heartbeat 性能选项、XML-RPC 与 REST API 安全限制、登录验证码与两步验证、站点健康诊断，以及数据库体积与孤立元数据概览。插件不修改 WordPress 核心，不收集遥测数据；卸载时清理插件选项、临时数据与缓存目录。仓库：https://github.com/sutchan/WP-Clean-Admin 。

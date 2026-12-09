@@ -1,6 +1,6 @@
 # WP Clean Admin Project Overview (English)
 
-> **Applies to**: 1.10.3  |  **Last updated**: 2026-12-02  |  **Status**: Current document
+> **Applies to**: 1.10.4  |  **Last updated**: 2026-12-02  |  **Status**: Current document
 > Authoritative standards: [`CONTRIBUTING.md`](../CONTRIBUTING.md); version history: [`CHANGELOG.md`](../CHANGELOG.md); documentation index: [`docs/README.md`](README.md). This document describes only what the current code actually implements; forward-looking material lives in [`优化建议.md`](优化建议.md).
 > The Simplified Chinese original is [`项目概述.md`](项目概述.md); when the two diverge, the Chinese original wins.
 
