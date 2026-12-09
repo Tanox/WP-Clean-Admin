@@ -75,9 +75,11 @@ function wpca_log( $message, $context = 'general' ) {
     $log_message = sprintf( '[WPCleanAdmin] [%s] %s', $context, $message );
 
     if ( is_array( $message ) || is_object( $message ) ) {
+        // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r -- 仅 WP_DEBUG 开启时序列化调试上下文
         $log_message = sprintf( '[WPCleanAdmin] [%s] %s', $context, print_r( $message, true ) );
     }
 
+    // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- 仅 WP_DEBUG 开启时写入调试日志
     error_log( $log_message );
 }
 

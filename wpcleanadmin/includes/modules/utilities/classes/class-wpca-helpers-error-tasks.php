@@ -131,6 +131,8 @@ trait HelpersErrorTasks {
      * @return bool True if error was handled
      */
     public function custom_error_handler( $errno, $errstr, $errfile, $errline ) {
+        // 仅读取当前 error_reporting 掩码判断该错误是否被抑制，不修改任何 runtime 配置。
+        // phpcs:ignore WordPress.PHP.DevelopmentFunctions.prevent_path_disclosure_error_reporting, PluginCheck.CodeAnalysis.PHPErrorReporting.DirectErrorReportingCall
         if ( ! ( error_reporting() & $errno ) ) {
             return false;
         }

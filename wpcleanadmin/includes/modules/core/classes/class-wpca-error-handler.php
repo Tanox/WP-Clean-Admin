@@ -95,6 +95,7 @@ class Error_Handler {
         self::$registered = true;
 
         // Set error handler
+        // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_set_error_handler -- 插件诊断模块的核心实现，用于记录分级错误
         \set_error_handler( array( $this, 'error_handler' ) );
 
         // Set exception handler

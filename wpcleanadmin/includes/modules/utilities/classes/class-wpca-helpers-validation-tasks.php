@@ -62,8 +62,8 @@ trait HelpersValidationTasks {
 
         foreach ( $required as $param_name ) {
             if ( ! isset( $params[ $param_name ] ) || empty( $params[ $param_name ] ) ) {
-                /* translators: %s: request parameter name. */
                 $errors[ $param_name ] = sprintf(
+                    /* translators: %s: request parameter name. */
                     \__( 'The %s parameter is required.', \WPCA_TEXT_DOMAIN ),
                     $param_name
                 );

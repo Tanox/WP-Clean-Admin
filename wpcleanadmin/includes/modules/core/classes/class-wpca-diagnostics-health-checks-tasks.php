@@ -70,6 +70,7 @@ trait DiagnosticsHealthChecksTasks {
      */
     private function is_xmlrpc_enabled(): bool {
         if ( function_exists( '\apply_filters' ) ) {
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- xmlrpc_enabled 为 WordPress 核心过滤器，不能改名
             return (bool) \apply_filters( 'xmlrpc_enabled', true );
         }
 

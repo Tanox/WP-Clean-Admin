@@ -29,6 +29,9 @@ if ( ! defined( 'WPCA_TEXT_DOMAIN' ) ) {
 // 最小 WordPress 函数 polyfill（拆至 bootstrap-polyfill.php，加载顺序保持不变）
 require_once __DIR__ . '/bootstrap-polyfill.php';
 
+// 翻译函数 polyfill 单独成文件，避免 bootstrap-polyfill.php 超过 200 行
+require_once __DIR__ . '/bootstrap-polyfill-i18n.php';
+
 // 加载 PSR-4 autoloader（ABSPATH 已定义，不会加载空白 IDE stub）
 require_once dirname( __DIR__ ) . '/includes/autoload.php';
 

@@ -183,3 +183,17 @@ if ( ! function_exists( '_e' ) ) {
     function _e( $text, $domain = 'default' ) {
     }
 }
+if ( ! function_exists( '_n' ) ) {
+    /**
+     * 执行 _n。
+     *
+     * @param mixed $single 参数说明.
+     * @param mixed $plural 参数说明.
+     * @param mixed $number 参数说明.
+     * @param mixed $domain 参数说明.
+     * @return mixed
+     */
+    function _n( $single, $plural, $number, $domain = 'default' ) {
+        return ( 1 === (int) $number ) ? $single : $plural;
+    }
+}

@@ -141,10 +141,8 @@ if ( \function_exists( '\register_deactivation_hook' ) ) {
                 }
             } catch ( \Throwable $e ) {
                 // Log error if deactivation fails
-                if ( \function_exists( '\error_log' ) ) {
-                    \error_log( 'WP Clean Admin Deactivation Error: ' . $e->getMessage() );
-                    \error_log( 'WP Clean Admin Deactivation Error Trace: ' . $e->getTraceAsString() );
-                }
+                wpca_log_error( 'WP Clean Admin Deactivation Error: ' . $e->getMessage() );
+                wpca_log_error( 'WP Clean Admin Deactivation Error Trace: ' . $e->getTraceAsString() );
             }
         }
     );
@@ -169,8 +167,8 @@ function wpca_add_plugin_action_links( $links ) {
 
 // Hook into plugin action links
 if ( \function_exists( '\add_filter' ) && \function_exists( '\plugin_basename' ) ) {
-    $plugin_basename = \plugin_basename( __FILE__ );
-    if ( \is_string( $plugin_basename ) ) {
-        \add_filter( 'plugin_action_links_' . $plugin_basename, 'wpca_add_plugin_action_links' );
+    $wpca_plugin_basename = \plugin_basename( __FILE__ );
+    if ( \is_string( $wpca_plugin_basename ) ) {
+        \add_filter( 'plugin_action_links_' . $wpca_plugin_basename, 'wpca_add_plugin_action_links' );
     }
 }

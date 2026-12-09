@@ -82,6 +82,16 @@ class HelpersTest extends TestCase {
     }
 
     /**
+     * 测试时间格式换算（由组合 trait HelpersFormatTimeTasks 提供）
+     *
+     * @return void
+     */
+    public function test_format_seconds() {
+        $this->assertSame( '', $this->helpers->format_seconds( 0 ) );
+        $this->assertSame( '1 day, 1 hour, 1 minute, 1 second', $this->helpers->format_seconds( 90061 ) );
+    }
+
+    /**
      * 测试 nonce 校验：无效 nonce 返回 false
      *
      * @return void

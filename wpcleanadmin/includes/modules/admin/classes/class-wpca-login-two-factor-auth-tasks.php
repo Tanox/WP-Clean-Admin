@@ -142,10 +142,8 @@ trait LoginTwoFactorAuthTasks {
 
         $secret = $this->get_two_factor_secret( $user_id );
         if ( '' === $secret ) {
-            // 无密钥可校验：记录日志并放行，避免账号被永久锁死
-            if ( function_exists( '\error_log' ) ) {
-                \error_log( 'WPCA Two-Factor: user ' . $user_id . ' has no secret, skipping enforcement.' );
-            }
+            // 无密钥可校验：记录调试日志并放行，避免账号被永久锁死
+            \wpca_log( 'Two-Factor: user ' . $user_id . ' has no secret, skipping enforcement.', 'two-factor' );
 
             return $user;
         }

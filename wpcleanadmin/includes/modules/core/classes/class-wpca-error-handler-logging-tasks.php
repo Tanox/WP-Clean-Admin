@@ -54,6 +54,7 @@ trait ErrorLoggingTasks {
                 );
 
                 if ( function_exists( 'error_log' ) ) {
+                    // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- 仅在 WP_DEBUG_LOG 开启时同步写入 WordPress 调试日志
                     \error_log( $message );
                 }
             }
@@ -76,6 +77,7 @@ trait ErrorLoggingTasks {
      */
     public function log_message( string $message, string $level = 'info', string $file = '', int $line = 0 ) {
         if ( empty( $file ) || $line === 0 ) {
+            // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_debug_backtrace -- 未传 file/line 时回填调用位置，仅取 1 帧且忽略参数
             $backtrace = \debug_backtrace( DEBUG_BACKTRACE_IGNORE_ARGS, 1 );
             if ( isset( $backtrace[0] ) ) {
                 $file = $backtrace[0]['file'] ?? '';

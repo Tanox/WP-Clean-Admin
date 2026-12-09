@@ -72,7 +72,7 @@ class Settings_Menu_Tab {
                         $sub_id        = $item_id . '-submenu';
                         $display_title = \wp_strip_all_tags( $title );
                         /* translators: %s: admin menu item title. */
-                        $show_label    = sprintf( __( 'Show %s', 'wp-clean-admin' ), $display_title );
+                        $show_label = sprintf( __( 'Show %s', 'wp-clean-admin' ), $display_title );
                         /* translators: %d: number of submenu items. */
                         $submenu_label = sprintf( __( '%d submenus', 'wp-clean-admin' ), count( $children ) );
                         ?>
@@ -119,7 +119,7 @@ class Settings_Menu_Tab {
                                         $child_id        = $this->dom_id( $item_id . '-sub', $child_slug, $child_index );
                                         $child_display   = \wp_strip_all_tags( $child_title );
                                         /* translators: %s: admin submenu item title. */
-                                        $child_label     = sprintf( __( 'Show %s', 'wp-clean-admin' ), $child_display );
+                                        $child_label = sprintf( __( 'Show %s', 'wp-clean-admin' ), $child_display );
                                         ?>
                                         <li class="wpca-menu-subitem<?php echo $child_hidden ? ' is-hidden' : ''; ?>"
                                             id="<?php echo \esc_attr( $child_id ); ?>"

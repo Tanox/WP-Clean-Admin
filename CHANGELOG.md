@@ -11,6 +11,13 @@
 - fix(dashboard): 「清理仪表盘」补入 WP 5.3+ 新增的默认挂件 `dashboard_quick_press`、`dashboard_site_health`、`dashboard_php_nag`；此前开启后快速草稿与站点健康仍残留
 - refactor(menu-manager): 删除 `Menu_Manager` 的死代码链 `remove_dashboard_widgets_by_settings()` / `cleanup()` / `cleanup_admin_menu()`——前者读取从未声明的 `menu.dashboard_widgets` 键（恒不执行），后两者全仓无调用方
 - test(resources): 新增 `ResourcesOptimizationTest`，锁定心跳脚本注销（开关开/关、前台/后台）与仪表盘挂件清理清单（现代挂件 + 传统挂件）
+- fix(package): `.gitattributes` 为 `wpcleanadmin/.gitignore`、`phpstan.neon.dist`、`tools/`、`includes/wpca-wordpress-stubs*.php` 增加 `export-ignore`，发布包不再携带测试桩与开发工具
+- fix(submission): `readme.txt` 的 `Tags` 由 6 个减至 5 个，`1.10.2` 升级通知压缩至 188 字节（Plugin Check 按字节计，上限 300）
+- fix(cache): 缓存与日志删除统一改用 `wp_delete_file()`，建目录改用 `wp_mkdir_p()`；`uninstall.php` 改用 `WP_Filesystem` 递归清理 `wpca-cache` / `cache` / `logs`，不再直接 `unlink()` / `rmdir()`
+- fix(bootstrap): 引导阶段 8 处 `error_log()` 收敛到 `wpca_log_error()`；2FA 跳过提示改走 `wpca_log()`；`wp-clean-admin.php` 三个全局变量改 `$wpca_*` 前缀
+- fix(i18n): 菜单 Tab 与参数校验的占位符文案补 `translators:` 注释，`strip_tags()` 全部改用 `wp_strip_all_tags()`，`load_plugin_textdomain()` 以 `phpcs:ignore` 注明 GitHub 分发理由
+- refactor(helpers): `format_seconds()` 拆至 `HelpersFormatTimeTasks` 组合 trait，`class-wpca-helpers-format-tasks.php` 由 198 行降至 170 行；`xmlrpc_enabled` 与原子 `rename()` 等确认项改为就地 `phpcs:ignore` 并注明理由
+- test(helpers): 新增 `format_seconds()` 回归断言（`0` 与 `90061` 两态），并在测试 polyfill 与函数桩中补齐 `_n()` / `wp_strip_all_tags()` / `wp_delete_file()`
 
 ### 新增（Added）
 
@@ -23,7 +30,7 @@
 - docs(governance): 全部开发规范引用改为 `.github/CONTRIBUTING.md`，版本同步声明校验路径同步修正；根 `CONTRIBUTING.md` 不恢复。
 - docs(changelog): 将误置于 1.10.7 的历史条目按事实回归 1.10.2 / 1.10.3 / 1.10.6 段落；纯文档变更不提升插件版本。
 - docs(specs): 全部功能规范统一历史/设计层状态头与 1.10.7 适用基线，补充现行实现边界；修正文档索引中的 specs 基线标注与测试计划权限键 `permissions.restrict_features`。
-- docs(submission): 新增 [`docs/插件提交规范.md`](docs/插件提交规范.md)——提交包口径与 `export-ignore` 缺口、`readme.txt` 元数据规则、WordPress.org 命名政策、Plugin Check 2.2.0 基线（318 条：170 ERROR / 148 WARNING，运行时代码 176 条）与处置分级；`docs/README.md` §1.2/§5/§8 登记，`.github/CONTRIBUTING.md` §9.4 增加指向。
+- docs(submission): 新增 [`docs/插件提交规范.md`](docs/插件提交规范.md)——提交包口径与 `export-ignore` 缺口、`readme.txt` 元数据规则、WordPress.org 命名政策、Plugin Check 2.2.0 基线（修复前 318 条 / P1+P2 清偿后 126 条）与处置分级；`docs/README.md` §1.2/§5/§8 登记，`.github/CONTRIBUTING.md` §9.4 增加指向。
 
 ## [1.11.0] - 2026-12-09
 

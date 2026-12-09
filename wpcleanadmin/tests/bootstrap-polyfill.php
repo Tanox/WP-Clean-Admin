@@ -158,29 +158,3 @@ if ( ! function_exists( 'esc_html' ) ) {
         return $text;
     }
 }
-
-if ( ! function_exists( '__' ) ) {
-    /**
-     * 执行 __。
-     *
-     * @param mixed $text 参数说明.
-     * @param mixed $domain 参数说明.
-     * @return mixed
-     */
-    function __( $text, $domain = '' ) {
-        return $text;
-    }
-}
-
-if ( ! function_exists( 'esc_html__' ) ) {
-    /**
-     * 执行 esc_html__。
-     *
-     * @param mixed $text 参数说明.
-     * @param mixed $domain 参数说明.
-     * @return mixed
-     */
-    function esc_html__( $text, $domain = '' ) {
-        return $text;
-    }
-}
