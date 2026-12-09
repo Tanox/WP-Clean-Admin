@@ -2,7 +2,7 @@
 
 > **Applies to baseline**: 1.11.0 | **Updated**: 2026-12-09 | **Status**: assessment (12 items implemented; landed items marked "implemented", open items kept as proposals)
 > Scope: authoritative `wpcleanadmin/includes/modules/**` plus runtime-loaded root files (`wpca-core-*.php`, `wp-clean-admin.php`, `uninstall.php`); excludes `archive/`, `tests/`, `vendor/`.
-> Method: static code review, cross-reference and local verification. 1.10.7 baseline: PHPUnit **96 tests / 404 assertions**, PHPCS **140 files / 0 violations** (blocking gate), PHP lint **144 files / 0 failures**, JS syntax **7 files / 0 failures**, coverage **22.79% (862/3783) below the 70% threshold and non-blocking**.
+> Method: static code review, cross-reference and local verification. 1.11.0 baseline: PHPUnit **105 tests / 426 assertions**, PHPCS **144 files / 0 violations** (blocking gate), PHP lint **148 files / 0 failures**, JS syntax **7 files / 0 failures**, coverage **22.79% (862/3783) below the 70% threshold and non-blocking**.
 > Open items (coverage re-testing, multisite review, large-site benchmarking, WordPress.org release) are kept as proposals and tracked in [`tasks.md`](tasks.md). The authoritative standard is `.github/CONTRIBUTING.md` (the former root `CONTRIBUTING.md` has been removed); the version comes solely from the root `VERSION`, and documentation-only changes go to `CHANGELOG.md [Unreleased]` without a version bump.
 
 ## Contents
@@ -29,7 +29,7 @@
 | Performance | No settings memoization; unbounded cache scans; per-request glob | **Implemented**: request-level memoization; batched cache cleanup + cron; atomic file cache writes |
 | Security | REST restriction registered too late; unsanitized `.html()` injection | **Implemented**: REST restriction at `rest_api_init`; front-end `.html()`/`alert()` removed; 1.10.7 also fixed composite keys/fixed window for CAPTCHA and failed logins, 2FA meta keys and SQL `prepare` |
 | UX | Duplicate fields, missing ARIA, alert feedback | **Implemented**: unique per-tab rendering + WAI-ARIA + in-page status; now 6 tabs / 32 fields with Menu rendered independently |
-| Docs/tests | Coverage gate and PHPCS gate not enabled | **PHPCS implemented**: 140 files / 0 violations, gate blocking; **coverage still a proposal**: 22.79% < 70%, non-blocking |
+| Docs/tests | Coverage gate and PHPCS gate not enabled | **PHPCS implemented**: 144 files / 0 violations, gate blocking; **coverage still a proposal**: 22.79% < 70%, non-blocking |
 
 ## 2. Priority definitions
 
@@ -67,7 +67,7 @@
 
 ## 8. Engineering governance and docs
 
-- **OPT-012 (P2, partially closed → 1.10.7 update)**: coverage gate tool `tools/check-coverage.php` (default 70%), composer `test:coverage` script and CI `coverage` job are ready, but 1.10.7 measures **22.79% (862/3783) below 70%** so the gate remains **non-blocking** — coverage re-testing stays a proposal (VERIFY-005 / TASK-DOC-012A). **PHPCS implemented**: cleaned to **140 files / 0 violations**, CI `continue-on-error` removed and the gate is blocking (verified in 1.10.7). `docs/openapi.yaml` (OpenAPI 3.1) was added and synced; registered AJAX interfaces corrected from 4 to 5 (adding `wpca_dashboard_stats`). `uninstall.php` clears cron and cache directories, and since 1.10.7 all DELETE statements use `$wpdb->prepare()`. No `wpca/v1` REST routes — the plugin intentionally exposes **5 AJAX actions** only.
+- **OPT-012 (P2, partially closed → 1.10.7 update)**: coverage gate tool `tools/check-coverage.php` (default 70%), composer `test:coverage` script and CI `coverage` job are ready, but 1.10.7 measures **22.79% (862/3783) below 70%** so the gate remains **non-blocking** — coverage re-testing stays a proposal (VERIFY-005 / TASK-DOC-012A). **PHPCS implemented**: cleaned to **144 files / 0 violations**, CI `continue-on-error` removed and the gate is blocking (re-verified in 1.11.0). `docs/openapi.yaml` (OpenAPI 3.1) was added and synced; registered AJAX interfaces corrected from 4 to 5 (adding `wpca_dashboard_stats`). `uninstall.php` clears cron and cache directories, and since 1.10.7 all DELETE statements use `$wpdb->prepare()`. No `wpca/v1` REST routes — the plugin intentionally exposes **5 AJAX actions** only.
 
 ## 9. Roadmap
 
@@ -88,7 +88,7 @@
 | §4~5 OPT-004~005 | TASK-DOC-004~005 | Implemented (archived); VERIFY-003 anonymous REST test archived |
 | §6 OPT-006~008/010 | TASK-DOC-006~008/010, DOC-010A | Implemented (archived); large-site benchmarking VERIFY-008 still a proposal |
 | §7 OPT-009/011 | TASK-DOC-009/011 | Implemented (archived); AJAX lazy skeleton closed by DOC-010A, no longer a residual item |
-| §8 OPT-012 | TASK-DOC-012A (coverage), 012B (PHPCS, archived) | PHPCS implemented (140 files / 0 violations, blocking); coverage 22.79% < 70% non-blocking, kept as a proposal (VERIFY-005 / TASK-DOC-012A) |
+| §8 OPT-012 | TASK-DOC-012A (coverage), 012B (PHPCS, archived) | PHPCS implemented (144 files / 0 violations, blocking); coverage 22.79% < 70% non-blocking, kept as a proposal (VERIFY-005 / TASK-DOC-012A) |
 
 | Doc version | Plugin version | Date | Maintainer | Change summary |
 |-------------|----------------|------|------------|----------------|

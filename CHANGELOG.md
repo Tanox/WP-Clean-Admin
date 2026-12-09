@@ -5,6 +5,13 @@
 
 ## [Unreleased]
 
+### 修复（Fixed）
+
+- fix(resources): 「禁用心跳」在 WP 6.3+ 失效——核心已移除 `wp_enqueue_heartbeat` 入队钩子，仅 `remove_action` 无法阻止 `autosave` / `wp-auth-check` 按需加载 `heartbeat.js`；改为在前后台优化路径同时注销 `heartbeat` 脚本句柄（保留旧版 `remove_action` 兼容），真实 WP 7.1.5 复验后台不再加载该脚本
+- fix(dashboard): 「清理仪表盘」补入 WP 5.3+ 新增的默认挂件 `dashboard_quick_press`、`dashboard_site_health`、`dashboard_php_nag`；此前开启后快速草稿与站点健康仍残留
+- refactor(menu-manager): 删除 `Menu_Manager` 的死代码链 `remove_dashboard_widgets_by_settings()` / `cleanup()` / `cleanup_admin_menu()`——前者读取从未声明的 `menu.dashboard_widgets` 键（恒不执行），后两者全仓无调用方
+- test(resources): 新增 `ResourcesOptimizationTest`，锁定心跳脚本注销（开关开/关、前台/后台）与仪表盘挂件清理清单（现代挂件 + 传统挂件）
+
 ### 新增（Added）
 
 - feat(menu): 「后台菜单管理」支持二级菜单在所属父菜单组内上下移动——设置页为每个子菜单新增 `↑` / `↓` 按钮，保存时按 DOM 顺序写入 `submenu_order`，运行期在 `admin_menu`（优先级 999）对 `$submenu` 按父级分别重排；未登记或新增的子项保持原有相对顺序排在末尾
@@ -16,6 +23,23 @@
 - docs(governance): 全部开发规范引用改为 `.github/CONTRIBUTING.md`，版本同步声明校验路径同步修正；根 `CONTRIBUTING.md` 不恢复。
 - docs(changelog): 将误置于 1.10.7 的历史条目按事实回归 1.10.2 / 1.10.3 / 1.10.6 段落；纯文档变更不提升插件版本。
 - docs(specs): 全部功能规范统一历史/设计层状态头与 1.10.7 适用基线，补充现行实现边界；修正文档索引中的 specs 基线标注与测试计划权限键 `permissions.restrict_features`。
+
+## [1.11.0] - 2026-12-09
+
+### 新增（Added）
+
+- feat(settings): 设置页重排为 8 个 Tab / 7 个 settings section——新增 `access`（访问控制）与 `login`（登录）标签；权限组与登录限流字段进入 Access，验证码与登录页外观字段保留在 Login。32 个字段的 `wpca_settings[group][id]` 存储键不变，已有配置无需迁移
+- test(settings): 新增字段分布回归断言，锁定 General 1 / Cleanup 4 / Performance 5 / Access 7 / Security 4 / Login 7 / Diagnostics 4，以及关键字段的归属 Tab
+
+### 变更（Changed）
+
+- docs(root): 中英文 README、用户指南、安装部署、FAQ、wiki、API 参考、测试计划、功能模块说明与静态原型同步至八 Tab 口径；真实 WordPress + SQLite 视口复验登记为 `docs/tasks.md` 的 VERIFY-010
+
+### 验证（Verification）
+
+- PHPUnit **105 tests / 426 assertions** 全绿（含本轮字段分布断言；同批运行包含并行新增的资源优化回归测试）
+- PHPCS **144 文件 0 违规**；PHP lint **148 文件 0 失败**（含 `tools/`、排除 `vendor/`）；JS 语法 **7 文件 0 失败**；>200 行代码文件 **0**
+- `php tools/version-sync.php` 只读校验通过；`git diff --check` 通过
 
 ## [1.10.7] - 2026-12-09
 

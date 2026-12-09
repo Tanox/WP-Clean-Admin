@@ -197,7 +197,7 @@ The entry is registered under Settings as **Clean Admin** (Chinese UI: **后台�
 - AI-readable summary: [`llms.txt`](llms.txt)
 - Citation metadata: [`CITATION.cff`](CITATION.cff)
 
-**1.10.7 verification baseline (release record)**: PHPUnit **96 tests / 404 assertions**, PHPCS **140 files / 0 violations**, PHP lint **144 files / 0 failures**, JS syntax **7 files / 0 failures**; coverage **22.79% (non-blocking)**. The version-sync check path has been corrected to `.github/CONTRIBUTING.md` and should pass read-only validation after the fix.
+**1.11.0 verification baseline**: PHPUnit **105 tests / 426 assertions**, PHPCS **144 files / 0 violations**, PHP lint **148 files / 0 failures**, JS syntax **7 files / 0 failures**; coverage **22.79% (non-blocking)**. The version-sync check lives in `.github/CONTRIBUTING.md`, and `php tools/version-sync.php` read-only validation passes.
 
 ## Security and Privacy
 

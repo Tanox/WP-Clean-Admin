@@ -197,7 +197,7 @@ add_filter( 'wpca_update_settings', function ( array $settings ): array {
 - AI 检索摘要：[`llms.txt`](llms.txt)
 - 引用元数据：[`CITATION.cff`](CITATION.cff)
 
-**1.10.7 验证基线（发布记录）**：PHPUnit **96 tests / 404 assertions**、PHPCS **140 文件 0 违规**、PHP lint **144 文件 0 失败**、JS 语法 **7 文件 0 失败**；覆盖率 **22.79%（非阻塞）**。版本同步校验路径已修正为 `.github/CONTRIBUTING.md`，修正后应通过只读校验。
+**1.11.0 验证基线**：PHPUnit **105 tests / 426 assertions**、PHPCS **144 文件 0 违规**、PHP lint **148 文件 0 失败**、JS 语法 **7 文件 0 失败**；覆盖率 **22.79%（非阻塞）**。版本同步校验路径为 `.github/CONTRIBUTING.md`，`php tools/version-sync.php` 只读校验通过。
 
 ## 安全与隐私
 

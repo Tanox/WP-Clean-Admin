@@ -83,6 +83,6 @@ prototype/index.html
 
 > 根目录旧版 `update_versions.php` / `update_versions.ps1` 已移除，版本同步仅使用 `tools/version-sync.php`。
 
-## 7. 1.10.7 验证基线
+## 7. 1.11.0 验证基线
 
-发布记录中的基线数据：PHPUnit **96 tests / 404 assertions**、PHPCS **140 文件 0 违规**、PHP lint **144 文件 0 失败**（含 `tools/`，排除 `vendor/`）、JS 语法 **7 文件 0 失败**；覆盖率 **22.79%（非阻塞）**。版本校验路径修正为 `.github/CONTRIBUTING.md` 后，`php tools/version-sync.php` 只读校验应通过；`git diff --check` 也须通过。
+发布记录中的基线数据：PHPUnit **105 tests / 426 assertions**、PHPCS **144 文件 0 违规**、PHP lint **148 文件 0 失败**（含 `tools/`，排除 `vendor/`）、JS 语法 **7 文件 0 失败**；覆盖率 **22.79%（非阻塞）**。版本校验路径修正为 `.github/CONTRIBUTING.md` 后，`php tools/version-sync.php` 只读校验应通过；`git diff --check` 也须通过。

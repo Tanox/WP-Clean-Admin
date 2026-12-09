@@ -49,7 +49,7 @@
 | 运行时入口 | `wp-clean-admin.php` → `plugins_loaded` → `Core::init`；`Core::init` 直接实例化并注册 `Security_Headers`、`Security_Hardening`、`Diagnostics_Health`，另由 `Module_Loader::safe_init()` 加载 `includes/modules/` 登记模块 | `wp-clean-admin.php` / `class-wpca-core.php` / `class-wpca-module-loader.php` |
 | 权威命名空间 | `WPCleanAdmin\Modules\*` | `class-wpca-module-loader.php` 实例化清单 |
 | 自动加载 | `includes/autoload.php`（主）+ 主文件 fallback | 见 §3.2 |
-| 测试 | PHPUnit 9，20 个测试文件；1.10.7 基线 96 tests / 404 assertions | `wpcleanadmin/tests/`、`phpunit.xml.dist` |
+| 测试 | PHPUnit 9，22 个测试文件；1.11.0 基线 105 tests / 426 assertions | `wpcleanadmin/tests/`、`phpunit.xml.dist` |
 | CI | `.github/workflows/ci.yml` | lint / phpcs / phpunit 矩阵 |
 | Release | `.github/workflows/release.yml` | CI 全绿后自动发布 GitHub Release（见 §9.4） |
 
@@ -259,10 +259,10 @@ class Dashboard {
 
 ### 7.1 提交前自检清单（必须逐项确认）
 
-- [ ] `cd wpcleanadmin && composer test` 通过（1.10.7 基线 96 tests / 404 assertions；无全局 PHP 时可用临时 `.tmp/php/php.exe`，不可用时标注「待 CI/PHP 环境验证」）
-- [ ] `composer phpcs` 无新增错误（1.10.7 基线 140 文件 0 违规）
-- [ ] 全量 PHP 语法检查：`find wpcleanadmin tools -name '*.php' -print0 | xargs -0 -n1 php -l`（1.10.7 基线 144 文件 0 失败，排除 `vendor/`）
-- [ ] JS 语法检查：`node --check`（1.10.7 基线 7 文件 0 失败）
+- [ ] `cd wpcleanadmin && composer test` 通过（1.11.0 基线 105 tests / 426 assertions；无全局 PHP 时可用临时 `.tmp/php/php.exe`，不可用时标注「待 CI/PHP 环境验证」）
+- [ ] `composer phpcs` 无新增错误（1.11.0 基线 144 文件 0 违规）
+- [ ] 全量 PHP 语法检查：`find wpcleanadmin tools -name '*.php' -print0 | xargs -0 -n1 php -l`（1.11.0 基线 148 文件 0 失败，排除 `vendor/`）
+- [ ] JS 语法检查：`node --check`（1.11.0 基线 7 文件 0 失败）
 - [ ] 新增/修改的 PHP 文件 ≤ 200 行（当前登记排除项为 0）
 - [ ] 所有新公开方法、类、trait 有 PHPDoc；文件头 `@version` 已更新
 - [ ] 写操作具备 nonce + capability 双校验；输出已转义；SQL 已 `prepare`
@@ -276,7 +276,7 @@ class Dashboard {
 1. 从 `main` 创建短分支，按 §5 提交。
 2. 推送分支并创建 PR，**标题遵循 `<type>: <描述>`**，填写 `.github/PULL_REQUEST_TEMPLATE.md`（变更总结、动机、类型、测试说明）。
 3. CI 自动运行 `.github/workflows/ci.yml`：`php-lint`（PHP 8.1）、`phpcs`、`phpunit`（PHP 7.4/8.0/8.1/8.2/8.3 矩阵）；`main` 上全部 job 成功后由 `.github/workflows/release.yml` 自动发布 Release（见 §9.4）。
-   > `phpcs` 步骤已转为阻塞门禁（1.10.7 本地 140 文件 0 违规）；`coverage` 仍为非阻塞基线（22.79%），达标后再转阻塞。
+   > `phpcs` 步骤已转为阻塞门禁（1.11.0 本地 144 文件 0 违规）；`coverage` 仍为非阻塞基线（22.79%），达标后再转阻塞。
 4. 审查者核对 §7.1 清单，重点关注：公开 API 兼容性、安全基线、与 `docs/specs/` 对应功能规范的一致性、文档同步。
 5. 至少一名维护者批准后合并到 `main`；合并后删除来源分支并 `git push origin main`（若为直推则跳过 PR 步骤）。
 6. 功能变更需在 `CHANGELOG.md` 追加条目；破坏性变更须同步 `docs/` 规范并提升 MAJOR。
