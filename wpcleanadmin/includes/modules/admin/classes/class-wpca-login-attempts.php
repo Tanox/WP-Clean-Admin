@@ -5,7 +5,7 @@
  * 承载登录尝试限制与失败记录逻辑，从 Login 主类抽取。
  *
  * @package WPCleanAdmin
- * @version  1.10.5
+ * @version  1.10.6
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15

@@ -6,7 +6,7 @@
  * 设置页渲染（`Settings_Fields`）与保存校验（`Settings_Validation`）均以此为准。
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
- * @version 1.10.5
+ * @version 1.10.6
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18

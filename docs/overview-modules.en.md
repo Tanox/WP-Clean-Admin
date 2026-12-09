@@ -1,6 +1,6 @@
 # WP Clean Admin — Functional Module Reference
 
-> **Applies to baseline**: 1.10.5 | **Updated**: 2026-12-03 | **Status**: current
+> **Applies to baseline**: 1.10.6 | **Updated**: 2026-12-03 | **Status**: current
 > Authoritative implementation: `wpcleanadmin/includes/modules/**` (legacy root classes are archived and are not an implementation reference). Terminology: `CONTRIBUTING.md` §10. Optimizations: [`optimizations.en.md`](optimizations.en.md).
 
 ## Contents

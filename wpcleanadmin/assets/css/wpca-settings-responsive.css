@@ -1,141 +1,21 @@
 /*
- * WP Clean Admin — Settings Responsive / Animation / State Styles
+ * WP Clean Admin — Settings Responsive / State Styles
  *
- * 同时收纳跨断点共用的表单字段细节，避免主样式文件超过 200 行。
+ * 窄屏沿用核心表单堆叠规则，仅补充标签横滑与状态文案。
  *
  * @package WPCA
- * @version 1.10.5
+ * @version 1.10.6
  */
 
-/* 表单字段细节：跨断点共用，置于媒体查询之前以保持窄屏覆盖顺序。 */
-.wpca-settings-wrap .wpca-tab-content .form-table {
-    margin: 0;
-    border: 0;
-}
-
-.wpca-settings-wrap .wpca-tab-content .form-table tr {
-    border-bottom: 1px solid var(--wpca-line);
-}
-
-.wpca-settings-wrap .wpca-tab-content .form-table tr:last-child {
-    border-bottom: 0;
-}
-
-.wpca-settings-wrap .wpca-tab-content .form-table th,
-.wpca-settings-wrap .wpca-tab-content .form-table td {
-    padding: 18px 0;
-    background: transparent;
-    border: 0;
-    vertical-align: top;
-}
-
-.wpca-settings-wrap .wpca-tab-content .form-table th {
-    width: 220px;
-    color: var(--wpca-ink);
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.5;
-}
-
-.wpca-settings-wrap .wpca-tab-content .form-table td {
-    color: var(--wpca-ink);
-    font-size: 13px;
-}
-
-.wpca-settings-wrap .wpca-tab-content .description {
-    display: block;
-    margin: 6px 0 0;
-    color: var(--wpca-muted);
-    font-size: 12px;
-    line-height: 1.6;
-}
-
-.wpca-settings-wrap .wpca-tab-content select,
-.wpca-settings-wrap .wpca-tab-content input[type="text"],
-.wpca-settings-wrap .wpca-tab-content input[type="number"],
-.wpca-settings-wrap .wpca-tab-content input[type="url"],
-.wpca-settings-wrap .wpca-tab-content textarea {
-    border-color: var(--wpca-line);
-    border-radius: 4px;
-}
-
-.wpca-settings-wrap .wpca-save-message {
-    font-size: 12px;
-    line-height: 1.5;
-}
-
-/* 窄屏改为顶部横滑分组轨，字段面板与保存栏顺序堆叠。 */
-@media screen and (max-width: 960px) {
-    .wpca-settings-wrap .wpca-settings-form {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 16px;
-    }
-
+@media screen and (max-width: 782px) {
     .wpca-settings-wrap .wpca-tabs-nav {
-        grid-column: 1;
-        grid-row: 1;
-        position: static;
-        flex-direction: row;
-        gap: 4px;
-        padding: 6px;
+        flex-wrap: nowrap;
         overflow-x: auto;
-        border-radius: 8px;
         scrollbar-width: thin;
     }
 
     .wpca-settings-wrap .wpca-tab-button {
-        width: auto;
-        min-height: 38px;
         flex: 0 0 auto;
-        padding: 8px 12px;
-        white-space: nowrap;
-    }
-
-    .wpca-settings-wrap .wpca-tab-button.active {
-        box-shadow: inset 0 -3px 0 var(--wpca-accent);
-    }
-
-    .wpca-settings-wrap .wpca-tabs-content {
-        grid-column: 1;
-        grid-row: 2;
-        padding: 22px 20px 24px;
-    }
-
-    .wpca-settings-wrap .wpca-settings-submit {
-        grid-column: 1;
-        grid-row: 3;
-        bottom: 8px;
-    }
-}
-
-@media screen and (max-width: 782px) {
-    .wpca-settings-wrap {
-        padding: 0 10px;
-    }
-
-    .wpca-settings-wrap h1 {
-        font-size: 20px;
-    }
-}
-
-@media screen and (max-width: 600px) {
-    .wpca-settings-wrap .wpca-tabs-content .form-table th,
-    .wpca-settings-wrap .wpca-tabs-content .form-table td {
-        display: block;
-        width: 100%;
-        padding: 0;
-    }
-
-    .wpca-settings-wrap .wpca-tabs-content .form-table tr {
-        padding: 16px 0;
-    }
-
-    .wpca-settings-wrap .wpca-tabs-content .form-table th {
-        padding-bottom: 8px;
-    }
-
-    .wpca-settings-wrap .wpca-tabs-content .form-table td {
-        padding-top: 4px;
     }
 
     .wpca-settings-wrap .wpca-settings-submit {
@@ -143,44 +23,25 @@
         align-items: stretch;
     }
 
-    .wpca-settings-wrap #wpca-save-button.button-primary {
+    .wpca-settings-wrap .wpca-settings-submit .button {
         width: 100%;
     }
-}
 
-@keyframes wpca-fade-in {
-    from {
-        opacity: 0;
-        transform: translateY(6px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
+    /* 核心 forms.css 已在窄屏把 .form-table 行改为块级，这里只收紧左右内边距。 */
+    .wpca-settings-wrap .wpca-tab-content .form-table th,
+    .wpca-settings-wrap .wpca-tab-content .form-table td {
+        padding-left: 0;
+        padding-right: 0;
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .wpca-settings-wrap .wpca-tab-content.active {
-        animation: none;
-    }
-
-    .wpca-settings-wrap .wpca-tab-button {
-        transition: none;
-    }
-}
-
-/* 保存状态文案颜色，沿用同一强调色系。 */
-.wpca-settings-wrap .wpca-saving {
-    color: var(--wpca-accent);
-    font-weight: 600;
-}
-
+.wpca-settings-wrap .wpca-saving,
 .wpca-settings-wrap .wpca-success {
     color: var(--wpca-accent);
     font-weight: 600;
 }
 
 .wpca-settings-wrap .wpca-error {
-    color: #a33a2b;
+    color: #b32d2e;
     font-weight: 600;
 }

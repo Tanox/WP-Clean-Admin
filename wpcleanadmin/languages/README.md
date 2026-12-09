@@ -1,17 +1,17 @@
 # WP Clean Admin - Translation Guide
 
-> **适用基线**：1.10.2　|　**更新日期**：2026-12-08
+> **适用基线**：1.10.6　|　**更新日期**：2026-12-09
 > 本文说明翻译文件结构、维护口径与编译方式；开发规范以根 [`CONTRIBUTING.md`](../../CONTRIBUTING.md) 为准。
 
-## 当前语言包状态（2026-12-08）
+## 当前语言包状态（2026-12-09）
 
 | 文件 | 条目 | 状态 |
 |------|------|------|
 | `wp-clean-admin.pot` | 200 | 当前源码提取模板，覆盖全部 gettext 包装函数 |
-| `wp-clean-admin-zh_CN.po` / `.mo` | 199 / 199 | 100% 已翻译，0 未翻译、0 obsolete |
+| `wp-clean-admin-zh_CN.po` / `.mo` | 200 / 200 | 100% 已翻译，0 未翻译、0 obsolete；简中显示名为「后台优化」 |
 | `wp-clean-admin-en_US.po` / `.mo` | 200 / 200 | 英文镜像与模板同步 |
 
-> 品牌名 `WP Clean Admin` 只保留在 `.pot` 模板中，**不写入任何 `.po/.mo` 的翻译条目**。WordPress 会回退到插件头原文，避免历史上空 `msgstr` 导致插件列表名称空白。
+> 英文品牌名 `WP Clean Admin` 保留在插件头、`.pot` 模板与 `en_US` 镜像中；简体中文显示名统一为「后台优化」，由 `zh_CN` 的 `WP Clean Admin` 条目提供。`zh_CN` 翻译项非空，避免历史上空 `msgstr` 导致插件列表名称空白。
 
 ## 翻译文件结构
 
@@ -26,7 +26,7 @@
 1. **模板先行**：新增或修改源码文案后，先重建 `.pot`，再从模板更新各语言 `.po`，最后编译 `.mo`；不要只改 `.mo`。
 2. **提取函数完整**：模板必须覆盖 `__`、`_e`、`esc_html__`、`esc_html_e`、`esc_attr__`、`esc_attr_e`、`_x`、`_ex`、`_n`、`_nx`，以及 `wpca_get_admin_page_title()` 中的 `$translate()` 调用。
 3. **占位符一致**：`%s`、`%d`、`%1$s` 等占位符与 HTML 标签必须与原文逐一对应；复数条目必须提供 `msgid_plural`。
-4. **品牌名不翻译**：`WP Clean Admin` 不进入 `.po/.mo` 条目，保持插件列表与插件头原文。
+4. **中文显示名**：`WP Clean Admin` 在 `zh_CN.po/.mo` 中译为「后台优化」，`.pot` 与 `en_US` 保留英文原文；含品牌名的中文文案（仪表盘、设置、健康检查、设置页说明）同步使用「后台优化」。
 5. **版本头同步**：`.po/.pot` 的 `Project-Id-Version` 由根 `VERSION` 经 `php tools/version-sync.php --write` 统一维护，不手动改版本号。
 6. **提交前校验**：确认 `.po` 100% translated、0 obsolete，`.mo` 条目数与 `.po` 一致，占位符校验 0 差异。
 

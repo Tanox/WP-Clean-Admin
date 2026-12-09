@@ -1,116 +1,87 @@
 /*
  * WP Clean Admin — Settings Page Styles
  *
- * 控制台式设置面板：左侧分组轨 + 单字段面板 + 贴底保存栏。
- * 保留全部语义 ID 与 DOM 结构，仅通过样式重排信息层级。
+ * 继承 WordPress 后台原生视觉：核心配色变量、原生表单表格与按钮样式。
+ * 保留全部语义 ID 与 DOM 结构，仅重排信息层级。
  *
- * @version 1.10.5
+ * @version 1.10.6
  */
 
 .wpca-settings-wrap {
-    --wpca-ink: #1e2724;
-    --wpca-muted: #4f5d56;
-    --wpca-canvas: #f4f5f1;
-    --wpca-surface: #fff;
-    --wpca-line: #d9ded7;
-    --wpca-accent: #2f6f5e;
-    --wpca-accent-tint: #eaf3ef;
+    --wpca-accent: var(--wp-admin-theme-color, #3858e9);
+    --wpca-line: #c3c4c7;
+    --wpca-ink: #1d2327;
+    --wpca-muted: #646970;
 
-    max-width: 1280px;
-    margin: 0 auto;
     color: var(--wpca-ink);
-}
-
-.wpca-settings-wrap h1 {
-    margin: 8px 0 0;
-    font-size: 22px;
-    font-weight: 650;
-    letter-spacing: -0.01em;
 }
 
 .wpca-settings-wrap .wpca-settings-form {
-    display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
-    gap: 20px 24px;
-    align-items: start;
-    margin-top: 20px;
+    margin-top: 14px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
 }
 
-/* 让导航轨与内容面板成为同一网格的直接子项，不新增 DOM。 */
 .wpca-settings-wrap .wpca-settings-tabs {
-    display: contents;
+    display: block;
 }
 
+/* 与核心 .nav-tab-wrapper 一致的水平分组标签。 */
 .wpca-settings-wrap .wpca-tabs-nav {
-    grid-column: 1;
-    grid-row: 1;
-    position: sticky;
-    top: 32px;
     display: flex;
-    flex-direction: column;
-    gap: 4px;
-    margin: 0;
-    padding: 8px;
-    background: var(--wpca-surface);
-    border: 1px solid var(--wpca-line);
-    border-radius: 10px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    margin: 0 0 18px;
+    padding-top: 9px;
+    border-bottom: 1px solid var(--wpca-line);
 }
 
 .wpca-settings-wrap .wpca-tab-button {
-    width: 100%;
-    min-height: 44px;
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 10px;
-    padding: 10px 12px;
-    background: transparent;
-    border: 0;
-    border-radius: 6px;
-    color: var(--wpca-muted);
+    margin: 0 0 0 4px;
+    padding: 5px 10px;
+    border: 1px solid var(--wpca-line);
+    border-bottom: 0;
+    background: #dcdcde;
+    color: #50575e;
     cursor: pointer;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
-    letter-spacing: 0.01em;
-    text-align: left;
-    transition: background-color 0.16s ease, color 0.16s ease;
+    line-height: 1.7;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.wpca-settings-wrap .wpca-tab-button:first-child {
+    margin-left: 0;
 }
 
 .wpca-settings-wrap .wpca-tab-button:hover {
-    background: var(--wpca-canvas);
-    color: var(--wpca-ink);
+    background: #fff;
+    color: #3c434a;
 }
 
 .wpca-settings-wrap .wpca-tab-button.active {
-    background: var(--wpca-accent-tint);
-    color: var(--wpca-ink);
-    box-shadow: inset 3px 0 0 var(--wpca-accent);
+    margin-bottom: -1px;
+    border-bottom: 1px solid #f0f0f1;
+    background: #f0f0f1;
+    color: #000;
 }
 
 .wpca-settings-wrap .wpca-tab-button:focus-visible {
-    outline: 2px solid var(--wpca-accent);
-    outline-offset: 2px;
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 var(--wp-admin-border-width-focus, 1.5px) var(--wpca-accent);
 }
 
 .wpca-settings-wrap .wpca-tab-button .dashicons {
-    width: 17px;
-    height: 17px;
-    font-size: 17px;
-    color: var(--wpca-muted);
-}
-
-.wpca-settings-wrap .wpca-tab-button.active .dashicons {
-    color: var(--wpca-accent);
+    display: none;
 }
 
 .wpca-settings-wrap .wpca-tabs-content {
-    grid-column: 2;
-    grid-row: 1;
     min-width: 0;
-    padding: 28px 32px 32px;
-    background: var(--wpca-surface);
-    border: 1px solid var(--wpca-line);
-    border-radius: 10px;
-    box-shadow: 0 1px 0 rgba(30, 39, 36, 0.04);
 }
 
 .wpca-settings-wrap .wpca-tab-content {
@@ -123,63 +94,25 @@
 
 .wpca-settings-wrap .wpca-tab-content.active {
     display: block;
-    animation: wpca-fade-in 0.24s ease;
 }
 
 .wpca-settings-wrap .wpca-tab-content > h2 {
-    margin: 0;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--wpca-line);
-    color: var(--wpca-ink);
+    margin: 0 0 12px;
     font-size: 20px;
-    font-weight: 650;
-    letter-spacing: -0.01em;
-    line-height: 1.3;
+    font-weight: 600;
+    line-height: 1.4;
 }
 
 .wpca-settings-wrap .wpca-tab-content > p {
-    margin: 10px 0 24px;
+    margin: 0 0 16px;
     color: var(--wpca-muted);
-    font-size: 13px;
-    line-height: 1.6;
 }
-
-/* 表单字段细节与状态样式集中在 wpca-settings-responsive.css 的前置段落。 */
 
 .wpca-settings-wrap .wpca-settings-submit {
-    grid-column: 2;
-    grid-row: 2;
-    position: sticky;
-    bottom: 16px;
-    z-index: 5;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin: 0;
-    padding: 12px 16px;
-    background: rgba(255, 255, 255, 0.96);
-    border: 1px solid var(--wpca-line);
-    border-radius: 10px;
-    box-shadow: 0 8px 24px rgba(30, 39, 36, 0.08);
-}
-
-.wpca-settings-wrap #wpca-save-button.button-primary {
-    min-height: 38px;
-    padding: 6px 20px;
-    background: var(--wpca-accent);
-    border-color: var(--wpca-accent);
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.wpca-settings-wrap #wpca-save-button.button-primary:hover,
-.wpca-settings-wrap #wpca-save-button.button-primary:focus {
-    background: #245a4c;
-    border-color: #245a4c;
-}
-
-.wpca-settings-wrap #wpca-save-button.button-primary:focus-visible {
-    outline: 2px solid var(--wpca-accent);
-    outline-offset: 2px;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--wpca-line);
 }

@@ -3,6 +3,33 @@
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `WPCA_VERSION` 为派生声明。
 > 变更格式见 `CONTRIBUTING.md` §5；版本更新与同步流程见 `CONTRIBUTING.md` §9 与 [`docs/版本管理规范.md`](docs/版本管理规范.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。
 
+## [1.10.6] - 2026-12-09
+
+### 变更（Changed）
+
+- ui(settings): 设置页改为继承 WordPress 后台原生风格——水平 nav-tab 式分组、核心 `form-table` 与 `button-primary`，强调色与焦点框跟随 `--wp-admin-theme-color` 等后台配色变量；移除自定义绿色、卡片阴影、左侧轨与 sticky 保存栏
+- refactor(css): 重置 `wpca-admin.css` 遗留的卡片边框与内边距，避免非原生外观；两份设置样式收敛为 118 / 47 行
+- build: 根 `VERSION` 同步至 `1.10.6`，全部受管声明一致
+
+### 验证（Verification）
+
+- 真实 WordPress 7.1.5 + SQLite：1440px 与 390px 视口复验原生水平 Tabs、表单表格块级堆叠与全宽原生按钮；Tab 切换正常、控制台 0 错误，保存按钮继承后台主题色 `rgb(56, 88, 233)`
+- `php tools/version-sync.php` 只读校验通过；PHPUnit **78 tests / 344 assertions** 全绿、PHPCS **132 文件 0 违规**、PHP lint **138 文件 0 失败**（含 `tools/`，排除 `vendor/`）、JS 语法 **7 文件 0 失败**、`git diff --check` 通过
+- 覆盖率基线未变，仍为 **22.79%（862/3783 statements）**，低于 70% 阈值，继续作为非阻塞基线保留
+
+## [1.10.6] - 2026-12-09
+
+### 变更（Changed）
+
+- i18n: 简体中文显示名由「后台清理」改为「后台优化」；`wp-clean-admin-zh_CN.po` 新增 `WP Clean Admin` 条目并译为「后台优化」，同步仪表盘、设置、健康检查与设置页说明中的品牌名，重新编译 `wp-clean-admin-zh_CN.mo`
+- docs: `README.md`、`docs/项目概述.md` 与 `wpcleanadmin/languages/README.md` 标注中文名「后台优化」；英文品牌名 `WP Clean Admin` 在插件头、`.pot` 与 `en_US` 镜像中保持不变
+- build: 根 `VERSION` 提升至 `1.10.6`，运行 `php tools/version-sync.php --write` 同步 157 个受管版本声明
+
+### 验证（Verification）
+
+- `wp-clean-admin-zh_CN.mo` 实测：`WP Clean Admin` / `Clean Admin` → `后台优化`，`WP Clean Admin Dashboard` / `Settings` / `health check` → `后台优化仪表盘` / `后台优化设置` / `后台优化健康检查`，共 201 条（含 header）
+- `php tools/version-sync.php` 与 `git diff --check` 通过；PHP lint **135 文件 0 失败**、JS `node --check` **6 文件 0 失败**、PHPUnit **78 tests / 344 assertions** 全绿
+
 ## [1.10.5] - 2026-12-09
 
 ### 变更（Changed）

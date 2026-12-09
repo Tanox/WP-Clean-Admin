@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Clean Admin 1.10.5\n"
+"Project-Id-Version: WP Clean Admin 1.10.6\n"
 "Report-Msgid-Bugs-To: https://github.com/sutchan/WP-Clean-Admin\n"
 "POT-Creation-Date: 2026-12-07 22:00+0800\n"
 "PO-Revision-Date: 2026-12-07 22:00+0800\n"
@@ -103,7 +103,7 @@ msgstr "验证码"
 
 #: includes/modules/admin/settings/class-wpca-settings-registration-tasks.php:31
 msgid "Clean Admin"
-msgstr "后台清理"
+msgstr "后台优化"
 
 #: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:83
 msgid "Clean Admin Bar"
@@ -131,19 +131,19 @@ msgstr "配置内置的站点健康诊断。"
 
 #: includes/modules/admin/settings/class-wpca-settings-render-tasks.php:31
 msgid "Configure cleanup settings for WP Clean Admin plugin."
-msgstr "配置 WP Clean Admin 插件的清理设置。"
+msgstr "配置后台优化插件的清理设置。"
 
 #: includes/modules/admin/settings/class-wpca-settings-render-tasks.php:27
 msgid "Configure general settings for WP Clean Admin plugin."
-msgstr "配置 WP Clean Admin 插件的基础设置。"
+msgstr "配置后台优化插件的基础设置。"
 
 #: includes/modules/admin/settings/class-wpca-settings-render-tasks.php:35
 msgid "Configure performance optimization settings for WP Clean Admin plugin."
-msgstr "配置 WP Clean Admin 插件的性能优化设置。"
+msgstr "配置后台优化插件的性能优化设置。"
 
 #: includes/modules/admin/settings/class-wpca-settings-render-tasks.php:39
 msgid "Configure security settings for WP Clean Admin plugin."
-msgstr "配置 WP Clean Admin 插件的安全设置。"
+msgstr "配置后台优化插件的安全设置。"
 
 #: includes/modules/admin/settings/class-wpca-settings-field-definitions.php:79
 msgid "Critical"
@@ -800,17 +800,21 @@ msgstr "警告"
 msgid "WordPress version is below the supported 5.0."
 msgstr "WordPress 版本低于支持的 5.0。"
 
+#. Simplified Chinese display name for the plugin.
+msgid "WP Clean Admin"
+msgstr "后台优化"
+
 #: includes/wpca-core-admin-functions.php:125
 msgid "WP Clean Admin Dashboard"
-msgstr "WP Clean Admin 仪表盘"
+msgstr "后台优化仪表盘"
 
 #: includes/modules/core/classes/class-wpca-diagnostics-health.php:126
 msgid "WP Clean Admin health check"
-msgstr "WP Clean Admin 健康检查"
+msgstr "后台优化健康检查"
 
 #: includes/wpca-core-admin-functions.php:126
 msgid "WP Clean Admin Settings"
-msgstr "WP Clean Admin 设置"
+msgstr "后台优化设置"
 
 #: includes/modules/core/classes/class-wpca-diagnostics-health-checks-tasks.php:55
 msgid ""

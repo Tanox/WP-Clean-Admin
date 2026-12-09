@@ -1,6 +1,6 @@
 # WP Clean Admin 贡献与开发规范
 
-> **状态**：权威（本项目开发规范的唯一来源）　|　**适用基线**：1.10.5　|　**生效日期**：2026-11-07
+> **状态**：权威（本项目开发规范的唯一来源）　|　**适用基线**：1.10.6　|　**生效日期**：2026-11-07
 > **维护者**：Tanox　|　**仓库**：https://github.com/sutchan/WP-Clean-Admin
 
 本文档定义 WP Clean Admin 的编码风格、命名约定、目录组织、提交信息格式、分支管理、代码审查流程、测试、版本管理与发布流程。**所有贡献者（含 AI 助手）在修改代码或文档前必须阅读本文**。
@@ -44,7 +44,7 @@
 
 | 项 | 值 | 来源 |
 |----|-----|------|
-| 插件版本 | `1.10.5` | 根 `VERSION`（派生到插件头 `Version:` 与 `WPCA_VERSION`） |
+| 插件版本 | `1.10.6` | 根 `VERSION`（派生到插件头 `Version:` 与 `WPCA_VERSION`） |
 | 最低 PHP | 7.4 | 插件头 `Requires PHP` / `composer.json` |
 | 最低 WordPress | 5.0 | 插件头 `Requires at least` |
 | Text Domain | `wp-clean-admin` | 插件头 / 常量 `WPCA_TEXT_DOMAIN` |
