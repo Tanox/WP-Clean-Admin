@@ -120,19 +120,6 @@ function wpca_sync_declarations( string $root, string $version, bool $write, arr
 		$updated
 	);
 
-	// Prototype: title comment and footer.
-	wpca_apply_patterns(
-		$root . '/prototype/index.html',
-		array(
-			array( '/(?<prefix>重构版 v)(?<version>[0-9]+\.[0-9]+\.[0-9]+)/', -1 ),
-			array( '~(?<prefix><p id="footer-upgrade"[^>]*>版本\s+)(?<version>[0-9]+\.[0-9]+\.[0-9]+)(?<suffix></p>)~', -1 ),
-		),
-		$version,
-		$write,
-		$errors,
-		$updated
-	);
-
 	// Governance docs.
 	wpca_apply_patterns(
 		$root . '/AGENTS.md',
