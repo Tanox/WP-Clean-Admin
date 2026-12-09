@@ -3,6 +3,20 @@
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `WPCA_VERSION` 为派生声明。
 > 变更格式见 `CONTRIBUTING.md` §5；版本更新与同步流程见 `CONTRIBUTING.md` §9 与 [`docs/版本管理规范.md`](docs/版本管理规范.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。
 
+## [1.10.5] - 2026-12-09
+
+### 变更（Changed）
+
+- ui(settings): 设置页重排为控制台式面板——桌面 220px 左侧分组轨 + 右侧单字段面板 + sticky 保存栏；≤960px 改为顶部横滑分组轨，≤600px 表单行改块级堆叠、保存按钮全宽；保留全部语义 ID 与 DOM 结构，仅通过样式重排信息层级
+- refactor(css): 遵守 200 行拆分红线，将跨断点共用的表单字段与状态样式归入 `wpca-settings-responsive.css` 前置段；两份样式分别为 185 / 186 行，渲染顺序与公开行为不变
+- build: 根 `VERSION` 提升至 `1.10.5`，运行 `php tools/version-sync.php --write` 同步 157 个受管版本声明
+
+### 验证（Verification）
+
+- 真实 WordPress 7.1.5 + SQLite：1440px 视口实测网格 `220px + 974px`、390px 单列横滑 Tabs 与块级字段行、Tab 切换正常、控制台 0 错误；安全 Tab 滚动后全局保存栏固定在视口底部 8px（菜单 Tab 隐藏全局保存栏属既有行为）
+- `php tools/version-sync.php` 只读校验通过；PHPUnit **78 tests / 344 assertions** 全绿、PHPCS **132 文件 0 违规**、PHP lint **138 文件 0 失败**（含 `tools/`，排除 `vendor/`）、JS 语法 **7 文件 0 失败**、`git diff --check` 通过
+- 覆盖率仍为 **22.79%（862/3783 statements）**，低于 70% 阈值，继续作为非阻塞基线保留
+
 ## [1.10.4] - 2026-12-09
 
 ### 新增（Added）

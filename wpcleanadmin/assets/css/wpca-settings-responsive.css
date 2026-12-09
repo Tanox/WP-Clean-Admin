@@ -1,9 +1,68 @@
 /*
  * WP Clean Admin — Settings Responsive / Animation / State Styles
  *
+ * 同时收纳跨断点共用的表单字段细节，避免主样式文件超过 200 行。
+ *
  * @package WPCA
  * @version 1.10.5
  */
+
+/* 表单字段细节：跨断点共用，置于媒体查询之前以保持窄屏覆盖顺序。 */
+.wpca-settings-wrap .wpca-tab-content .form-table {
+    margin: 0;
+    border: 0;
+}
+
+.wpca-settings-wrap .wpca-tab-content .form-table tr {
+    border-bottom: 1px solid var(--wpca-line);
+}
+
+.wpca-settings-wrap .wpca-tab-content .form-table tr:last-child {
+    border-bottom: 0;
+}
+
+.wpca-settings-wrap .wpca-tab-content .form-table th,
+.wpca-settings-wrap .wpca-tab-content .form-table td {
+    padding: 18px 0;
+    background: transparent;
+    border: 0;
+    vertical-align: top;
+}
+
+.wpca-settings-wrap .wpca-tab-content .form-table th {
+    width: 220px;
+    color: var(--wpca-ink);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.wpca-settings-wrap .wpca-tab-content .form-table td {
+    color: var(--wpca-ink);
+    font-size: 13px;
+}
+
+.wpca-settings-wrap .wpca-tab-content .description {
+    display: block;
+    margin: 6px 0 0;
+    color: var(--wpca-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.wpca-settings-wrap .wpca-tab-content select,
+.wpca-settings-wrap .wpca-tab-content input[type="text"],
+.wpca-settings-wrap .wpca-tab-content input[type="number"],
+.wpca-settings-wrap .wpca-tab-content input[type="url"],
+.wpca-settings-wrap .wpca-tab-content textarea {
+    border-color: var(--wpca-line);
+    border-radius: 4px;
+}
+
+.wpca-settings-wrap .wpca-save-message {
+    font-size: 12px;
+    line-height: 1.5;
+}
 
 /* 窄屏改为顶部横滑分组轨，字段面板与保存栏顺序堆叠。 */
 @media screen and (max-width: 960px) {

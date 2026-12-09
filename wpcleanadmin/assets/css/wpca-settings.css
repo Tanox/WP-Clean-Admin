@@ -144,56 +144,7 @@
     line-height: 1.6;
 }
 
-.wpca-settings-wrap .wpca-tab-content .form-table {
-    margin: 0;
-    border: 0;
-}
-
-.wpca-settings-wrap .wpca-tab-content .form-table tr {
-    border-bottom: 1px solid var(--wpca-line);
-}
-
-.wpca-settings-wrap .wpca-tab-content .form-table tr:last-child {
-    border-bottom: 0;
-}
-
-.wpca-settings-wrap .wpca-tab-content .form-table th,
-.wpca-settings-wrap .wpca-tab-content .form-table td {
-    padding: 18px 0;
-    background: transparent;
-    border: 0;
-    vertical-align: top;
-}
-
-.wpca-settings-wrap .wpca-tab-content .form-table th {
-    width: 220px;
-    color: var(--wpca-ink);
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.5;
-}
-
-.wpca-settings-wrap .wpca-tab-content .form-table td {
-    color: var(--wpca-ink);
-    font-size: 13px;
-}
-
-.wpca-settings-wrap .wpca-tab-content .description {
-    display: block;
-    margin: 6px 0 0;
-    color: var(--wpca-muted);
-    font-size: 12px;
-    line-height: 1.6;
-}
-
-.wpca-settings-wrap .wpca-tab-content select,
-.wpca-settings-wrap .wpca-tab-content input[type="text"],
-.wpca-settings-wrap .wpca-tab-content input[type="number"],
-.wpca-settings-wrap .wpca-tab-content input[type="url"],
-.wpca-settings-wrap .wpca-tab-content textarea {
-    border-color: var(--wpca-line);
-    border-radius: 4px;
-}
+/* 表单字段细节与状态样式集中在 wpca-settings-responsive.css 的前置段落。 */
 
 .wpca-settings-wrap .wpca-settings-submit {
     grid-column: 2;
@@ -231,9 +182,4 @@
 .wpca-settings-wrap #wpca-save-button.button-primary:focus-visible {
     outline: 2px solid var(--wpca-accent);
     outline-offset: 2px;
-}
-
-.wpca-settings-wrap .wpca-save-message {
-    font-size: 12px;
-    line-height: 1.5;
 }
