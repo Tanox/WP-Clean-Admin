@@ -1,3 +1,6 @@
+# WP Clean Admin 架构设计规范
+
+> **状态**：历史/设计层规范　|　**适用基线**：1.10.7　|　**更新日期**：2026-12-09
 > **历史/设计层规格提示（1.10.7）**：本文记录当时架构设计，不代表当前运行期；当前实现以 `wpcleanadmin/includes/modules/` 为准，机器可读接口契约以 [`docs/openapi.yaml`](../../openapi.yaml) 为准。数据库备份、恢复、表优化、Elementor/主题模板模块、严格 CSP 与自定义 REST 路由均未实现或已移除。
 
 ## Context

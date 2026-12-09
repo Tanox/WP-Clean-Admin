@@ -50,7 +50,7 @@
 
 | 目录 | 内容 | 规则 |
 |------|------|------|
-| [`specs/`](specs/) | 功能规范（原 `openspec/specs/`，1.9.17 基线） | 规范/需求基线，版本以根 `VERSION` 为准 |
+| [`specs/`](specs/) | 功能规范（原 `openspec/specs/`，历史设计层，已统一标注 1.10.7 现行边界） | 规范/需求基线；现行实现以 `wpcleanadmin/includes/modules/` 与 `docs/openapi.yaml` 为准 |
 | [`changes/`](changes/) | 变更提案（原 `openspec/changes/`） | 提案记录，完成后移入 `archive/` |
 | [`docs/archive/`](archive/) | 归档的规范文档与旧提案（原 `openspec/archive/`） | **只读历史归档**，不作为当前事实依据 |
 | [`project.md`](project.md) / [`spec-config.yaml`](spec-config.yaml) / [`spec-changelog.md`](spec-changelog.md) | 原 OpenSpec 项目上下文、工具配置、规范文档变更记录 | 历史快照/配置，规范文档变更记录已停更 |
@@ -133,7 +133,7 @@
 
 | 路径 | 职责 | 状态 |
 |------|------|------|
-| [`specs/`](specs/) | 已确立的功能规范（1.9.17 基线） | 需求/设计基线 |
+| [`specs/`](specs/) | 已确立的功能规范（历史设计层，统一标注 1.10.7 现行边界） | 需求/设计基线；现行实现以模块代码与 OpenAPI 为准 |
 | [`changes/`](changes/) | 进行中的变更提案 | 提案记录 |
 | [`archive/`](archive/) | 归档的旧提案与规范文档 | 只读历史 |
 | [`project.md`](project.md) | 原 OpenSpec 项目上下文 | 1.9.17 历史快照 |
@@ -182,6 +182,7 @@
 
 | 文档版本 | 适用插件版本 | 日期 | 维护人 | 变更摘要 |
 |----------|--------------|------|--------|----------|
+| 1.6 | 1.10.7 | 2026-12-09 | Tanox | 全部功能规范统一历史/设计层状态头、适用基线与现行实现边界；修正 specs 基线标注与测试计划权限键（纯文档变更，不 bump 版本） |
 | 1.5 | 1.10.7 | 2026-12-09 | Tanox | 规范唯一来源改为 `.github/CONTRIBUTING.md`（根副本删除）；去重文档地图、登记 8 份英文镜像与版本/临时文件规范行；同步 1.10.7 验证口径（纯文档变更，不 bump 版本） |
 | 1.4 | 1.10.6 | 2026-12-09 | Tanox | 合并原 `openspec/` 到 `docs/specs`、`docs/changes`、`docs/archive`，废止 OPENSPEC 标记；新增 §6 规范与提案流程 |
 | 1.3 | 1.9.19 | 2026-12-06 | Tanox | 登记 `版本管理规范.md`；版本标注与同步规则改为根 `VERSION` 单一来源 |

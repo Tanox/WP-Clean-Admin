@@ -1,3 +1,8 @@
+# WP Clean Admin 诊断规范
+
+> **状态**：历史/设计层规范　|　**适用基线**：1.10.7　|　**更新日期**：2026-12-09
+> **现行边界**：本文保留当时需求正文；当前 `Diagnostics_Health` 仅实现 6 项检查：`php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open`，报告缓存 12 小时（transient `wpca_health_report`）。MySQL、内存、文件权限、SSL、缓存状态及单项手动检查未实现。
+
 ## 设计参考
 
 ### 架构设计

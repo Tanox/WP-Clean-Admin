@@ -10,6 +10,7 @@
 - docs(root): 同步根文档与 1.10.7 代码事实：统一中文显示名「后台优化」、设置六 Tab / 32 字段、5 个 AJAX action、六项诊断规则、CSP / GD / 2FA / 登录隔离与数据库只读边界；中英文 README 与项目介绍页保持一致。
 - docs(governance): 全部开发规范引用改为 `.github/CONTRIBUTING.md`，版本同步声明校验路径同步修正；根 `CONTRIBUTING.md` 不恢复。
 - docs(changelog): 将误置于 1.10.7 的历史条目按事实回归 1.10.2 / 1.10.3 / 1.10.6 段落；纯文档变更不提升插件版本。
+- docs(specs): 全部功能规范统一历史/设计层状态头与 1.10.7 适用基线，补充现行实现边界；修正文档索引中的 specs 基线标注与测试计划权限键 `permissions.restrict_features`。
 
 ## [1.10.7] - 2026-12-09
 
