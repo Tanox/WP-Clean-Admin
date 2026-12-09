@@ -24,16 +24,19 @@
 
 - refactor(style): 全仓 PHP 文件的缩进统一为 4 空格（CONTRIBUTING §4 约定），消除 8 个文件中的 Tab / 空格混用
 - refactor(build): `phpcs.xml.dist` 的 `WordPress.Security.EscapeOutput.OutputNotEscaped` 豁免改为按路径限定（仅 `tools/`），插件运行期代码仍受该安全 sniff 全量约束
+- refactor(login): 按 CONTRIBUTING §4.5「组合 trait」范式将 `Login_Captcha` 拆出 `LoginCaptchaStorageTasks`（180 + 77 行），公开 API 不变
+- refactor(test): transient 测试桩拆至 `wp-polyfill-core-part3.php`；新增测试按职责拆分为 `LoginIsolationTest` / `LoginAttemptsIsolationTest` 与 `PermissionsRestrictionTest` / `PermissionsFeatureFilterTest`，>200 行 PHP 文件数保持 **0**
 
 ### 文档（Docs）
 
 - docs(api): 中英文 API 文档与 `docs/openapi.yaml` 的已注册 AJAX 接口由 4 个更正为 5 个（补 `wpca_dashboard_stats`），并补充该接口的请求 / 响应契约
 - docs(permissions): 中英文模块说明补录 `permissions.restrict_features` 设置键
+- docs(tasks): 清理任务清单当前状态，同步 `[Unreleased]` 验证口径并修正 P1 优先级表遗漏 `WPORG-001`；历史进度日志保持不变
 
 ### 验证（Verification）
 
 - PHPUnit **94 tests / 398 assertions** 全绿（新增 15 项回归测试：验证码指纹隔离、登录复合键与固定窗口、权限过滤门控、版本 / URL 兜底、引用泄漏）
-- PHPCS **135 文件 0 违规**（较此前 132 文件新增纳入 3 个文件）；PHP lint 全仓 0 失败；`php tools/version-sync.php` 只读校验通过
+- PHPCS **139 文件 0 违规**（较此前 132 文件新增纳入 `wp-clean-admin.php`、`uninstall.php` 与拆分后的新文件）；PHP lint **143 文件 0 失败**；`php tools/version-sync.php` 只读校验通过；`git diff --check` 通过；>200 行 PHP 文件数 **0**
 - docs(changelog): 合并重复的 `1.10.6` 段落，并将错置于 `1.10.2` 与 `1.10.1` 之间的 `[Unreleased]` 复位至文件顶部
 - docs(install): 中英文安装指南的包校验示例由 `Version: 1.9.18` 更新为当前 `Version: 1.10.6`
 - docs(faq): 中英文 FAQ 的验证码条目与 1.10.2 实现对齐——GD 缺失时 `Login_Captcha::init()` 不注册 `login_form` / `authenticate` 钩子，既不显示也不强制校验，不再错误描述为「拒绝未提供验证码的请求」
