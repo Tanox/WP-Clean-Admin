@@ -35,7 +35,7 @@
 
 1. Recommended: download `admin-kit-chan.zip` from GitHub Releases (published automatically by `release.yml` once CI is green).
 2. Development/testing: check out the `main` branch and run `composer install --no-dev` inside `wpcleanadmin/` (requires a local PHP/Composer setup).
-3. Validation: confirm the package contains `admin-kit-chan.php` (`Version: 1.10.7`), `includes/autoload.php`, `includes/modules/` and `uninstall.php`. A package missing any of these is incomplete.
+3. Validation: confirm the package contains `admin-kit-chan.php` (`Version: 1.11.2`), `includes/autoload.php`, `includes/modules/` and `uninstall.php`. A package missing any of these is incomplete.
 
 ## 3. Standard Installation
 
@@ -128,7 +128,7 @@ sequenceDiagram
 | Staging | Same-version Release zip as production | Copy production configuration with sensitive data redacted; enable diagnostics `show_warnings` | Same PHP/WP version as production; `#wpca-health-notice` respects severity filters |
 | Production (single site) | Release zip uploaded through the admin | Enable only verified switches; `WP_DEBUG=false` | First-screen performance, login flow, REST/captcha behaviour, site-level backup/restore process run by operations tools |
 | Production (multisite) | Network activation or per-site activation | `Helpers::is_network_activated()` provides network-activation detection; settings are stored per site | Each site's `wpca_settings` is independent; verify roles and menu customization per site; do not assume network-wide unified settings |
-| CI | `composer install` + `composer test/phpstan/phpcs` | Uses `phpunit.xml.dist` / `phpstan.neon.dist` / `phpcs.xml.dist` | 1.10.7 gate record is in §6; `Coverage Gate` remains a non-blocking baseline |
+| CI | `composer install` + `composer test/phpstan/phpcs` | Uses `phpunit.xml.dist` / `phpstan.neon.dist` / `phpcs.xml.dist` | 1.11.2 gate record is in §6; `Coverage Gate` remains a non-blocking baseline |
 
 > Always use the same package version across environments; configuration differences are managed through WordPress options rather than environment-variable branches in code.
 
@@ -145,7 +145,7 @@ sequenceDiagram
 | Diagnostics checks | Open the Diagnostics tab | Six checks (see user guide §6.5) and the 12-hour report cache are visible |
 | Uninstall cleanup | Delete the plugin on a test site, then inspect options/usermeta | `wpca_%` keys are removed; cron events, cache directory and log directory contents are cleaned up |
 
-1.10.7 release gates (documented baseline, not re-run during this documentation edit): PHPUnit 96/404, PHPCS 140/0, lint 144/0, JS 7/0; coverage 22.79% is non-blocking.
+1.11.2 release gates (documented baseline, not re-run during this documentation edit): PHPUnit 108/431, PHPCS 147/0, lint 151/0, JS 7/0; coverage 29.53% is non-blocking.
 
 ## 7. Upgrade, Rollback and Uninstall
 
@@ -158,6 +158,7 @@ sequenceDiagram
 
 | Document version | Applies to plugin version | Date | Maintainer | Summary |
 |------------------|---------------------------|------|------------|---------|
+| 1.6 | 1.11.2 | 2026-12-10 | Tanox | Synced to the 1.11.2 baseline (Admin Kit Chan / admin-kit-chan, 108/431, 147/0, 151/0, Plugin Check 0 findings); documentation-only, no version bump |
 | 1.5 | 1.10.7 | 2026-12-09 | Tanox | Version example updated to 1.10.7; added WP-CLI installation and 32-field defaults; corrected GD behaviour, permission keys, cache TTL, uninstall cleanup and verification baseline; removed database backup promises |
 | 1.4 | 1.10.0 | 2026-12-07 | Tanox | Settings page updated to six tabs including the Menu manager; semantic ID list extended |
 | 1.3 | 1.9.19 | 2026-12-02 | Tanox | Settings page corrected to five tabs (General/Cleanup/Performance/Security/Diagnostics); semantic ID list updated |

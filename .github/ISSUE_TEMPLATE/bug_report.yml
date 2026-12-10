@@ -60,7 +60,7 @@ body:
     attributes:
       label: 插件版本
       description: 见插件主文件或后台「版本」信息
-      placeholder: "例如 1.10.7"
+      placeholder: "例如 1.11.2"
     validations:
       required: true
   - type: textarea

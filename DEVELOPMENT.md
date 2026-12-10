@@ -1,14 +1,14 @@
 # Admin Kit Chan 开发指南（快速上手）
 
-> **适用基线**：1.10.7　|　**更新日期**：2026-12-09
-> 本文只提供环境搭建、常用命令与原型预览。**完整开发规范（编码风格、命名约定、目录组织、提交格式、分支管理、代码审查、版本与发布）见 [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md)**，两者冲突时以 `.github/CONTRIBUTING.md` 为准。
+> **适用基线**：1.11.2　|　**更新日期**：2026-12-10
+> 本文只提供环境搭建与常用命令。**完整开发规范（编码风格、命名约定、目录组织、提交格式、分支管理、代码审查、版本与发布）见 [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md)**，两者冲突时以 `.github/CONTRIBUTING.md` 为准。
 
 ## 1. 环境要求
 
 - PHP 7.4+（CI 矩阵：7.4 / 8.0 / 8.1 / 8.2 / 8.3）
 - WordPress 5.0+
 - Composer 2（依赖清单位于 `wpcleanadmin/composer.json`）
-- 可选：Node.js（仅用于本地静态检查脚本，原型本身无构建步骤）
+- 可选：Node.js（仅用于本地 JavaScript 语法检查）
 
 ## 2. 目录速览
 
@@ -70,4 +70,4 @@ find wpcleanadmin -type f -name '*.php' -print0 | xargs -0 -n1 php -l
 
 ## 6. 验证基线
 
-发布记录中的基线数据：PHPUnit **105 tests / 426 assertions**、PHPCS **144 文件 0 违规**、PHP lint **148 文件 0 失败**（含 `tools/`，排除 `vendor/`）、JS 语法 **7 文件 0 失败**；覆盖率 **22.79%（非阻塞）**。版本校验路径修正为 `.github/CONTRIBUTING.md` 后，`php tools/version-sync.php` 只读校验应通过；`git diff --check` 也须通过。
+发布记录中的基线数据：PHPUnit **108 tests / 431 assertions**、PHPCS **147 文件 0 违规**、PHP lint **151 文件 0 失败**（含 `tools/`，排除 `vendor/`）、JS 语法 **7 文件 0 失败**；覆盖率 **29.53%（1166/3949，非阻塞）**。版本校验路径修正为 `.github/CONTRIBUTING.md` 后，`php tools/version-sync.php` 只读校验应通过；`git diff --check` 也须通过。

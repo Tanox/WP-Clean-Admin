@@ -1,6 +1,6 @@
 # 安装
 
-> **适用基线**：1.10.7　|　**更新日期**：2026-12-09　|　**状态**：Wiki 安装页
+> **适用基线**：1.11.2　|　**更新日期**：2026-12-10　|　**状态**：Wiki 安装页
 > 中文显示名为「后台优化」，英文品牌为 Admin Kit Chan；设置入口为 **设置 > Clean Admin / 后台优化**。
 
 ## 环境要求
@@ -14,7 +14,7 @@
 
 ## 后台上传
 
-1. 从 [Releases](https://github.com/sutchan/WP-Clean-Admin/releases) 下载 `admin-kit-chan-v1.10.7.zip`。
+1. 从 [Releases](https://github.com/sutchan/WP-Clean-Admin/releases) 下载 `admin-kit-chan-v1.11.2.zip`。
 2. 进入 WordPress 后台「插件 > 安装插件 > 上传插件」。
 3. 选择 ZIP，点击「现在安装」，完成后点击「启用」。
 4. 进入「设置 > Clean Admin / 后台优化」。

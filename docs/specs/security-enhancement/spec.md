@@ -1,6 +1,6 @@
 # Admin Kit Chan 安全增强规范
 
-> **状态**：历史/设计层规范　|　**适用基线**：1.10.7　|　**更新日期**：2026-12-09
+> **状态**：历史/设计层规范　|　**适用基线**：1.11.2　|　**更新日期**：2026-12-10
 > **现行边界**：本文保留当时需求正文；当前实现包括隐藏版本号、XML-RPC 关闭、REST 匿名请求限制、后台/指定页面访问限制与 `permissions.restrict_features`。REST 限制不是完整关闭；运行期不发送 CSP；GD 缺失时验证码钩子不注册；2FA user meta 为 `wpca_two_factor_enabled` / `wpca_two_factor_secret`。
 
 ## 设计参考

@@ -2,7 +2,7 @@
 
 > **Applies to baseline**: 1.11.2 | **Updated**: 2026-12-09 | **Status**: assessment (12 items implemented; landed items marked "implemented", open items kept as proposals)
 > Scope: authoritative `wpcleanadmin/includes/modules/**` plus runtime-loaded root files (`wpca-core-*.php`, `admin-kit-chan.php`, `uninstall.php`); excludes `archive/`, `tests/`, `vendor/`.
-> Method: static code review, cross-reference and local verification. 1.11.0 baseline: PHPUnit **105 tests / 426 assertions**, PHPCS **144 files / 0 violations** (blocking gate), PHP lint **148 files / 0 failures**, JS syntax **7 files / 0 failures**, coverage **22.79% (862/3783) below the 70% threshold and non-blocking**.
+> Method: static code review, cross-reference and local verification. 1.11.2 baseline: PHPUnit **108 tests / 431 assertions**, PHPCS **147 files / 0 violations** (blocking gate), PHP lint **151 files / 0 failures**, JS syntax **7 files / 0 failures**, coverage **29.53% (1166/3949) below the 70% threshold and non-blocking**.
 > Open items (coverage re-testing, multisite review, large-site benchmarking, WordPress.org release) are kept as proposals and tracked in [`tasks.md`](tasks.md). The authoritative standard is `.github/CONTRIBUTING.md` (the former root `CONTRIBUTING.md` has been removed); the version comes solely from the root `VERSION`, and documentation-only changes go to `CHANGELOG.md [Unreleased]` without a version bump.
 
 ## Contents
@@ -22,14 +22,14 @@
 
 ## 1. Summary
 
-| Dimension | Finding (1.9.17) | After 1.10.7 |
+| Dimension | Finding (1.9.17) | After 1.11.2 |
 |-----------|------------------|--------------|
 | Code | Inconsistent option keys for menu customization; incorrect field echo | **Implemented**: single source of truth + unconditional AJAX registration; nested setting echo |
 | Architecture | Dual global error handlers; three response contracts | **Implemented**: `Error_Handler` is the only registration point; unified `Response` DTO |
 | Performance | No settings memoization; unbounded cache scans; per-request glob | **Implemented**: request-level memoization; batched cache cleanup + cron; atomic file cache writes |
-| Security | REST restriction registered too late; unsanitized `.html()` injection | **Implemented**: REST restriction at `rest_api_init`; front-end `.html()`/`alert()` removed; 1.10.7 also fixed composite keys/fixed window for CAPTCHA and failed logins, 2FA meta keys and SQL `prepare` |
-| UX | Duplicate fields, missing ARIA, alert feedback | **Implemented**: unique per-tab rendering + WAI-ARIA + in-page status; now 6 tabs / 32 fields with Menu rendered independently |
-| Docs/tests | Coverage gate and PHPCS gate not enabled | **PHPCS implemented**: 144 files / 0 violations, gate blocking; **coverage still a proposal**: 22.79% < 70%, non-blocking |
+| Security | REST restriction registered too late; unsanitized `.html()` injection | **Implemented**: REST restriction at `rest_api_init`; front-end `.html()`/`alert()` removed; 1.10.7–1.11.2 also fixed composite keys/fixed window for CAPTCHA and failed logins, 2FA meta keys and SQL `prepare` |
+| UX | Duplicate fields, missing ARIA, alert feedback | **Implemented**: unique per-tab rendering + WAI-ARIA + in-page status; now 8 tabs / 7 settings sections / 32 fields with Menu rendered independently |
+| Docs/tests | Coverage gate and PHPCS gate not enabled | **PHPCS implemented**: 147 files / 0 violations, gate blocking; **coverage still a proposal**: 29.53% < 70%, non-blocking |
 
 ## 2. Priority definitions
 
@@ -67,28 +67,28 @@
 
 ## 8. Engineering governance and docs
 
-- **OPT-012 (P2, partially closed → 1.10.7 update)**: coverage gate tool `tools/check-coverage.php` (default 70%), composer `test:coverage` script and CI `coverage` job are ready, but 1.10.7 measures **22.79% (862/3783) below 70%** so the gate remains **non-blocking** — coverage re-testing stays a proposal (VERIFY-005 / TASK-DOC-012A). **PHPCS implemented**: cleaned to **144 files / 0 violations**, CI `continue-on-error` removed and the gate is blocking (re-verified in 1.11.0). `docs/openapi.yaml` (OpenAPI 3.1) was added and synced; registered AJAX interfaces corrected from 4 to 5 (adding `wpca_dashboard_stats`). `uninstall.php` clears cron and cache directories, and since 1.10.7 all DELETE statements use `$wpdb->prepare()`. No `wpca/v1` REST routes — the plugin intentionally exposes **5 AJAX actions** only.
+- **OPT-012 (P2, partially closed → 1.11.2 update)**: coverage gate tool `tools/check-coverage.php` (default 70%), composer `test:coverage` script and CI `coverage` job are ready, but 1.11.2 measures **29.53% (1166/3949) below 70%** so the gate remains **non-blocking** — coverage re-testing stays a proposal (VERIFY-005 / TASK-DOC-012A). **PHPCS implemented**: cleaned to **147 files / 0 violations**, CI `continue-on-error` removed and the gate is blocking (re-verified in 1.11.2). `docs/openapi.yaml` (OpenAPI 3.1) was added and synced; registered AJAX interfaces corrected from 4 to 5 (adding `wpca_dashboard_stats`). `uninstall.php` clears cron and cache directories, and since 1.10.7 all DELETE statements use `$wpdb->prepare()`. No `wpca/v1` REST routes — the plugin intentionally exposes **5 AJAX actions** only.
 
 ## 9. Roadmap
 
-| Phase | Goal | Items | Status (1.10.7) |
+| Phase | Goal | Items | Status (1.11.2) |
 |-------|------|-------|--------|
 | Urgent fixes | Restore core correctness | OPT-001~003 | **Implemented** |
 | Security & UX | Eliminate ineffective switches, error swallowing, injection | OPT-004/005/009/011 | **Implemented** |
 | Performance | Reduce cache/stats overhead | OPT-006/007/008/010 | **Implemented** (large-site benchmarking VERIFY-008 still a proposal) |
-| Governance | Quality gates and open contracts | OPT-012, PHPCS gate, OpenAPI, 70% coverage | **PHPCS/OpenAPI implemented**; coverage 22.79% < 70% non-blocking and kept as a proposal; no REST endpoints by design |
+| Governance | Quality gates and open contracts | OPT-012, PHPCS gate, OpenAPI, 70% coverage | **PHPCS/OpenAPI implemented**; coverage 29.53% < 70% non-blocking and kept as a proposal; no REST endpoints by design |
 
 > Open verification/release items are tracked in [`tasks.md`](tasks.md): 6 items (VERIFY-005, TASK-DOC-012A, WPORG-001, VERIFY-006, VERIFY-008, B-T015).
 
 ## 10. Task mapping and version control
 
-| Section | Tracked tasks | Current status (1.10.7) |
+| Section | Tracked tasks | Current status (1.11.2) |
 |---------|---------------|----------------|
 | §3 OPT-001~003 | TASK-DOC-001~003 | Implemented (archived); VERIFY-002 E2E closure archived |
 | §4~5 OPT-004~005 | TASK-DOC-004~005 | Implemented (archived); VERIFY-003 anonymous REST test archived |
 | §6 OPT-006~008/010 | TASK-DOC-006~008/010, DOC-010A | Implemented (archived); large-site benchmarking VERIFY-008 still a proposal |
 | §7 OPT-009/011 | TASK-DOC-009/011 | Implemented (archived); AJAX lazy skeleton closed by DOC-010A, no longer a residual item |
-| §8 OPT-012 | TASK-DOC-012A (coverage), 012B (PHPCS, archived) | PHPCS implemented (144 files / 0 violations, blocking); coverage 22.79% < 70% non-blocking, kept as a proposal (VERIFY-005 / TASK-DOC-012A) |
+| §8 OPT-012 | TASK-DOC-012A (coverage), 012B (PHPCS, archived) | PHPCS implemented (147 files / 0 violations, blocking); coverage 29.53% < 70% non-blocking, kept as a proposal (VERIFY-005 / TASK-DOC-012A) |
 
 | Doc version | Plugin version | Date | Maintainer | Change summary |
 |-------------|----------------|------|------------|----------------|

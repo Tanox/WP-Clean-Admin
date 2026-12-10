@@ -1,6 +1,6 @@
 # Admin Kit Chan API 接口文档
 
-> **适用基线**：1.11.2　|　**更新日期**：2026-12-09　|　**状态**：现行文档
+> **适用基线**：1.11.2　|　**更新日期**：2026-12-10　|　**状态**：现行文档
 > 机器可读契约：[`openapi.yaml`](openapi.yaml)（OpenAPI 3.1）。本文只登记**当前代码真实存在**的接口；规范阶段能力见文末与 [`优化建议.md`](优化建议.md)。开发规范以 [`../.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) 为唯一权威来源。
 
 ## 目录
@@ -184,7 +184,7 @@ WPCleanAdmin\AJAX\Settings::sanitize_settings( $value ); // 委托 Helpers::getI
 
 ## 9. 契约差异与已知边界
 
-| 问题 | 状态（1.10.7） | 说明 |
+| 问题 | 状态（1.11.2） | 说明 |
 |------|---------------|------|
 | 响应载荷不统一 | **已修复** | 5 个 handler 统一经 `WPCleanAdmin\AJAX\Response` 输出，错误响应携带 `error_code` |
 | 设置 AJAX 死 handler | **已移除** | 删除 3 个未注册处理器，`sanitize_settings()` 下沉至 `Helpers` 并保留静态代理 |
@@ -199,5 +199,6 @@ WPCleanAdmin\AJAX\Settings::sanitize_settings( $value ); // 委托 Helpers::getI
 
 | 文档版本 | 适用插件版本 | 日期 | 维护人 | 变更摘要 |
 |----------|--------------|------|--------|----------|
+| 1.2 | 1.11.2 | 2026-12-10 | Tanox | 同步 1.11.2 现行基线（Admin Kit Chan / admin-kit-chan、108/431、147/0、151/0、Plugin Check 0 发现），修正过期事实（纯文档变更，不 bump 插件版本） |
 | 1.1 | 1.10.7 | 2026-12-09 | Tanox | 统一 5 个 action、nonce 字段名/动作串、capability 与请求响应示例；修正 GD 行为、2FA meta、CSP/数据库边界与 CONTRIBUTING 路径 |
 | 1.0 | 1.9.17 | 2026-11-25 | Tanox | 首版：AJAX 接口、错误码、全局函数、过滤器/选项与非 AJAX 登录参数；附 OpenAPI 3.1 契约 |

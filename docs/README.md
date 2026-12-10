@@ -1,6 +1,6 @@
 # 文档索引与编写约定
 
-> **适用基线**：1.11.2　|　**更新日期**：2026-12-09
+> **适用基线**：1.11.2　|　**更新日期**：2026-12-10
 > 本文是 `docs/` 目录的索引与文档元规范。开发规范（编码、命名、提交、分支、审查）以 [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) 为唯一权威来源，本文不重复其条文；原根目录 `CONTRIBUTING.md` 已删除，不再恢复或引用。
 > 每份现行文档均含目录、适用基线、状态与文末版本控制表；历史快照除外。版本以根 `VERSION` 为唯一来源，纯文档变更只记入根 `CHANGELOG.md [Unreleased]`，不提升插件版本。
 
@@ -28,7 +28,7 @@
 |------|------|------|
 | `README.md`（本文） | 文档索引、编写格式、术语与状态标注规则 | 元规范 |
 | `README.en.md` | 本文的英文镜像（索引、格式约定与术语表） | 元规范（英，8 份之一） |
-| `tasks.md` | 进行中 / 待办任务清单（当前 7 项） | 仅保留未完成项 |
+| `tasks.md` | 进行中 / 待办任务清单（当前 6 项） | 仅保留未完成项 |
 | `tasks-done.md` | 已完成任务归档 | 只增不改，保持主清单精简 |
 | [`项目概述.md`](项目概述.md) / [`overview.en.md`](overview.en.md) | 背景、目标、技术栈选型、架构设计与目录速览 | 现行文档（中/英） |
 | [`安装部署指南.md`](安装部署指南.md) / [`installation-guide.en.md`](installation-guide.en.md) | 环境依赖、安装配置、多环境方案与验证方法 | 现行文档（中/英） |
@@ -51,7 +51,7 @@
 
 | 目录 | 内容 | 规则 |
 |------|------|------|
-| [`specs/`](specs/) | 功能规范（原 `openspec/specs/`，历史设计层，已统一标注 1.10.7 现行边界） | 规范/需求基线；现行实现以 `wpcleanadmin/includes/modules/` 与 `docs/openapi.yaml` 为准 |
+| [`specs/`](specs/) | 功能规范（原 `openspec/specs/`，历史设计层，已统一标注 1.11.2 现行边界） | 规范/需求基线；现行实现以 `wpcleanadmin/includes/modules/` 与 `docs/openapi.yaml` 为准 |
 | [`changes/`](changes/) | 变更提案（原 `openspec/changes/`） | 提案记录，完成后移入 `archive/` |
 | [`docs/archive/`](archive/) | 归档的规范文档与旧提案（原 `openspec/archive/`） | **只读历史归档**，不作为当前事实依据 |
 | [`project.md`](project.md) / [`spec-config.yaml`](spec-config.yaml) / [`spec-changelog.md`](spec-changelog.md) | 原 OpenSpec 项目上下文、工具配置、规范文档变更记录 | 历史快照/配置，规范文档变更记录已停更 |
@@ -132,7 +132,7 @@
 
 | 路径 | 职责 | 状态 |
 |------|------|------|
-| [`specs/`](specs/) | 已确立的功能规范（历史设计层，统一标注 1.10.7 现行边界） | 需求/设计基线；现行实现以模块代码与 OpenAPI 为准 |
+| [`specs/`](specs/) | 已确立的功能规范（历史设计层，统一标注 1.11.2 现行边界） | 需求/设计基线；现行实现以模块代码与 OpenAPI 为准 |
 | [`changes/`](changes/) | 进行中的变更提案 | 提案记录 |
 | [`archive/`](archive/) | 归档的旧提案与规范文档 | 只读历史 |
 | [`project.md`](project.md) | 原 OpenSpec 项目上下文 | 1.9.17 历史快照 |

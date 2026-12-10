@@ -1,6 +1,6 @@
 # Admin Kit Chan 模块结构
 
-> **适用基线**：1.10.7　|　**更新日期**：2026-12-09
+> **适用基线**：1.11.2　|　**更新日期**：2026-12-10
 > 本文描述 `includes/modules/` 的**运行期唯一权威体系**。完整目录组织、命名与拆分规范见 [`.github/CONTRIBUTING.md`](../../../.github/CONTRIBUTING.md)，环境命令见根 `DEVELOPMENT.md`。
 
 ## 1. 目录结构（实际）

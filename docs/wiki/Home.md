@@ -1,9 +1,9 @@
 # Admin Kit Chan Wiki
 
-> **适用基线**：1.10.7　|　**更新日期**：2026-12-09　|　**状态**：Wiki 首页
+> **适用基线**：1.11.2　|　**更新日期**：2026-12-10　|　**状态**：Wiki 首页
 > 中文显示名为「后台优化」，英文品牌为 Admin Kit Chan；设置入口为 **设置 > Clean Admin / 后台优化**。
 
-Admin Kit Chan 是一个开源的 WordPress 后台清理、菜单管理与安全加固插件。当前版本 **1.10.7**，支持 WordPress 5.0+ 与 PHP 7.4+，许可证为 GPL-2.0-or-later。
+Admin Kit Chan 是一个开源的 WordPress 后台清理、菜单管理与安全加固插件。当前版本 **1.11.2**，支持 WordPress 5.0+ 与 PHP 7.4+，许可证为 GPL-2.0-or-later。
 
 ## 快速导航
 

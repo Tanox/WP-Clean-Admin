@@ -1,6 +1,6 @@
 # Admin Kit Chan 贡献与开发规范
 
-> **状态**：权威（本项目开发规范的唯一来源）　|　**适用基线**：1.11.2　|　**生效日期**：2026-12-09
+> **状态**：权威（本项目开发规范的唯一来源）　|　**适用基线**：1.11.2　|　**生效日期**：2026-12-10
 > **维护者**：Tanox　|　**仓库**：https://github.com/sutchan/WP-Clean-Admin
 
 本文档定义 Admin Kit Chan 的编码风格、命名约定、目录组织、提交信息格式、分支管理、代码审查流程、测试、版本管理与发布流程。**所有贡献者（含 AI 助手）在修改代码或文档前必须阅读本文**。
@@ -15,13 +15,12 @@
 |------|------|--------|
 | `.github/CONTRIBUTING.md`（本文） | 开发规范、流程、约定 | **唯一权威规范** |
 | `README.md` / `README.en.md` | 面向用户的功能介绍、安装与使用 | 用户文档 |
-| `DEVELOPMENT.md` | 开发环境快速上手（命令、原型预览） | 快速参考，不重复规范 |
+| `DEVELOPMENT.md` | 开发环境快速上手（命令与本地校验） | 快速参考，不重复规范 |
 | `AGENTS.md` | AI 助手工作指南、目录边界、规范提案流程 | 助手指令 |
 | `CHANGELOG.md` | 版本变更记录 | **唯一版本历史来源** |
 | `docs/README.md` | 文档索引、文档编写格式、术语表 | 文档元规范 |
 | `docs/tasks.md` / `docs/tasks-done.md` | 进行中 / 已归档任务 | 任务跟踪 |
 | `docs/specs/` / `docs/changes/` / `docs/archive/` | 已并入 docs 的功能规范、变更提案与规范归档 | 需求/设计层 |
-| `prototype/` | 纯静态高保真原型 | 无后端，不参与运行时 |
 | `archive/` | 归档的 legacy 死代码 | **只读，禁止引用/修改/加载** |
 
 ### 0.1 文档编写格式
@@ -34,7 +33,7 @@
 
 ### 0.2 历史文档说明
 
-`docs/审计报告_20260808.md` 与 `docs/设计规范_20260808.md` 基于 **1.8.3** 基线撰写，其中描述的 `prototype/php/`、`prototype/ui/` 目录、`USE_MOCK` 开关、双 UI 入口等均已不存在。这些文件作为历史快照保留，**不得据此判断当前状态**；当前结构以 §2 与 `prototype/` 实际文件为准。
+原 `docs/审计报告_20260808.md` 与 `docs/设计规范_20260808.md` 基于 **1.8.3** 基线撰写，其中描述的 `prototype/php/`、`prototype/ui/` 目录、`USE_MOCK` 开关、双 UI 入口等均已不存在，这两份文档已删除；`docs/changes/plugin-prototype/` 作为历史提案保留，**不得据此判断当前状态**。当前结构以 §2 与 `wpcleanadmin/` 实际文件为准。
 
 ---
 
@@ -80,7 +79,6 @@
 │   ├── tests/                    # PHPUnit 测试
 │   ├── composer.json / phpunit.xml.dist / phpcs.xml.dist
 │   ├── readme.txt / uninstall.php
-├── prototype/                    # 纯静态原型：index.html / app.js / wpca-admin.css / wpca-components.css
 ├── docs/                         # 项目文档（索引、任务、规范 specs/、提案 changes/、归档 archive/ 等）
 ├── archive/                      # 只读历史代码归档
 ├── .github/                      # CONTRIBUTING.md、CI、PR/Issue 模板、社区健康文件、CODEOWNERS、dependabot
@@ -90,11 +88,10 @@
 
 ### 2.1 硬约束
 
-1. **`wpcleanadmin/` 只放插件运行时必需文件**。原型、文档、规范、项目级 README/CHANGELOG 一律放根目录对应目录。
+1. **`wpcleanadmin/` 只放插件运行时必需文件**。文档、规范、项目级 README/CHANGELOG 一律放仓库根对应目录。
 2. **`archive/` 为只读归档**：不得 `require`、不得 `use`、不得复制回 `wpcleanadmin/`；如需参考实现，在 `modules/` 中重写。
-3. `prototype/` 不含 PHP、不含构建产物、不依赖后端；四个文件平铺，禁止再建 `ui/`、`php/` 子目录。
-4. 新增业务类一律落在 `includes/modules/{admin,core,utilities}/` 对应子目录，禁止在 `includes/` 根新增传统类文件。
-5. 目录名全小写；PHP 文件名全小写、连字符分隔；**禁止中文文件名之外混入空格或大写**。
+3. 新增业务类一律落在 `includes/modules/{admin,core,utilities}/` 对应子目录，禁止在 `includes/` 根新增传统类文件。
+4. 目录名全小写；PHP 文件名全小写、连字符分隔；**禁止中文文件名之外混入空格或大写**。
 
 ---
 
@@ -132,12 +129,11 @@
 
 ### 3.3 语义化 ID 规范
 
-原型与插件输出的 HTML 中，可交互容器与关键区域必须带语义化 `id`，便于调试定位与自动化测试：
+插件输出的 HTML 中，可交互容器与关键区域必须带语义化 `id`，便于调试定位与自动化测试：
 
 - 命名：`wpca-<区域>-<用途>`，如 `#wpca-tabs-nav`、`#wpca-tabs-content`、`#wpca-settings-submit`。
 - 表单控件 `id` 必须与 `<label for>` 一致；重复渲染的元素用 `data-*` 属性而非重复 `id`。
 - 禁止无语义编号（`id="div1"`）、禁止在同一页面重复 `id`。
-- 新增交互组件时同步在 `prototype/index.html` 与插件渲染模板中使用相同的 id 命名，保证两端可对照。
 
 ---
 
@@ -160,7 +156,7 @@
  * WPCleanAdmin <模块名> <职责>
  *
  * @package WPCleanAdmin
- * @version 1.10.7
+ * @version 1.11.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -194,7 +190,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 ### 4.5 单文件行数与拆分范式
 
-- **单个 PHP 源文件不得超过 200 行**（含注释与空行）。超出必须拆分；1.10.7 治理基线为 **0 个超限文件、0 个登记排除项**。
+- **单个 PHP 源文件不得超过 200 行**（含注释与空行）。超出必须拆分；1.11.2 治理基线为 **0 个超限文件、0 个登记排除项**。
 - 历史排除项（函数桩、引导主文件、测试桩）已通过拆分或压缩达标，不再作为例外；新增排除项须在 `docs/tasks.md` 显式登记，但当前不得新增。
 - 统计口径：按文件**实际行数**（换行符计数，含注释与空行）统计，覆盖 `wpcleanadmin/` 与 `tools/` 下全部 `.php`（含 `tests/`），排除 `vendor/`。
 - 标准拆分：主类 `require_once` 引入 trait 文件 + `use XxxTasks;`，公开 API（单例与方法签名）保持不变。
@@ -230,7 +226,7 @@ class Dashboard {
 - 正文要点用 `- ` 列表，说明「改了什么」「为什么」，避免粘贴 diff。
 - 破坏性变更在正文首行标注 `BREAKING CHANGE: <说明>`，并提升 MAJOR 版本。
 - 一次提交只做一件事；拆分、版本 bump、文档更新可合并为一次 `refactor` 提交，但不得与功能修复混在一起。
-- 示例：`docs: 同步 1.10.7 验证基线与规范链接`
+- 示例：`docs: 同步 1.11.2 验证基线与规范链接`
 
 ---
 
@@ -246,7 +242,7 @@ class Dashboard {
 | `fix/<简述>` | bug 修复 | `fix/ajax-nonce` |
 | `docs/<简述>` | 文档批量更新 | `docs/dev-spec` |
 | `refactor/<简述>` | 重构/拆分 | `refactor/split-dashboard` |
-| `chore/<简述>` | 依赖、配置、版本 | `chore/bump-1.10.7` |
+| `chore/<简述>` | 依赖、配置、版本 | `chore/bump-1.11.2` |
 
 - 单人维护的日常小改动（含治理拆分）允许直接提交 `main`，但**每个提交必须可独立回滚**、必须通过 §7 自检清单、且提交后执行 `git push origin main` 同步远端。
 - 涉及公开 API、数据库结构、安全策略或大规模目录调整的变更，**必须**走 PR 流程（§7）。
@@ -262,21 +258,21 @@ class Dashboard {
 - [ ] `cd wpcleanadmin && composer test` 通过（1.11.2 基线 108 tests / 431 assertions；无全局 PHP 时可用临时 `.tmp/php/php.exe`，不可用时标注「待 CI/PHP 环境验证」）
 - [ ] `composer phpcs` 无新增错误（1.11.2 基线 147 文件 0 违规）
 - [ ] 全量 PHP 语法检查：`find wpcleanadmin tools -name '*.php' -print0 | xargs -0 -n1 php -l`（1.11.2 基线 151 文件 0 失败，排除 `vendor/`）
-- [ ] JS 语法检查：`node --check`（1.11.0 基线 7 文件 0 失败）
+- [ ] JS 语法检查：`node --check`（1.11.2 基线 7 文件 0 失败）
 - [ ] 新增/修改的 PHP 文件 ≤ 200 行（当前登记排除项为 0）
 - [ ] 所有新公开方法、类、trait 有 PHPDoc；文件头 `@version` 已更新
 - [ ] 写操作具备 nonce + capability 双校验；输出已转义；SQL 已 `prepare`
 - [ ] 文本域使用字面量 `'admin-kit-chan'`（Plugin Check 不接受变量/常量透传；确需包装时在调用处 `phpcs:ignore` 并注明理由）
 - [ ] 未从 `archive/` 引用任何文件；未在 `wpcleanadmin/` 放入非运行时文件
 - [ ] 版本号、`CHANGELOG.md`、README 版本标注一致（见 §9）
-- [ ] 提交信息符合 §5 格式；原型/文档与代码同步更新
+- [ ] 提交信息符合 §5 格式；文档与代码同步更新
 
 ### 7.2 PR 流程
 
 1. 从 `main` 创建短分支，按 §5 提交。
 2. 推送分支并创建 PR，**标题遵循 `<type>: <描述>`**，填写 `.github/PULL_REQUEST_TEMPLATE.md`（变更总结、动机、类型、测试说明）。
 3. CI 自动运行 `.github/workflows/ci.yml`：`php-lint`（PHP 8.1）、`phpcs`、`phpunit`（PHP 7.4/8.0/8.1/8.2/8.3 矩阵）；`main` 上全部 job 成功后由 `.github/workflows/release.yml` 自动发布 Release（见 §9.4）。
-   > `phpcs` 与 `plugin-check` 均为阻塞门禁（1.11.0 本地 PHPCS 147 文件 0 违规、Plugin Check 0 ERROR）；`coverage` 仍为非阻塞基线（22.79%），达标后再转阻塞。
+   > `phpcs` 与 `plugin-check` 均为阻塞门禁（1.11.2 本地 PHPCS 147 文件 0 违规、Plugin Check 0 ERROR）；`coverage` 仍为非阻塞基线（29.53%），达标后再转阻塞。
 4. 审查者核对 §7.1 清单，重点关注：公开 API 兼容性、安全基线、与 `docs/specs/` 对应功能规范的一致性、文档同步。
 5. 至少一名维护者批准后合并到 `main`；合并后删除来源分支并 `git push origin main`（若为直推则跳过 PR 步骤）。
 6. 功能变更需在 `CHANGELOG.md` 追加条目；破坏性变更须同步 `docs/` 规范并提升 MAJOR。
@@ -303,7 +299,7 @@ class Dashboard {
 
 ### 9.1 单一来源
 
-版本号唯一来源是仓库根目录 `VERSION`：UTF-8 无 BOM、LF、单行 `MAJOR.MINOR.PATCH`（如 `1.10.7`），不带 `v` 前缀与说明文字。插件头 `Version:`、`WPCA_VERSION`、`readme.txt`、语言文件、前端资产 `@version`、README、原型与治理文档中的当前版本均为**派生声明**，只能由同步工具写入，**禁止手工修改**。
+版本号唯一来源是仓库根目录 `VERSION`：UTF-8 无 BOM、LF、单行 `MAJOR.MINOR.PATCH`（如 `1.11.2`），不带 `v` 前缀与说明文字。插件头 `Version:`、`WPCA_VERSION`、`readme.txt`、语言文件、前端资产 `@version`、README 与治理文档中的当前版本均为**派生声明**，只能由同步工具写入，**禁止手工修改**。
 
 完整格式、受管矩阵、冻结范围与验收标准见 [`docs/版本管理规范.md`](../docs/版本管理规范.md)。
 
@@ -317,7 +313,6 @@ class Dashboard {
 | `wpcleanadmin/admin-kit-chan.php` | `Version:` 头 + `WPCA_VERSION` 常量 |
 | `wpcleanadmin/readme.txt` | `Stable tag`（历史 changelog 小节冻结） |
 | `README.md` / `README.en.md` | 首段版本标注 |
-| `prototype/index.html` | 顶部注释版本 + 页脚 `版本 X` |
 | `wpcleanadmin/languages/*.pot` / `*.po` | `Project-Id-Version` |
 | `wpcleanadmin/**/*.php` / `*.js` / `*.css` | 文件头 `@version`（运行期 PHP，排除 `vendor` 与 `tests`；引导主文件由插件头覆盖） |
 | `AGENTS.md` | 首部适用基线 + §3 当前版本 |
@@ -341,7 +336,7 @@ class Dashboard {
 
 1. 从根 `VERSION` 读取发布版本，并校验插件头 `Version:` 与 `WPCA_VERSION` 同值；读取或校验失败即失败，不发布。
 2. 幂等检查：tag `v<版本>` 已存在则跳过（同版本不重复发布）。
-3. `git archive` 打包 `wpcleanadmin/` 为 `admin-kit-chan-v<版本>.zip`（目录重命名为 `admin-kit-chan`；`.gitattributes` 的 `export-ignore` 自动排除 `tests/`、`.github/`、`docs/`、`prototype/`、`archive/`、`composer.*` 等非运行时文件）。
+3. `git archive` 打包 `wpcleanadmin/` 为 `admin-kit-chan-v<版本>.zip`（目录重命名为 `admin-kit-chan`；`.gitattributes` 的 `export-ignore` 自动排除 `tests/`、`.github/`、`docs/`、`archive/`、`composer.*` 等非运行时文件）。
 4. 从 `CHANGELOG.md` 提取 `## [<版本>]` 段落，拼接安装说明、本版本变更与 Full Changelog，生成结构化 `release-body.md`；再用 `gh release create v<版本> --notes-file release-body.md` 创建 GitHub Release 并上传 zip。
 5. WordPress.org（opt-in）：**仅当**仓库变量 `WPORG_ENABLED=true` 且 secrets `SVN_USERNAME` / `SVN_PASSWORD` 已配置时，`wporg` job 才会执行，用 `10up/action-wordpress-plugin-deploy@stable` 把同一份干净构建目录提交到 `plugins.svn.wordpress.org/admin-kit-chan` 的 `trunk` 与 `tags/<版本>`（Action 自带 tag 幂等）。默认关闭，首次审核前不会触发。
 
@@ -371,7 +366,7 @@ class Dashboard {
 | 任务 trait | `*-tasks.php` 中按职责抽离的 trait | 「模块」「子模块」 |
 | 组合 trait | 原 trait 保留文件名、内部 `use` 子 trait 的范式 | 「二次拆分」「trait 套 trait」 |
 | 治理拆分 | 单文件 >200 行按职责拆 trait 的工作 | 「重构（泛指）」 |
-| 原型 | `prototype/` 下 4 个静态文件 | 「`prototype/ui/`、`prototype/php/`」「高保真版/旧版双入口」 |
+| 静态原型（历史） | `prototype/` 已于 1.11.1 删除，仅作为历史提案保留在 `docs/changes/plugin-prototype/` | 把 `prototype/` 写成现行目录 |
 | 引导主文件 | `wpcleanadmin/admin-kit-chan.php` | 「核心类 Core」 |
 | 版本源 | 根 `VERSION`（派生：插件头 `Version:` + `WPCA_VERSION`） | 「各文件各自维护版本号」 |
 
@@ -381,10 +376,10 @@ class Dashboard {
 
 | 我想… | 看这里 |
 |-------|--------|
-| 搭环境、跑命令、预览原型 | `DEVELOPMENT.md` |
+| 搭环境、跑命令、本地校验 | `DEVELOPMENT.md` |
 | 查目录边界与 AI 助手流程 | `AGENTS.md` |
 | 查文档索引与格式约定 | `docs/README.md` |
 | 查当前任务与已知技术债 | `docs/tasks.md` |
-| 查 UI 设计令牌与组件 | `docs/设计规范_20260808.md`（历史基线，结构以代码为准） |
+| 查 UI 设计令牌与组件 | `wpcleanadmin/assets/css/wpca-components.css`（单一令牌来源） |
 | 查功能需求规范 | `docs/specs/<功能>/spec.md` |
 | 查版本变更 | `CHANGELOG.md` |

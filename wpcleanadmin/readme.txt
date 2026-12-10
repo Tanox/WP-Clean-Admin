@@ -72,7 +72,7 @@ plugin is uninstalled.
 * Fix: error logs are written to `uploads/wpca-logs`, file cache falls back to the system temp directory, and the plugin no longer writes inside its own folder; uninstall cleans both new and legacy locations.
 * Fix: removed the deprecated Google Charts QR helper, so no external URL is generated and TOTP secrets never leave the site.
 * Fix: health-check notice is limited to the plugin settings screen, is dismissible and links to the Diagnostics tab.
-* Fix: translation calls use the literal `admin-kit-chan` text domain.
+* Fix: translation calls use the literal `admin-clean-kit` text domain.
 
 = 1.10.7 =
 * Fix: plugin-header description translation, numeric setting validation, login isolation (IP + username attempts and IP + fingerprint captcha), prepared SQL in the uninstaller, and URL/version fallbacks.

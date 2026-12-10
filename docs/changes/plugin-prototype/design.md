@@ -1,8 +1,8 @@
 # 插件原型设计规范
 
 > **状态**：历史提案（1.8.3 基线，待归档）　|　**不代表当前状态**　|　**更新日期**：2026-11-07
-> 文中 `prototype/php/`、`prototype/ui/` 目录已不存在；当前原型为 `prototype/` 下 4 个静态文件（见根 `DEVELOPMENT.md`）。
-> 当前架构、规范与版本分别以 `CONTRIBUTING.md`、`docs/README.md`、根 `CHANGELOG.md` 为准；归档收尾任务见 `docs/tasks.md` C 节。
+> 文中 `prototype/php/`、`prototype/ui/` 目录已不存在；`prototype/` 已于 1.11.1 删除，当前实现以 `wpcleanadmin/includes/modules/` 为准。
+> 当前架构、规范与版本分别以 `.github/CONTRIBUTING.md`、`docs/README.md`、根 `CHANGELOG.md` 为准；未完成任务以 `docs/tasks.md` 为准。
 
 ## Context
 

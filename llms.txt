@@ -1,19 +1,19 @@
-# WP Clean Admin
+# Admin Kit Chan
 
-> WP Clean Admin 是一个开源的 WordPress 后台清理、菜单管理、性能优化、安全加固与站点诊断插件。
+> Admin Kit Chan 是一个开源的 WordPress 后台清理、菜单管理、性能优化、安全加固与站点诊断插件。
 
 - Canonical repository: https://github.com/sutchan/WP-Clean-Admin
 - Current version: 1.11.2
 - License: GPL-2.0-or-later
 - Minimum requirements: WordPress 5.0+, PHP 7.4+, MySQL 5.6+
-- Plugin slug: `wp-clean-admin`
-- Chinese display name: 后台优化; English brand: WP Clean Admin; settings entry: 设置 > 后台优化 / Settings > Clean Admin
-- Text domain: `wp-clean-admin`
+- Plugin slug: `admin-kit-chan`
+- Chinese display name: 后台优化; English brand: Admin Kit Chan; settings entry: 设置 > 后台优化 / Settings > Clean Admin
+- Text domain: `admin-kit-chan`
 - Languages: Simplified Chinese (`zh_CN`), English (`en_US`)
 
 ## What it does
 
-WP Clean Admin reduces WordPress admin clutter and adds opt-in protection controls. It does not modify WordPress core files. Every behavior change is controlled by an explicit setting stored in WordPress options.
+Admin Kit Chan reduces WordPress admin clutter and adds opt-in protection controls. It does not modify WordPress core files. Every behavior change is controlled by an explicit setting stored in WordPress options.
 
 ## Core capabilities
 
@@ -37,7 +37,7 @@ WP Clean Admin reduces WordPress admin clutter and adds opt-in protection contro
 WP-CLI:
 
 ```bash
-wp plugin install wp-clean-admin.zip --activate
+wp plugin install admin-kit-chan.zip --activate
 ```
 
 ## Data and privacy

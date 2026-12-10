@@ -30,7 +30,7 @@
 - [安全与隐私](#安全与隐私)
 - [相关链接](#相关链接)
 - [许可证](#许可证)
-- [原型与设计系统](#原型与设计系统)
+- [设计系统](#设计系统)
 - [更新日志](#更新日志)
 
 ## 项目简介
@@ -197,7 +197,7 @@ add_filter( 'wpca_update_settings', function ( array $settings ): array {
 - AI 检索摘要：[`llms.txt`](llms.txt)
 - 引用元数据：[`CITATION.cff`](CITATION.cff)
 
-**1.11.2 验证基线**：PHPUnit **108 tests / 431 assertions**、PHPCS **147 文件 0 违规**、PHP lint **151 文件 0 失败**、JS 语法 **7 文件 0 失败**、Plugin Check **0 发现**；覆盖率 **22.79%（非阻塞）**。版本同步校验路径为 `.github/CONTRIBUTING.md`，`php tools/version-sync.php` 只读校验通过。
+**1.11.2 验证基线**：PHPUnit **108 tests / 431 assertions**、PHPCS **147 文件 0 违规**、PHP lint **151 文件 0 失败**、JS 语法 **7 文件 0 失败**、Plugin Check **0 发现**；覆盖率 **29.53%（1166/3949，非阻塞）**。版本同步校验路径为 `.github/CONTRIBUTING.md`，`php tools/version-sync.php` 只读校验通过。
 
 ## 安全与隐私
 

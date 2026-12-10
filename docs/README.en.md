@@ -1,6 +1,6 @@
 # Documentation Index and Writing Conventions (English)
 
-> **Applies to**: 1.11.2  |  **Last updated**: 2026-12-09  |  **Status**: Meta standard
+> **Applies to**: 1.11.2  |  **Last updated**: 2026-12-10  |  **Status**: Meta standard
 > This is the English mirror of [`README.md`](README.md), the index and metadata standard for the `docs/` directory. Development standards (coding, naming, commits, branching, review) live **solely** in [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md); this document does not duplicate them. The former root `CONTRIBUTING.md` has been removed and must not be restored or referenced.
 > Every current document carries a table of contents, an applicable baseline, a status label and a version-control table at the end; historical snapshots are the only exception. The version comes solely from the root `VERSION`; documentation-only changes go to the root `CHANGELOG.md [Unreleased]` and never bump the plugin version.
 > The Simplified Chinese originals remain the **authoritative** source. When the two diverge, the Chinese version wins; English mirrors must be updated in the same change that touches the Chinese original.
@@ -29,7 +29,7 @@
 |------|----------------|--------|
 | `README.md` (this file's Chinese original) | Documentation index, writing format, terminology and status-labeling rules | Meta standard |
 | `README.en.md` (this file) | English mirror of the documentation index | Meta standard (EN, 1 of 8) |
-| `tasks.md` | Active / backlog task list (7 open items) | Unfinished items only |
+| `tasks.md` | Active / backlog task list (6 open items) | Unfinished items only |
 | `tasks-done.md` | Archive of completed tasks | Append-only; keeps the main list compact |
 | [`项目概述.md`](项目概述.md) / [`overview.en.md`](overview.en.md) | Background, goals, technology stack, architecture design, directory tour | Current (ZH / EN) |
 | [`安装部署指南.md`](安装部署指南.md) / [`installation-guide.en.md`](installation-guide.en.md) | Environment requirements, installation and configuration, multi-environment setups, verification | Current (ZH / EN) |
@@ -51,7 +51,7 @@
 
 | Directory | Contents | Rules |
 |-----------|----------|-------|
-| [`specs/`](specs/) | Feature specs (formerly `openspec/specs/`, 1.9.17 baseline) | Spec baseline; current version comes from root `VERSION` |
+| [`specs/`](specs/) | Feature specs (formerly `openspec/specs/`, 1.11.2 baseline) | Spec baseline; current implementation lives in `wpcleanadmin/includes/modules/` |
 | [`changes/`](changes/) | Change proposals (formerly `openspec/changes/`) | Proposal records; move to `archive/` when complete |
 | [`docs/archive/`](archive/) | Archived specs and old proposals (formerly `openspec/archive/`) | **Read-only history** — not current facts |
 | [`project.md`](project.md) / [`spec-config.yaml`](spec-config.yaml) / [`spec-changelog.md`](spec-changelog.md) | Former OpenSpec project context, tool config and spec changelog | Historical snapshot/config; spec changelog no longer maintained |
@@ -131,7 +131,7 @@ After changing code, check whether documentation needs syncing using the table b
 
 | Path | Purpose | Status |
 |------|---------|--------|
-| [`specs/`](specs/) | Established feature specs (1.9.17 baseline) | Requirements/design baseline |
+| [`specs/`](specs/) | Established feature specs (1.11.2 baseline) | Requirements/design baseline; OpenAPI is authoritative for HTTP |
 | [`changes/`](changes/) | Open change proposals | Proposal records |
 | [`archive/`](archive/) | Archived specs and old proposals | Read-only history |
 | [`project.md`](project.md) | Former OpenSpec project context | 1.9.17 historical snapshot |
@@ -169,7 +169,7 @@ After changing code, check whether documentation needs syncing using the table b
 | `DEVELOPMENT.md` | Referenced non-existent `prototype/php/`, `prototype/ui/`, `USE_MOCK`, `Core::init_modules()` | Rewritten against the current code |
 | `AGENTS.md` | Two `## 3.` headings, §5.2 claiming every document needs OPENSPEC markers, §7 module table listing archived legacy class names | Corrected |
 | `.github/PULL_REQUEST_TEMPLATE.md` | Referenced `CONTRIBUTING.md`, which did not exist at the time | File created; the latest commit moved the standard to `.github/CONTRIBUTING.md` and deleted the root copy, and the template reference was synced |
-| `README.md` / `README.en.md` / `SECURITY.md` / former `openspec/AGENTS.md` (removed, content merged into §6) | Inconsistent historical version labels (1.9.13 / 1.9.10 / 1.8.x / 1.8.5) | Unified to 1.9.14 on 2026-11-07, then kept in sync with each release (current baseline 1.10.7) |
+| `README.md` / `README.en.md` / `SECURITY.md` / former `openspec/AGENTS.md` (removed, content merged into §6) | Inconsistent historical version labels (1.9.13 / 1.9.10 / 1.8.x / 1.8.5) | Unified to 1.9.14 on 2026-11-07, then kept in sync with each release (current baseline 1.11.2) |
 | `wpcleanadmin/includes/modules/README.md` | Described non-existent `frontend/`, `admin/ajax/` and `Core::init_modules()` | Rewritten against the actual directories |
 | `.github/workflows/ci.yml` | Triggered on a non-existent `develop` branch | Aligned to `main` + PRs |
 | `docs/设计规范_20260808.md`, `docs/审计报告_20260808.md` | Based on the 1.8.3 baseline, describing an obsolete prototype layout | Deleted on 2026-11-25 (content had become invalid and no longer matched the current code); this index no longer references them |
@@ -180,6 +180,7 @@ After changing code, check whether documentation needs syncing using the table b
 
 | Document version | Applies to plugin version | Date | Maintainer | Summary |
 |------------------|---------------------------|------|------------|---------|
+| 1.4 | 1.11.2 | 2026-12-10 | Tanox | Synced to the 1.11.2 baseline (Admin Kit Chan / admin-kit-chan, 108/431, 147/0, 151/0, Plugin Check 0 findings); documentation-only, no version bump |
 | 1.3 | 1.10.7 | 2026-12-09 | Tanox | Authoritative standard changed to `.github/CONTRIBUTING.md` (root copy deleted); de-duplicated the document map, registered all 8 English mirrors and the version/temporary-file spec rows, and synced the 1.10.7 verification baseline (documentation-only, no version bump) |
 | 1.2 | 1.10.6 | 2026-12-09 | Tanox | Merged the former `openspec/` into `docs/specs`, `docs/changes` and `docs/archive`, retired OPENSPEC markers, and added §6 Spec and Proposal Flow |
 | 1.1 | 1.9.19 | 2026-12-06 | Tanox | Version labels and sync rules now derive from the root `VERSION`; document index records the version management specification |

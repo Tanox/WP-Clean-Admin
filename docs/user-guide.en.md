@@ -191,6 +191,7 @@ There are five AJAX actions. All require a logged-in user with `manage_options`;
 
 | Document version | Applies to plugin version | Date | Maintainer | Summary |
 |------------------|---------------------------|------|------------|---------|
+| 1.6 | 1.11.2 | 2026-12-10 | Tanox | Synced to the 1.11.2 baseline (Admin Kit Chan / admin-kit-chan, 108/431, 147/0, 151/0, Plugin Check 0 findings); documentation-only, no version bump |
 | 1.5 | 1.10.7 | 2026-12-09 | Tanox | Aligned with 6 tabs / 32 fields, five AJAX actions, `permissions.*`, GD-absent hook behaviour, six diagnostics checks, read-only database statistics and the CSP boundary; corrected defaults and verification baseline |
 | 1.4 | 1.10.0 | 2026-12-07 | Tanox | Added the Menu tab: drag reorder, show/hide, submenu expansion, protected items and reset; settings page is now six tabs |
 | 1.3 | 1.9.19 | 2026-12-02 | Tanox | Five tabs / 23 fields; Diagnostics delivered as health checks plus notices; semantic ID list; settings URL corrected to `options-general.php?page=admin-kit-chan` |
@@ -198,4 +199,4 @@ There are five AJAX actions. All require a logged-in user with `manage_options`;
 | 1.1 | 1.9.18 | 2026-11-25 | Tanox | Removed legacy database backup/restore wording, added cache backend and diagnostics sections; aligned with `user-guide.md` v1.2 |
 | 1.0 | 1.9.18 | 2026-11-25 | Tanox | English mirror of `user-guide.md`: roles and capabilities, operation flow diagrams, five-tab walkthrough, database/security operations and limitations |
 
-> 1.10.7 release gates (documented baseline, not re-run during this documentation edit): PHPUnit 96/404, PHPCS 140/0, lint 144/0, JS 7/0; coverage 22.79% is non-blocking.
+> 1.11.2 release gates (documented baseline, not re-run during this documentation edit): PHPUnit 108/431, PHPCS 147/0, lint 151/0, JS 7/0; coverage 29.53% is non-blocking.

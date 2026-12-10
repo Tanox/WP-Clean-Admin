@@ -1,7 +1,7 @@
 # 实施任务清单
 
 > **状态**：历史提案（1.8.3 基线，待归档），仅作过程记录　|　**更新日期**：2026-11-07
-> 下方 `prototype/php/modules/` 等路径已不存在；当前原型为 `prototype/` 下 4 个静态文件。
+> 下方 `prototype/php/modules/` 等路径已不存在；`prototype/` 已于 1.11.1 删除，当前实现以 `wpcleanadmin/includes/modules/` 为准。
 > 进行中任务以 `docs/tasks.md` 为准，已完成项见 `docs/tasks-done.md`。
 
 ## 阶段一：设计规范

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="WP Clean Admin 横幅">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="Admin Kit Chan 横幅">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#1e293b"/>
@@ -15,7 +15,7 @@
   <circle cx="1130" cy="350" r="120" fill="#34d399" opacity="0.12"/>
 
   <!-- 标题区 -->
-  <text x="70" y="128" font-family="-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="54" font-weight="700" fill="#ffffff">WP Clean Admin</text>
+  <text x="70" y="128" font-family="-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="54" font-weight="700" fill="#ffffff">Admin Kit Chan</text>
   <text x="72" y="170" font-family="-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="22" fill="#cbd5e1">让 WordPress 后台更简洁、更快、更安全</text>
 
   <!-- 标签 -->

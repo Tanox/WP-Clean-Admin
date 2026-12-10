@@ -3,6 +3,14 @@
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `WPCA_VERSION` 为派生声明。
 > 变更格式见 `.github/CONTRIBUTING.md` §5；版本更新与同步流程见 `.github/CONTRIBUTING.md` §9 与 [`docs/版本管理规范.md`](docs/版本管理规范.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。历史段落中的旧引用保留原貌。
 
+## [Unreleased]
+
+### 文档（Docs）
+
+- docs: 同步 1.11.2 更名后的现行文档、开发规范、社区模板、项目介绍页与 AI/引用元数据；移除已删除 `prototype/` 的现行引用
+- docs: 修正文档索引与任务清单中的旧版本、旧任务数与覆盖率口径；合并重复的 `1.11.1` 变更段落
+- docs: 全量核对现行文档（91 份），把适用基线统一到 1.11.2，修正旧门禁数字（108/431、147/0、151/0、29.53%）、八 Tab / 7 section 口径、OpenAPI 版本、SEO/Wiki 与社区模板版本；历史归档与版本控制表旧行保留
+
 ## [1.11.2] - 2026-12-10
 
 ### 变更（Changed）
@@ -58,11 +66,6 @@
 - docs(specs): 全部功能规范统一历史/设计层状态头与 1.10.7 适用基线，补充现行实现边界；修正文档索引中的 specs 基线标注与测试计划权限键 `permissions.restrict_features`。
 - docs(tasks): 任务清单按状态字段复核——VERIFY-009（登录锁定计时窗口、窗口到期恢复、资料页 2FA 启用/停用）与 VERIFY-010（八 Tab / 7 section / 32 字段逐项保存回显、1440px / 390px 视口、语义 ID）完成并归档至 `docs/tasks-done.md §十七`；VERIFY-005 由 P0 降为 P1（仅余覆盖率），剩余 6 项（P0×0 / P1×3 / P2×3）；覆盖率刷新为 **29.53%（1166/3949 statements）**，仍低于 70% 阈值
 - docs(submission): 新增 [`docs/插件提交规范.md`](docs/插件提交规范.md)——提交包口径与 `export-ignore` 缺口、`readme.txt` 元数据规则、WordPress.org 命名政策、Plugin Check 2.2.0 基线（修复前 318 条 / P1+P2 清偿后 126 条）与处置分级；`docs/README.md` §1.2/§5/§8 登记，`.github/CONTRIBUTING.md` §9.4 增加指向。
-
-## [1.11.1] - 2026-12-09
-
-### 变更（Changed）
-
 - chore(repo): 删除 `prototype/` 目录及其中 4 个静态原型文件；同步移除 `tools/version-sync-declarations.php` 的原型版本声明，避免版本同步因文件缺失而失败
 - docs(root): 清理项目介绍页、`README.md` / `README.en.md`、`DEVELOPMENT.md`、`AGENTS.md`、`docs/` 当前索引与规范中对 `prototype/` 的引用；历史 CHANGELOG、`tasks-done.md` 与 `changes/` 归档记录保持不变
 

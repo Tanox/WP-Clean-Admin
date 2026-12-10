@@ -1,6 +1,6 @@
 # Admin Kit Chan - Translation Guide
 
-> **适用基线**：1.10.7　|　**更新日期**：2026-12-09
+> **适用基线**：1.11.2　|　**更新日期**：2026-12-10
 > 本文说明翻译文件结构、维护口径与编译方式；开发规范以 [`.github/CONTRIBUTING.md`](../../.github/CONTRIBUTING.md) 为准。
 
 ## 当前语言包状态（2026-12-09）

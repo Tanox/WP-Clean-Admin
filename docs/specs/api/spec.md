@@ -1,6 +1,6 @@
 # Admin Kit Chan API 文档
 
-> **状态**：历史/设计层规范（1.8.5 基线）　|　**适用基线**：1.10.7　|　**更新日期**：2026-12-09
+> **状态**：历史/设计层规范（1.8.5 基线）　|　**适用基线**：1.11.2　|　**更新日期**：2026-12-10
 > **历史/设计层规格提示**：本文记录当时需求，不代表当前运行期；当前实现以 `wpcleanadmin/includes/modules/` 为准，机器可读接口契约以 [`docs/openapi.yaml`](../../openapi.yaml) 为准。数据库备份、恢复、表优化与自定义 REST 路由均未实现；当前对外接口仅为 5 个 AJAX action。
 > 本文描述 API 设计约定，**运行期实际端点以 `wpcleanadmin/includes/ajax/` 与 `Module_Loader` 注册清单为准**（部分设计中的 `Gateway_Base`/`Module_*` 骨架类未落地）。
 > 版本历史以根 `CHANGELOG.md` 为准；开发规范以 [`../../../.github/CONTRIBUTING.md`](../../../.github/CONTRIBUTING.md) 为准。

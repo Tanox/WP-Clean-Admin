@@ -1,6 +1,6 @@
 # Admin Kit Chan API 参考（T014）
 
-> **适用基线**：1.11.2　|　**更新日期**：2026-12-09　|　**状态**：快速参考
+> **适用基线**：1.11.2　|　**更新日期**：2026-12-10　|　**状态**：快速参考
 > **HTTP 接口权威契约**见 [`API接口文档.md`](API接口文档.md) 与 [`openapi.yaml`](openapi.yaml)；本文为全局函数/选项/核心类速查，与权威文档保持同一事实。扩展能力规范见 [`extension-api/spec.md`](changes/规范改进与功能增强计划/specs/extension-api/spec.md)，不做前瞻性承诺。开发规范以 [`../.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) 为唯一权威来源。
 
 ## 全局函数库（`wpca_*` 前缀）

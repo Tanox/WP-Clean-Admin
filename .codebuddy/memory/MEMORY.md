@@ -1,6 +1,6 @@
 # MEMORY.md — WPCleanAdmin 项目长期记忆
 
-> **整理日期**：2026-12-09　|　**适用基线**：1.10.7
+> **整理日期**：2026-12-10　|　**适用基线**：1.11.2
 > **用途**：跨会话快速检索架构、决策、限制与待办。标注「已证实」的条目均有代码 / 提交 / CI 旁证；历史日期文件仅作过程记录，不作为当前事实依据。
 > **权威来源**：开发规范 [`.github/CONTRIBUTING.md`](../../.github/CONTRIBUTING.md)；版本唯一源根 [`VERSION`](../../VERSION)；版本历史 [`CHANGELOG.md`](../../CHANGELOG.md)；未完成任务唯一来源 [`docs/tasks.md`](../../docs/tasks.md)。
 
@@ -8,111 +8,99 @@
 
 | 层次 | 事实 | 依据 |
 |------|------|------|
-| 运行期入口 | `wp-clean-admin.php` → `plugins_loaded` → `Core::init`；`Core::init` 直接实例化并注册 `Security_Headers`、`Security_Hardening`、`Diagnostics_Health`，另由 `Module_Loader::safe_init()` 加载 `includes/modules/` 登记模块 | 引导主文件 / `class-wpca-core.php` / `class-wpca-module-loader.php` |
+| 品牌与入口 | 插件名 `Admin Kit Chan`，中文显示名「后台优化」，slug / 文本域 / 包目录均为 `admin-kit-chan`；入口 `wpcleanadmin/admin-kit-chan.php` → `plugins_loaded` → `Core::init`，Core 直接注册 `Security_Headers`、`Security_Hardening`、`Diagnostics_Health`，另由 `Module_Loader::safe_init()` 加载 `includes/modules/` | 插件头 / 常量 / 引导主文件 |
 | 唯一权威体系 | `WPCleanAdmin\Modules\*`（`admin/` / `core/` / `utilities/`）；任务类普遍采用「主类 `require_once` + `use` 任务 trait」组合范式 | `includes/modules/` 实测 |
 | 归档层 | `archive/legacy-includes-1.9.12/` 含 115 个 legacy 类，只读、不加载、不 `require`、不复制回插件目录 | E-1 决策 / `AGENTS.md` §2 |
-| 目录边界 | 插件运行文件仅放 `wpcleanadmin/`；原型、文档、规范、CI 与社区模板放仓库根对应目录；唯一开发规范为 `.github/CONTRIBUTING.md`（根副本已于 fbb6085 有意删除，不恢复） | `AGENTS.md` §2 / fbb6085 |
-| 设置数据源 | `wpca_settings`（按 group 嵌套，如 `wpca_settings[security][restrict_rest_api]`）；设置页 6 Tab（general/menu/cleanup/performance/security/diagnostics）、5 个 settings section、32 个字段；Menu 独立，菜单定制唯一键 `wpca_menu_customizer_settings`，旧键 `wpca_settings.menu_customizer` 首次读取时幂等迁移、不删旧数据 | OPT-001 / OPT-003 / 1.10.0–1.10.7 |
+| 目录边界 | 插件运行文件仅放 `wpcleanadmin/`；文档、规范、CI 与社区模板放仓库根对应目录；`prototype/` 已于 1.11.1 删除；唯一开发规范为 `.github/CONTRIBUTING.md`（根副本已删除，不恢复） | `AGENTS.md` §2 / 1.11.1 变更记录 |
+| 设置数据源 | `wpca_settings`（按 group 嵌套）；设置页 8 Tab：`general` / `menu` / `cleanup` / `performance` / `access` / `security` / `login` / `diagnostics`，其中 7 个 settings section、Menu 独立渲染，共 32 字段；菜单定制唯一键 `wpca_menu_customizer_settings` | 1.11.0 字段分布 / `docs/tasks.md` |
 | 设置读取 | `wpca_get_settings()` 请求级记忆化（`$GLOBALS['wpca_settings_cache']`），`wpca_update_settings()` 写后失效；测试改选项后须显式 `wpca_flush_settings_cache()` | OPT-008 |
-| 缓存 | `Cache` 统一分发 memory / database / file 三后端；file 目录 `wp-content/uploads/wpca-cache/`（防护文件 + 原子写入），过期项由 hourly cron `wpca_cache_cleanup` 回收；仪表盘统计接入缓存层 | OPT-006 / OPT-007 |
-| 对外接口 | 仅 5 个 AJAX action（4 个菜单定制 + `wpca_dashboard_stats`）；nonce 字段 `_wpnonce`、nonce 名 `wpca_ajax_nonce`、能力 `manage_options`；**无 `wpca/v1` REST 路由** | OPT-001 / OPT-002 / 1.10.7 |
-| 诊断 | `Diagnostics_Health` 6 项自检；报告 transient `wpca_health_report` 12h；设置页 Diagnostics Tab 按 `show_warnings` / `severity_filter` 输出 | 1.9.19 → 1.10.7 |
-| 安全 | 当前响应头**不含 CSP**；GD 缺失时 `Login_Captcha::init()` 不注册 `login_form` / `authenticate` 钩子、不强制校验；2FA meta 为 `wpca_two_factor_enabled` / `wpca_two_factor_secret`；登录失败计数按「IP + 用户名」固定窗口，验证码 transient 按「IP + 浏览器指纹」隔离 | 1.10.2 / 1.10.7 |
-| 数据库管理 | 没有备份、恢复、表优化功能；仅提供数据库体积与孤立数据等仪表盘只读统计 | 1.10.7 事实复核 |
-| 函数桩 | `wpca-wordpress-stubs.php` 已拆为 `wpca-wordpress-stubs-*.php` 多分区；测试桩拆为 `wp-polyfill-*.php` 多文件，不再作为 200 行排除项 | A-3 / 1.10.7 |
-| 发布 | CI workflow 成功 → `release.yml` 读取根 `VERSION` 并校验插件头/常量 → 从 `CHANGELOG.md` 生成结构化说明 → 打 tag 并上传 `wp-clean-admin-v<版本>.zip`；WordPress.org 部署为 opt-in | `release.yml` / `docs/版本管理规范.md` |
+| 缓存与日志 | 文件缓存默认 `uploads/wpca-cache/`，错误日志写 `uploads/wpca-logs/`，不再写插件目录或 `WP_CONTENT_DIR`；过期项由 hourly cron 回收 | 1.11.1 整改 |
+| 对外接口 | 仅 5 个 AJAX action（4 个菜单定制 + `wpca_dashboard_stats`）；nonce 字段 `_wpnonce`、动作 `wpca_ajax_nonce`、能力 `manage_options`；**无 `wpca/v1` REST 路由** | OPT-001 / OPT-002 |
+| 诊断 | `Diagnostics_Health` 6 项自检；报告 transient `wpca_health_report` 12h；Diagnostics Tab 支持严重级别过滤 | 1.9.19 → 1.11.2 |
+| 安全 | 运行期不发送 CSP；GD 缺失时不注册 `login_form` / `authenticate` 验证码钩子；2FA meta 为 `wpca_two_factor_enabled` / `wpca_two_factor_secret`；登录失败计数按「IP + 用户名」固定窗口，验证码按「IP + 浏览器指纹」隔离 | 1.10.2 / 1.11.1 |
+| 数据库管理 | 无备份、恢复或表优化；仅仪表盘只读统计数据库体积、transients、孤立 postmeta/termmeta | 事实复核 |
+| 发布 | CI 全绿 → `release.yml` 读取根 `VERSION` 并校验插件头/常量 → 打包 `admin-kit-chan-v<版本>.zip` → 创建 Release；WordPress.org 为 opt-in，尚未首次提交 | `release.yml` / `docs/插件提交规范.md` |
 
 ## 2. 核心决策（按主题）
 
 | 决策 | 结论 | 时间 / 版本 | 可信度 |
 |------|------|-------------|--------|
-| E-1 架构定论 | `Modules\*` 为运行期唯一权威体系；legacy 死代码归档至 `archive/legacy-includes-1.9.12/`，只读 | 2026-11-05 / 1.9.12–1.9.13 | 已证实（代码 + 提交） |
+| E-1 架构定论 | `Modules\*` 为运行期唯一权威体系；legacy 死代码归档只读 | 2026-11-05 / 1.9.12–1.9.13 | 已证实（代码 + 提交） |
 | E-2 资源抽离 | 设置页内联 CSS/JS 抽至 `assets/`，由 `Settings_Styles` / `Settings_Scripts` 注入 | 2026-11-07 / 1.9.17 | 已证实（代码） |
-| A-3 治理拆分 | >200 行源文件拆为任务 trait / 组合 trait；1.10.7 复核为 **0 个超限文件、0 个登记排除项**，统计含 `wpcleanadmin/` 与 `tools/`、排除 `vendor/`；函数桩拆为 `wpca-wordpress-stubs-*.php` 多分区 | 2026-11-07 / 1.9.16 → 2026-12-09 / 1.10.7 | 已证实（原始行数复测） |
-| 默认设置单一来源 | `wpca_default_settings()` + `wpca_merge_settings()`（递归深合并）；激活 / `Core_Settings` / 校验共用 | 2026-12-02 / 1.9.19 | 已证实（代码 + 单测） |
-| 诊断能力 | 新增 Diagnostics Tab 与 `Diagnostics_Health`，1.10.7 为 6 项自检；12h transient `wpca_health_report` | 2026-12-02 / 1.9.19 → 1.10.7 | 已证实（代码 + 单测） |
-| OPT-001 单一数据源 | 菜单定制读写统一到 `wpca_menu_customizer_settings`，4 个菜单定制 AJAX action 无条件注册（1.10.3 起另有 `wpca_dashboard_stats`，合计 5 个），旧键幂等迁移 | 2026-11-25 / 1.9.18 → 1.10.3 | 已证实（CI 全绿） |
-| OPT-002 响应契约 | 统一 `Response` DTO；1.10.7 为 5 个 AJAX action，`Response::send()` 有 `wp_json_encode()` 降级兜底 | 2026-11-25 / 1.9.18 → 1.10.7 | 已证实（代码 + CI） |
-| OPT-007 缓存迁出 | 文件缓存从插件目录迁至 `uploads/wpca-cache/`，插件目录不再需要写权限 | 2026-11-25 / 1.9.18 | 已证实（代码） |
-| OPT-008 请求级记忆化 | `wpca_get_settings()` 缓存 + 写路径失效；测试必须显式 flush，否则出现跨用例污染 | 2026-11-25 / 1.9.18 | 已证实（CI 失败后修复） |
-| 质量门禁策略 | PHPCS 已转阻塞门禁（140 文件 0 违规，含引导主文件与 `uninstall.php`）；覆盖率 22.79% 仍为非阻塞基线；JS 语法检查 7 文件 0 失败 | 2026-12-09 / 1.10.7 | 已证实（CI / 本地实跑） |
-| 版本源 | 根 `VERSION` 是唯一人工编辑入口；插件头 `Version:`、`WPCA_VERSION`、`readme.txt`、`@version`、文档基线均为派生声明；只改 `VERSION` 后运行 `php tools/version-sync.php --write`，只读校验失败即阻断 CI | 2026-12-03 / 1.9.19 → 1.10.7 | 权威规范 |
-| 菜单管理 Tab（1.10.0） | 设置页新增 Menu Tab，支持菜单树快照、拖拽排序、显示/隐藏、受保护菜单；子菜单回写缺陷于 1.10.3 修复 | 2026-12-07 / 1.10.0 → 1.10.3 | 已证实（代码 + 真机） |
-| 安全 / 设置加固（1.10.2） | 安全头按后台/登录/前台/REST 分别发送且不含 CSP；GD 缺失不强制验证码；2FA 密钥 160 bit；部分设置更新不再清空其它分组；菜单排序不再覆盖 hookname | 2026-12-08 / 1.10.2 | 已证实（代码 + 真机） |
-| 发布与界面（1.10.4–1.10.6） | WordPress.org SVN 部署改为 opt-in；新增 plugin-check 非阻塞基线；设置页回归 WP 原生风格；中文显示名统一为「后台优化」 | 2026-12-09 / 1.10.4–1.10.6 | 已证实（代码 + 变更记录） |
-| 1.10.7 安全与验证修复 | 数值字段无条件按 `min` / `max` 钳制；登录失败计数改为 IP+用户名固定窗口；验证码改 IP+指纹；`uninstall.php` 三条 DELETE 使用 `$wpdb->prepare()`；补齐插件头描述译文；PHPCS 扩面至 140 文件 0 违规 | 2026-12-09 / 1.10.7 | 已证实（单测 + CI） |
-| 插件名空白根因 | 旧 zh_CN `.mo` 将 `WP Clean Admin` 翻译为空；现由 zh_CN 条目提供中文显示名「后台优化」，英文品牌保留 | 2026-12-07 / 1.9.21 → 1.10.6 | 已证实（MO 解析 + polib） |
-| CSS 治理 | `wpca-admin.css` 拆布局 + `wpca-components.css`；`wpca-settings.css` 拆基础 + `wpca-settings-responsive.css`；设置页样式回归 WP 原生风格 | 2026-12-07 / 1.9.21 → 1.10.6 | 已证实（行数 + 解析） |
+| A-3 治理拆分 | >200 行源文件拆为任务 trait / 组合 trait；1.11.2 复核为 **0 个超限文件、0 个登记排除项** | 2026-11-07 → 2026-12-10 | 已证实（原始行数复测） |
+| 默认设置单一来源 | `wpca_default_settings()` + `wpca_merge_settings()` 递归深合并 | 2026-12-02 / 1.9.19 | 已证实（代码 + 单测） |
+| OPT-001 单一数据源 | 菜单定制读写统一到 `wpca_menu_customizer_settings`，5 个 AJAX action，旧键幂等迁移 | 2026-11-25 → 1.10.3 | 已证实（CI 全绿） |
+| OPT-002 响应契约 | 统一 `Response` DTO，`wp_json_encode()` 降级兜底 | 2026-11-25 / 1.9.18 | 已证实（代码 + CI） |
+| 质量门禁策略 | PHPCS 与 Plugin Check 转阻塞；1.11.2 实测 PHPCS 147 文件 0 违规、Plugin Check 0 发现；覆盖率 29.53% 低于 70%、非阻塞 | 2026-12-10 / 1.11.2 | 已证实（本地 + CI 口径） |
+| 1.11.0 八 Tab 重排 | 新增 Access / Login，32 字段存储键不变；VERIFY-010 完成 1440px / 390px 复验 | 2026-12-09 / 1.11.0 | 已证实（真机） |
+| 1.11.1 合规整改 | 更名 `Admin Clean Kit` / `admin-clean-kit`；删除外部二维码 URL、健康通知收敛、Plugin Check 清零；删除 `prototype/` | 2026-12-09 / 1.11.1 | 已证实（变更记录） |
+| 1.11.2 再次更名 | 更名 `Admin Kit Chan` / `admin-kit-chan`，语言包重编译，真实 WP 冒烟通过 | 2026-12-10 / 1.11.2 | 已证实（变更记录） |
+| 版本源 | 根 `VERSION` 唯一人工编辑入口；插件头 `Version:`、`WPCA_VERSION`、`readme.txt`、`@version`、文档基线均为派生声明；`php tools/version-sync.php --write` 同步，只读校验阻断 CI | 2026-12-03 → 1.11.2 | 权威规范 |
 
 ## 3. 关键事实速查（时效敏感）
 
 | 事实 | 当前值 | 核实时效 | 来源 |
 |------|--------|----------|------|
-| 插件版本 | **1.10.7** | 2026-12-09 | 根 `VERSION` |
-| 最新已知提交 | `fbb6085`（有意删除根 `CONTRIBUTING.md`，唯一规范迁至 `.github/CONTRIBUTING.md`） | 2026-12-09 | `git rev-parse --short HEAD` |
-| 验证基线 | PHPUnit **96 tests / 404 assertions**；PHPCS **140 文件 0 违规**；PHP lint **144 文件 0 失败**（含 `tools/`、排除 `vendor/`）；JS **7 文件 0 失败** | 2026-12-09 | `CHANGELOG.md` 1.10.7 |
-| 覆盖率 | **22.79%（862/3783 statements）**，非阻塞；阈值 70% | 2026-12-09 | `CHANGELOG.md` / `docs/tasks.md` |
-| 最低 PHP / WordPress | 7.4 / 5.0 | 2026-12-09 | 插件头 / `composer.json` |
-| 运行时入口 | `wp-clean-admin.php` → `plugins_loaded` → `Core::init`；安全头/加固/诊断直接注册，modules 由 `Module_Loader` 加载 | 2026-12-09 | 引导主文件 |
-| 长期分支 | 仅 `main`（无 `develop`） | 2026-12-09 | `.github/CONTRIBUTING.md` §6 |
-| >200 行治理 | **0 个超限文件、0 个登记排除项**；统计排除 `vendor/` | 2026-12-09 | 原始行数复核 |
-| 未完成任务 | **当前 7 项**（以 `docs/tasks.md` 为准；2026-12-09 速览） | 2026-12-09 | `docs/tasks.md` |
-| 本机 PHP / Composer | 全局无 `php` / `Composer`；`.tmp/php/php.exe` 为临时便携运行时，不保证常驻 | 2026-12-09 | 环境探测 |
-| git 身份 | 本机已配置 `Sut <xepinchan@qq.com>`；无需一次性 `-c user.name/-c user.email` | 2026-12-09 | `git config` |
-| 推送代理 | 推送 GitHub 仍需代理 `http://192.168.10.100:20172` | 2026-12-09 | 网络实测 |
-| 临时目录 | 统一 `.tmp/`（不是 `tmp/`），已 gitignore；`.tmp/php/` 属临时运行时 | 2026-12-09 | `.gitignore` / `docs/临时文件管理规范.md` |
+| 插件版本 | **1.11.2** | 2026-12-10 | 根 `VERSION` |
+| 最新已知提交 | `e3c3370`（docs: 同步 1.11.2 更名后的文档与基线统计） | 2026-12-10 | `git rev-parse --short HEAD` |
+| 验证基线 | PHPUnit **108 tests / 431 assertions**；PHPCS **147 文件 0 违规**；PHP lint **151 文件 0 失败**；JS **7 文件 0 失败**；Plugin Check **0 发现** | 2026-12-10 | `CHANGELOG.md` 1.11.2 / `docs/tasks.md` |
+| 覆盖率 | **29.53%（1166/3949 statements）**，非阻塞，阈值 70% | 2026-12-10 | `docs/tasks.md` |
+| 最低 PHP / WordPress | 7.4 / 5.0 | 2026-12-10 | 插件头 / `composer.json` |
+| 运行时入口 | `admin-kit-chan.php` → `plugins_loaded` → `Core::init` | 2026-12-10 | 引导主文件 |
+| 长期分支 | 仅 `main`（无 `develop`） | 2026-12-10 | `.github/CONTRIBUTING.md` §6 |
+| >200 行治理 | **0 个超限文件、0 个登记排除项** | 2026-12-10 | `docs/tasks.md` |
+| 未完成任务 | **6 项**（VERIFY-005、TASK-DOC-012A、WPORG-001、VERIFY-006、VERIFY-008、B-T015） | 2026-12-10 | `docs/tasks.md` |
+| 本机 PHP / Composer | 全局无 `php` / `composer`；`.tmp/php/php.exe`、`.tmp/composer-home/`、`wpcleanadmin/vendor/bin/` 可用；`.tmp/wp-runtime/` + `.tmp/wp-cli.phar` 提供 WP 运行时 | 2026-12-10 | 环境探测 |
+| git 身份 | 本机已配置 `Sut <xepinchan@qq.com>` | 2026-12-10 | `git config` |
+| 推送代理 | GitHub 直连失败时使用 `http://192.168.10.100:20172` | 2026-12-10 | 历史网络实测 |
+| 临时目录 | 统一 `.tmp/`（已 gitignore），会话产物用完即删 | 2026-12-10 | `.gitignore` / `docs/临时文件管理规范.md` |
 
 ## 4. 已知限制（当前版本实际存在，非待办）
 
 1. **2FA 无恢复码**：丢失绑定只能通过数据库清除 user meta 或由管理员恢复。
-2. **REST 限制不是安全边界**：仅拦截 REST API；彻底关闭仍需在服务器层限制，且插件不提供 `wpca/v1` REST 路由。
-3. **验证码依赖 GD**：GD 缺失时不注册 `login_form` / `authenticate` 钩子，既不显示也不强制校验；这是有意降级，不是拒绝所有登录请求。
-4. **数据库管理边界**：没有备份、恢复或表优化功能，仅提供数据库体积与孤立数据的仪表盘只读统计。
-5. **多站点未做统一配置验证**：设置按站点存各自 `wpca_settings`，需逐站验证。
-6. **对外接口仍是 AJAX**：`docs/openapi.yaml` 描述的是 5 个 AJAX action 的契约，不代表存在自定义 REST 路由。
-7. **覆盖率仍非阻塞**：22.79% 低于 70% 阈值；PHPCS 已清零并转阻塞，不再把「PHPCS 未清零」列为当前限制。
-8. **安全头不含 CSP**：当前刻意不注入 `Content-Security-Policy`，避免破坏 WordPress 后台内联脚本；新增安全头时须保持该边界。
-9. **2FA meta 依赖固定键**：`wpca_two_factor_enabled` / `wpca_two_factor_secret` 为当前唯一绑定存储，迁移或清理需同步处理。
+2. **REST 限制不是安全边界**：仅拦截 REST API；插件不提供 `wpca/v1` 路由。
+3. **验证码依赖 GD**：GD 缺失时不显示也不强制校验，属有意降级。
+4. **数据库管理只读**：没有备份、恢复、表优化或实际清理功能。
+5. **多站点未做统一配置验证**：设置按站点存各自 `wpca_settings`。
+6. **覆盖率仍非阻塞**：29.53% 低于 70% 阈值；PHPCS 与 Plugin Check 已转阻塞。
+7. **安全头不含 CSP**：刻意不注入，避免破坏 WordPress 后台内联脚本。
+8. **2FA meta 固定键**：`wpca_two_factor_enabled` / `wpca_two_factor_secret` 为当前唯一绑定存储。
 
 ## 5. 后续待办（唯一来源：`docs/tasks.md`）
 
-> 禁止在本文件或其他文档维护第二份任务清单；本表仅为跨会话速览，**状态与项数以 `docs/tasks.md` 为准**。2026-12-09 当前为 **6 项**，变更后先改 `docs/tasks.md` 再按需回写。
+> 禁止在本文件或其他文档维护第二份任务清单；本表仅为跨会话速览，**状态与项数以 `docs/tasks.md` 为准**。2026-12-10 当前为 **6 项**。
 
 | 分类 | 任务 | 说明 |
 |------|------|------|
-| P1 | VERIFY-005、TASK-DOC-012A、WPORG-001 | 覆盖率补测至 70% 并转阻塞门禁；WordPress.org 命名政策决策、首次提交、审核与 SVN 凭据配置 |
+| P1 | VERIFY-005、TASK-DOC-012A、WPORG-001 | 覆盖率补测至 70% 并转阻塞门禁；WordPress.org 账号、素材、首次提交与 SVN 凭据 |
 | P2 | VERIFY-006、VERIFY-008、B-T015 | 多站点复核、大表压测、视频教程录制 |
 
 ## 6. 时间线（精简）
 
 | 日期 | 关键事件 |
 |------|----------|
-| 2026-09-13 | 1.9.0 修复命名空间冲突、2FA 绕过、权限校验等 P0；PHP 要求升至 7.4 |
-| 2026-11-05 | E-1 归档 legacy 死代码；组合 trait 范式确立（1.9.11–1.9.13） |
+| 2026-11-05 | E-1 归档 legacy 死代码；组合 trait 范式确立 |
 | 2026-11-07 | 1.9.17：E-2 资源抽离、A-3 拆分收官 |
-| 2026-11-25 | 1.9.18：OPT-001~012 落地、治理复核、英文镜像补齐；CI 修复后全绿 |
-| 2026-12-02 | 1.9.19：Diagnostics Tab、默认设置单一来源、>200 行文件清零、版本 bump |
-| 2026-12-07 | 1.9.20–1.9.21：版本源收敛到根 `VERSION`；修复插件列表名称空白，移除严格 CSP；SEO/GEO 基线建立 |
-| 2026-12-07 | **1.10.0**：Menu Tab 落地，菜单树快照、拖拽排序、显示/隐藏与受保护菜单 |
-| 2026-12-08 | **1.10.2**：安全头分区、GD 缺失不强制验证码、2FA 密钥升级、设置部分更新保留、菜单排序修复 |
-| 2026-12-09 | **1.10.3**：Menu Tab 子菜单隐藏后无法保存的缺陷修复；真机验证 5 个 AJAX action 与六 Tab |
-| 2026-12-09 | **1.10.4–1.10.5**：WordPress.org opt-in 部署与 plugin-check；设置页控制台式响应式布局 |
-| 2026-12-09 | **1.10.6**：设置页回归 WP 原生风格；中文显示名改为「后台优化」 |
-| 2026-12-09 | **1.10.7**：数值钳制、登录复合键与固定窗口、验证码指纹隔离、SQL 参数化、译文回归；验证基线 96/404、PHPCS 140/0、lint 144/0、JS 7/0；fbb6085 删除根 CONTRIBUTING 副本 |
+| 2026-11-25 | 1.9.18：OPT-001~012 落地、治理复核、英文镜像补齐 |
+| 2026-12-02 | 1.9.19：Diagnostics Tab、默认设置单一来源 |
+| 2026-12-07 | 1.10.0：Menu Tab 落地；1.10.1：SEO/GEO 基线；1.10.2–1.10.3 安全与菜单修复 |
+| 2026-12-09 | 1.10.4–1.10.7：WP.org opt-in、原生风格、中文显示名、登录隔离与验证基线 |
+| 2026-12-09 | 1.11.0：八 Tab / 7 section / 32 字段；1.11.1：`Admin Clean Kit`、Plugin Check 清零、删除 `prototype/` |
+| 2026-12-10 | **1.11.2**：再次更名 `Admin Kit Chan` / `admin-kit-chan`，全量文档与记忆同步 |
 
 ## 7. 环境与协作约束
 
-- **PHP 运行时**：全局 `where php` / `where composer` 失败；仅 `.tmp/php/php.exe` 便携运行时可用且不保证常驻；PHP 改动需 CI 或可用运行时验证，不得声称未执行的测试通过。
-- **git 身份**：本机已配置 `Sut <xepinchan@qq.com>`；提交使用既有配置即可，不为身份伪造一次性参数。
-- **推送代理**：github.com:443 直连失败；推送使用 `git -c http.proxy=http://192.168.10.100:20172 -c https.proxy=http://192.168.10.100:20172 push origin main`。
-- **并发会话**：外部轮次可能在工具调用之间改盘 / 提交；动手前和提交前都实查 `git log` / `git status`，避免 `git add -A` 捕获他人改动或临时产物。
-- **行数口径**：>200 行以**原始行数**为准；`Measure-Object -Line` 跳过空行会漏判；统计包含 `tools/`、排除 `vendor/`。
-- **临时文件**：一律放 `.tmp/`（已 gitignore，如 `.tmp/php/php.exe`）并在会话结束按需要清理；禁止在仓库根散落探针脚本 / 输出。
-- **PowerShell 陷阱**：`node -e` 外层用双引号、内层用单引号；`$null` 会被变量展开，删除该文件名需用字面量或工具传参。
+- **PHP 运行时**：全局无 `php` / `Composer`；便携运行时与工具链位于 `.tmp/`、`wpcleanadmin/vendor/bin/`，不保证常驻；PHP 改动以 CI 全绿为最终门禁。
+- **git 身份**：本机已配置 `Sut <xepinchan@qq.com>`，无需一次性身份参数。
+- **推送代理**：github.com:443 直连失败时使用 `-c http.proxy=http://192.168.10.100:20172 -c https.proxy=http://192.168.10.100:20172`；不要改 git config。
+- **并发会话**：外部轮次可能在工具调用之间改盘；动手前和提交前实查 `git log` / `git status`，禁止 `git add -A` 盲提交。
+- **提交授权**：未经用户明确要求不 commit / 不 push。
+- **行数口径**：>200 行以原始行数为准，统计排除 `vendor/`。
+- **临时文件**：一律放 `.tmp/` 并在会话结束删除本轮产物；禁止仓库根散落脚本。
 
 ## 8. 历史记录索引
 
-`2026-08-07.md`、`2026-08-08.md`、`2026-08-12.md`、`2026-09-12.md`、`2026-09-13.md`、`2026-12-07.md` 为**当时过程记录**，含已被后续决策覆盖的说法（如「双体系并存」「版本 1.8.x/1.9.0」）。查阅须以本文件 §1–§5 与权威规范为准；这些文件只读，不删除、不改写。
+`.codebuddy/memory/` 下历史日期文件为**当时过程记录**，含已被后续决策覆盖的说法（如旧品牌、旧版本、双体系并存）。查阅须以本文件 §1–§5、根 `AGENTS.md` 与权威规范为准；历史文件只读，不删除、不改写。
 
 ## 9. 快速检索
 
@@ -122,7 +110,7 @@
 | 文档格式、术语、索引、中英镜像对照 | [`docs/README.md`](../../docs/README.md) / [`docs/README.en.md`](../../docs/README.en.md) |
 | 当前任务与技术债（唯一来源） | [`docs/tasks.md`](../../docs/tasks.md) |
 | 已完成任务归档 | [`docs/tasks-done.md`](../../docs/tasks-done.md) |
-| 版本变更历史（按新增/修改/修复分组） | [`CHANGELOG.md`](../../CHANGELOG.md) |
+| 版本变更历史 | [`CHANGELOG.md`](../../CHANGELOG.md) |
 | 功能现状与流程图 | [`docs/功能模块说明.md`](../../docs/功能模块说明.md) |
 | 用户操作 / 安装 / 常见问题 | [`docs/user-guide.md`](../../docs/user-guide.md) / [`docs/安装部署指南.md`](../../docs/安装部署指南.md) / [`docs/FAQ与故障排除.md`](../../docs/FAQ与故障排除.md) |
 | AI 助手工作指南与目录边界 | [`AGENTS.md`](../../AGENTS.md) |

@@ -19,7 +19,7 @@
 
 A default WordPress admin area contains a large number of low-adaptability elements (dashboard widgets, admin bar links, emoji, heartbeats, an open REST surface), and site administrators usually have to clean them up one by one using several plugins or scattered code snippets. Admin Kit Chan (WPCA) consolidates **admin cleanup, performance optimization, login security, roles and permissions, and diagnostics** into a single plugin, avoiding the maintenance cost and conflict risk of stacking multiple plugins.
 
-The project introduced the modular `modules/` structure in 1.8.0; 1.9.12–1.9.13 settled the architecture (E-1): `WPCleanAdmin\Modules\*` is the single authoritative runtime system, and the dead legacy classes under the root `includes/class-wpca-*.php` were archived into `archive/legacy-includes-1.9.12/` (read-only); 1.9.17 completed the settings-page asset extraction (E-2) and the >200-line file governance (A-3). The current version is **1.10.7** (root `VERSION` is the single source); the Chinese display name is 「后台优化」 and the English brand is Admin Kit Chan.
+The project introduced the modular `modules/` structure in 1.8.0; 1.9.12–1.9.13 settled the architecture (E-1): `WPCleanAdmin\Modules\*` is the single authoritative runtime system, and the dead legacy classes under the root `includes/class-wpca-*.php` were archived into `archive/legacy-includes-1.9.12/` (read-only); 1.9.17 completed the settings-page asset extraction (E-2) and the >200-line file governance (A-3). The current version is **1.11.2** (root `VERSION` is the single source); the Chinese display name is 「后台优化」 and the English brand is Admin Kit Chan.
 
 ## 2. Goals and Non-Goals
 
@@ -51,7 +51,7 @@ The project introduced the modular `modules/` structure in 1.8.0; 1.9.12–1.9.1
 | Code organization | Namespaces + task traits + composed traits | No source file exceeds 200 lines (except registered exemptions); public APIs stay stable; see `.github/CONTRIBUTING.md` §4.5 |
 | Front end | Native admin jQuery and plain CSS, no build step | Assets are injected through `wp_enqueue_script`/`wp_enqueue_style`; settings page assets live in `modules/admin/settings/assets/` |
 | Internationalization | `WPCA_TEXT_DOMAIN = 'admin-kit-chan'`, POT/PO/MO | Translation files live in `wpcleanadmin/languages/` |
-| Tooling | Composer + PHPUnit + PHPCS | Configuration files are ready (`phpunit.xml.dist`, `phpcs.xml.dist`); 1.10.7 verified: PHPUnit 96/404, PHPCS 140/0, lint 144/0, JS 7/0, coverage 22.79% (non-blocking) |
+| Tooling | Composer + PHPUnit + PHPCS | Configuration files are ready (`phpunit.xml.dist`, `phpcs.xml.dist`); 1.11.2 verified: PHPUnit 108/431, PHPCS 147/0, lint 151/0, JS 7/0, coverage 29.53% (non-blocking) |
 | Release | GitHub Actions CI green → automatic Release via `release.yml` | Single long-lived branch `main`; see `.github/CONTRIBUTING.md` §9.4 |
 | License | GPLv2 or later | See [`LICENSE`](../LICENSE) |
 
@@ -124,7 +124,7 @@ wpcleanadmin/
 │   └── modules/
 │       ├── core/classes/           # Core, Module_Loader, Error_Handler, Security_Headers, Security_Hardening, Diagnostics_Health
 │       ├── admin/classes/          # Dashboard, menus, permissions, roles, login and 2FA
-│       ├── admin/settings/         # Settings page rendering / fields / styles / scripts (6 tabs, Menu rendered independently)
+│       ├── admin/settings/         # Settings page rendering / fields / styles / scripts (8 tabs / 7 settings sections, Menu rendered independently)
 │       └── utilities/classes/      # Cache, Helpers, Resources, i18n
 ├── assets/                         # Shared admin CSS/JS (including the extracted settings page assets)
 ├── languages/                      # POT / PO / MO
@@ -147,5 +147,6 @@ wpcleanadmin/
 
 | Document version | Applies to plugin version | Date | Maintainer | Summary |
 |------------------|---------------------------|------|------------|---------|
+| 1.2 | 1.11.2 | 2026-12-10 | Tanox | Synced to the 1.11.2 baseline (Admin Kit Chan / admin-kit-chan, 108/431, 147/0, 151/0, Plugin Check 0 findings); documentation-only, no version bump |
 | 1.1 | 1.10.7 | 2026-12-09 | Tanox | Point the standard to `.github/CONTRIBUTING.md`; sync Core::init direct assembly, 6 tabs / 32 fields / 5 AJAX / 6 diagnostics, no DB backup and no CSP, GD/2FA meta behavior and the 1.10.7 verification baseline (documentation-only, no bump) |
 | 1.0 | 1.9.18 | 2026-11-25 | Tanox | English mirror of `项目概述.md`: background, goals, technology stack, architecture and directory tour |

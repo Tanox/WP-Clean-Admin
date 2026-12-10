@@ -1,6 +1,6 @@
 # 配置说明
 
-> **适用基线**：1.10.7　|　**更新日期**：2026-12-09　|　**状态**：Wiki 配置页
+> **适用基线**：1.11.2　|　**更新日期**：2026-12-10　|　**状态**：Wiki 配置页
 > 中文显示名为「后台优化」，英文品牌为 Admin Kit Chan；设置入口为 **设置 > Clean Admin / 后台优化**。
 
 设置页共八个 Tab：常规 `general`、菜单 `menu`、清理 `cleanup`、性能 `performance`、访问控制 `access`、安全 `security`、登录 `login`、诊断 `diagnostics`。其中 `menu` 为独立渲染的菜单管理界面，不属于 settings section；其余七个设置 Tab 合计 32 个字段。

@@ -107,6 +107,7 @@ No. The runtime does not emit Content-Security-Policy. Do not treat CSP as an im
 
 | Document version | Applies to plugin version | Date | Maintainer | Summary |
 |------------------|---------------------------|------|------------|---------|
+| 1.6 | 1.11.2 | 2026-12-10 | Tanox | Synced to the 1.11.2 baseline (Admin Kit Chan / admin-kit-chan, 108/431, 147/0, 151/0, Plugin Check 0 findings); documentation-only, no version bump |
 | 1.5 | 1.10.7 | 2026-12-09 | Tanox | Corrected GD-absent behaviour, CSP boundary, 2FA meta, uninstall cleanup, multisite, read-only database statistics and the five AJAX actions |
 | 1.4 | 1.10.0 | 2026-12-07 | Tanox | Documented the Menu tab, hidden-item recovery and protected menus; aligned with `FAQ与故障排除.md` v1.5 |
 | 1.3 | 1.9.19 | 2026-12-02 | Tanox | Diagnostics tab delivered (switch, 12-hour report cache, `#wpca-health-notice`); settings entry corrected to `options-general.php?page=admin-kit-chan` |
