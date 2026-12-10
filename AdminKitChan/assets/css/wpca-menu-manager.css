@@ -9,11 +9,11 @@
  * @since 1.10.0
  */
 
-.wpca-menu-manager {
+.wpak-menu-manager {
     margin: 16px 0;
 }
 
-.wpca-menu-manager-header {
+.wpak-menu-manager-header {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -21,84 +21,84 @@
     margin-bottom: 16px;
 }
 
-.wpca-menu-manager-header h2 {
+.wpak-menu-manager-header h2 {
     margin: 0 0 4px;
     font-size: 18px;
 }
 
-.wpca-menu-manager-tools {
+.wpak-menu-manager-tools {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
 }
 
-.wpca-menu-list,
-.wpca-menu-sublist {
+.wpak-menu-list,
+.wpak-menu-sublist {
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
-.wpca-menu-list {
+.wpak-menu-list {
     border: 1px solid #dcdcde;
     border-radius: 4px;
     background: #fff;
 }
 
-.wpca-menu-item {
+.wpak-menu-item {
     border-bottom: 1px solid #f0f0f1;
     background: #fff;
 }
 
-.wpca-menu-item:last-child {
+.wpak-menu-item:last-child {
     border-bottom: 0;
 }
 
-.wpca-menu-item.is-hidden,
-.wpca-menu-subitem.is-hidden {
+.wpak-menu-item.is-hidden,
+.wpak-menu-subitem.is-hidden {
     background: #f6f7f7;
     opacity: 0.72;
 }
 
-.wpca-menu-item.dragging {
+.wpak-menu-item.dragging {
     opacity: 0.45;
 }
 
-.wpca-menu-item.drag-over-top {
+.wpak-menu-item.drag-over-top {
     box-shadow: inset 0 3px 0 #2271b1;
 }
 
-.wpca-menu-item.drag-over-bottom {
+.wpak-menu-item.drag-over-bottom {
     box-shadow: inset 0 -3px 0 #2271b1;
 }
 
-.wpca-menu-item-main {
+.wpak-menu-item-main {
     display: flex;
     align-items: center;
     gap: 10px;
     padding: 10px 12px;
 }
 
-.wpca-menu-drag {
+.wpak-menu-drag {
     color: #8c8f94;
     cursor: grab;
     user-select: none;
     letter-spacing: -2px;
 }
 
-.wpca-menu-drag:active {
+.wpak-menu-drag:active {
     cursor: grabbing;
 }
 
-.wpca-menu-toggle-submenu,
-.wpca-menu-toggle-placeholder {
+.wpak-menu-toggle-submenu,
+.wpak-menu-toggle-placeholder {
     width: 24px;
     min-width: 24px;
     height: 24px;
     padding: 0;
 }
 
-.wpca-menu-toggle-submenu {
+.wpak-menu-toggle-submenu {
     border: 0;
     background: transparent;
     color: #2271b1;
@@ -107,11 +107,11 @@
     line-height: 1;
 }
 
-.wpca-menu-toggle-submenu[aria-expanded="true"] {
+.wpak-menu-toggle-submenu[aria-expanded="true"] {
     transform: rotate(90deg);
 }
 
-.wpca-menu-visibility {
+.wpak-menu-visibility {
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -120,7 +120,7 @@
     color: #50575e;
 }
 
-.wpca-menu-title {
+.wpak-menu-title {
     font-weight: 600;
     min-width: 0;
     overflow: hidden;
@@ -128,37 +128,37 @@
     white-space: nowrap;
 }
 
-.wpca-menu-slug {
+.wpak-menu-slug {
     font-size: 11px;
     color: #646970;
     background: #f6f7f7;
 }
 
-.wpca-menu-protected,
-.wpca-menu-count {
+.wpak-menu-protected,
+.wpak-menu-count {
     font-size: 11px;
     padding: 1px 6px;
     border-radius: 10px;
     white-space: nowrap;
 }
 
-.wpca-menu-protected {
+.wpak-menu-protected {
     color: #8a4b00;
     background: #fcf9e8;
 }
 
-.wpca-menu-count {
+.wpak-menu-count {
     color: #50575e;
     background: #f0f0f1;
 }
 
-.wpca-menu-move {
+.wpak-menu-move {
     margin-left: auto;
     display: inline-flex;
     gap: 4px;
 }
 
-.wpca-menu-move .button-link {
+.wpak-menu-move .button-link {
     min-width: 24px;
     height: 24px;
     line-height: 24px;

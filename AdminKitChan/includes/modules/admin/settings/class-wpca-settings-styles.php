@@ -2,7 +2,7 @@
 /**
  * WPCleanAdmin Settings Styles
  *
- * 设置页面内联样式。CSS 源已抽离至 assets/css/wpca-settings.css（E-2 资产），
+ * 设置页面内联样式。CSS 源已抽离至 assets/css/wpak-settings.css（E-2 资产），
  * 此处内联包含该资产以保留渲染行为，主类文件不再内联超长 CSS（§4.5）。
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
@@ -26,15 +26,15 @@ class Settings_Styles {
     /**
      * 输出设置页内联样式。
      *
-     * CSS 已抽离至 assets/css/wpca-settings.css（E-2），此处内联包含该资产，
+     * CSS 已抽离至 assets/css/wpak-settings.css（E-2），此处内联包含该资产，
      * 既保持渲染行为不变，又避免本文件内联超长 CSS（§4.5）。
      *
      * @return void
      */
     public function render(): void {
         $css_files = array(
-            defined( 'WPCA_PLUGIN_DIR' ) ? WPCA_PLUGIN_DIR . 'assets/css/wpca-settings.css' : '',
-            defined( 'WPCA_PLUGIN_DIR' ) ? WPCA_PLUGIN_DIR . 'assets/css/wpca-settings-responsive.css' : '',
+            defined( 'WPAK_PLUGIN_DIR' ) ? WPAK_PLUGIN_DIR . 'assets/css/wpak-settings.css' : '',
+            defined( 'WPAK_PLUGIN_DIR' ) ? WPAK_PLUGIN_DIR . 'assets/css/wpak-settings-responsive.css' : '',
         );
 
         ?>

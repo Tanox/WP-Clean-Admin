@@ -34,7 +34,7 @@ trait LoginCaptchaStorageTasks {
      * @return string transient 键.
      */
     private function get_captcha_transient_key( string $user_ip ): string {
-        return 'wpca_captcha_' . md5( $user_ip . '|' . $this->get_browser_fingerprint() );
+        return 'wpak_captcha_' . md5( $user_ip . '|' . $this->get_browser_fingerprint() );
     }
 
     /**

@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // 按职责引入拆分后的函数模块
-require_once __DIR__ . '/wpca-core-settings-functions.php';
-require_once __DIR__ . '/wpca-core-path-functions.php';
-require_once __DIR__ . '/wpca-core-admin-functions.php';
-require_once __DIR__ . '/wpca-core-util-functions.php';
+require_once __DIR__ . '/wpak-core-settings-functions.php';
+require_once __DIR__ . '/wpak-core-path-functions.php';
+require_once __DIR__ . '/wpak-core-admin-functions.php';
+require_once __DIR__ . '/wpak-core-util-functions.php';

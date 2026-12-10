@@ -26,12 +26,12 @@ trait UserRolesCapabilitiesTasks {
     /**
      * Register custom roles
      *
-     * @uses wpca_get_settings() To retrieve plugin settings
+     * @uses wpak_get_settings() To retrieve plugin settings
      * @return void
      */
     public function register_custom_roles() {
         // Load settings
-        $settings = \wpca_get_settings();
+        $settings = \wpak_get_settings();
 
         // Register custom roles based on settings
         if ( isset( $settings['user_roles'] ) && isset( $settings['user_roles']['custom_roles'] ) ) {

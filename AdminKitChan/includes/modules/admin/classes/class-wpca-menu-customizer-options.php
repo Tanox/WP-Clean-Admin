@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-require_once __DIR__ . '/class-wpca-menu-customizer-options-groups-tasks.php';
+require_once __DIR__ . '/class-wpak-menu-customizer-options-groups-tasks.php';
 
 
 /**
@@ -27,7 +27,7 @@ class Menu_Customizer_Options {
 
     use MenuCustomizerOptionsGroupsTasks;
 
-    const OPTION_KEY = 'wpca_menu_customizer_settings';
+    const OPTION_KEY = 'wpak_menu_customizer_settings';
 
     /**
      * 请求内迁移标记
@@ -105,9 +105,9 @@ class Menu_Customizer_Options {
     }
 
     /**
-     * 将旧版 wpca_settings 中的菜单定制数据迁移到独立 option。
+     * 将旧版 wpak_settings 中的菜单定制数据迁移到独立 option。
      *
-     * 仅在独立 option 不存在时写入，且不删除旧数据，避免影响其它读取 wpca_settings 的模块。
+     * 仅在独立 option 不存在时写入，且不删除旧数据，避免影响其它读取 wpak_settings 的模块。
      *
      * @return void
      */
@@ -117,7 +117,7 @@ class Menu_Customizer_Options {
         }
         self::$legacy_migrated = true;
 
-        $legacy = \get_option( 'wpca_settings', array() );
+        $legacy = \get_option( 'wpak_settings', array() );
         if ( ! is_array( $legacy ) || ! isset( $legacy['menu_customizer'] ) ) {
             return;
         }

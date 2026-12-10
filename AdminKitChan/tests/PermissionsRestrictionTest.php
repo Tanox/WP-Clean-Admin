@@ -28,10 +28,10 @@ class PermissionsRestrictionTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpca_test_options'] = array();
-        $GLOBALS['wpca_test_actions'] = array();
-        $GLOBALS['wpca_test_filters'] = array();
-        wpca_flush_settings_cache();
+        $GLOBALS['wpak_test_options'] = array();
+        $GLOBALS['wpak_test_actions'] = array();
+        $GLOBALS['wpak_test_filters'] = array();
+        wpak_flush_settings_cache();
     }
 
     /**
@@ -40,10 +40,10 @@ class PermissionsRestrictionTest extends TestCase {
      * @return void
      */
     protected function tearDown(): void {
-        $GLOBALS['wpca_test_options'] = array();
-        $GLOBALS['wpca_test_actions'] = array();
-        $GLOBALS['wpca_test_filters'] = array();
-        wpca_flush_settings_cache();
+        $GLOBALS['wpak_test_options'] = array();
+        $GLOBALS['wpak_test_actions'] = array();
+        $GLOBALS['wpak_test_filters'] = array();
+        wpak_flush_settings_cache();
     }
 
     /**
@@ -65,7 +65,7 @@ class PermissionsRestrictionTest extends TestCase {
      * @return void
      */
     public function test_restrict_specific_pages_defaults_are_registered(): void {
-        $defaults = wpca_default_settings();
+        $defaults = wpak_default_settings();
 
         $this->assertArrayHasKey( 'restrict_specific_pages', $defaults['permissions'] );
         $this->assertArrayHasKey( 'restricted_pages', $defaults['permissions'] );

@@ -12,12 +12,12 @@
 | 唯一权威体系 | `WPCleanAdmin\Modules\*`（`admin/` / `core/` / `utilities/`）；任务类普遍采用「主类 `require_once` + `use` 任务 trait」组合范式 | `includes/modules/` 实测 |
 | 归档层 | `archive/legacy-includes-1.9.12/` 含 115 个 legacy 类，只读、不加载、不 `require`、不复制回插件目录 | E-1 决策 / `AGENTS.md` §2 |
 | 目录边界 | 插件运行文件仅放 `AdminKitChan/`；文档、规范、CI 与社区模板放仓库根对应目录；`prototype/` 已于 1.11.1 删除；唯一开发规范为 `.github/CONTRIBUTING.md`（根副本已删除，不恢复） | `AGENTS.md` §2 / 1.11.1 变更记录 |
-| 设置数据源 | `wpca_settings`（按 group 嵌套）；设置页 8 Tab：`general` / `menu` / `cleanup` / `performance` / `access` / `security` / `login` / `diagnostics`，其中 7 个 settings section、Menu 独立渲染，共 32 字段；菜单定制唯一键 `wpca_menu_customizer_settings` | 1.11.0 字段分布 / `docs/tasks.md` |
-| 设置读取 | `wpca_get_settings()` 请求级记忆化（`$GLOBALS['wpca_settings_cache']`），`wpca_update_settings()` 写后失效；测试改选项后须显式 `wpca_flush_settings_cache()` | OPT-008 |
-| 缓存与日志 | 文件缓存默认 `uploads/wpca-cache/`，错误日志写 `uploads/wpca-logs/`，不再写插件目录或 `WP_CONTENT_DIR`；过期项由 hourly cron 回收 | 1.11.1 整改 |
-| 对外接口 | 仅 5 个 AJAX action（4 个菜单定制 + `wpca_dashboard_stats`）；nonce 字段 `_wpnonce`、动作 `wpca_ajax_nonce`、能力 `manage_options`；**无 `wpca/v1` REST 路由** | OPT-001 / OPT-002 |
-| 诊断 | `Diagnostics_Health` 6 项自检；报告 transient `wpca_health_report` 12h；Diagnostics Tab 支持严重级别过滤 | 1.9.19 → 1.11.2 |
-| 安全 | 运行期不发送 CSP；GD 缺失时不注册 `login_form` / `authenticate` 验证码钩子；2FA meta 为 `wpca_two_factor_enabled` / `wpca_two_factor_secret`；登录失败计数按「IP + 用户名」固定窗口，验证码按「IP + 浏览器指纹」隔离 | 1.10.2 / 1.11.1 |
+| 设置数据源 | `wpak_settings`（按 group 嵌套）；设置页 8 Tab：`general` / `menu` / `cleanup` / `performance` / `access` / `security` / `login` / `diagnostics`，其中 7 个 settings section、Menu 独立渲染，共 32 字段；菜单定制唯一键 `wpak_menu_customizer_settings` | 1.11.0 字段分布 / `docs/tasks.md` |
+| 设置读取 | `wpak_get_settings()` 请求级记忆化（`$GLOBALS['wpak_settings_cache']`），`wpak_update_settings()` 写后失效；测试改选项后须显式 `wpak_flush_settings_cache()` | OPT-008 |
+| 缓存与日志 | 文件缓存默认 `uploads/wpak-cache/`，错误日志写 `uploads/wpak-logs/`，不再写插件目录或 `WP_CONTENT_DIR`；过期项由 hourly cron 回收 | 1.11.1 整改 |
+| 对外接口 | 仅 5 个 AJAX action（4 个菜单定制 + `wpak_dashboard_stats`）；nonce 字段 `_wpnonce`、动作 `wpak_ajax_nonce`、能力 `manage_options`；**无 `wpak/v1` REST 路由** | OPT-001 / OPT-002 |
+| 诊断 | `Diagnostics_Health` 6 项自检；报告 transient `wpak_health_report` 12h；Diagnostics Tab 支持严重级别过滤 | 1.9.19 → 1.11.2 |
+| 安全 | 运行期不发送 CSP；GD 缺失时不注册 `login_form` / `authenticate` 验证码钩子；2FA meta 为 `wpak_two_factor_enabled` / `wpak_two_factor_secret`；登录失败计数按「IP + 用户名」固定窗口，验证码按「IP + 浏览器指纹」隔离 | 1.10.2 / 1.11.1 |
 | 数据库管理 | 无备份、恢复或表优化；仅仪表盘只读统计数据库体积、transients、孤立 postmeta/termmeta | 事实复核 |
 | 发布 | CI 全绿 → `release.yml` 读取根 `VERSION` 并校验插件头/常量 → 打包 `admin-kit-chan-v<版本>.zip` → 创建 Release；WordPress.org 为 opt-in，尚未首次提交 | `release.yml` / `docs/插件提交规范.md` |
 
@@ -28,14 +28,14 @@
 | E-1 架构定论 | `Modules\*` 为运行期唯一权威体系；legacy 死代码归档只读 | 2026-11-05 / 1.9.12–1.9.13 | 已证实（代码 + 提交） |
 | E-2 资源抽离 | 设置页内联 CSS/JS 抽至 `assets/`，由 `Settings_Styles` / `Settings_Scripts` 注入 | 2026-11-07 / 1.9.17 | 已证实（代码） |
 | A-3 治理拆分 | >200 行源文件拆为任务 trait / 组合 trait；1.11.2 复核为 **0 个超限文件、0 个登记排除项** | 2026-11-07 → 2026-12-10 | 已证实（原始行数复测） |
-| 默认设置单一来源 | `wpca_default_settings()` + `wpca_merge_settings()` 递归深合并 | 2026-12-02 / 1.9.19 | 已证实（代码 + 单测） |
-| OPT-001 单一数据源 | 菜单定制读写统一到 `wpca_menu_customizer_settings`，5 个 AJAX action，旧键幂等迁移 | 2026-11-25 → 1.10.3 | 已证实（CI 全绿） |
+| 默认设置单一来源 | `wpak_default_settings()` + `wpak_merge_settings()` 递归深合并 | 2026-12-02 / 1.9.19 | 已证实（代码 + 单测） |
+| OPT-001 单一数据源 | 菜单定制读写统一到 `wpak_menu_customizer_settings`，5 个 AJAX action，旧键幂等迁移 | 2026-11-25 → 1.10.3 | 已证实（CI 全绿） |
 | OPT-002 响应契约 | 统一 `Response` DTO，`wp_json_encode()` 降级兜底 | 2026-11-25 / 1.9.18 | 已证实（代码 + CI） |
 | 质量门禁策略 | PHPCS 与 Plugin Check 转阻塞；1.11.2 实测 PHPCS 147 文件 0 违规、Plugin Check 0 发现；覆盖率 29.53% 低于 70%、非阻塞 | 2026-12-10 / 1.11.2 | 已证实（本地 + CI 口径） |
 | 1.11.0 八 Tab 重排 | 新增 Access / Login，32 字段存储键不变；VERIFY-010 完成 1440px / 390px 复验 | 2026-12-09 / 1.11.0 | 已证实（真机） |
 | 1.11.1 合规整改 | 更名 `Admin Clean Kit` / `admin-clean-kit`；删除外部二维码 URL、健康通知收敛、Plugin Check 清零；删除 `prototype/` | 2026-12-09 / 1.11.1 | 已证实（变更记录） |
 | 1.11.2 再次更名 | 更名 `Admin Kit Chan` / `admin-kit-chan`，语言包重编译，真实 WP 冒烟通过 | 2026-12-10 / 1.11.2 | 已证实（变更记录） |
-| 版本源 | 根 `VERSION` 唯一人工编辑入口；插件头 `Version:`、`WPCA_VERSION`、`readme.txt`、`@version`、文档基线均为派生声明；`php tools/version-sync.php --write` 同步，只读校验阻断 CI | 2026-12-03 → 1.11.2 | 权威规范 |
+| 版本源 | 根 `VERSION` 唯一人工编辑入口；插件头 `Version:`、`WPAK_VERSION`、`readme.txt`、`@version`、文档基线均为派生声明；`php tools/version-sync.php --write` 同步，只读校验阻断 CI | 2026-12-03 → 1.11.2 | 权威规范 |
 
 ## 3. 关键事实速查（时效敏感）
 
@@ -58,13 +58,13 @@
 ## 4. 已知限制（当前版本实际存在，非待办）
 
 1. **2FA 无恢复码**：丢失绑定只能通过数据库清除 user meta 或由管理员恢复。
-2. **REST 限制不是安全边界**：仅拦截 REST API；插件不提供 `wpca/v1` 路由。
+2. **REST 限制不是安全边界**：仅拦截 REST API；插件不提供 `wpak/v1` 路由。
 3. **验证码依赖 GD**：GD 缺失时不显示也不强制校验，属有意降级。
 4. **数据库管理只读**：没有备份、恢复、表优化或实际清理功能。
-5. **多站点未做统一配置验证**：设置按站点存各自 `wpca_settings`。
+5. **多站点未做统一配置验证**：设置按站点存各自 `wpak_settings`。
 6. **覆盖率仍非阻塞**：29.53% 低于 70% 阈值；PHPCS 与 Plugin Check 已转阻塞。
 7. **安全头不含 CSP**：刻意不注入，避免破坏 WordPress 后台内联脚本。
-8. **2FA meta 固定键**：`wpca_two_factor_enabled` / `wpca_two_factor_secret` 为当前唯一绑定存储。
+8. **2FA meta 固定键**：`wpak_two_factor_enabled` / `wpak_two_factor_secret` 为当前唯一绑定存储。
 
 ## 5. 后续待办（唯一来源：`docs/tasks.md`）
 

@@ -2,7 +2,7 @@
 /**
  * WPCleanAdmin Core Settings Functions
  *
- * 承载插件选项的读取、写入与递归消毒，从 wpca-core-functions.php 按职责抽取。
+ * 承载插件选项的读取、写入与递归消毒，从 wpak-core-functions.php 按职责抽取。
  *
  * @package WPCleanAdmin
  * @version 1.11.2
@@ -22,17 +22,17 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param mixed  $default Default value if setting not found.
  * @return mixed Plugin settings or specific setting value
  */
-function wpca_get_settings( $key = '', $default = false ) {
+function wpak_get_settings( $key = '', $default = false ) {
     // 请求级记忆化：避免同一请求内重复读取全量设置
-    if ( ! array_key_exists( 'wpca_settings_cache', $GLOBALS ) ) {
-        $settings                       = function_exists( 'get_option' ) ? \get_option( 'wpca_settings', array() ) : array();
-        $settings                       = function_exists( 'wpca_default_settings' ) && function_exists( 'wpca_merge_settings' )
-            ? \wpca_merge_settings( \wpca_default_settings(), is_array( $settings ) ? $settings : array() )
+    if ( ! array_key_exists( 'wpak_settings_cache', $GLOBALS ) ) {
+        $settings                       = function_exists( 'get_option' ) ? \get_option( 'wpak_settings', array() ) : array();
+        $settings                       = function_exists( 'wpak_default_settings' ) && function_exists( 'wpak_merge_settings' )
+            ? \wpak_merge_settings( \wpak_default_settings(), is_array( $settings ) ? $settings : array() )
             : ( is_array( $settings ) ? $settings : array() );
-        $GLOBALS['wpca_settings_cache'] = $settings;
+        $GLOBALS['wpak_settings_cache'] = $settings;
     }
 
-    $settings = $GLOBALS['wpca_settings_cache'];
+    $settings = $GLOBALS['wpak_settings_cache'];
 
     if ( empty( $key ) ) {
         return $settings;
@@ -46,8 +46,8 @@ function wpca_get_settings( $key = '', $default = false ) {
  *
  * @return void
  */
-function wpca_flush_settings_cache() {
-    unset( $GLOBALS['wpca_settings_cache'] );
+function wpak_flush_settings_cache() {
+    unset( $GLOBALS['wpak_settings_cache'] );
 }
 
 /**
@@ -56,7 +56,7 @@ function wpca_flush_settings_cache() {
  * @param array $settings Settings to update.
  * @return bool Update result
  */
-function wpca_update_settings( $settings ) {
+function wpak_update_settings( $settings ) {
     // Validate input is an array
     if ( ! is_array( $settings ) ) {
         return false;
@@ -72,7 +72,7 @@ function wpca_update_settings( $settings ) {
         // Validate and sanitize value based on type
         if ( is_array( $value ) ) {
             // Recursively validate nested arrays
-            $sanitized_value = wpca_sanitize_nested_array( $value );
+            $sanitized_value = wpak_sanitize_nested_array( $value );
         } elseif ( is_string( $value ) ) {
             $sanitized_value = function_exists( 'sanitize_text_field' ) ? \sanitize_text_field( $value ) : $value;
         } elseif ( is_numeric( $value ) ) {
@@ -89,33 +89,33 @@ function wpca_update_settings( $settings ) {
 
     // Allow other plugins to modify settings before saving
     if ( function_exists( 'apply_filters' ) ) {
-        $filtered = \apply_filters( 'wpca_update_settings', $validated_settings );
+        $filtered = \apply_filters( 'wpak_update_settings', $validated_settings );
         if ( is_array( $filtered ) ) {
             $validated_settings = $filtered;
         }
     }
 
     // 合并现有设置：update API 允许只提交部分分组，不能因缺失分组而清空其它设置。
-    // wpca_merge_settings( $defaults, $current ) 的语义是「$current 覆盖 $defaults」，
+    // wpak_merge_settings( $defaults, $current ) 的语义是「$current 覆盖 $defaults」，
     // 因此新值必须放在第二参数，缺失分组才会保留既有值。
-    $existing = function_exists( 'wpca_get_settings' )
-        ? \wpca_get_settings()
-        : ( function_exists( 'get_option' ) ? \get_option( 'wpca_settings', array() ) : array() );
-    $merged   = ( function_exists( 'wpca_merge_settings' ) && is_array( $existing ) )
-        ? \wpca_merge_settings( $existing, $validated_settings )
+    $existing = function_exists( 'wpak_get_settings' )
+        ? \wpak_get_settings()
+        : ( function_exists( 'get_option' ) ? \get_option( 'wpak_settings', array() ) : array() );
+    $merged   = ( function_exists( 'wpak_merge_settings' ) && is_array( $existing ) )
+        ? \wpak_merge_settings( $existing, $validated_settings )
         : $validated_settings;
 
-    $updated = function_exists( 'update_option' ) ? \update_option( 'wpca_settings', $merged ) : false;
+    $updated = function_exists( 'update_option' ) ? \update_option( 'wpak_settings', $merged ) : false;
 
     // 写路径后失效请求级缓存，保证同请求内读取到最新设置
-    wpca_flush_settings_cache();
+    wpak_flush_settings_cache();
 
     if ( $updated ) {
         return true;
     }
 
     // WordPress 在值未变化时返回 false；写入后读回一致应视为成功。
-    $stored = function_exists( 'get_option' ) ? \get_option( 'wpca_settings', array() ) : array();
+    $stored = function_exists( 'get_option' ) ? \get_option( 'wpak_settings', array() ) : array();
 
     return is_array( $stored ) && $stored === $merged;
 }
@@ -126,14 +126,14 @@ function wpca_update_settings( $settings ) {
  * @param array $array Array to sanitize.
  * @return array Sanitized array
  */
-function wpca_sanitize_nested_array( $array ) {
+function wpak_sanitize_nested_array( $array ) {
     $sanitized = array();
 
     foreach ( $array as $key => $value ) {
         $sanitized_key = function_exists( 'sanitize_key' ) ? \sanitize_key( $key ) : $key;
 
         if ( is_array( $value ) ) {
-            $sanitized[ $sanitized_key ] = wpca_sanitize_nested_array( $value );
+            $sanitized[ $sanitized_key ] = wpak_sanitize_nested_array( $value );
         } elseif ( is_string( $value ) ) {
             $sanitized[ $sanitized_key ] = function_exists( 'sanitize_text_field' ) ? \sanitize_text_field( $value ) : $value;
         } elseif ( is_numeric( $value ) ) {
@@ -153,8 +153,8 @@ function wpca_sanitize_nested_array( $array ) {
  * @param mixed  $default Default value if setting not found.
  * @return mixed Database settings or specific setting value
  */
-function wpca_get_database_settings( $key = '', $default = false ) {
-    $settings = function_exists( 'get_option' ) ? \get_option( 'wpca_database_settings', array() ) : array();
+function wpak_get_database_settings( $key = '', $default = false ) {
+    $settings = function_exists( 'get_option' ) ? \get_option( 'wpak_database_settings', array() ) : array();
 
     if ( empty( $key ) ) {
         return $settings;
@@ -170,8 +170,8 @@ function wpca_get_database_settings( $key = '', $default = false ) {
  * @param mixed  $default Default value if setting not found.
  * @return mixed Performance settings or specific setting value
  */
-function wpca_get_performance_settings( $key = '', $default = false ) {
-    $settings = function_exists( 'get_option' ) ? \get_option( 'wpca_performance_settings', array() ) : array();
+function wpak_get_performance_settings( $key = '', $default = false ) {
+    $settings = function_exists( 'get_option' ) ? \get_option( 'wpak_performance_settings', array() ) : array();
 
     if ( empty( $key ) ) {
         return $settings;
@@ -180,4 +180,4 @@ function wpca_get_performance_settings( $key = '', $default = false ) {
     return isset( $settings[ $key ] ) ? $settings[ $key ] : $default;
 }
 
-require_once __DIR__ . '/wpca-core-settings-sanitize.php';
+require_once __DIR__ . '/wpak-core-settings-sanitize.php';

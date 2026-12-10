@@ -34,7 +34,7 @@ class Permissions_Restrict {
         }
 
         // Load settings
-        $settings = \wpca_get_settings();
+        $settings = \wpak_get_settings();
 
         // Check if admin access restriction is enabled
         if ( isset( $settings['permissions']['restrict_admin_access'] ) && $settings['permissions']['restrict_admin_access'] ) {
@@ -61,7 +61,7 @@ class Permissions_Restrict {
         }
 
         // Load settings
-        $settings = \wpca_get_settings();
+        $settings = \wpak_get_settings();
 
         // Check if specific admin page restriction is enabled
         if ( ! empty( $settings['permissions']['restrict_specific_pages'] ) ) {

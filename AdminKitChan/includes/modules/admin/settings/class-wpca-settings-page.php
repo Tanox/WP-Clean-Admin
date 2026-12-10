@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-require_once __DIR__ . '/class-wpca-settings-menu-tab.php';
+require_once __DIR__ . '/class-wpak-settings-menu-tab.php';
 
 /**
  * 设置页面渲染类
@@ -31,10 +31,10 @@ class Settings_Page {
      */
     public function render(): void {
         ?>
-        <div class="wrap wpca-settings-wrap" id="wpca-settings-wrap">
+        <div class="wrap wpak-settings-wrap" id="wpak-settings-wrap">
             <h1><?php echo \esc_html( ( function_exists( 'get_admin_page_title' ) ? \get_admin_page_title() : 'Admin Kit Chan' ) ); ?></h1>
 
-            <form method="post" action="options.php" id="wpca-settings-form" class="wpca-settings-form">
+            <form method="post" action="options.php" id="wpak-settings-form" class="wpak-settings-form">
                 <?php
                 if ( function_exists( 'settings_fields' ) ) {
                     \settings_fields( 'admin-kit-chan' );
@@ -42,45 +42,45 @@ class Settings_Page {
                 ?>
 
                 <!-- Settings Tabs -->
-                <div class="wpca-settings-tabs" id="wpca-settings-tabs">
-                    <div class="wpca-tabs-nav" id="wpca-tabs-nav" role="tablist">
-                        <button type="button" class="wpca-tab-button active" id="wpca-tab-btn-general" role="tab" aria-selected="true" aria-controls="wpca-tab-general" data-tab="general">
+                <div class="wpak-settings-tabs" id="wpak-settings-tabs">
+                    <div class="wpak-tabs-nav" id="wpak-tabs-nav" role="tablist">
+                        <button type="button" class="wpak-tab-button active" id="wpak-tab-btn-general" role="tab" aria-selected="true" aria-controls="wpak-tab-general" data-tab="general">
                             <span class="dashicons dashicons-admin-generic"></span>
                             <?php echo \esc_html( \__( 'General', 'admin-kit-chan' ) ); ?>
                         </button>
-                        <button type="button" class="wpca-tab-button" id="wpca-tab-btn-menu" role="tab" aria-selected="false" aria-controls="wpca-tab-menu" data-tab="menu">
+                        <button type="button" class="wpak-tab-button" id="wpak-tab-btn-menu" role="tab" aria-selected="false" aria-controls="wpak-tab-menu" data-tab="menu">
                             <span class="dashicons dashicons-menu-alt"></span>
                             <?php echo \esc_html( \__( 'Menu', 'admin-kit-chan' ) ); ?>
                         </button>
-                        <button type="button" class="wpca-tab-button" id="wpca-tab-btn-cleanup" role="tab" aria-selected="false" aria-controls="wpca-tab-cleanup" data-tab="cleanup">
+                        <button type="button" class="wpak-tab-button" id="wpak-tab-btn-cleanup" role="tab" aria-selected="false" aria-controls="wpak-tab-cleanup" data-tab="cleanup">
                             <span class="dashicons dashicons-clipboard"></span>
                             <?php echo \esc_html( \__( 'Cleanup', 'admin-kit-chan' ) ); ?>
                         </button>
-                        <button type="button" class="wpca-tab-button" id="wpca-tab-btn-performance" role="tab" aria-selected="false" aria-controls="wpca-tab-performance" data-tab="performance">
+                        <button type="button" class="wpak-tab-button" id="wpak-tab-btn-performance" role="tab" aria-selected="false" aria-controls="wpak-tab-performance" data-tab="performance">
                             <span class="dashicons dashicons-chart-line"></span>
                             <?php echo \esc_html( \__( 'Performance', 'admin-kit-chan' ) ); ?>
                         </button>
-                        <button type="button" class="wpca-tab-button" id="wpca-tab-btn-access" role="tab" aria-selected="false" aria-controls="wpca-tab-access" data-tab="access">
+                        <button type="button" class="wpak-tab-button" id="wpak-tab-btn-access" role="tab" aria-selected="false" aria-controls="wpak-tab-access" data-tab="access">
                             <span class="dashicons dashicons-groups"></span>
                             <?php echo \esc_html( \__( 'Access', 'admin-kit-chan' ) ); ?>
                         </button>
-                        <button type="button" class="wpca-tab-button" id="wpca-tab-btn-security" role="tab" aria-selected="false" aria-controls="wpca-tab-security" data-tab="security">
+                        <button type="button" class="wpak-tab-button" id="wpak-tab-btn-security" role="tab" aria-selected="false" aria-controls="wpak-tab-security" data-tab="security">
                             <span class="dashicons dashicons-shield"></span>
                             <?php echo \esc_html( \__( 'Security', 'admin-kit-chan' ) ); ?>
                         </button>
-                        <button type="button" class="wpca-tab-button" id="wpca-tab-btn-login" role="tab" aria-selected="false" aria-controls="wpca-tab-login" data-tab="login">
+                        <button type="button" class="wpak-tab-button" id="wpak-tab-btn-login" role="tab" aria-selected="false" aria-controls="wpak-tab-login" data-tab="login">
                             <span class="dashicons dashicons-admin-users"></span>
                             <?php echo \esc_html( \__( 'Login', 'admin-kit-chan' ) ); ?>
                         </button>
-                        <button type="button" class="wpca-tab-button" id="wpca-tab-btn-diagnostics" role="tab" aria-selected="false" aria-controls="wpca-tab-diagnostics" data-tab="diagnostics">
+                        <button type="button" class="wpak-tab-button" id="wpak-tab-btn-diagnostics" role="tab" aria-selected="false" aria-controls="wpak-tab-diagnostics" data-tab="diagnostics">
                             <span class="dashicons dashicons-heart"></span>
                             <?php echo \esc_html( \__( 'Diagnostics', 'admin-kit-chan' ) ); ?>
                         </button>
                     </div>
 
-                    <div class="wpca-tabs-content" id="wpca-tabs-content">
+                    <div class="wpak-tabs-content" id="wpak-tabs-content">
                         <!-- General Tab -->
-                        <div class="wpca-tab-content active" id="wpca-tab-general" role="tabpanel" aria-labelledby="wpca-tab-btn-general">
+                        <div class="wpak-tab-content active" id="wpak-tab-general" role="tabpanel" aria-labelledby="wpak-tab-btn-general">
                             <?php
                             if ( function_exists( 'do_settings_sections' ) ) {
                                 \do_settings_sections( 'admin-kit-chan-general' );
@@ -89,7 +89,7 @@ class Settings_Page {
                         </div>
 
                         <!-- Menu Tab -->
-                        <div class="wpca-tab-content" id="wpca-tab-menu" role="tabpanel" aria-labelledby="wpca-tab-btn-menu">
+                        <div class="wpak-tab-content" id="wpak-tab-menu" role="tabpanel" aria-labelledby="wpak-tab-btn-menu">
                             <?php
                             $menu_tab = new Settings_Menu_Tab();
                             $menu_tab->render();
@@ -97,7 +97,7 @@ class Settings_Page {
                         </div>
 
                         <!-- Cleanup Tab -->
-                        <div class="wpca-tab-content" id="wpca-tab-cleanup" role="tabpanel" aria-labelledby="wpca-tab-btn-cleanup">
+                        <div class="wpak-tab-content" id="wpak-tab-cleanup" role="tabpanel" aria-labelledby="wpak-tab-btn-cleanup">
                             <?php
                             if ( function_exists( 'do_settings_sections' ) ) {
                                 \do_settings_sections( 'admin-kit-chan-cleanup' );
@@ -106,7 +106,7 @@ class Settings_Page {
                         </div>
 
                         <!-- Performance Tab -->
-                        <div class="wpca-tab-content" id="wpca-tab-performance" role="tabpanel" aria-labelledby="wpca-tab-btn-performance">
+                        <div class="wpak-tab-content" id="wpak-tab-performance" role="tabpanel" aria-labelledby="wpak-tab-btn-performance">
                             <?php
                             if ( function_exists( 'do_settings_sections' ) ) {
                                 \do_settings_sections( 'admin-kit-chan-performance' );
@@ -115,7 +115,7 @@ class Settings_Page {
                         </div>
 
                         <!-- Access Tab -->
-                        <div class="wpca-tab-content" id="wpca-tab-access" role="tabpanel" aria-labelledby="wpca-tab-btn-access">
+                        <div class="wpak-tab-content" id="wpak-tab-access" role="tabpanel" aria-labelledby="wpak-tab-btn-access">
                             <?php
                             if ( function_exists( 'do_settings_sections' ) ) {
                                 \do_settings_sections( 'admin-kit-chan-access' );
@@ -124,7 +124,7 @@ class Settings_Page {
                         </div>
 
                         <!-- Security Tab -->
-                        <div class="wpca-tab-content" id="wpca-tab-security" role="tabpanel" aria-labelledby="wpca-tab-btn-security">
+                        <div class="wpak-tab-content" id="wpak-tab-security" role="tabpanel" aria-labelledby="wpak-tab-btn-security">
                             <?php
                             if ( function_exists( 'do_settings_sections' ) ) {
                                 \do_settings_sections( 'admin-kit-chan-security' );
@@ -133,7 +133,7 @@ class Settings_Page {
                         </div>
 
                         <!-- Login Tab -->
-                        <div class="wpca-tab-content" id="wpca-tab-login" role="tabpanel" aria-labelledby="wpca-tab-btn-login">
+                        <div class="wpak-tab-content" id="wpak-tab-login" role="tabpanel" aria-labelledby="wpak-tab-btn-login">
                             <?php
                             if ( function_exists( 'do_settings_sections' ) ) {
                                 \do_settings_sections( 'admin-kit-chan-login' );
@@ -142,7 +142,7 @@ class Settings_Page {
                         </div>
 
                         <!-- Diagnostics Tab -->
-                        <div class="wpca-tab-content" id="wpca-tab-diagnostics" role="tabpanel" aria-labelledby="wpca-tab-btn-diagnostics">
+                        <div class="wpak-tab-content" id="wpak-tab-diagnostics" role="tabpanel" aria-labelledby="wpak-tab-btn-diagnostics">
                             <?php
                             if ( function_exists( 'do_settings_sections' ) ) {
                                 \do_settings_sections( 'admin-kit-chan-diagnostics' );
@@ -153,21 +153,21 @@ class Settings_Page {
                 </div>
 
                 <!-- Submit Button -->
-                <div class="wpca-settings-submit" id="wpca-settings-submit">
+                <div class="wpak-settings-submit" id="wpak-settings-submit">
                     <?php
                     if ( function_exists( 'submit_button' ) ) {
-                        \submit_button( \__( 'Save Changes', 'admin-kit-chan' ), 'primary', 'submit', false, array( 'id' => 'wpca-save-button' ) );
+                        \submit_button( \__( 'Save Changes', 'admin-kit-chan' ), 'primary', 'submit', false, array( 'id' => 'wpak-save-button' ) );
                     }
                     ?>
-                    <div class="wpca-save-message" id="wpca-save-message" role="status" aria-live="polite"></div>
+                    <div class="wpak-save-message" id="wpak-save-message" role="status" aria-live="polite"></div>
                 </div>
             </form>
         </div>
 
         <?php
         // Include scripts
-        if ( file_exists( __DIR__ . '/class-wpca-settings-scripts.php' ) ) {
-            require_once __DIR__ . '/class-wpca-settings-scripts.php';
+        if ( file_exists( __DIR__ . '/class-wpak-settings-scripts.php' ) ) {
+            require_once __DIR__ . '/class-wpak-settings-scripts.php';
         }
 
         // Render scripts using the scripts class

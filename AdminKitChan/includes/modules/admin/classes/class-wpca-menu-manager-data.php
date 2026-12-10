@@ -79,7 +79,7 @@ class Menu_Manager_Data {
 
         // Save menu items to options
         if ( function_exists( '\update_option' ) ) {
-            \update_option( 'wpca_menu_items', $menu_items );
+            \update_option( 'wpak_menu_items', $menu_items );
         }
 
         return $results;

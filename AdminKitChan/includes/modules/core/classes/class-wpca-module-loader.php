@@ -37,7 +37,7 @@ class Module_Loader {
             // 捕获 Throwable 而非 Exception，以同时处理 PHP 7+ 的 Error（如类型错误、未定义方法）
             if ( function_exists( 'error_log' ) ) {
                 // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- 模块初始化失败必须留痕，此时插件日志器可能尚未就绪
-                \error_log( 'WPCA Module Init Error (' . $class_name . '): ' . $e->getMessage() );
+                \error_log( 'WPAK Module Init Error (' . $class_name . '): ' . $e->getMessage() );
             }
         }
     }

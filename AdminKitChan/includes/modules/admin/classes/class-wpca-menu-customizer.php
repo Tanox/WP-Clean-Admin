@@ -15,11 +15,11 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-require_once __DIR__ . '/class-wpca-menu-customizer-options.php';
-require_once __DIR__ . '/class-wpca-menu-customizer-tree.php';
-require_once __DIR__ . '/class-wpca-menu-customizer-render.php';
-require_once __DIR__ . '/class-wpca-menu-customizer-delegation-tasks.php';
-require_once __DIR__ . '/class-wpca-menu-customizer-ajax-tasks.php';
+require_once __DIR__ . '/class-wpak-menu-customizer-options.php';
+require_once __DIR__ . '/class-wpak-menu-customizer-tree.php';
+require_once __DIR__ . '/class-wpak-menu-customizer-render.php';
+require_once __DIR__ . '/class-wpak-menu-customizer-delegation-tasks.php';
+require_once __DIR__ . '/class-wpak-menu-customizer-ajax-tasks.php';
 
 /**
  * Menu_Customizer class
@@ -100,9 +100,9 @@ class Menu_Customizer {
         \add_action( 'admin_bar_menu', array( $this, 'customize_admin_bar' ), 999 );
 
         // 4 个 AJAX 动作无条件注册；nonce + 能力校验保留在 AJAX trait 内
-        \add_action( 'wp_ajax_wpca_save_menu_customizer', array( $this, 'ajax_save_settings' ) );
-        \add_action( 'wp_ajax_wpca_reset_menu_customizer', array( $this, 'ajax_reset_settings' ) );
-        \add_action( 'wp_ajax_wpca_export_menu_customizer', array( $this, 'ajax_export_settings' ) );
-        \add_action( 'wp_ajax_wpca_import_menu_customizer', array( $this, 'ajax_import_settings' ) );
+        \add_action( 'wp_ajax_wpak_save_menu_customizer', array( $this, 'ajax_save_settings' ) );
+        \add_action( 'wp_ajax_wpak_reset_menu_customizer', array( $this, 'ajax_reset_settings' ) );
+        \add_action( 'wp_ajax_wpak_export_menu_customizer', array( $this, 'ajax_export_settings' ) );
+        \add_action( 'wp_ajax_wpak_import_menu_customizer', array( $this, 'ajax_import_settings' ) );
     }
 }

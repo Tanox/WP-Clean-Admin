@@ -21,14 +21,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param array $data Data to sanitize.
  * @return array Sanitized data
  */
-function wpca_sanitize_array( $data ) {
+function wpak_sanitize_array( $data ) {
     if ( ! is_array( $data ) ) {
         return function_exists( 'sanitize_text_field' ) ? \sanitize_text_field( $data ) : $data;
     }
 
     foreach ( $data as &$value ) {
         if ( is_array( $value ) ) {
-            $value = wpca_sanitize_array( $value );
+            $value = wpak_sanitize_array( $value );
         } else {
             $value = function_exists( 'sanitize_text_field' ) ? \sanitize_text_field( $value ) : $value;
         }

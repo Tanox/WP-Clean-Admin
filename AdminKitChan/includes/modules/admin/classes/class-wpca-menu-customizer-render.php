@@ -17,9 +17,9 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-require_once __DIR__ . '/class-wpca-menu-customizer-options.php';
-require_once __DIR__ . '/class-wpca-menu-customizer-structure-tasks.php';
-require_once __DIR__ . '/class-wpca-menu-customizer-structure-sort-tasks.php';
+require_once __DIR__ . '/class-wpak-menu-customizer-options.php';
+require_once __DIR__ . '/class-wpak-menu-customizer-structure-tasks.php';
+require_once __DIR__ . '/class-wpak-menu-customizer-structure-sort-tasks.php';
 
 /**
  * 菜单渲染/导出类

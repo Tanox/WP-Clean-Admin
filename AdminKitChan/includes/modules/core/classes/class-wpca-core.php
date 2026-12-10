@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-// 注：原文件在此处的 require_once 已移除，统一由 Composer / WPCA 内部 autoloader 处理。
+// 注：原文件在此处的 require_once 已移除，统一由 Composer / WPAK 内部 autoloader 处理。
 
 /**
  * Core class
@@ -85,13 +85,13 @@ class Core {
      */
     public function init() {
         // Load core functions
-        if ( defined( 'WPCA_PLUGIN_DIR' ) ) {
-            require_once WPCA_PLUGIN_DIR . 'includes/wpca-core-functions.php';
-            require_once WPCA_PLUGIN_DIR . 'includes/wpca-default-settings.php';
+        if ( defined( 'WPAK_PLUGIN_DIR' ) ) {
+            require_once WPAK_PLUGIN_DIR . 'includes/wpak-core-functions.php';
+            require_once WPAK_PLUGIN_DIR . 'includes/wpak-default-settings.php';
         } else {
-            // Fallback if WPCA_PLUGIN_DIR not defined（本文件位于 includes/modules/core/classes/）
-            require_once dirname( __DIR__, 3 ) . '/wpca-core-functions.php';
-            require_once dirname( __DIR__, 3 ) . '/wpca-default-settings.php';
+            // Fallback if WPAK_PLUGIN_DIR not defined（本文件位于 includes/modules/core/classes/）
+            require_once dirname( __DIR__, 3 ) . '/wpak-core-functions.php';
+            require_once dirname( __DIR__, 3 ) . '/wpak-default-settings.php';
         }
 
         $this->security_headers   = new Security_Headers();

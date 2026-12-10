@@ -32,14 +32,14 @@ class ResourcesOptimizationTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpca_test_options']              = array();
-        $GLOBALS['wpca_test_actions']              = array();
-        $GLOBALS['wpca_test_filters']              = array();
-        $GLOBALS['wpca_test_deregistered_scripts'] = array();
-        $GLOBALS['wpca_test_dequeued_scripts']     = array();
-        $GLOBALS['wpca_test_removed_meta_boxes']   = array();
+        $GLOBALS['wpak_test_options']              = array();
+        $GLOBALS['wpak_test_actions']              = array();
+        $GLOBALS['wpak_test_filters']              = array();
+        $GLOBALS['wpak_test_deregistered_scripts'] = array();
+        $GLOBALS['wpak_test_dequeued_scripts']     = array();
+        $GLOBALS['wpak_test_removed_meta_boxes']   = array();
 
-        wpca_flush_settings_cache();
+        wpak_flush_settings_cache();
     }
 
     /**
@@ -48,14 +48,14 @@ class ResourcesOptimizationTest extends TestCase {
      * @return void
      */
     public function test_heartbeat_script_deregistered_when_enabled(): void {
-        $GLOBALS['wpca_test_options']['wpca_settings'] = array(
+        $GLOBALS['wpak_test_options']['wpak_settings'] = array(
             'resources' => array( 'disable_heartbeat' => 1 ),
         );
-        wpca_flush_settings_cache();
+        wpak_flush_settings_cache();
 
         Resources::getInstance()->optimize_admin_resources();
 
-        $this->assertContains( 'heartbeat', $GLOBALS['wpca_test_deregistered_scripts'] );
+        $this->assertContains( 'heartbeat', $GLOBALS['wpak_test_deregistered_scripts'] );
     }
 
     /**
@@ -64,14 +64,14 @@ class ResourcesOptimizationTest extends TestCase {
      * @return void
      */
     public function test_heartbeat_script_kept_when_disabled(): void {
-        $GLOBALS['wpca_test_options']['wpca_settings'] = array(
+        $GLOBALS['wpak_test_options']['wpak_settings'] = array(
             'resources' => array( 'disable_heartbeat' => 0 ),
         );
-        wpca_flush_settings_cache();
+        wpak_flush_settings_cache();
 
         Resources::getInstance()->optimize_admin_resources();
 
-        $this->assertNotContains( 'heartbeat', $GLOBALS['wpca_test_deregistered_scripts'] );
+        $this->assertNotContains( 'heartbeat', $GLOBALS['wpak_test_deregistered_scripts'] );
     }
 
     /**
@@ -80,14 +80,14 @@ class ResourcesOptimizationTest extends TestCase {
      * @return void
      */
     public function test_heartbeat_script_deregistered_on_frontend(): void {
-        $GLOBALS['wpca_test_options']['wpca_settings'] = array(
+        $GLOBALS['wpak_test_options']['wpak_settings'] = array(
             'resources' => array( 'disable_heartbeat' => 1 ),
         );
-        wpca_flush_settings_cache();
+        wpak_flush_settings_cache();
 
         Resources::getInstance()->optimize_frontend_resources();
 
-        $this->assertContains( 'heartbeat', $GLOBALS['wpca_test_deregistered_scripts'] );
+        $this->assertContains( 'heartbeat', $GLOBALS['wpak_test_deregistered_scripts'] );
     }
 
     /**
@@ -98,7 +98,7 @@ class ResourcesOptimizationTest extends TestCase {
     public function test_dashboard_cleanup_removes_modern_widgets(): void {
         Menu_Manager::getInstance()->remove_dashboard_widgets();
 
-        $removed = array_column( $GLOBALS['wpca_test_removed_meta_boxes'], 0 );
+        $removed = array_column( $GLOBALS['wpak_test_removed_meta_boxes'], 0 );
 
         $this->assertContains( 'dashboard_quick_press', $removed );
         $this->assertContains( 'dashboard_site_health', $removed );
@@ -113,7 +113,7 @@ class ResourcesOptimizationTest extends TestCase {
     public function test_dashboard_cleanup_keeps_legacy_widgets(): void {
         Menu_Manager::getInstance()->remove_dashboard_widgets();
 
-        $removed = array_column( $GLOBALS['wpca_test_removed_meta_boxes'], 0 );
+        $removed = array_column( $GLOBALS['wpak_test_removed_meta_boxes'], 0 );
 
         $this->assertContains( 'dashboard_activity', $removed );
         $this->assertContains( 'dashboard_right_now', $removed );

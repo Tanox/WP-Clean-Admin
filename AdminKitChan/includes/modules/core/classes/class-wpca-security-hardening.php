@@ -33,7 +33,7 @@ class Security_Hardening {
             return;
         }
 
-        $settings = function_exists( '\wpca_get_settings' ) ? \wpca_get_settings() : array();
+        $settings = function_exists( '\wpak_get_settings' ) ? \wpak_get_settings() : array();
 
         if ( ! empty( $settings['security']['hide_wp_version'] ) ) {
             // 移除 wp_head 中的 generator 标签，并清空 feed / 其它位置的生成器信息

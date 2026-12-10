@@ -24,7 +24,7 @@
 ## 维护口径与约束
 
 1. **模板先行**：新增或修改源码文案后，先重建 `.pot`，再从模板更新各语言 `.po`，最后编译 `.mo`；不要只改 `.mo`。
-2. **提取函数完整**：模板必须覆盖 `__`、`_e`、`esc_html__`、`esc_html_e`、`esc_attr__`、`esc_attr_e`、`_x`、`_ex`、`_n`、`_nx`，以及 `wpca_get_admin_page_title()` 中的 `$translate()` 调用。
+2. **提取函数完整**：模板必须覆盖 `__`、`_e`、`esc_html__`、`esc_html_e`、`esc_attr__`、`esc_attr_e`、`_x`、`_ex`、`_n`、`_nx`，以及 `wpak_get_admin_page_title()` 中的 `$translate()` 调用。
 3. **占位符一致**：`%s`、`%d`、`%1$s` 等占位符与 HTML 标签必须与原文逐一对应；复数条目必须提供 `msgid_plural`。
 4. **中文显示名**：`Admin Kit Chan` 在 `zh_CN.po/.mo` 中译为「后台优化」，`.pot` 与 `en_US` 保留英文原文；含品牌名的中文文案（仪表盘、设置、健康检查、设置页说明）同步使用「后台优化」。
 5. **版本头同步**：`.po/.pot` 的 `Project-Id-Version` 由根 `VERSION` 经 `php tools/version-sync.php --write` 统一维护，不手动改版本号。
@@ -109,7 +109,7 @@ admin-kit-chan-{locale}.mo
 3. **检查文件命名**：确保文件名符合 `admin-kit-chan-{locale}.mo` 格式
 4. **检查 WordPress 语言设置**：确保您的 WordPress 站点语言设置正确
 5. **清除缓存**：如果您使用了缓存插件，请清除缓存
-6. **检查文本域**：确保翻译函数中的文本域为 `WPCA_TEXT_DOMAIN`
+6. **检查文本域**：确保翻译函数中的文本域为 `WPAK_TEXT_DOMAIN`
 
 ### 示例翻译函数
 
@@ -117,19 +117,19 @@ admin-kit-chan-{locale}.mo
 
 ```php
 // 基本翻译
-__('Text to translate', WPCA_TEXT_DOMAIN);
+__('Text to translate', WPAK_TEXT_DOMAIN);
 
 // 直接输出翻译
-_e('Text to translate', WPCA_TEXT_DOMAIN);
+_e('Text to translate', WPAK_TEXT_DOMAIN);
 
 // 带上下文的翻译
-_x('Text to translate', 'Context description', WPCA_TEXT_DOMAIN);
+_x('Text to translate', 'Context description', WPAK_TEXT_DOMAIN);
 
 // 复数形式翻译
-_n('Singular text', 'Plural text', $count, WPCA_TEXT_DOMAIN);
+_n('Singular text', 'Plural text', $count, WPAK_TEXT_DOMAIN);
 
 // 带上下文的复数形式翻译
-_nx('Singular text', 'Plural text', $count, 'Context description', WPCA_TEXT_DOMAIN);
+_nx('Singular text', 'Plural text', $count, 'Context description', WPAK_TEXT_DOMAIN);
 ```
 
 ## 贡献翻译

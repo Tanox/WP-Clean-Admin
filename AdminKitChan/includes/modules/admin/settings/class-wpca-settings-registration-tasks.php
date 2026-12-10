@@ -50,37 +50,37 @@ trait SettingsRegistrationTasks {
         // Register settings sections（每个 Tab 使用独立页面标识，避免字段重复渲染）
         $sections = array(
             'general' => array(
-                'id' => 'wpca_general_settings',
+                'id' => 'wpak_general_settings',
                 'title' => \__( 'General Settings', 'admin-kit-chan' ),
                 'callback' => array( $this, 'render_general_settings_section' ),
             ),
             'cleanup' => array(
-                'id' => 'wpca_cleanup_settings',
+                'id' => 'wpak_cleanup_settings',
                 'title' => \__( 'Cleanup Settings', 'admin-kit-chan' ),
                 'callback' => array( $this, 'render_cleanup_settings_section' ),
             ),
             'performance' => array(
-                'id' => 'wpca_performance_settings',
+                'id' => 'wpak_performance_settings',
                 'title' => \__( 'Performance Settings', 'admin-kit-chan' ),
                 'callback' => array( $this, 'render_performance_settings_section' ),
             ),
             'access' => array(
-                'id' => 'wpca_access_settings',
+                'id' => 'wpak_access_settings',
                 'title' => \__( 'Access Settings', 'admin-kit-chan' ),
                 'callback' => array( $this, 'render_access_settings_section' ),
             ),
             'security' => array(
-                'id' => 'wpca_security_settings',
+                'id' => 'wpak_security_settings',
                 'title' => \__( 'Security Settings', 'admin-kit-chan' ),
                 'callback' => array( $this, 'render_security_settings_section' ),
             ),
             'login' => array(
-                'id' => 'wpca_login_settings',
+                'id' => 'wpak_login_settings',
                 'title' => \__( 'Login Settings', 'admin-kit-chan' ),
                 'callback' => array( $this, 'render_login_settings_section' ),
             ),
             'diagnostics' => array(
-                'id' => 'wpca_diagnostics_settings',
+                'id' => 'wpak_diagnostics_settings',
                 'title' => \__( 'Diagnostics Settings', 'admin-kit-chan' ),
                 'callback' => array( $this, 'render_diagnostics_settings_section' ),
             ),
@@ -102,7 +102,7 @@ trait SettingsRegistrationTasks {
 
         // Register setting
         if ( function_exists( 'register_setting' ) ) {
-            \register_setting( 'admin-kit-chan', 'wpca_settings', array( $this, 'validate_settings' ) );
+            \register_setting( 'admin-kit-chan', 'wpak_settings', array( $this, 'validate_settings' ) );
         }
     }
 
@@ -113,8 +113,8 @@ trait SettingsRegistrationTasks {
      */
     private function register_settings_fields() {
         // Include settings fields
-        if ( file_exists( __DIR__ . '/class-wpca-settings-fields.php' ) ) {
-            require_once __DIR__ . '/class-wpca-settings-fields.php';
+        if ( file_exists( __DIR__ . '/class-wpak-settings-fields.php' ) ) {
+            require_once __DIR__ . '/class-wpak-settings-fields.php';
         }
 
         // Register fields using the fields class
@@ -132,8 +132,8 @@ trait SettingsRegistrationTasks {
      */
     public function validate_settings( $input ) {
         // Include validation
-        if ( file_exists( __DIR__ . '/class-wpca-settings-validation.php' ) ) {
-            require_once __DIR__ . '/class-wpca-settings-validation.php';
+        if ( file_exists( __DIR__ . '/class-wpak-settings-validation.php' ) ) {
+            require_once __DIR__ . '/class-wpak-settings-validation.php';
         }
 
         // Validate using the validation class

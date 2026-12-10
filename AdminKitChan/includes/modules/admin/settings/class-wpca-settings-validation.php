@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-require_once __DIR__ . '/class-wpca-settings-field-definitions.php';
+require_once __DIR__ . '/class-wpak-settings-field-definitions.php';
 
 /**
  * Settings_Validation 类。
@@ -59,7 +59,7 @@ class Settings_Validation {
      * @return array
      */
     public function validate( $input ) {
-        $existing  = function_exists( '\wpca_get_settings' ) ? \wpca_get_settings() : \get_option( 'wpca_settings', array() );
+        $existing  = function_exists( '\wpak_get_settings' ) ? \wpak_get_settings() : \get_option( 'wpak_settings', array() );
         $validated = is_array( $existing ) ? $existing : array();
 
         if ( ! is_array( $input ) ) {

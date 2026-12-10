@@ -15,10 +15,10 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-require_once __DIR__ . '/class-wpca-dashboard-data.php';
-require_once __DIR__ . '/class-wpca-dashboard-widget-tasks.php';
-require_once __DIR__ . '/class-wpca-dashboard-data-tasks.php';
-require_once __DIR__ . '/class-wpca-dashboard-ajax-tasks.php';
+require_once __DIR__ . '/class-wpak-dashboard-data.php';
+require_once __DIR__ . '/class-wpak-dashboard-widget-tasks.php';
+require_once __DIR__ . '/class-wpak-dashboard-data-tasks.php';
+require_once __DIR__ . '/class-wpak-dashboard-ajax-tasks.php';
 
 /**
  * Dashboard class
@@ -79,7 +79,7 @@ class Dashboard {
             \add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_dashboard_scripts' ) );
 
             // Lazy stats endpoint (skeleton is rendered first, filled via AJAX)
-            \add_action( 'wp_ajax_wpca_dashboard_stats', array( $this, 'ajax_get_stats' ) );
+            \add_action( 'wp_ajax_wpak_dashboard_stats', array( $this, 'ajax_get_stats' ) );
         }
     }
 }

@@ -9,12 +9,12 @@
  * @since 1.10.0
  */
 
-.wpca-menu-sublist {
+.wpak-menu-sublist {
     padding: 0 12px 8px 56px;
     background: #fbfbfc;
 }
 
-.wpca-menu-subitem {
+.wpak-menu-subitem {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -23,11 +23,11 @@
     font-size: 12px;
 }
 
-.wpca-menu-subitem:first-child {
+.wpak-menu-subitem:first-child {
     border-top: 0;
 }
 
-.wpca-menu-manager-actions {
+.wpak-menu-manager-actions {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -35,19 +35,19 @@
     flex-wrap: wrap;
 }
 
-.wpca-menu-message {
+.wpak-menu-message {
     font-size: 13px;
 }
 
-.wpca-menu-message.is-error {
+.wpak-menu-message.is-error {
     color: #b32d2e;
 }
 
-.wpca-menu-message.is-success {
+.wpak-menu-message.is-success {
     color: #1d6b3a;
 }
 
-.wpca-menu-empty {
+.wpak-menu-empty {
     padding: 16px;
     border: 1px dashed #c3c4c7;
     border-radius: 4px;
@@ -55,23 +55,23 @@
 }
 
 @media screen and (max-width: 782px) {
-    .wpca-menu-manager-header {
+    .wpak-menu-manager-header {
         flex-direction: column;
     }
 
-    .wpca-menu-item-main {
+    .wpak-menu-item-main {
         flex-wrap: wrap;
     }
 
-    .wpca-menu-move {
+    .wpak-menu-move {
         margin-left: 0;
     }
 
-    .wpca-menu-sublist {
+    .wpak-menu-sublist {
         padding-left: 24px;
     }
 
-    .wpca-menu-subitem {
+    .wpak-menu-subitem {
         flex-wrap: wrap;
     }
 }

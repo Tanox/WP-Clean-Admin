@@ -39,7 +39,7 @@ trait LoginTwoFactorProfileTasks {
         }
 
         $user_id = (int) $user->ID;
-        $enabled = function_exists( '\get_user_meta' ) ? (bool) \get_user_meta( $user_id, 'wpca_two_factor_enabled', true ) : false;
+        $enabled = function_exists( '\get_user_meta' ) ? (bool) \get_user_meta( $user_id, 'wpak_two_factor_enabled', true ) : false;
         $secret  = $this->get_two_factor_secret( $user_id );
         $otpauth = $this->get_otpauth_uri( $user_id );
         ?>
@@ -50,24 +50,24 @@ trait LoginTwoFactorProfileTasks {
                     <?php if ( $enabled ) : ?>
                         <p><strong><?php echo \esc_html( \__( 'Enabled', 'admin-kit-chan' ) ); ?></strong></p>
                         <p>
-                            <label for="wpca_two_factor_code"><?php echo \esc_html( \__( 'Authentication Code', 'admin-kit-chan' ) ); ?></label><br />
-                            <input type="text" class="small-text" id="wpca_two_factor_code" name="wpca_two_factor_code" maxlength="6" autocomplete="off" inputmode="numeric" value="" />
+                            <label for="wpak_two_factor_code"><?php echo \esc_html( \__( 'Authentication Code', 'admin-kit-chan' ) ); ?></label><br />
+                            <input type="text" class="small-text" id="wpak_two_factor_code" name="wpak_two_factor_code" maxlength="6" autocomplete="off" inputmode="numeric" value="" />
                         </p>
                         <label>
-                            <input type="checkbox" name="wpca_two_factor_disable" value="1" />
+                            <input type="checkbox" name="wpak_two_factor_disable" value="1" />
                             <?php echo \esc_html( \__( 'Disable two-factor authentication for this account (current code required).', 'admin-kit-chan' ) ); ?>
                         </label>
                     <?php else : ?>
                         <label>
-                            <input type="checkbox" name="wpca_two_factor_enable" value="1" />
+                            <input type="checkbox" name="wpak_two_factor_enable" value="1" />
                             <?php echo \esc_html( \__( 'Enable two-factor authentication for this account.', 'admin-kit-chan' ) ); ?>
                         </label>
                         <p class="description">
                             <?php echo \esc_html( \__( 'First save the profile to generate your secret, then add it to your authenticator app and enter the current 6-digit code to finish enabling.', 'admin-kit-chan' ) ); ?>
                         </p>
                         <p>
-                            <label for="wpca_two_factor_code"><?php echo \esc_html( \__( 'Authentication Code', 'admin-kit-chan' ) ); ?></label><br />
-                            <input type="text" class="small-text" id="wpca_two_factor_code" name="wpca_two_factor_code" maxlength="6" autocomplete="off" inputmode="numeric" value="" />
+                            <label for="wpak_two_factor_code"><?php echo \esc_html( \__( 'Authentication Code', 'admin-kit-chan' ) ); ?></label><br />
+                            <input type="text" class="small-text" id="wpak_two_factor_code" name="wpak_two_factor_code" maxlength="6" autocomplete="off" inputmode="numeric" value="" />
                         </p>
                     <?php endif; ?>
 
@@ -85,7 +85,7 @@ trait LoginTwoFactorProfileTasks {
 
                     <?php
                     if ( function_exists( '\wp_nonce_field' ) ) {
-                        \wp_nonce_field( 'wpca_two_factor_profile', 'wpca_two_factor_profile_nonce' );
+                        \wp_nonce_field( 'wpak_two_factor_profile', 'wpak_two_factor_profile_nonce' );
                     }
                     ?>
                 </td>
@@ -107,21 +107,21 @@ trait LoginTwoFactorProfileTasks {
             return;
         }
 
-        if ( ! isset( $_POST['wpca_two_factor_profile_nonce'] ) ) {
+        if ( ! isset( $_POST['wpak_two_factor_profile_nonce'] ) ) {
             return;
         }
 
-        $nonce = \sanitize_text_field( \wp_unslash( $_POST['wpca_two_factor_profile_nonce'] ) );
-        if ( ! function_exists( '\wp_verify_nonce' ) || ! \wp_verify_nonce( $nonce, 'wpca_two_factor_profile' ) ) {
+        $nonce = \sanitize_text_field( \wp_unslash( $_POST['wpak_two_factor_profile_nonce'] ) );
+        if ( ! function_exists( '\wp_verify_nonce' ) || ! \wp_verify_nonce( $nonce, 'wpak_two_factor_profile' ) ) {
             return;
         }
 
-        $code = ( isset( $_POST['wpca_two_factor_code'] ) && is_scalar( $_POST['wpca_two_factor_code'] ) )
-            ? \sanitize_text_field( \wp_unslash( $_POST['wpca_two_factor_code'] ) )
+        $code = ( isset( $_POST['wpak_two_factor_code'] ) && is_scalar( $_POST['wpak_two_factor_code'] ) )
+            ? \sanitize_text_field( \wp_unslash( $_POST['wpak_two_factor_code'] ) )
             : '';
 
         // 停用同样要求当前有效验证码：避免会话被劫持后直接关闭二步验证。
-        if ( isset( $_POST['wpca_two_factor_disable'] ) ) {
+        if ( isset( $_POST['wpak_two_factor_disable'] ) ) {
             if ( $this->totp->verify( $code, $this->get_two_factor_secret( $user_id ) ) ) {
                 $this->set_two_factor_enabled( $user_id, false );
             }
@@ -129,7 +129,7 @@ trait LoginTwoFactorProfileTasks {
             return;
         }
 
-        if ( ! isset( $_POST['wpca_two_factor_enable'] ) ) {
+        if ( ! isset( $_POST['wpak_two_factor_enable'] ) ) {
             return;
         }
 

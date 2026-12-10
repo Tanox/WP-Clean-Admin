@@ -53,7 +53,7 @@ trait HelpersLoggingTasks {
      * @param int    $error_code Error code.
      * @return void
      */
-    public function log_error( $message, $context = array(), $error_code = WPCA_Errors::ERROR_UNKNOWN ) {
+    public function log_error( $message, $context = array(), $error_code = WPAK_Errors::ERROR_UNKNOWN ) {
         $context_str = ! empty( $context ) ? ' | Context: ' . json_encode( $context ) : '';
         $this->log( "Error [{$error_code}]: {$message}{$context_str}", 'error' );
     }

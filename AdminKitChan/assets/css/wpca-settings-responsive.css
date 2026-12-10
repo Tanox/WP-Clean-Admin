@@ -3,45 +3,45 @@
  *
  * 窄屏沿用核心表单堆叠规则，仅补充标签横滑与状态文案。
  *
- * @package WPCA
+ * @package WPAK
  * @version 1.11.2
  */
 
 @media screen and (max-width: 782px) {
-    .wpca-settings-wrap .wpca-tabs-nav {
+    .wpak-settings-wrap .wpak-tabs-nav {
         flex-wrap: nowrap;
         overflow-x: auto;
         scrollbar-width: thin;
     }
 
-    .wpca-settings-wrap .wpca-tab-button {
+    .wpak-settings-wrap .wpak-tab-button {
         flex: 0 0 auto;
     }
 
-    .wpca-settings-wrap .wpca-settings-submit {
+    .wpak-settings-wrap .wpak-settings-submit {
         flex-direction: column;
         align-items: stretch;
     }
 
-    .wpca-settings-wrap .wpca-settings-submit .button {
+    .wpak-settings-wrap .wpak-settings-submit .button {
         width: 100%;
     }
 
     /* 核心 forms.css 已在窄屏把 .form-table 行改为块级，这里只收紧左右内边距。 */
-    .wpca-settings-wrap .wpca-tab-content .form-table th,
-    .wpca-settings-wrap .wpca-tab-content .form-table td {
+    .wpak-settings-wrap .wpak-tab-content .form-table th,
+    .wpak-settings-wrap .wpak-tab-content .form-table td {
         padding-left: 0;
         padding-right: 0;
     }
 }
 
-.wpca-settings-wrap .wpca-saving,
-.wpca-settings-wrap .wpca-success {
-    color: var(--wpca-accent);
+.wpak-settings-wrap .wpak-saving,
+.wpak-settings-wrap .wpak-success {
+    color: var(--wpak-accent);
     font-weight: 600;
 }
 
-.wpca-settings-wrap .wpca-error {
+.wpak-settings-wrap .wpak-error {
     color: #b32d2e;
     font-weight: 600;
 }

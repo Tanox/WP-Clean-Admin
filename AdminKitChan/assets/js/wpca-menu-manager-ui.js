@@ -16,14 +16,14 @@
     var dragged = null;
 
     function clearDragState() {
-        $('#wpca-menu-list .wpca-menu-item').removeClass('dragging drag-over-top drag-over-bottom');
+        $('#wpak-menu-list .wpak-menu-item').removeClass('dragging drag-over-top drag-over-bottom');
         dragged = null;
     }
 
     function bindDragAndDrop() {
-        var $list = $('#wpca-menu-list');
+        var $list = $('#wpak-menu-list');
 
-        $list.on('dragstart', '.wpca-menu-item', function (event) {
+        $list.on('dragstart', '.wpak-menu-item', function (event) {
             dragged = this;
 
             if (event.originalEvent && event.originalEvent.dataTransfer) {
@@ -34,7 +34,7 @@
             $(this).addClass('dragging');
         });
 
-        $list.on('dragover', '.wpca-menu-item', function (event) {
+        $list.on('dragover', '.wpak-menu-item', function (event) {
             event.preventDefault();
 
             if (!dragged || dragged === this) {
@@ -48,11 +48,11 @@
                 .toggleClass('drag-over-top', !after);
         });
 
-        $list.on('dragleave', '.wpca-menu-item', function () {
+        $list.on('dragleave', '.wpak-menu-item', function () {
             $(this).removeClass('drag-over-top drag-over-bottom');
         });
 
-        $list.on('drop', '.wpca-menu-item', function (event) {
+        $list.on('drop', '.wpak-menu-item', function (event) {
             event.preventDefault();
 
             if (!dragged || dragged === this) {
@@ -71,14 +71,14 @@
             clearDragState();
         });
 
-        $list.on('dragend', '.wpca-menu-item', clearDragState);
+        $list.on('dragend', '.wpak-menu-item', clearDragState);
     }
 
     function bindControls() {
-        $('#wpca-menu-save').on('click', Menu.save);
-        $('#wpca-menu-reset').on('click', Menu.reset);
+        $('#wpak-menu-save').on('click', Menu.save);
+        $('#wpak-menu-reset').on('click', Menu.reset);
 
-        $('#wpca-menu-list').on('click', '.wpca-menu-toggle-submenu', function () {
+        $('#wpak-menu-list').on('click', '.wpak-menu-toggle-submenu', function () {
             var $button = $(this);
             var expanded = $button.attr('aria-expanded') === 'true';
             var $sub = $('#' + $button.attr('aria-controls'));
@@ -87,54 +87,54 @@
             $sub.prop('hidden', expanded);
         });
 
-        $('#wpca-menu-expand-all').on('click', function () {
-            $('.wpca-menu-toggle-submenu').attr('aria-expanded', 'true');
-            $('.wpca-menu-sublist').prop('hidden', false);
+        $('#wpak-menu-expand-all').on('click', function () {
+            $('.wpak-menu-toggle-submenu').attr('aria-expanded', 'true');
+            $('.wpak-menu-sublist').prop('hidden', false);
         });
 
-        $('#wpca-menu-collapse-all').on('click', function () {
-            $('.wpca-menu-toggle-submenu').attr('aria-expanded', 'false');
-            $('.wpca-menu-sublist').prop('hidden', true);
+        $('#wpak-menu-collapse-all').on('click', function () {
+            $('.wpak-menu-toggle-submenu').attr('aria-expanded', 'false');
+            $('.wpak-menu-sublist').prop('hidden', true);
         });
 
-        $('#wpca-menu-list').on('click', '.wpca-menu-move-up, .wpca-menu-move-down', function () {
-            var $item = $(this).closest('.wpca-menu-item');
+        $('#wpak-menu-list').on('click', '.wpak-menu-move-up, .wpak-menu-move-down', function () {
+            var $item = $(this).closest('.wpak-menu-item');
 
-            if ($(this).hasClass('wpca-menu-move-up')) {
-                $item.prev('.wpca-menu-item').before($item);
+            if ($(this).hasClass('wpak-menu-move-up')) {
+                $item.prev('.wpak-menu-item').before($item);
             } else {
-                $item.next('.wpca-menu-item').after($item);
+                $item.next('.wpak-menu-item').after($item);
             }
         });
 
-        $('#wpca-menu-list').on('click', '.wpca-menu-sub-move-up, .wpca-menu-sub-move-down', function () {
+        $('#wpak-menu-list').on('click', '.wpak-menu-sub-move-up, .wpak-menu-sub-move-down', function () {
             var $button = $(this);
-            var $item = $button.closest('.wpca-menu-subitem');
+            var $item = $button.closest('.wpak-menu-subitem');
 
             // 只在同一父菜单的子列表内移动，且不得越过父项自身条目（顶级菜单链接依赖它位于首位）。
-            if ($button.hasClass('wpca-menu-sub-move-up')) {
-                var $prev = $item.prev('.wpca-menu-subitem');
+            if ($button.hasClass('wpak-menu-sub-move-up')) {
+                var $prev = $item.prev('.wpak-menu-subitem');
 
                 if ($prev.length && String($prev.data('slug')) !== String($prev.data('parent'))) {
                     $prev.before($item);
                 }
             } else {
-                $item.next('.wpca-menu-subitem').after($item);
+                $item.next('.wpak-menu-subitem').after($item);
             }
         });
 
-        $('#wpca-menu-list').on('change', '.wpca-menu-visible, .wpca-menu-sub-visible', function () {
+        $('#wpak-menu-list').on('change', '.wpak-menu-visible, .wpak-menu-sub-visible', function () {
             $(this).closest('li').toggleClass('is-hidden', !this.checked);
         });
     }
 
     function syncSubmitButton() {
-        var isMenuTab = $('#wpca-tab-menu').hasClass('active');
-        $('#wpca-settings-submit').toggle(!isMenuTab);
+        var isMenuTab = $('#wpak-tab-menu').hasClass('active');
+        $('#wpak-settings-submit').toggle(!isMenuTab);
     }
 
     $(document).ready(function () {
-        if (!$('#wpca-menu-manager').length || !Menu) {
+        if (!$('#wpak-menu-manager').length || !Menu) {
             return;
         }
 
@@ -142,12 +142,12 @@
         bindControls();
         syncSubmitButton();
 
-        $('.wpca-tab-button').on('click', function () {
+        $('.wpak-tab-button').on('click', function () {
             window.setTimeout(syncSubmitButton, 0);
         });
 
-        $('#wpca-settings-form').on('submit', function (event) {
-            if ($('#wpca-tab-menu').hasClass('active')) {
+        $('#wpak-settings-form').on('submit', function (event) {
+            if ($('#wpak-tab-menu').hasClass('active')) {
                 event.preventDefault();
                 window.setTimeout(Menu.save, 0);
             }

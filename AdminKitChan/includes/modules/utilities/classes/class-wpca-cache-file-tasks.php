@@ -167,13 +167,13 @@ trait CacheFileTasks {
             $upload_dir = \wp_upload_dir();
 
             if ( ! empty( $upload_dir['basedir'] ) ) {
-                $cache_dir = \rtrim( $upload_dir['basedir'], '/\\' ) . '/wpca-cache';
+                $cache_dir = \rtrim( $upload_dir['basedir'], '/\\' ) . '/wpak-cache';
             }
         }
 
         // 兜底：系统临时目录，不写入插件目录（升级会删除插件目录）
         if ( '' === $cache_dir ) {
-            $cache_dir = \rtrim( \sys_get_temp_dir(), '/\\' ) . '/wpca-cache';
+            $cache_dir = \rtrim( \sys_get_temp_dir(), '/\\' ) . '/wpak-cache';
         }
 
         // Create cache directory if it doesn't exist

@@ -16,9 +16,9 @@ namespace WPCleanAdmin\Modules\Admin\Settings;
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
-require_once __DIR__ . '/class-wpca-settings-field-renderers.php';
-require_once __DIR__ . '/class-wpca-settings-field-definitions.php';
-require_once __DIR__ . '/class-wpca-settings-fields-render-tasks.php';
+require_once __DIR__ . '/class-wpak-settings-field-renderers.php';
+require_once __DIR__ . '/class-wpak-settings-field-definitions.php';
+require_once __DIR__ . '/class-wpak-settings-fields-render-tasks.php';
 /**
  * Settings Fields class
  */
@@ -71,7 +71,7 @@ class Settings_Fields {
         foreach ( Settings_Field_Definitions::groups() as $group => $group_config ) {
             foreach ( Settings_Field_Definitions::group_fields( $group ) as $field ) {
                 $tab              = isset( $field['tab'] ) ? $field['tab'] : $group_config['tab'];
-                $section          = 'wpca_' . $tab . '_settings';
+                $section          = 'wpak_' . $tab . '_settings';
                 $field['group']   = $group;
                 $field['section'] = $section;
                 \add_settings_field(
@@ -99,9 +99,9 @@ class Settings_Fields {
         $id       = isset( $args['id'] ) ? $args['id'] : '';
         $group    = isset( $args['group'] ) ? $args['group'] : 'general';
         $default  = isset( $args['value'] ) ? $args['value'] : '';
-        $settings = function_exists( '\wpca_get_settings' )
-            ? \wpca_get_settings()
-            : \get_option( 'wpca_settings', array() );
+        $settings = function_exists( '\wpak_get_settings' )
+            ? \wpak_get_settings()
+            : \get_option( 'wpak_settings', array() );
         $nested   = ( is_array( $settings ) && isset( $settings[ $group ] )
             && is_array( $settings[ $group ] ) && array_key_exists( $id, $settings[ $group ] ) )
             ? $settings[ $group ][ $id ]
@@ -109,7 +109,7 @@ class Settings_Fields {
         // 嵌套值优先；未保存时回退到独立 option 键，兼容旧版单独存储的设置。
         // array_key_exists 保证 0/false 正确回显。
         $args['value'] = null !== $nested ? $nested : \get_option( $id, $default );
-        $args['name']  = 'wpca_settings[' . $group . '][' . $id . ']';
+        $args['name']  = 'wpak_settings[' . $group . '][' . $id . ']';
         $this->renderers->{$callback}( $args );
     }
 }

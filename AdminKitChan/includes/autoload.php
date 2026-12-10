@@ -13,7 +13,7 @@
 // 用于让 autoloader 在缺少 WP 函数时仍能完成类文件加载。
 // 真实 WP 环境下 ABSPATH 已定义，整段逻辑被跳过，不会污染全局函数表。
 if ( ! defined( 'ABSPATH' ) ) {
-    require_once __DIR__ . '/wpca-wordpress-stubs.php';
+    require_once __DIR__ . '/wpak-wordpress-stubs.php';
 
     if ( file_exists( __DIR__ . '/composer-stub.php' ) ) {
         require_once __DIR__ . '/composer-stub.php';
@@ -45,7 +45,7 @@ spl_autoload_register(
         $class_basename  = array_pop( $namespace_parts );
 
         // 历史类名含下划线（如 Security_Headers）时，先去除下划线再转 kebab-case，
-        // 避免生成双连字符文件名（class-wpca-security--headers.php）导致类不可加载。
+        // 避免生成双连字符文件名（class-wpak-security--headers.php）导致类不可加载。
         // 新增类按 .github/CONTRIBUTING.md §3 使用 PascalCase，禁止下划线。
         $class_basename = str_replace( '_', '', $class_basename );
         $class_file     = strtolower( preg_replace( '/(?<!^)[A-Z]/', '-$0', $class_basename ) );
@@ -59,7 +59,7 @@ spl_autoload_register(
         }
 
         // Build full file path
-        $plugin_dir = defined( 'WPCA_PLUGIN_DIR' ) ? WPCA_PLUGIN_DIR : dirname( __DIR__ ) . '/';
+        $plugin_dir = defined( 'WPAK_PLUGIN_DIR' ) ? WPAK_PLUGIN_DIR : dirname( __DIR__ ) . '/';
 
         // Check for files in different locations
         $file_locations = array();
@@ -76,7 +76,7 @@ spl_autoload_register(
             }
 
             // For modular structure
-            $file_locations[] = $plugin_dir . 'includes/modules/' . $modular_dir_path . 'class-wpca-' . $class_file . '.php';
+            $file_locations[] = $plugin_dir . 'includes/modules/' . $modular_dir_path . 'class-wpak-' . $class_file . '.php';
             $file_locations[] = $plugin_dir . 'includes/modules/' . $modular_dir_path . $class_file . '.php';
 
             // For modular classes without prefix
@@ -94,7 +94,7 @@ spl_autoload_register(
         }
         // For main classes
         else {
-                $file_locations[] = $plugin_dir . 'includes/class-wpca-' . $class_file . '.php';
+                $file_locations[] = $plugin_dir . 'includes/class-wpak-' . $class_file . '.php';
         }
 
         // Check if any of the file locations exist

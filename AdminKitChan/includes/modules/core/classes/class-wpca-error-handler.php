@@ -14,11 +14,11 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-require_once __DIR__ . '/class-wpca-error-levels.php';
-require_once __DIR__ . '/class-wpca-file-logger.php';
-require_once __DIR__ . '/class-wpca-error-config.php';
-require_once __DIR__ . '/class-wpca-error-handler-handling-tasks.php';
-require_once __DIR__ . '/class-wpca-error-handler-logging-tasks.php';
+require_once __DIR__ . '/class-wpak-error-levels.php';
+require_once __DIR__ . '/class-wpak-file-logger.php';
+require_once __DIR__ . '/class-wpak-error-config.php';
+require_once __DIR__ . '/class-wpak-error-handler-handling-tasks.php';
+require_once __DIR__ . '/class-wpak-error-handler-logging-tasks.php';
 
 use WPCleanAdmin\Modules\Core\Classes\Error_Levels;
 use WPCleanAdmin\Modules\Core\Classes\File_Logger;

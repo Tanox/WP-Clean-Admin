@@ -17,8 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-require_once __DIR__ . '/class-wpca-login-style-enqueue-tasks.php';
-require_once __DIR__ . '/class-wpca-login-style-customize-tasks.php';
+require_once __DIR__ . '/class-wpak-login-style-enqueue-tasks.php';
+require_once __DIR__ . '/class-wpak-login-style-customize-tasks.php';
 
 
 /**

@@ -16,14 +16,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // 依赖的子类文件——放在 ABSPATH 守卫之后，避免在非 WP 环境（如 CLI）下意外加载
-require_once __DIR__ . '/class-wpca-login-captcha.php';
-require_once __DIR__ . '/class-wpca-login-two-factor.php';
-require_once __DIR__ . '/class-wpca-login-style.php';
-require_once __DIR__ . '/class-wpca-login-attempts.php';
-require_once __DIR__ . '/class-wpca-login-style-tasks.php';
-require_once __DIR__ . '/class-wpca-login-attempts-tasks.php';
-require_once __DIR__ . '/class-wpca-login-captcha-tasks.php';
-require_once __DIR__ . '/class-wpca-login-two-factor-tasks.php';
+require_once __DIR__ . '/class-wpak-login-captcha.php';
+require_once __DIR__ . '/class-wpak-login-two-factor.php';
+require_once __DIR__ . '/class-wpak-login-style.php';
+require_once __DIR__ . '/class-wpak-login-attempts.php';
+require_once __DIR__ . '/class-wpak-login-style-tasks.php';
+require_once __DIR__ . '/class-wpak-login-attempts-tasks.php';
+require_once __DIR__ . '/class-wpak-login-captcha-tasks.php';
+require_once __DIR__ . '/class-wpak-login-two-factor-tasks.php';
 
 /**
  * Login class
@@ -102,8 +102,8 @@ class Login {
      */
     public function init() {
         // Handle CAPTCHA image request（仅在验证码启用时响应，避免任意访客触发 transient 写入）
-        if ( isset( $_GET['wpca_captcha'] ) && is_scalar( $_GET['wpca_captcha'] ) && '1' === (string) $_GET['wpca_captcha'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.MissingUnslash,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
-            $settings = function_exists( '\wpca_get_settings' ) ? \wpca_get_settings() : array();
+        if ( isset( $_GET['wpak_captcha'] ) && is_scalar( $_GET['wpak_captcha'] ) && '1' === (string) $_GET['wpak_captcha'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.MissingUnslash,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
+            $settings = function_exists( '\wpak_get_settings' ) ? \wpak_get_settings() : array();
             if ( ! empty( $settings['login']['login_captcha'] ) && $this->captcha->is_available() ) {
                 $this->captcha->generate_captcha_image();
             }

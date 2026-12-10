@@ -89,7 +89,7 @@
 ## 3. Version and Status Labels (Mandatory)
 
 - Every document header uses a blockquote (`>`) carrying `适用基线` (applicable baseline — the current plugin version), `更新日期` (last updated) and, where relevant, `状态` (authoritative / historical snapshot / in progress).
-- The version must match the root `VERSION` (the plugin header `Version:` and `WPCA_VERSION` are derived declarations); **never hard-code an outdated version** in a document as "the current version".
+- The version must match the root `VERSION` (the plugin header `Version:` and `WPAK_VERSION` are derived declarations); **never hard-code an outdated version** in a document as "the current version".
 - When a historical document mentions an older version (e.g. 1.8.3), it must also be labeled "historical baseline snapshot, does not reflect the current state" and marked as a historical snapshot in the §1 index.
 - When referring to a specific commit, use the short hash (e.g. `5fd486d`); version history belongs in `CHANGELOG.md` only — other documents link to it instead of copying it.
 - Standard status vocabulary: authoritative, quick reference, user documentation, assistant instructions, historical snapshot, in progress, todo, done, blocked, read-only.
@@ -107,7 +107,7 @@ The complete glossary lives in `.github/CONTRIBUTING.md` §10. Summary (left col
 | Task trait / composed trait | "sub-modules", "trait inside trait" |
 | Governance split | the generic term "refactoring" |
 | Bootstrap main file | "Core class" (when referring to `admin-kit-chan.php`) |
-| Version source (root `VERSION`; derived: plugin header `Version:` + `WPCA_VERSION`) | each file maintaining its own version number |
+| Version source (root `VERSION`; derived: plugin header `Version:` + `WPAK_VERSION`) | each file maintaining its own version number |
 
 ---
 
@@ -117,7 +117,7 @@ After changing code, check whether documentation needs syncing using the table b
 
 | Change type | Documents that must be updated |
 |-------------|------------------------------|
-| Version bump | Edit only the root `VERSION`, then run `php tools/version-sync.php --write`; derived plugin header / `WPCA_VERSION`, `readme.txt`, `README.md`/`README.en.md`, language file headers, `@version` and governance-document baselines are synced automatically. Add a version section to `CHANGELOG.md` manually. Documentation-only changes do not bump the version. See [`版本管理规范.md`](版本管理规范.md) |
+| Version bump | Edit only the root `VERSION`, then run `php tools/version-sync.php --write`; derived plugin header / `WPAK_VERSION`, `readme.txt`, `README.md`/`README.en.md`, language file headers, `@version` and governance-document baselines are synced automatically. Add a version section to `CHANGELOG.md` manually. Documentation-only changes do not bump the version. See [`版本管理规范.md`](版本管理规范.md) |
 | Directory layout change | `.github/CONTRIBUTING.md` §2, `DEVELOPMENT.md`, `AGENTS.md` §2, this file §1, `AdminKitChan/includes/modules/README.md` |
 | New or changed public API | `CHANGELOG.md`, the matching `docs/specs/<feature>/spec.md` |
 | Completed governance split | `docs/tasks.md` (move out) → `docs/tasks-done.md` (archive), `CHANGELOG.md` |

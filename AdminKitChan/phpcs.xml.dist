@@ -53,7 +53,7 @@
         -->
         <exclude name="Generic.CodeAnalysis.UnusedFunctionParameter"/>
         <!--
-            文本域统一使用 WPCA_TEXT_DOMAIN 常量，WPCS 无法静态解析常量值。
+            文本域统一使用 WPAK_TEXT_DOMAIN 常量，WPCS 无法静态解析常量值。
         -->
         <exclude name="WordPress.WP.I18n.NonSingularStringLiteralDomain"/>
         <!--

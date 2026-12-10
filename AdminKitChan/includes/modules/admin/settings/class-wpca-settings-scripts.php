@@ -14,7 +14,7 @@ namespace WPCleanAdmin\Modules\Admin\Settings;
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
-require_once __DIR__ . '/class-wpca-settings-styles.php';
+require_once __DIR__ . '/class-wpak-settings-styles.php';
 /**
  * Settings Scripts class (renders JS + delegates CSS to Settings_Styles)
  */
@@ -56,7 +56,7 @@ class Settings_Scripts {
      * @return void
      */
     public function render_scripts() {
-        // 设置页 CSS 已抽离至 assets/css/wpca-settings.css，由 Settings_Styles::render()
+        // 设置页 CSS 已抽离至 assets/css/wpak-settings.css，由 Settings_Styles::render()
         // 经 include 注入（§4.5）；设置页 JS 由 SettingsEnqueueTasks 经 wp_enqueue_script
         // 标准加载（含 wp_localize_script 本地化），此处不再内联/重复输出 JS
         $this->styles->render();

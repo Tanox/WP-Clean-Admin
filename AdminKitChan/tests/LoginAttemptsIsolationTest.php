@@ -29,15 +29,15 @@ class LoginAttemptsIsolationTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpca_test_options']            = array();
-        $GLOBALS['wpca_test_actions']            = array();
-        $GLOBALS['wpca_test_filters']            = array();
-        $GLOBALS['wpca_test_transients']         = array();
-        $GLOBALS['wpca_test_transient_timeouts'] = array();
+        $GLOBALS['wpak_test_options']            = array();
+        $GLOBALS['wpak_test_actions']            = array();
+        $GLOBALS['wpak_test_filters']            = array();
+        $GLOBALS['wpak_test_transients']         = array();
+        $GLOBALS['wpak_test_transient_timeouts'] = array();
 
         $_SERVER['REMOTE_ADDR'] = '203.0.113.10';
 
-        wpca_flush_settings_cache();
+        wpak_flush_settings_cache();
     }
 
     /**
@@ -46,13 +46,13 @@ class LoginAttemptsIsolationTest extends TestCase {
      * @return void
      */
     protected function tearDown(): void {
-        $GLOBALS['wpca_test_options']            = array();
-        $GLOBALS['wpca_test_actions']            = array();
-        $GLOBALS['wpca_test_filters']            = array();
-        $GLOBALS['wpca_test_transients']         = array();
-        $GLOBALS['wpca_test_transient_timeouts'] = array();
+        $GLOBALS['wpak_test_options']            = array();
+        $GLOBALS['wpak_test_actions']            = array();
+        $GLOBALS['wpak_test_filters']            = array();
+        $GLOBALS['wpak_test_transients']         = array();
+        $GLOBALS['wpak_test_transient_timeouts'] = array();
 
-        wpca_flush_settings_cache();
+        wpak_flush_settings_cache();
     }
 
     /**
@@ -99,14 +99,14 @@ class LoginAttemptsIsolationTest extends TestCase {
      * @return void
      */
     public function test_failed_logins_do_not_lock_other_users_on_same_ip(): void {
-        $GLOBALS['wpca_test_options']['wpca_settings'] = array(
+        $GLOBALS['wpak_test_options']['wpak_settings'] = array(
             'login' => array(
                 'restrict_login_attempts' => 1,
                 'max_login_attempts'      => 3,
                 'lockout_duration'        => 300,
             ),
         );
-        wpca_flush_settings_cache();
+        wpak_flush_settings_cache();
 
         $attempts = new Login_Attempts();
 
@@ -137,14 +137,14 @@ class LoginAttemptsIsolationTest extends TestCase {
      * @return void
      */
     public function test_failed_logins_use_fixed_window_not_sliding(): void {
-        $GLOBALS['wpca_test_options']['wpca_settings'] = array(
+        $GLOBALS['wpak_test_options']['wpak_settings'] = array(
             'login' => array(
                 'restrict_login_attempts' => 1,
                 'max_login_attempts'      => 5,
                 'lockout_duration'        => 300,
             ),
         );
-        wpca_flush_settings_cache();
+        wpak_flush_settings_cache();
 
         $attempts = new Login_Attempts();
 

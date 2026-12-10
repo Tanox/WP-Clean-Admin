@@ -34,28 +34,28 @@ trait SettingsEnqueueTasks {
             return;
         }
 
-        $plugin_url     = function_exists( '\wpca_get_plugin_url' ) ? \wpca_get_plugin_url() : ( defined( 'WPCA_PLUGIN_URL' ) ? WPCA_PLUGIN_URL : '' );
-        $plugin_version = function_exists( '\wpca_get_version' ) ? \wpca_get_version() : ( defined( 'WPCA_VERSION' ) ? WPCA_VERSION : '0.0.0' );
+        $plugin_url     = function_exists( '\wpak_get_plugin_url' ) ? \wpak_get_plugin_url() : ( defined( 'WPAK_PLUGIN_URL' ) ? WPAK_PLUGIN_URL : '' );
+        $plugin_version = function_exists( '\wpak_get_version' ) ? \wpak_get_version() : ( defined( 'WPAK_VERSION' ) ? WPAK_VERSION : '0.0.0' );
 
         if ( function_exists( 'wp_enqueue_style' ) ) {
             \wp_enqueue_style(
-                'wpca-components',
-                $plugin_url . 'assets/css/wpca-components.css',
+                'wpak-components',
+                $plugin_url . 'assets/css/wpak-components.css',
                 array(),
                 $plugin_version
             );
             \wp_enqueue_style(
-                'wpca-admin',
-                $plugin_url . 'assets/css/wpca-admin.css',
-                array( 'wpca-components' ),
+                'wpak-admin',
+                $plugin_url . 'assets/css/wpak-admin.css',
+                array( 'wpak-components' ),
                 $plugin_version
             );
         }
 
         if ( function_exists( 'wp_enqueue_script' ) ) {
             \wp_enqueue_script(
-                'wpca-main',
-                $plugin_url . 'assets/js/wpca-main.js',
+                'wpak-main',
+                $plugin_url . 'assets/js/wpak-main.js',
                 array( 'jquery' ),
                 $plugin_version,
                 true
@@ -64,16 +64,16 @@ trait SettingsEnqueueTasks {
             // Settings scripts（§4.5 拆分：保存提示 / 核心 Tab 交互）
             $settings_base = $plugin_url . 'includes/modules/admin/settings/assets/js/';
             \wp_enqueue_script(
-                'wpca-settings-save',
-                $settings_base . 'wpca-settings-save.js',
-                array( 'jquery', 'wpca-main' ),
+                'wpak-settings-save',
+                $settings_base . 'wpak-settings-save.js',
+                array( 'jquery', 'wpak-main' ),
                 $plugin_version,
                 true
             );
             \wp_enqueue_script(
-                'wpca-settings',
-                $settings_base . 'wpca-settings.js',
-                array( 'jquery', 'wpca-main', 'wpca-settings-save' ),
+                'wpak-settings',
+                $settings_base . 'wpak-settings.js',
+                array( 'jquery', 'wpak-main', 'wpak-settings-save' ),
                 $plugin_version,
                 true
             );
@@ -81,8 +81,8 @@ trait SettingsEnqueueTasks {
             // Localize script for translations
             if ( function_exists( 'wp_localize_script' ) ) {
                 \wp_localize_script(
-                    'wpca-settings',
-                    'wpcaSettingsLocalize',
+                    'wpak-settings',
+                    'wpakSettingsLocalize',
                     array(
                     'savingText' => \__( 'Saving...', 'admin-kit-chan' ),
                     'successText' => \__( 'Settings saved successfully.', 'admin-kit-chan' ),
@@ -93,31 +93,31 @@ trait SettingsEnqueueTasks {
             }
 
             // 菜单管理 Tab：拖拽排序 + 显示/隐藏，独立于设置表单走 AJAX
-            $menu_js_path = ( defined( 'WPCA_PLUGIN_DIR' ) ? WPCA_PLUGIN_DIR : '' ) . 'assets/js/wpca-menu-manager.js';
-            if ( defined( 'WPCA_PLUGIN_DIR' ) && file_exists( $menu_js_path ) ) {
+            $menu_js_path = ( defined( 'WPAK_PLUGIN_DIR' ) ? WPAK_PLUGIN_DIR : '' ) . 'assets/js/wpak-menu-manager.js';
+            if ( defined( 'WPAK_PLUGIN_DIR' ) && file_exists( $menu_js_path ) ) {
                 \wp_enqueue_style(
-                    'wpca-menu-manager',
-                    $plugin_url . 'assets/css/wpca-menu-manager.css',
-                    array( 'wpca-components' ),
+                    'wpak-menu-manager',
+                    $plugin_url . 'assets/css/wpak-menu-manager.css',
+                    array( 'wpak-components' ),
                     $plugin_version
                 );
                 \wp_enqueue_style(
-                    'wpca-menu-manager-parts',
-                    $plugin_url . 'assets/css/wpca-menu-manager-parts.css',
-                    array( 'wpca-menu-manager' ),
+                    'wpak-menu-manager-parts',
+                    $plugin_url . 'assets/css/wpak-menu-manager-parts.css',
+                    array( 'wpak-menu-manager' ),
                     $plugin_version
                 );
                 \wp_enqueue_script(
-                    'wpca-menu-manager',
-                    $plugin_url . 'assets/js/wpca-menu-manager.js',
-                    array( 'jquery', 'wpca-main', 'wpca-settings' ),
+                    'wpak-menu-manager',
+                    $plugin_url . 'assets/js/wpak-menu-manager.js',
+                    array( 'jquery', 'wpak-main', 'wpak-settings' ),
                     $plugin_version,
                     true
                 );
                 \wp_enqueue_script(
-                    'wpca-menu-manager-ui',
-                    $plugin_url . 'assets/js/wpca-menu-manager-ui.js',
-                    array( 'jquery', 'wpca-menu-manager' ),
+                    'wpak-menu-manager-ui',
+                    $plugin_url . 'assets/js/wpak-menu-manager-ui.js',
+                    array( 'jquery', 'wpak-menu-manager' ),
                     $plugin_version,
                     true
                 );
@@ -132,11 +132,11 @@ trait SettingsEnqueueTasks {
                     }
 
                     \wp_localize_script(
-                        'wpca-menu-manager',
-                        'wpcaMenuManager',
+                        'wpak-menu-manager',
+                        'wpakMenuManager',
                         array(
                             'settings' => $menu_settings,
-                            'nonce'    => function_exists( 'wp_create_nonce' ) ? \wp_create_nonce( 'wpca_ajax_nonce' ) : '',
+                            'nonce'    => function_exists( 'wp_create_nonce' ) ? \wp_create_nonce( 'wpak_ajax_nonce' ) : '',
                             'ajaxUrl'  => function_exists( 'admin_url' ) ? \admin_url( 'admin-ajax.php' ) : '',
                             'messages' => array(
                                 'saving'      => \__( 'Saving menu settings...', 'admin-kit-chan' ),

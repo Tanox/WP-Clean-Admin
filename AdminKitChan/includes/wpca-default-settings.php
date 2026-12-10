@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-if ( ! function_exists( 'wpca_default_settings' ) ) {
+if ( ! function_exists( 'wpak_default_settings' ) ) {
     /**
      * 获取插件默认设置结构
      *
@@ -26,7 +26,7 @@ if ( ! function_exists( 'wpca_default_settings' ) ) {
      *
      * @return array
      */
-    function wpca_default_settings(): array {
+    function wpak_default_settings(): array {
         return array(
             'general'     => array(
                 'clean_admin_bar' => 1,
@@ -81,7 +81,7 @@ if ( ! function_exists( 'wpca_default_settings' ) ) {
     }
 }
 
-if ( ! function_exists( 'wpca_merge_settings' ) ) {
+if ( ! function_exists( 'wpak_merge_settings' ) ) {
     /**
      * 递归合并设置：默认值打底，现有值优先
      *
@@ -92,7 +92,7 @@ if ( ! function_exists( 'wpca_merge_settings' ) ) {
      * @param array $current 现有设置.
      * @return array
      */
-    function wpca_merge_settings( $defaults, $current ): array {
+    function wpak_merge_settings( $defaults, $current ): array {
         if ( ! is_array( $defaults ) ) {
             return is_array( $current ) ? $current : array();
         }
@@ -103,7 +103,7 @@ if ( ! function_exists( 'wpca_merge_settings' ) ) {
 
         foreach ( $current as $key => $value ) {
             if ( isset( $defaults[ $key ] ) && is_array( $defaults[ $key ] ) && is_array( $value ) ) {
-                $defaults[ $key ] = wpca_merge_settings( $defaults[ $key ], $value );
+                $defaults[ $key ] = wpak_merge_settings( $defaults[ $key ], $value );
                 continue;
             }
 

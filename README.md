@@ -64,7 +64,7 @@
 | 性能选项 | 禁用 WordPress 表情符号脚本、oEmbed 前端脚本与发现链接、Heartbeat API 轮询；提供内置 API/文件缓存层与缓存时长 | 设置 > 后台优化 > 性能 |
 | 安全加固 | 隐藏 WordPress 版本号、禁用 XML-RPC、限制匿名 REST API 请求、按权限限制后台访问、限制指定后台页面 | 设置 > 后台优化 > 安全 |
 | 登录防护 | 登录页图形验证码、失败尝试锁定、TOTP 两步验证、登录 Logo/背景/页脚/标题与 body class 定制 | 设置 > 后台优化 > 安全 |
-| 站点诊断 | 检查 `php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open` 六项健康规则；报告以 `wpca_health_report` transient 缓存 12 小时，支持严重级别过滤与后台提示 | 设置 > 后台优化 > 诊断 |
+| 站点诊断 | 检查 `php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open` 六项健康规则；报告以 `wpak_health_report` transient 缓存 12 小时，支持严重级别过滤与后台提示 | 设置 > 后台优化 > 诊断 |
 | 仪表盘概览 | 只读展示数据库体积、transients 数量、孤立 postmeta 与孤立 termmeta 数量 | WordPress 仪表盘 |
 | 多语言 | 提供简体中文与英文语言包，遵循 WordPress i18n 规范 | 全站 |
 
@@ -134,7 +134,7 @@ options-general.php
 第三方扩展可以在设置入库前干预配置：
 
 ```php
-add_filter( 'wpca_update_settings', function ( array $settings ): array {
+add_filter( 'wpak_update_settings', function ( array $settings ): array {
     // 站点已自行管理 Heartbeat，避免插件重复关闭。
     if ( isset( $settings['resources']['disable_heartbeat'] ) ) {
         $settings['resources']['disable_heartbeat'] = 0;
@@ -167,7 +167,7 @@ add_filter( 'wpca_update_settings', function ( array $settings ): array {
 
 ### 隐藏菜单后如何恢复？
 
-进入 **设置 > 后台优化 > 菜单**，重新勾选被隐藏的菜单并保存。「设置」与插件自身入口受保护，不会被隐藏。若无法进入后台，可临时停用插件或通过数据库删除 `wpca_menu_customizer_settings` 选项恢复默认。
+进入 **设置 > 后台优化 > 菜单**，重新勾选被隐藏的菜单并保存。「设置」与插件自身入口受保护，不会被隐藏。若无法进入后台，可临时停用插件或通过数据库删除 `wpak_menu_customizer_settings` 选项恢复默认。
 
 ### 支持多站点吗？
 
@@ -206,7 +206,7 @@ add_filter( 'wpca_update_settings', function ( array $settings ): array {
 - 插件不收集、上传或转售站点数据；诊断与日志均在本地生成。
 - 运行期不发送 Content-Security-Policy（CSP），避免破坏 WordPress 后台内联脚本。
 - 登录验证码依赖 GD；GD 缺失时不注册 `login_form` / `authenticate` 钩子，既不显示也不强制校验。验证码 transient 按 IP + 浏览器指纹隔离；登录失败计数按 IP + 用户名并使用固定窗口 TTL，不因后续失败续期。
-- 两步验证用户 meta 为 `wpca_two_factor_enabled` / `wpca_two_factor_secret`。
+- 两步验证用户 meta 为 `wpak_two_factor_enabled` / `wpak_two_factor_secret`。
 
 ## 相关链接
 
@@ -228,7 +228,7 @@ Admin Kit Chan 使用 GPL-2.0-or-later 许可证，详见 [`LICENSE`](LICENSE)�
 
 设计令牌与组件样式以插件运行时文件为准：
 
-- **设计系统**（`AdminKitChan/assets/css/wpca-components.css`）：shadcn/ui 风格单一令牌来源，含色彩、字体、间距、圆角、阴影、动效令牌与组件库；`wpca-admin.css` 等样式复用同源同名类。
+- **设计系统**（`AdminKitChan/assets/css/wpak-components.css`）：shadcn/ui 风格单一令牌来源，含色彩、字体、间距、圆角、阴影、动效令牌与组件库；`wpak-admin.css` 等样式复用同源同名类。
 - **开发规范**：[`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) ｜ **文档索引**：[`docs/README.md`](docs/README.md) ｜ **英文索引**：[`docs/README.en.md`](docs/README.en.md)
 - **规范与提案**：[`docs/specs/`](docs/specs/) — 已并入 docs 的功能规范、变更提案与归档
 

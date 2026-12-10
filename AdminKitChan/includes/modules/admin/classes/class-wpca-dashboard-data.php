@@ -106,8 +106,8 @@ class Dashboard_Data {
 
         // Plugin information
         $info['plugin'] = array(
-            'version' => WPCA_VERSION,
-            'active'  => ( function_exists( '\is_plugin_active' ) && function_exists( '\plugin_basename' ) && \is_plugin_active( \plugin_basename( WPCA_PLUGIN_DIR . 'admin-kit-chan.php' ) ) ) ? \__( 'Yes', 'admin-kit-chan' ) : \__( 'No', 'admin-kit-chan' ),
+            'version' => WPAK_VERSION,
+            'active'  => ( function_exists( '\is_plugin_active' ) && function_exists( '\plugin_basename' ) && \is_plugin_active( \plugin_basename( WPAK_PLUGIN_DIR . 'admin-kit-chan.php' ) ) ) ? \__( 'Yes', 'admin-kit-chan' ) : \__( 'No', 'admin-kit-chan' ),
         );
 
         return $info;

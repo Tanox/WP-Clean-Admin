@@ -29,10 +29,10 @@ class PermissionsFeatureFilterTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpca_test_options'] = array();
-        $GLOBALS['wpca_test_actions'] = array();
-        $GLOBALS['wpca_test_filters'] = array();
-        wpca_flush_settings_cache();
+        $GLOBALS['wpak_test_options'] = array();
+        $GLOBALS['wpak_test_actions'] = array();
+        $GLOBALS['wpak_test_filters'] = array();
+        wpak_flush_settings_cache();
     }
 
     /**
@@ -41,10 +41,10 @@ class PermissionsFeatureFilterTest extends TestCase {
      * @return void
      */
     protected function tearDown(): void {
-        $GLOBALS['wpca_test_options'] = array();
-        $GLOBALS['wpca_test_actions'] = array();
-        $GLOBALS['wpca_test_filters'] = array();
-        wpca_flush_settings_cache();
+        $GLOBALS['wpak_test_options'] = array();
+        $GLOBALS['wpak_test_actions'] = array();
+        $GLOBALS['wpak_test_filters'] = array();
+        wpak_flush_settings_cache();
     }
 
     /**
@@ -68,7 +68,7 @@ class PermissionsFeatureFilterTest extends TestCase {
      * @return void
      */
     public function test_restrict_features_defaults_are_registered(): void {
-        $defaults = wpca_default_settings();
+        $defaults = wpak_default_settings();
 
         $this->assertArrayHasKey( 'restrict_features', $defaults['permissions'] );
         $this->assertSame( 0, $defaults['permissions']['restrict_features'] );
@@ -80,14 +80,14 @@ class PermissionsFeatureFilterTest extends TestCase {
      * @return void
      */
     public function test_restrict_features_registers_no_filter_when_disabled(): void {
-        $GLOBALS['wpca_test_options']['wpca_settings'] = array(
+        $GLOBALS['wpak_test_options']['wpak_settings'] = array(
             'permissions' => array( 'restrict_features' => 0 ),
         );
-        wpca_flush_settings_cache();
+        wpak_flush_settings_cache();
 
         Permissions::getInstance()->init();
 
-        $this->assertArrayNotHasKey( 'user_has_cap', $GLOBALS['wpca_test_filters'] );
+        $this->assertArrayNotHasKey( 'user_has_cap', $GLOBALS['wpak_test_filters'] );
     }
 
     /**
@@ -96,14 +96,14 @@ class PermissionsFeatureFilterTest extends TestCase {
      * @return void
      */
     public function test_restrict_features_registers_filter_when_enabled(): void {
-        $GLOBALS['wpca_test_options']['wpca_settings'] = array(
+        $GLOBALS['wpak_test_options']['wpak_settings'] = array(
             'permissions' => array( 'restrict_features' => 1 ),
         );
-        wpca_flush_settings_cache();
+        wpak_flush_settings_cache();
 
         Permissions::getInstance()->init();
 
-        $this->assertArrayHasKey( 'user_has_cap', $GLOBALS['wpca_test_filters'] );
+        $this->assertArrayHasKey( 'user_has_cap', $GLOBALS['wpak_test_filters'] );
     }
 
     /**
@@ -112,10 +112,10 @@ class PermissionsFeatureFilterTest extends TestCase {
      * @return void
      */
     public function test_filter_user_capabilities_removes_privileged_caps_for_non_admin(): void {
-        $GLOBALS['wpca_test_options']['wpca_settings'] = array(
+        $GLOBALS['wpak_test_options']['wpak_settings'] = array(
             'permissions' => array( 'restrict_features' => 1 ),
         );
-        wpca_flush_settings_cache();
+        wpak_flush_settings_cache();
 
         $permissions = Permissions::getInstance();
 

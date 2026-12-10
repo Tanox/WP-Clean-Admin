@@ -15,9 +15,9 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-require_once __DIR__ . '/class-wpca-user-roles-data.php';
-require_once __DIR__ . '/class-wpca-user-roles-capabilities-tasks.php';
-require_once __DIR__ . '/class-wpca-user-roles-delegation-tasks.php';
+require_once __DIR__ . '/class-wpak-user-roles-data.php';
+require_once __DIR__ . '/class-wpak-user-roles-capabilities-tasks.php';
+require_once __DIR__ . '/class-wpak-user-roles-delegation-tasks.php';
 
 /**
  * User_Roles class

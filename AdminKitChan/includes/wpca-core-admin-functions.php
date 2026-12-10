@@ -3,7 +3,7 @@
  * WPCleanAdmin Core Admin Functions
  *
  * 承载后台页面上下文判定、提示输出与页面标题等后台相关工具，
- * 从 wpca-core-functions.php 按职责抽取。
+ * 从 wpak-core-functions.php 按职责抽取。
  *
  * @package WPCleanAdmin
  * @version 1.11.2
@@ -17,11 +17,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Check if user has access to WPCA features
+ * Check if user has access to WPAK features
  *
  * @return bool True if user has access, false otherwise
  */
-function wpca_current_user_can() {
+function wpak_current_user_can() {
     return function_exists( 'current_user_can' ) ? \current_user_can( 'manage_options' ) : false;
 }
 
@@ -32,7 +32,7 @@ function wpca_current_user_can() {
  * @param string $type Notice type (success, error, warning, info).
  * @return void
  */
-function wpca_admin_notice( $message, $type = 'info' ) {
+function wpak_admin_notice( $message, $type = 'info' ) {
     $allowed_types = array( 'success', 'error', 'warning', 'info' );
     $type          = in_array( $type, $allowed_types, true ) ? $type : 'info';
 
@@ -47,7 +47,7 @@ function wpca_admin_notice( $message, $type = 'info' ) {
  * @param string $default Default tab if no tab is specified.
  * @return string Current tab
  */
-function wpca_get_current_tab( $default = 'dashboard' ) {
+function wpak_get_current_tab( $default = 'dashboard' ) {
     if ( ! isset( $_GET['tab'] ) || ! is_string( $_GET['tab'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
         return $default;
     }
@@ -63,7 +63,7 @@ function wpca_get_current_tab( $default = 'dashboard' ) {
  * @param string $tab Tab to open.
  * @return string Settings page URL
  */
-function wpca_get_settings_url( $tab = '' ) {
+function wpak_get_settings_url( $tab = '' ) {
     // 设置页通过 add_options_page() 注册，真实入口是 options-general.php（此前误用 admin.php 会 404）
     $url = function_exists( 'admin_url' ) ? \admin_url( 'options-general.php?page=admin-kit-chan' ) : '';
 
@@ -80,11 +80,11 @@ function wpca_get_settings_url( $tab = '' ) {
 }
 
 /**
- * Check if current page is WPCA settings page
+ * Check if current page is WPAK settings page
  *
- * @return bool True if current page is WPCA settings page, false otherwise
+ * @return bool True if current page is WPAK settings page, false otherwise
  */
-function wpca_is_settings_page() {
+function wpak_is_settings_page() {
     if ( ! isset( $_GET['page'] ) || ! is_string( $_GET['page'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
         return false;
     }
@@ -100,7 +100,7 @@ function wpca_is_settings_page() {
  *
  * @return string Plugin menu slug
  */
-function wpca_get_menu_slug() {
+function wpak_get_menu_slug() {
     return 'admin-kit-chan';
 }
 
@@ -109,8 +109,8 @@ function wpca_get_menu_slug() {
  *
  * @return string Plugin text domain
  */
-function wpca_get_text_domain() {
-    return defined( 'WPCA_TEXT_DOMAIN' ) ? WPCA_TEXT_DOMAIN : 'admin-kit-chan';
+function wpak_get_text_domain() {
+    return defined( 'WPAK_TEXT_DOMAIN' ) ? WPAK_TEXT_DOMAIN : 'admin-kit-chan';
 }
 
 /**
@@ -119,7 +119,7 @@ function wpca_get_text_domain() {
  * @param string $tab Current tab.
  * @return string Admin page title
  */
-function wpca_get_admin_page_title( $tab = '' ) {
+function wpak_get_admin_page_title( $tab = '' ) {
     $titles = array(
         'dashboard' => \__( 'Admin Kit Chan Dashboard', 'admin-kit-chan' ),
         'settings' => \__( 'Admin Kit Chan Settings', 'admin-kit-chan' ),

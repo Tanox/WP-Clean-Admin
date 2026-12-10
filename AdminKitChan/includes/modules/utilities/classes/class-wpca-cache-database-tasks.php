@@ -33,7 +33,7 @@ trait CacheDatabaseTasks {
             return $default;
         }
 
-        $cache_key = 'wpca_cache_' . $key;
+        $cache_key = 'wpak_cache_' . $key;
         $cache     = \get_option( $cache_key, false );
 
         if ( $cache !== false ) {
@@ -62,7 +62,7 @@ trait CacheDatabaseTasks {
             return false;
         }
 
-        $cache_key = 'wpca_cache_' . $key;
+        $cache_key = 'wpak_cache_' . $key;
         $cache     = array(
             'value' => $value,
             'expiration' => \time() + $expiration,
@@ -83,7 +83,7 @@ trait CacheDatabaseTasks {
             return false;
         }
 
-        $cache_key = 'wpca_cache_' . $key;
+        $cache_key = 'wpak_cache_' . $key;
         return \delete_option( $cache_key );
     }
 
@@ -103,7 +103,7 @@ trait CacheDatabaseTasks {
             return true;
         }
 
-        $like = $wpdb->esc_like( 'wpca_cache_' ) . '%';
+        $like = $wpdb->esc_like( 'wpak_cache_' ) . '%';
 
         do {
             $cache_keys = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- 使用 $wpdb->prepare，缓存由上层生命周期管理
@@ -130,7 +130,7 @@ trait CacheDatabaseTasks {
             return 0;
         }
 
-        $like    = $wpdb->esc_like( 'wpca_cache_' ) . '%';
+        $like    = $wpdb->esc_like( 'wpak_cache_' ) . '%';
         $removed = 0;
 
         do {

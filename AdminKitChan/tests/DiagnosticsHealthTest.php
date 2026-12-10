@@ -26,10 +26,10 @@ class DiagnosticsHealthTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpca_test_options'] = array();
-        $GLOBALS['wpca_test_actions'] = array();
-        $GLOBALS['wpca_test_filters'] = array();
-        wpca_flush_settings_cache();
+        $GLOBALS['wpak_test_options'] = array();
+        $GLOBALS['wpak_test_actions'] = array();
+        $GLOBALS['wpak_test_filters'] = array();
+        wpak_flush_settings_cache();
     }
 
     /**
@@ -38,10 +38,10 @@ class DiagnosticsHealthTest extends TestCase {
      * @return void
      */
     protected function tearDown(): void {
-        $GLOBALS['wpca_test_options'] = array();
-        $GLOBALS['wpca_test_actions'] = array();
-        $GLOBALS['wpca_test_filters'] = array();
-        wpca_flush_settings_cache();
+        $GLOBALS['wpak_test_options'] = array();
+        $GLOBALS['wpak_test_actions'] = array();
+        $GLOBALS['wpak_test_filters'] = array();
+        wpak_flush_settings_cache();
     }
 
     /**
@@ -50,15 +50,15 @@ class DiagnosticsHealthTest extends TestCase {
      * @return void
      */
     public function test_register_does_nothing_when_disabled(): void {
-        $GLOBALS['wpca_test_options']['wpca_settings'] = array(
+        $GLOBALS['wpak_test_options']['wpak_settings'] = array(
             'diagnostics' => array( 'enable_diagnostics' => 0 ),
         );
-        wpca_flush_settings_cache();
+        wpak_flush_settings_cache();
 
         ( new Diagnostics_Health() )->register();
 
-        $this->assertArrayNotHasKey( 'admin_init', $GLOBALS['wpca_test_actions'] );
-        $this->assertArrayNotHasKey( 'admin_notices', $GLOBALS['wpca_test_actions'] );
+        $this->assertArrayNotHasKey( 'admin_init', $GLOBALS['wpak_test_actions'] );
+        $this->assertArrayNotHasKey( 'admin_notices', $GLOBALS['wpak_test_actions'] );
     }
 
     /**
@@ -67,18 +67,18 @@ class DiagnosticsHealthTest extends TestCase {
      * @return void
      */
     public function test_register_skips_notice_when_warnings_disabled(): void {
-        $GLOBALS['wpca_test_options']['wpca_settings'] = array(
+        $GLOBALS['wpak_test_options']['wpak_settings'] = array(
             'diagnostics' => array(
                 'enable_diagnostics' => 1,
                 'show_warnings'      => 0,
             ),
         );
-        wpca_flush_settings_cache();
+        wpak_flush_settings_cache();
 
         ( new Diagnostics_Health() )->register();
 
-        $this->assertArrayHasKey( 'admin_init', $GLOBALS['wpca_test_actions'] );
-        $this->assertArrayNotHasKey( 'admin_notices', $GLOBALS['wpca_test_actions'] );
+        $this->assertArrayHasKey( 'admin_init', $GLOBALS['wpak_test_actions'] );
+        $this->assertArrayNotHasKey( 'admin_notices', $GLOBALS['wpak_test_actions'] );
     }
 
     /**

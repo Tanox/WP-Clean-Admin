@@ -26,7 +26,7 @@ class DashboardAjaxTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpca_test_json'] = null;
+        $GLOBALS['wpak_test_json'] = null;
         $_POST                     = array();
     }
 
@@ -36,7 +36,7 @@ class DashboardAjaxTest extends TestCase {
      * @return void
      */
     protected function tearDown(): void {
-        $GLOBALS['wpca_test_json'] = null;
+        $GLOBALS['wpak_test_json'] = null;
         $_POST                     = array();
     }
 
@@ -75,7 +75,7 @@ class DashboardAjaxTest extends TestCase {
 
         $this->make_handler()->ajax_get_stats();
 
-        $this->assertSame( 1007, $GLOBALS['wpca_test_json']['error_code'] );
-        $this->assertFalse( $GLOBALS['wpca_test_json']['success'] );
+        $this->assertSame( 1007, $GLOBALS['wpak_test_json']['error_code'] );
+        $this->assertFalse( $GLOBALS['wpak_test_json']['success'] );
     }
 }

@@ -30,7 +30,7 @@ trait LoginStyleCustomizeTasks {
      */
     public function customize_login_page(): void {
         // Load settings
-        $settings = \wpca_get_settings();
+        $settings = \wpak_get_settings();
 
         // Customize login page based on settings
         if ( isset( $settings['login'] ) && function_exists( 'add_action' ) ) {
@@ -53,7 +53,7 @@ trait LoginStyleCustomizeTasks {
      */
     public function add_custom_login_logo(): void {
         // Load settings
-        $settings = \wpca_get_settings();
+        $settings = \wpak_get_settings();
 
         if ( isset( $settings['login'] ) && isset( $settings['login']['login_logo_url'] ) && ! empty( $settings['login']['login_logo_url'] ) ) {
             $logo_url    = ( function_exists( 'esc_url' ) ? \esc_url( $settings['login']['login_logo_url'] ) : $settings['login']['login_logo_url'] );
@@ -79,7 +79,7 @@ trait LoginStyleCustomizeTasks {
      */
     public function add_custom_login_background(): void {
         // Load settings
-        $settings = \wpca_get_settings();
+        $settings = \wpak_get_settings();
 
         if ( isset( $settings['login'] ) && isset( $settings['login']['login_background_url'] ) && ! empty( $settings['login']['login_background_url'] ) ) {
             $background_url      = ( function_exists( 'esc_url' ) ? \esc_url( $settings['login']['login_background_url'] ) : $settings['login']['login_background_url'] );

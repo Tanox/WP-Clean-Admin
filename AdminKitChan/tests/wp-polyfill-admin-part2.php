@@ -78,8 +78,8 @@ if ( ! class_exists( 'WP_Error' ) ) {
     }
 }
 
-if ( ! isset( $GLOBALS['wpca_test_json'] ) ) {
-    $GLOBALS['wpca_test_json'] = null;
+if ( ! isset( $GLOBALS['wpak_test_json'] ) ) {
+    $GLOBALS['wpak_test_json'] = null;
 }
 
 if ( ! function_exists( 'wp_send_json_error' ) ) {

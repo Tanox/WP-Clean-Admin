@@ -33,7 +33,6 @@ archive/** linguist-vendored
 # 发布打包排除项（git archive / GitHub 自动归档），见 CONTRIBUTING.md §9.4
 .github/            export-ignore
 docs/               export-ignore
-prototype/          export-ignore
 archive/            export-ignore
 AdminKitChan/tests/ export-ignore
 AdminKitChan/composer.json       export-ignore
@@ -44,7 +43,7 @@ AdminKitChan/phpstan.neon.dist   export-ignore
 AdminKitChan/.gitignore          export-ignore
 AdminKitChan/tools/              export-ignore
 # 函数桩仅在 CLI/PHPUnit（ABSPATH 未定义）时由 autoload.php 加载，不随包发布
-AdminKitChan/includes/wpca-wordpress-stubs*.php export-ignore
+AdminKitChan/includes/wpak-wordpress-stubs*.php export-ignore
 CONTRIBUTING.md     export-ignore
 DEVELOPMENT.md      export-ignore
 AGENTS.md           export-ignore

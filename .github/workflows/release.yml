@@ -45,8 +45,8 @@ jobs:
             echo "::error::Plugin header Version does not match VERSION=$VERSION"
             exit 1
           }
-          grep -q "define( 'WPCA_VERSION', '$VERSION' );" AdminKitChan/admin-kit-chan.php || {
-            echo "::error::WPCA_VERSION does not match VERSION=$VERSION"
+          grep -q "define( 'WPAK_VERSION', '$VERSION' );" AdminKitChan/admin-kit-chan.php || {
+            echo "::error::WPAK_VERSION does not match VERSION=$VERSION"
             exit 1
           }
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
@@ -67,7 +67,7 @@ jobs:
         run: |
           mkdir -p build
           # git archive 尊重 .gitattributes 的 export-ignore，
-          # 自动排除 tests/.github/docs/prototype/archive/composer.* 等非运行时文件。
+          # 自动排除 tests/.github/docs/archive/composer.* 等非运行时文件。
           git archive --format=tar "${{ github.event.workflow_run.head_sha }}" AdminKitChan | tar -x -C build
           mv build/AdminKitChan build/admin-kit-chan
           cd build

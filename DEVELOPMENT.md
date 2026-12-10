@@ -18,7 +18,7 @@
 │   ├── admin-kit-chan.php # 引导主文件：常量、autoload、初始化钩子
 │   ├── includes/
 │   │   ├── autoload.php   # 主自动加载器
-│   │   ├── wpca-*.php     # 核心函数库与 CLI 函数桩（6 个活文件）
+│   │   ├── wpak-*.php     # 核心函数库与 CLI 函数桩（6 个活文件）
 │   │   ├── ajax/          # WPCleanAdmin\AJAX 处理器
 │   │   └── modules/       # ★ 权威业务实现：admin / core / utilities
 │   ├── assets/ languages/ tests/
@@ -54,9 +54,9 @@ find AdminKitChan -type f -name '*.php' -print0 | xargs -0 -n1 php -l
 
 ## 4. 添加一个新模块
 
-1. 在 `AdminKitChan/includes/modules/{admin,core,utilities}/` 对应子目录创建 `class-wpca-<kebab-case>.php`。
+1. 在 `AdminKitChan/includes/modules/{admin,core,utilities}/` 对应子目录创建 `class-wpak-<kebab-case>.php`。
 2. 命名空间使用 `WPCleanAdmin\Modules\<域>\<层>`；类名 PascalCase 且**不含下划线**（否则 autoload 会生成双连字符文件名而加载失败）。
-3. 在 `includes/modules/core/classes/class-wpca-module-loader.php` 的实例化清单中登记（通过 `safe_init()`）。
+3. 在 `includes/modules/core/classes/class-wpak-module-loader.php` 的实例化清单中登记（通过 `safe_init()`）。
 4. 文件超过 200 行时按 `.github/CONTRIBUTING.md` §4.5 拆为任务 trait。
 5. 配套单元测试、PHPDoc、`@version`，并按 §7.1 自检清单逐项确认。
 
@@ -64,7 +64,7 @@ find AdminKitChan -type f -name '*.php' -print0 | xargs -0 -n1 php -l
 
 ## 5. 版本与发布
 
-版本号唯一来源为仓库根 `VERSION`（单行 `MAJOR.MINOR.PATCH`）；插件头 `Version:` 与 `WPCA_VERSION` 是派生声明。只改 `VERSION` 后运行 `php tools/version-sync.php --write`，再用 `php tools/version-sync.php` 校验；语义、发布步骤与冻结范围见 `.github/CONTRIBUTING.md` §9 与 `docs/版本管理规范.md`。变更记录写入根 `CHANGELOG.md`。
+版本号唯一来源为仓库根 `VERSION`（单行 `MAJOR.MINOR.PATCH`）；插件头 `Version:` 与 `WPAK_VERSION` 是派生声明。只改 `VERSION` 后运行 `php tools/version-sync.php --write`，再用 `php tools/version-sync.php` 校验；语义、发布步骤与冻结范围见 `.github/CONTRIBUTING.md` §9 与 `docs/版本管理规范.md`。变更记录写入根 `CHANGELOG.md`。
 
 > 根目录旧版 `update_versions.php` / `update_versions.ps1` 已移除，版本同步仅使用 `tools/version-sync.php`。
 

@@ -27,8 +27,8 @@ class SettingsValidationDefaultsTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpca_test_options'] = array();
-        wpca_flush_settings_cache();
+        $GLOBALS['wpak_test_options'] = array();
+        wpak_flush_settings_cache();
     }
 
     /**
@@ -37,8 +37,8 @@ class SettingsValidationDefaultsTest extends TestCase {
      * @return void
      */
     protected function tearDown(): void {
-        $GLOBALS['wpca_test_options'] = array();
-        wpca_flush_settings_cache();
+        $GLOBALS['wpak_test_options'] = array();
+        wpak_flush_settings_cache();
     }
 
     /**
@@ -47,7 +47,7 @@ class SettingsValidationDefaultsTest extends TestCase {
      * @return void
      */
     public function test_defaults_cover_every_declared_field(): void {
-        $defaults = wpca_default_settings();
+        $defaults = wpak_default_settings();
 
         foreach ( Settings_Field_Definitions::fields() as $group => $fields ) {
             $this->assertArrayHasKey( $group, $defaults, 'Default settings missing group: ' . $group );
@@ -67,7 +67,7 @@ class SettingsValidationDefaultsTest extends TestCase {
      * @return void
      */
     public function test_deep_merge_keeps_defaults_for_missing_nested_keys(): void {
-        $merged = wpca_merge_settings(
+        $merged = wpak_merge_settings(
             array(
             'general' => array(
             'a' => 1,

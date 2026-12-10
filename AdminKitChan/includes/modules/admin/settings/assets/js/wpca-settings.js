@@ -1,7 +1,7 @@
 /**
  * Admin Kit Chan Settings — 核心交互（Tab / 表单 / 折叠）
  *
- * 保存提示与 AJAX 见 wpca-settings-save.js。
+ * 保存提示与 AJAX 见 wpak-settings-save.js。
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
  * @version 1.11.2
@@ -28,11 +28,11 @@
      * Setup settings tabs functionality
      */
     WPCleanAdmin.Settings.setupTabs = function () {
-        var tabButtons = $('.wpca-tab-button');
-        var tabContents = $('.wpca-tab-content');
+        var tabButtons = $('.wpak-tab-button');
+        var tabContents = $('.wpak-tab-content');
 
         function activateTab(tabId) {
-            if (!$('#wpca-tab-' + tabId).length) {
+            if (!$('#wpak-tab-' + tabId).length) {
                 return;
             }
 
@@ -40,7 +40,7 @@
             tabContents.removeClass('active');
 
             tabButtons.filter('[data-tab="' + tabId + '"]').addClass('active').attr('aria-selected', 'true');
-            $('#wpca-tab-' + tabId).addClass('active');
+            $('#wpak-tab-' + tabId).addClass('active');
         }
 
         tabButtons.on('click', function () {
@@ -48,7 +48,7 @@
 
             activateTab(tabId);
 
-            var $form = $('#wpca-settings-form');
+            var $form = $('#wpak-settings-form');
             if ($form.length && $.fn.animate) {
                 $('html, body').animate({
                     scrollTop: $form.offset().top - 20
@@ -77,7 +77,7 @@
      * Setup form submission handling
      */
     WPCleanAdmin.Settings.setupFormHandling = function () {
-        var form = $('#wpca-settings-form');
+        var form = $('#wpak-settings-form');
 
         form.on('submit', function () {
             // 仅提示保存中，不禁用提交按钮（禁用会导致部分浏览器丢弃原生提交）
@@ -99,14 +99,14 @@
      * Setup section toggle functionality
      */
     WPCleanAdmin.Settings.setupSectionToggle = function () {
-        $('.wpca-settings-section h3').on('click', function (e) {
+        $('.wpak-settings-section h3').on('click', function (e) {
             if ($(e.target).is('input, label, a, button')) {
                 return;
             }
 
-            var section = $(this).closest('.wpca-settings-section');
+            var section = $(this).closest('.wpak-settings-section');
             section.toggleClass('collapsed');
-            section.nextUntil('.wpca-settings-section').slideToggle(200);
+            section.nextUntil('.wpak-settings-section').slideToggle(200);
         });
     };
 

@@ -54,7 +54,7 @@ trait HelpersFormatTasks {
             return '';
         }
 
-        $plugin_data = \get_plugin_data( \WPCA_PLUGIN_DIR . 'admin-kit-chan.php' );
+        $plugin_data = \get_plugin_data( \WPAK_PLUGIN_DIR . 'admin-kit-chan.php' );
 
         if ( empty( $field ) ) {
             return $plugin_data;
@@ -122,7 +122,7 @@ trait HelpersFormatTasks {
         }
 
         if ( function_exists( 'plugin_basename' ) ) {
-            return \is_plugin_active_for_network( \plugin_basename( \WPCA_PLUGIN_DIR . 'admin-kit-chan.php' ) );
+            return \is_plugin_active_for_network( \plugin_basename( \WPAK_PLUGIN_DIR . 'admin-kit-chan.php' ) );
         }
 
         return false;
@@ -155,8 +155,8 @@ trait HelpersFormatTasks {
      * @return string Settings page URL
      */
     public function get_settings_url( $tab = '' ) {
-        if ( function_exists( '\wpca_get_settings_url' ) ) {
-            return \wpca_get_settings_url( $tab );
+        if ( function_exists( '\wpak_get_settings_url' ) ) {
+            return \wpak_get_settings_url( $tab );
         }
 
         $url = \admin_url( 'options-general.php?page=admin-kit-chan' );

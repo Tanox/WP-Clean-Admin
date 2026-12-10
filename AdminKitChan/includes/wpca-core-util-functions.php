@@ -2,7 +2,7 @@
 /**
  * WPCleanAdmin Core Utility Functions
  *
- * 承载版本、调试与日志等通用工具，从 wpca-core-functions.php 按职责抽取。
+ * 承载版本、调试与日志等通用工具，从 wpak-core-functions.php 按职责抽取。
  *
  * @package WPCleanAdmin
  * @version 1.11.2
@@ -18,14 +18,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Get plugin version
  *
- * 优先读 `WPCA_VERSION` 常量；常量缺失时从引导主文件的插件头解析 `Version:`，
+ * 优先读 `WPAK_VERSION` 常量；常量缺失时从引导主文件的插件头解析 `Version:`，
  * 避免硬编码兜底值随版本发布而失效。
  *
  * @return string Plugin version
  */
-function wpca_get_version() {
-    if ( defined( 'WPCA_VERSION' ) ) {
-        return (string) WPCA_VERSION;
+function wpak_get_version() {
+    if ( defined( 'WPAK_VERSION' ) ) {
+        return (string) WPAK_VERSION;
     }
 
     static $fallback = null;
@@ -56,7 +56,7 @@ function wpca_get_version() {
  *
  * @return bool True if debug mode is enabled, false otherwise
  */
-function wpca_is_debug() {
+function wpak_is_debug() {
     return defined( 'WP_DEBUG' ) && WP_DEBUG;
 }
 
@@ -67,8 +67,8 @@ function wpca_is_debug() {
  * @param string $context Context of the log.
  * @return mixed
  */
-function wpca_log( $message, $context = 'general' ) {
-    if ( ! wpca_is_debug() ) {
+function wpak_log( $message, $context = 'general' ) {
+    if ( ! wpak_is_debug() ) {
         return;
     }
 
@@ -89,7 +89,7 @@ function wpca_log( $message, $context = 'general' ) {
  * @param string $version Version to check against.
  * @return bool True if WordPress version is greater than or equal to specified version, false otherwise
  */
-function wpca_is_wp_version_gte( $version ) {
+function wpak_is_wp_version_gte( $version ) {
     global $wp_version;
     return version_compare( $wp_version, $version, '>=' );
 }

@@ -42,7 +42,7 @@ class Permissions_Checker {
         }
 
         // Load settings
-        $settings = \wpca_get_settings();
+        $settings = \wpak_get_settings();
 
         // Check if feature is restricted
         if ( isset( $settings['permissions']['feature_restrictions'] ) && isset( $settings['permissions']['feature_restrictions'][ $feature ] ) ) {
@@ -94,7 +94,7 @@ class Permissions_Checker {
         $roles = $user->roles;
 
         // Load settings
-        $settings = \wpca_get_settings();
+        $settings = \wpak_get_settings();
 
         // Get feature permissions
         $feature_permissions = array();

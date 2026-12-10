@@ -64,7 +64,7 @@ The plugin is opt-in by design: every behavior change is controlled by an explic
 | Performance options | Disable WordPress emoji scripts, front-end oEmbed scripts and discovery links, and Heartbeat API polling; built-in API/file cache layer with configurable lifetime | Settings > Clean Admin > Performance |
 | Security hardening | Hide WordPress version, disable XML-RPC, restrict anonymous REST API requests, restrict admin access by capability, restrict specific admin pages | Settings > Clean Admin > Security |
 | Login protection | Login CAPTCHA, failed-attempt lockout, TOTP two-factor authentication, login logo/background/footer/title/body class customization | Settings > Clean Admin > Security |
-| Site diagnostics | Six health rules: `php_version`, `wp_version`, `debug_display`, `rest_api_open`, `captcha_gd_missing`, `xmlrpc_open`; report cached in the `wpca_health_report` transient for 12 hours, with severity filter and admin notices | Settings > Clean Admin > Diagnostics |
+| Site diagnostics | Six health rules: `php_version`, `wp_version`, `debug_display`, `rest_api_open`, `captcha_gd_missing`, `xmlrpc_open`; report cached in the `wpak_health_report` transient for 12 hours, with severity filter and admin notices | Settings > Clean Admin > Diagnostics |
 | Dashboard overview | Read-only database size, transient count, orphaned post meta and orphaned term meta counts | WordPress Dashboard |
 | Internationalization | Simplified Chinese and English language packs, following WordPress i18n conventions | Site-wide |
 
@@ -134,7 +134,7 @@ options-general.php
 Third-party extensions can modify settings before they are saved:
 
 ```php
-add_filter( 'wpca_update_settings', function ( array $settings ): array {
+add_filter( 'wpak_update_settings', function ( array $settings ): array {
     // Keep the plugin from fighting a site-level maintenance plan.
     if ( isset( $settings['resources']['disable_heartbeat'] ) ) {
         $settings['resources']['disable_heartbeat'] = 0;
@@ -167,7 +167,7 @@ Usually yes, but the built-in cache can overlap with page cache or object cache.
 
 ### How do I restore a hidden menu?
 
-Go to **Settings > Clean Admin > Menu**, re-check the hidden item, and save. Settings and the plugin page are protected. If you cannot access wp-admin, temporarily deactivate the plugin or delete the `wpca_menu_customizer_settings` option in the database.
+Go to **Settings > Clean Admin > Menu**, re-check the hidden item, and save. Settings and the plugin page are protected. If you cannot access wp-admin, temporarily deactivate the plugin or delete the `wpak_menu_customizer_settings` option in the database.
 
 ### Is multisite supported?
 
@@ -206,7 +206,7 @@ The entry is registered under Settings as **Clean Admin** (Chinese UI: **后台�
 - The plugin does not collect, upload, or sell site data; diagnostics and logs are generated locally.
 - Runtime sends no Content-Security-Policy (CSP), avoiding broken inline scripts in wp-admin.
 - Login CAPTCHA depends on GD; when GD is missing, the `login_form` / `authenticate` hooks are not registered, so no CAPTCHA is displayed or enforced. CAPTCHA transients are keyed by IP plus browser fingerprint; failed-login counters are keyed by IP plus username with a fixed TTL window and are not extended by later failures.
-- Two-factor user meta keys are `wpca_two_factor_enabled` / `wpca_two_factor_secret`.
+- Two-factor user meta keys are `wpak_two_factor_enabled` / `wpak_two_factor_secret`.
 
 ## Links
 
@@ -228,7 +228,7 @@ Admin Kit Chan is licensed under GPL-2.0-or-later. See [`LICENSE`](LICENSE).
 
 Design tokens and component styles are defined by the plugin runtime assets:
 
-- **Design system** (`AdminKitChan/assets/css/wpca-components.css`): the single source of shadcn/ui-style tokens covering color, typography, spacing, radius, shadow, motion, component library, and responsive rules. `wpca-admin.css` and other styles reuse the same token classes.
+- **Design system** (`AdminKitChan/assets/css/wpak-components.css`): the single source of shadcn/ui-style tokens covering color, typography, spacing, radius, shadow, motion, component library, and responsive rules. `wpak-admin.css` and other styles reuse the same token classes.
 - **Contribution rules**: [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) ｜ **Docs index**: [`docs/README.md`](docs/README.md) ｜ **Docs index (EN)**: [`docs/README.en.md`](docs/README.en.md)
 - **Specs and proposals**: [`docs/specs/`](docs/specs/) — feature specs, change proposals and archive merged into docs
 

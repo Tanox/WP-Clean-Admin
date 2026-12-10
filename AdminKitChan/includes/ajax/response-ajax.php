@@ -17,10 +17,10 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-// WPCA_Errors 与 Helpers 定义在同一文件，确保错误码常量可用
-require_once dirname( __DIR__ ) . '/modules/utilities/classes/class-wpca-helpers.php';
+// WPAK_Errors 与 Helpers 定义在同一文件，确保错误码常量可用
+require_once dirname( __DIR__ ) . '/modules/utilities/classes/class-wpak-helpers.php';
 
-use WPCleanAdmin\Modules\Utilities\Classes\WPCA_Errors;
+use WPCleanAdmin\Modules\Utilities\Classes\WPAK_Errors;
 
 /**
  * AJAX 响应工厂
@@ -47,12 +47,12 @@ final class Response {
     /**
      * 输出错误响应
      *
-     * @param int    $error_code WPCA_Errors 错误码.
+     * @param int    $error_code WPAK_Errors 错误码.
      * @param string $message 错误消息.
      * @param array  $data 附加数据.
      * @return void
      */
-    public static function error( $error_code = WPCA_Errors::ERROR_UNKNOWN, $message = '', $data = array() ): void {
+    public static function error( $error_code = WPAK_Errors::ERROR_UNKNOWN, $message = '', $data = array() ): void {
         self::send(
             array(
                 'success'    => false,

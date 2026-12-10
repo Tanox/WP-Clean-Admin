@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use PHPUnit\Framework\TestCase;
 use WPCleanAdmin\AJAX\Response;
-use WPCleanAdmin\Modules\Utilities\Classes\WPCA_Errors;
+use WPCleanAdmin\Modules\Utilities\Classes\WPAK_Errors;
 
 /**
  * ResponseTest 类。
@@ -35,7 +35,7 @@ class ResponseTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpca_test_json'] = null;
+        $GLOBALS['wpak_test_json'] = null;
     }
 
     /**
@@ -46,10 +46,10 @@ class ResponseTest extends TestCase {
     public function test_success_payload(): void {
         Response::success( array( 'settings' => array( 'enabled' => true ) ), 'Saved' );
 
-        $this->assertSame( true, $GLOBALS['wpca_test_json']['success'] );
-        $this->assertSame( 'Saved', $GLOBALS['wpca_test_json']['message'] );
-        $this->assertSame( array( 'enabled' => true ), $GLOBALS['wpca_test_json']['data']['settings'] );
-        $this->assertArrayNotHasKey( 'error_code', $GLOBALS['wpca_test_json'] );
+        $this->assertSame( true, $GLOBALS['wpak_test_json']['success'] );
+        $this->assertSame( 'Saved', $GLOBALS['wpak_test_json']['message'] );
+        $this->assertSame( array( 'enabled' => true ), $GLOBALS['wpak_test_json']['data']['settings'] );
+        $this->assertArrayNotHasKey( 'error_code', $GLOBALS['wpak_test_json'] );
     }
 
     /**
@@ -58,11 +58,11 @@ class ResponseTest extends TestCase {
      * @return void
      */
     public function test_error_payload_with_error_code(): void {
-        Response::error( WPCA_Errors::ERROR_PERMISSION, 'Denied' );
+        Response::error( WPAK_Errors::ERROR_PERMISSION, 'Denied' );
 
-        $this->assertSame( false, $GLOBALS['wpca_test_json']['success'] );
-        $this->assertSame( 1002, $GLOBALS['wpca_test_json']['error_code'] );
-        $this->assertSame( 'Denied', $GLOBALS['wpca_test_json']['message'] );
-        $this->assertSame( array(), $GLOBALS['wpca_test_json']['data'] );
+        $this->assertSame( false, $GLOBALS['wpak_test_json']['success'] );
+        $this->assertSame( 1002, $GLOBALS['wpak_test_json']['error_code'] );
+        $this->assertSame( 'Denied', $GLOBALS['wpak_test_json']['message'] );
+        $this->assertSame( array(), $GLOBALS['wpak_test_json']['data'] );
     }
 }

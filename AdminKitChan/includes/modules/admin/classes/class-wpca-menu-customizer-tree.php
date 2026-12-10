@@ -17,10 +17,10 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-require_once __DIR__ . '/class-wpca-menu-customizer-options.php';
-require_once __DIR__ . '/class-wpca-menu-customizer-tree-customize-tasks.php';
-require_once __DIR__ . '/class-wpca-menu-customizer-tree-order-tasks.php';
-require_once __DIR__ . '/class-wpca-menu-customizer-tree-submenu-order-tasks.php';
+require_once __DIR__ . '/class-wpak-menu-customizer-options.php';
+require_once __DIR__ . '/class-wpak-menu-customizer-tree-customize-tasks.php';
+require_once __DIR__ . '/class-wpak-menu-customizer-tree-order-tasks.php';
+require_once __DIR__ . '/class-wpak-menu-customizer-tree-submenu-order-tasks.php';
 
 /**
  * 菜单结构构建类

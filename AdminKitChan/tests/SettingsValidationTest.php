@@ -27,8 +27,8 @@ class SettingsValidationTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpca_test_options'] = array();
-        wpca_flush_settings_cache();
+        $GLOBALS['wpak_test_options'] = array();
+        wpak_flush_settings_cache();
     }
 
     /**
@@ -37,8 +37,8 @@ class SettingsValidationTest extends TestCase {
      * @return void
      */
     protected function tearDown(): void {
-        $GLOBALS['wpca_test_options'] = array();
-        wpca_flush_settings_cache();
+        $GLOBALS['wpak_test_options'] = array();
+        wpak_flush_settings_cache();
     }
 
     /**
@@ -47,13 +47,13 @@ class SettingsValidationTest extends TestCase {
      * @return void
      */
     public function test_preserves_unmanaged_groups_and_rewrites_declared_fields(): void {
-        $GLOBALS['wpca_test_options']['wpca_settings'] = array(
+        $GLOBALS['wpak_test_options']['wpak_settings'] = array(
             'menu'     => array(
                 'menu_items' => array( 'dashboard' => array( 'hidden' => true ) ),
             ),
             'security' => array( 'two_factor_auth' => 1 ),
         );
-        wpca_flush_settings_cache();
+        wpak_flush_settings_cache();
 
         $validated = Settings_Validation::getInstance()->validate(
             array(
@@ -118,10 +118,10 @@ class SettingsValidationTest extends TestCase {
      * @return void
      */
     public function test_non_array_input_returns_existing_settings(): void {
-        $GLOBALS['wpca_test_options']['wpca_settings'] = array(
+        $GLOBALS['wpak_test_options']['wpak_settings'] = array(
             'general' => array( 'log_level' => 'warning' ),
         );
-        wpca_flush_settings_cache();
+        wpak_flush_settings_cache();
 
         $validated = Settings_Validation::getInstance()->validate( null );
 

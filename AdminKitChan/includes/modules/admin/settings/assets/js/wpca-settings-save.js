@@ -12,7 +12,7 @@
 
     var Settings = window.WPCleanAdmin && window.WPCleanAdmin.Settings ? window.WPCleanAdmin.Settings : {};
 
-    var l10n = window.wpcaSettingsLocalize || {
+    var l10n = window.wpakSettingsLocalize || {
         savingText: 'Saving...',
         successText: 'Settings saved successfully.',
         errorText: 'Error saving settings.'
@@ -22,14 +22,14 @@
      * Show saving message
      */
     Settings.showSaving = function () {
-        $('#wpca-save-message').empty().append($('<span>').addClass('wpca-saving').text(l10n.savingText)).show();
+        $('#wpak-save-message').empty().append($('<span>').addClass('wpak-saving').text(l10n.savingText)).show();
     };
 
     /**
      * Show success message
      */
     Settings.showSuccess = function () {
-        $('#wpca-save-message').empty().append($('<span>').addClass('wpca-success').text(l10n.successText));
+        $('#wpak-save-message').empty().append($('<span>').addClass('wpak-success').text(l10n.successText));
 
         setTimeout(function () {
             Settings.hideSaveMessage();
@@ -40,14 +40,14 @@
      * Show error message
      */
     Settings.showError = function () {
-        $('#wpca-save-message').empty().append($('<span>').addClass('wpca-error').text(l10n.errorText));
+        $('#wpak-save-message').empty().append($('<span>').addClass('wpak-error').text(l10n.errorText));
     };
 
     /**
      * Hide save message
      */
     Settings.hideSaveMessage = function () {
-        $('#wpca-save-message').hide().empty();
+        $('#wpak-save-message').hide().empty();
     };
 
     window.WPCleanAdmin = window.WPCleanAdmin || {};

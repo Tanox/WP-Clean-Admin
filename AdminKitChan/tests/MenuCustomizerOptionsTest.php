@@ -36,9 +36,9 @@ class MenuCustomizerOptionsTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpca_test_options'] = array();
-        $GLOBALS['wpca_test_actions'] = array();
-        $GLOBALS['wpca_test_filters'] = array();
+        $GLOBALS['wpak_test_options'] = array();
+        $GLOBALS['wpak_test_actions'] = array();
+        $GLOBALS['wpak_test_filters'] = array();
 
         // 重置请求内迁移标记，保证各用例独立
         $property = new ReflectionProperty( Menu_Customizer_Options::class, 'legacy_migrated' );
@@ -52,7 +52,7 @@ class MenuCustomizerOptionsTest extends TestCase {
      * @return void
      */
     public function test_single_option_key(): void {
-        $this->assertSame( 'wpca_menu_customizer_settings', Menu_Customizer_Options::OPTION_KEY );
+        $this->assertSame( 'wpak_menu_customizer_settings', Menu_Customizer_Options::OPTION_KEY );
     }
 
     /**
@@ -69,8 +69,8 @@ class MenuCustomizerOptionsTest extends TestCase {
             )
         );
 
-        $this->assertArrayHasKey( 'wpca_menu_customizer_settings', $GLOBALS['wpca_test_options'] );
-        $this->assertArrayNotHasKey( 'wpca_settings', $GLOBALS['wpca_test_options'] );
+        $this->assertArrayHasKey( 'wpak_menu_customizer_settings', $GLOBALS['wpak_test_options'] );
+        $this->assertArrayNotHasKey( 'wpak_settings', $GLOBALS['wpak_test_options'] );
         $settings = $options->get_settings();
         $this->assertTrue( $settings['menu_items']['x']['hidden'] );
     }
@@ -86,8 +86,8 @@ class MenuCustomizerOptionsTest extends TestCase {
 
         foreach ( array( 'save', 'reset', 'export', 'import' ) as $action ) {
             $this->assertArrayHasKey(
-                'wp_ajax_wpca_' . $action . '_menu_customizer',
-                $GLOBALS['wpca_test_actions']
+                'wp_ajax_wpak_' . $action . '_menu_customizer',
+                $GLOBALS['wpak_test_actions']
             );
         }
     }
@@ -98,7 +98,7 @@ class MenuCustomizerOptionsTest extends TestCase {
      * @return void
      */
     public function test_legacy_menu_customizer_migrated(): void {
-        $GLOBALS['wpca_test_options']['wpca_settings'] = array(
+        $GLOBALS['wpak_test_options']['wpak_settings'] = array(
             'menu_customizer' => 1,
             'menu_items'      => array( 'x' => array( 'hidden' => true ) ),
         );
@@ -106,8 +106,8 @@ class MenuCustomizerOptionsTest extends TestCase {
         $settings = ( new Menu_Customizer_Options() )->get_settings();
 
         $this->assertTrue( $settings['menu_items']['x']['hidden'] );
-        $this->assertArrayHasKey( 'wpca_menu_customizer_settings', $GLOBALS['wpca_test_options'] );
-        $this->assertArrayHasKey( 'wpca_settings', $GLOBALS['wpca_test_options'] );
+        $this->assertArrayHasKey( 'wpak_menu_customizer_settings', $GLOBALS['wpak_test_options'] );
+        $this->assertArrayHasKey( 'wpak_settings', $GLOBALS['wpak_test_options'] );
     }
 
     /**
@@ -161,7 +161,7 @@ class MenuCustomizerOptionsTest extends TestCase {
         );
 
         $this->assertTrue( $result );
-        $saved = $GLOBALS['wpca_test_options']['wpca_menu_customizer_settings'];
+        $saved = $GLOBALS['wpak_test_options']['wpak_menu_customizer_settings'];
         $this->assertTrue( $saved['admin_bar_items']['wp-logo']['hidden'] );
         $exported = $render->export_settings();
         $this->assertTrue( $exported['admin_bar_items']['wp-logo']['hidden'] );

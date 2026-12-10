@@ -32,9 +32,9 @@ class CoreFunctionsTest extends TestCase {
      * @return void
      */
     public function test_core_functions_exist() {
-        $this->assertTrue( function_exists( 'wpca_get_settings' ) );
-        $this->assertTrue( function_exists( 'wpca_get_version' ) );
-        $this->assertTrue( function_exists( 'wpca_get_text_domain' ) );
+        $this->assertTrue( function_exists( 'wpak_get_settings' ) );
+        $this->assertTrue( function_exists( 'wpak_get_version' ) );
+        $this->assertTrue( function_exists( 'wpak_get_text_domain' ) );
     }
 
     /**
@@ -43,7 +43,7 @@ class CoreFunctionsTest extends TestCase {
      * @return void
      */
     public function test_get_version() {
-        $version = wpca_get_version();
+        $version = wpak_get_version();
         $this->assertIsString( $version );
         $this->assertNotEmpty( $version );
     }
@@ -54,7 +54,7 @@ class CoreFunctionsTest extends TestCase {
      * @return void
      */
     public function test_get_text_domain() {
-        $domain = wpca_get_text_domain();
+        $domain = wpak_get_text_domain();
         $this->assertEquals( 'admin-kit-chan', $domain );
     }
 
@@ -64,17 +64,17 @@ class CoreFunctionsTest extends TestCase {
      * @return void
      */
     public function test_partial_update_preserves_other_groups(): void {
-        $GLOBALS['wpca_test_options']['wpca_settings'] = array(
+        $GLOBALS['wpak_test_options']['wpak_settings'] = array(
             'login'    => array( 'login_captcha' => 1 ),
             'security' => array( 'two_factor_auth' => 1 ),
         );
-        wpca_flush_settings_cache();
+        wpak_flush_settings_cache();
 
         $this->assertTrue(
-            wpca_update_settings( array( 'general' => array( 'clean_admin_bar' => 0 ) ) )
+            wpak_update_settings( array( 'general' => array( 'clean_admin_bar' => 0 ) ) )
         );
 
-        $settings = wpca_get_settings();
+        $settings = wpak_get_settings();
         $this->assertSame( 1, $settings['login']['login_captcha'] );
         $this->assertSame( 1, $settings['security']['two_factor_auth'] );
         $this->assertEquals( 0, $settings['general']['clean_admin_bar'] );
@@ -86,10 +86,10 @@ class CoreFunctionsTest extends TestCase {
      * @return void
      */
     public function test_update_settings_returns_true_when_value_is_unchanged(): void {
-        $GLOBALS['wpca_test_options']['wpca_settings'] = wpca_get_settings();
-        wpca_flush_settings_cache();
+        $GLOBALS['wpak_test_options']['wpak_settings'] = wpak_get_settings();
+        wpak_flush_settings_cache();
 
-        $this->assertTrue( wpca_update_settings( wpca_get_settings() ) );
+        $this->assertTrue( wpak_update_settings( wpak_get_settings() ) );
     }
 
     /**
@@ -106,7 +106,7 @@ class CoreFunctionsTest extends TestCase {
         $header = (string) file_get_contents( $header_file );
         $this->assertSame( 1, preg_match( '/^[ \t\/*#@]*Version:\s*([0-9]+(?:\.[0-9]+)*)/mi', $header, $matches ) );
 
-        $this->assertSame( $matches[1], wpca_get_version() );
+        $this->assertSame( $matches[1], wpak_get_version() );
     }
 
     /**
@@ -117,10 +117,10 @@ class CoreFunctionsTest extends TestCase {
      * @return void
      */
     public function test_get_plugin_url_does_not_produce_site_root_path(): void {
-        $url = wpca_get_plugin_url( '/assets/css/wpca-admin.css' );
+        $url = wpak_get_plugin_url( '/assets/css/wpak-admin.css' );
 
         $this->assertStringStartsNotWith( '/assets/', $url );
-        $this->assertStringEndsWith( '/assets/css/wpca-admin.css', $url );
+        $this->assertStringEndsWith( '/assets/css/wpak-admin.css', $url );
     }
 
     /**
@@ -154,11 +154,11 @@ class CoreFunctionsTest extends TestCase {
     }
 
     /**
-     * 执行 test_wpca_sanitize_array_does_not_leak_reference。
+     * 执行 test_wpak_sanitize_array_does_not_leak_reference。
      *
      * @return void
      */
-    public function test_wpca_sanitize_array_does_not_leak_reference(): void {
+    public function test_wpak_sanitize_array_does_not_leak_reference(): void {
         $data     = array(
 		'first' => 'a',
 		'nested' => array( 'second' => 'b' ),
@@ -168,7 +168,7 @@ class CoreFunctionsTest extends TestCase {
 		'nested' => array( 'second' => 'b' ),
 		);
 
-        $sanitized = wpca_sanitize_array( $data );
+        $sanitized = wpak_sanitize_array( $data );
 
         $this->assertSame( $expected, $sanitized );
 

@@ -29,7 +29,7 @@ class MenuCustomizerParentEntryTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpca_test_options'] = array();
+        $GLOBALS['wpak_test_options'] = array();
         $GLOBALS['menu']              = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具
         $GLOBALS['submenu']           = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具
     }
@@ -41,7 +41,7 @@ class MenuCustomizerParentEntryTest extends TestCase {
      */
     protected function tearDown(): void {
         unset( $GLOBALS['menu'], $GLOBALS['submenu'] );
-        $GLOBALS['wpca_test_options'] = array();
+        $GLOBALS['wpak_test_options'] = array();
     }
 
     /**

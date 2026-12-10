@@ -31,15 +31,15 @@ class LoginIsolationTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpca_test_options']            = array();
-        $GLOBALS['wpca_test_actions']            = array();
-        $GLOBALS['wpca_test_filters']            = array();
-        $GLOBALS['wpca_test_transients']         = array();
-        $GLOBALS['wpca_test_transient_timeouts'] = array();
+        $GLOBALS['wpak_test_options']            = array();
+        $GLOBALS['wpak_test_actions']            = array();
+        $GLOBALS['wpak_test_filters']            = array();
+        $GLOBALS['wpak_test_transients']         = array();
+        $GLOBALS['wpak_test_transient_timeouts'] = array();
 
         $_SERVER['REMOTE_ADDR'] = '203.0.113.10';
 
-        wpca_flush_settings_cache();
+        wpak_flush_settings_cache();
     }
 
     /**
@@ -48,15 +48,15 @@ class LoginIsolationTest extends TestCase {
      * @return void
      */
     protected function tearDown(): void {
-        $GLOBALS['wpca_test_options']            = array();
-        $GLOBALS['wpca_test_actions']            = array();
-        $GLOBALS['wpca_test_filters']            = array();
-        $GLOBALS['wpca_test_transients']         = array();
-        $GLOBALS['wpca_test_transient_timeouts'] = array();
+        $GLOBALS['wpak_test_options']            = array();
+        $GLOBALS['wpak_test_actions']            = array();
+        $GLOBALS['wpak_test_filters']            = array();
+        $GLOBALS['wpak_test_transients']         = array();
+        $GLOBALS['wpak_test_transient_timeouts'] = array();
 
         unset( $_SERVER['HTTP_USER_AGENT'], $_SERVER['HTTP_ACCEPT_LANGUAGE'] );
 
-        wpca_flush_settings_cache();
+        wpak_flush_settings_cache();
     }
 
     /**

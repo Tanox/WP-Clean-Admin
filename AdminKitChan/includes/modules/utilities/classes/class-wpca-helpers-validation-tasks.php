@@ -103,11 +103,11 @@ trait HelpersValidationTasks {
      * @param string $action Nonce action.
      * @return bool True if nonce is valid
      */
-    public function validate_ajax_nonce( $nonce, $action = 'wpca_ajax_nonce' ) {
+    public function validate_ajax_nonce( $nonce, $action = 'wpak_ajax_nonce' ) {
         if ( ! function_exists( '\wp_verify_nonce' ) || ! \wp_verify_nonce( $nonce, $action ) ) {
             $this->handle_ajax_error(
                 \__( 'Security verification failed. Please try again.', 'admin-kit-chan' ),
-                WPCA_Errors::ERROR_AUTH
+                WPAK_Errors::ERROR_AUTH
             );
             return false;
         }
@@ -125,7 +125,7 @@ trait HelpersValidationTasks {
      * @param array  $additional_data Additional data.
      * @return void Outputs JSON error response and exits
      */
-    public function handle_ajax_error( $message = '', $error_code = WPCA_Errors::ERROR_AJAX, $additional_data = array() ) {
+    public function handle_ajax_error( $message = '', $error_code = WPAK_Errors::ERROR_AJAX, $additional_data = array() ) {
         $response = $this->create_error_response( $error_code, $message, $additional_data );
 
         if ( function_exists( '\wp_send_json' ) ) {
@@ -153,7 +153,7 @@ trait HelpersValidationTasks {
         }
 
         return $this->create_error_response(
-            WPCA_Errors::ERROR_VALIDATION,
+            WPAK_Errors::ERROR_VALIDATION,
             $message,
             array( 'validation_errors' => $errors )
         );

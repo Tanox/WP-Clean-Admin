@@ -55,7 +55,7 @@ own site:
 * Login attempt counters (IP address and username) and CAPTCHA state are stored
   in WordPress transients with a fixed expiry.
 * Two-factor secrets and per-user preferences are stored in user meta.
-* Optional error logs are written to `wp-content/uploads/wpca-logs` and are never
+* Optional error logs are written to `wp-content/uploads/wpak-logs` and are never
   transmitted anywhere.
 
 All options, transients, user meta and log/cache directories are removed when the
@@ -69,7 +69,7 @@ plugin is uninstalled.
 
 = 1.11.1 =
 * Changed: plugin renamed to Admin Clean Kit; slug and text domain are now `admin-clean-kit`.
-* Fix: error logs are written to `uploads/wpca-logs`, file cache falls back to the system temp directory, and the plugin no longer writes inside its own folder; uninstall cleans both new and legacy locations.
+* Fix: error logs are written to `uploads/wpak-logs`, file cache falls back to the system temp directory, and the plugin no longer writes inside its own folder; uninstall cleans both new and legacy locations.
 * Fix: removed the deprecated Google Charts QR helper, so no external URL is generated and TOTP secrets never leave the site.
 * Fix: health-check notice is limited to the plugin settings screen, is dismissible and links to the Diagnostics tab.
 * Fix: translation calls use the literal `admin-clean-kit` text domain.

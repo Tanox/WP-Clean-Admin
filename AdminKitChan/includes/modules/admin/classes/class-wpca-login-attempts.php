@@ -45,7 +45,7 @@ class Login_Attempts {
             return;
         }
 
-        $settings = function_exists( '\wpca_get_settings' ) ? \wpca_get_settings() : array();
+        $settings = function_exists( '\wpak_get_settings' ) ? \wpak_get_settings() : array();
         if ( empty( $settings['login']['restrict_login_attempts'] ) ) {
             return;
         }
@@ -153,7 +153,7 @@ class Login_Attempts {
      * @return int
      */
     private function get_setting_int( string $key, int $default ): int {
-        $settings = function_exists( '\wpca_get_settings' ) ? \wpca_get_settings() : array();
+        $settings = function_exists( '\wpak_get_settings' ) ? \wpak_get_settings() : array();
 
         return isset( $settings['login'][ $key ] ) && is_numeric( $settings['login'][ $key ] )
             ? (int) $settings['login'][ $key ]
@@ -188,6 +188,6 @@ class Login_Attempts {
     private function get_key( string $user_ip, string $username = '' ): string {
         $normalized = is_string( $username ) ? strtolower( trim( $username ) ) : '';
 
-        return 'wpca_login_attempts_' . md5( $user_ip . '|' . $normalized );
+        return 'wpak_login_attempts_' . md5( $user_ip . '|' . $normalized );
     }
 }

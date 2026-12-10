@@ -179,7 +179,7 @@ class Settings_Field_Definitions {
     /**
      * 构造单条字段声明
      *
-     * @param string $id 字段 id（对应 `wpca_settings[group][id]`）.
+     * @param string $id 字段 id（对应 `wpak_settings[group][id]`）.
      * @param string $title 字段标题.
      * @param string $type 字段类型（checkbox / select / number / text / textarea / url）.
      * @param string $description 字段说明.

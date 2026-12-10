@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use WPCleanAdmin\AJAX\Response;
 use WPCleanAdmin\Modules\Utilities\Classes\Helpers;
-use WPCleanAdmin\Modules\Utilities\Classes\WPCA_Errors;
+use WPCleanAdmin\Modules\Utilities\Classes\WPAK_Errors;
 
 /**
  * Menu customizer AJAX tasks
@@ -35,13 +35,13 @@ trait MenuCustomizerAjaxTasks {
     private function verify_ajax_request(): bool {
         $nonce = isset( $_POST['_wpnonce'] ) ? \sanitize_text_field( \wp_unslash( $_POST['_wpnonce'] ) ) : '';
 
-        if ( ! function_exists( '\wp_verify_nonce' ) || '' === $nonce || ! \wp_verify_nonce( $nonce, 'wpca_ajax_nonce' ) ) {
-            Response::error( WPCA_Errors::ERROR_AUTH, \__( 'Invalid nonce', 'admin-kit-chan' ) );
+        if ( ! function_exists( '\wp_verify_nonce' ) || '' === $nonce || ! \wp_verify_nonce( $nonce, 'wpak_ajax_nonce' ) ) {
+            Response::error( WPAK_Errors::ERROR_AUTH, \__( 'Invalid nonce', 'admin-kit-chan' ) );
             return false;
         }
 
         if ( ! function_exists( '\current_user_can' ) || ! \current_user_can( 'manage_options' ) ) {
-            Response::error( WPCA_Errors::ERROR_PERMISSION, \__( 'Insufficient permissions', 'admin-kit-chan' ) );
+            Response::error( WPAK_Errors::ERROR_PERMISSION, \__( 'Insufficient permissions', 'admin-kit-chan' ) );
             return false;
         }
 
@@ -69,7 +69,7 @@ trait MenuCustomizerAjaxTasks {
             return;
         }
 
-        Response::error( WPCA_Errors::ERROR_AJAX, \__( 'Failed to save menu customizer settings', 'admin-kit-chan' ) );
+        Response::error( WPAK_Errors::ERROR_AJAX, \__( 'Failed to save menu customizer settings', 'admin-kit-chan' ) );
     }
 
     /**
@@ -87,7 +87,7 @@ trait MenuCustomizerAjaxTasks {
             return;
         }
 
-        Response::error( WPCA_Errors::ERROR_AJAX, \__( 'Failed to reset menu customizer settings', 'admin-kit-chan' ) );
+        Response::error( WPAK_Errors::ERROR_AJAX, \__( 'Failed to reset menu customizer settings', 'admin-kit-chan' ) );
     }
 
     /**
@@ -128,6 +128,6 @@ trait MenuCustomizerAjaxTasks {
             return;
         }
 
-        Response::error( WPCA_Errors::ERROR_AJAX, \__( 'Failed to import menu customizer settings', 'admin-kit-chan' ) );
+        Response::error( WPAK_Errors::ERROR_AJAX, \__( 'Failed to import menu customizer settings', 'admin-kit-chan' ) );
     }
 }

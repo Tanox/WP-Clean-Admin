@@ -20,10 +20,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants
-define( 'WPCA_VERSION', '1.11.2' );
-define( 'WPCA_PLUGIN_DIR', ( \function_exists( '\plugin_dir_path' ) ? \plugin_dir_path( __FILE__ ) : __DIR__ . '/' ) );
-define( 'WPCA_PLUGIN_URL', ( \function_exists( '\plugin_dir_url' ) ? \plugin_dir_url( __FILE__ ) : '' ) );
-define( 'WPCA_TEXT_DOMAIN', 'admin-kit-chan' );
+define( 'WPAK_VERSION', '1.11.2' );
+define( 'WPAK_PLUGIN_DIR', ( \function_exists( '\plugin_dir_path' ) ? \plugin_dir_path( __FILE__ ) : __DIR__ . '/' ) );
+define( 'WPAK_PLUGIN_URL', ( \function_exists( '\plugin_dir_url' ) ? \plugin_dir_url( __FILE__ ) : '' ) );
+define( 'WPAK_TEXT_DOMAIN', 'admin-kit-chan' );
 
 /**
  * Log a bootstrap-stage error to the PHP error log.
@@ -34,7 +34,7 @@ define( 'WPCA_TEXT_DOMAIN', 'admin-kit-chan' );
  * @param string $message Error message.
  * @return void
  */
-function wpca_log_error( $message ) {
+function wpak_log_error( $message ) {
     if ( \function_exists( '\error_log' ) ) {
         // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- 引导阶段兜底日志，插件日志器尚未可用
         \error_log( $message );
@@ -42,17 +42,17 @@ function wpca_log_error( $message ) {
 }
 
 // Load default settings definition (shared by activation hook and settings validation)
-$wpca_defaults_path = WPCA_PLUGIN_DIR . 'includes/wpca-default-settings.php';
-if ( \file_exists( $wpca_defaults_path ) ) {
-    require_once $wpca_defaults_path;
+$wpak_defaults_path = WPAK_PLUGIN_DIR . 'includes/wpak-default-settings.php';
+if ( \file_exists( $wpak_defaults_path ) ) {
+    require_once $wpak_defaults_path;
 }
 
 // Load autoloader
-$wpca_autoloader_path = WPCA_PLUGIN_DIR . 'includes/autoload.php';
-if ( \file_exists( $wpca_autoloader_path ) ) {
-    require_once $wpca_autoloader_path;
+$wpak_autoloader_path = WPAK_PLUGIN_DIR . 'includes/autoload.php';
+if ( \file_exists( $wpak_autoloader_path ) ) {
+    require_once $wpak_autoloader_path;
 } else {
-    wpca_log_error( 'Admin Kit Chan Error: Autoloader file not found at ' . $wpca_autoloader_path );
+    wpak_log_error( 'Admin Kit Chan Error: Autoloader file not found at ' . $wpak_autoloader_path );
 }
 
 /**
@@ -63,7 +63,7 @@ if ( \file_exists( $wpca_autoloader_path ) ) {
  *
  * @since 1.7.15
  */
-function wpca_init() {
+function wpak_init() {
     try {
         // Load text domain for translations
         if ( function_exists( '\load_plugin_textdomain' ) && function_exists( '\plugin_basename' ) ) {
@@ -71,7 +71,7 @@ function wpca_init() {
             if ( \is_string( $plugin_basename ) ) {
                 // GitHub 分发的站点不会由 WP.org 平台自动加载翻译，需保留手动加载。
                 // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound
-                \load_plugin_textdomain( WPCA_TEXT_DOMAIN, false, \dirname( $plugin_basename ) . '/languages/' );
+                \load_plugin_textdomain( WPAK_TEXT_DOMAIN, false, \dirname( $plugin_basename ) . '/languages/' );
             }
         }
 
@@ -80,18 +80,18 @@ function wpca_init() {
         if ( \class_exists( $core_class ) ) {
             $core_class::getInstance();
         } else {
-            wpca_log_error( 'Admin Kit Chan Error: Core class not found - ' . $core_class );
+            wpak_log_error( 'Admin Kit Chan Error: Core class not found - ' . $core_class );
         }
     } catch ( \Throwable $e ) {
         // Log any exceptions during initialization
-        wpca_log_error( 'Admin Kit Chan Error during initialization: ' . $e->getMessage() );
-        wpca_log_error( 'Admin Kit Chan Error trace: ' . $e->getTraceAsString() );
+        wpak_log_error( 'Admin Kit Chan Error during initialization: ' . $e->getMessage() );
+        wpak_log_error( 'Admin Kit Chan Error trace: ' . $e->getTraceAsString() );
     }
 }
 
 // Hook into WordPress initialization
 if ( \function_exists( '\add_action' ) ) {
-    \add_action( 'plugins_loaded', 'wpca_init' );
+    \add_action( 'plugins_loaded', 'wpak_init' );
 }
 
 // Register activation hook
@@ -100,15 +100,15 @@ if ( \function_exists( '\register_activation_hook' ) ) {
         __FILE__,
         function () {
             try {
-                // 默认设置来自 includes/wpca-default-settings.php（唯一来源）
-                $default_settings = ( \function_exists( '\wpca_default_settings' ) ? \wpca_default_settings() : array() );
+                // 默认设置来自 includes/wpak-default-settings.php（唯一来源）
+                $default_settings = ( \function_exists( '\wpak_default_settings' ) ? \wpak_default_settings() : array() );
 
                 // Update settings if they don't exist
                 if ( \function_exists( '\get_option' ) && \function_exists( '\update_option' ) ) {
-                    $current_settings = \get_option( 'wpca_settings', array() );
+                    $current_settings = \get_option( 'wpak_settings', array() );
                     $current_settings = \is_array( $current_settings ) ? $current_settings : array();
-                    $updated_settings = ( \function_exists( '\wpca_merge_settings' ) ? \wpca_merge_settings( $default_settings, $current_settings ) : $current_settings );
-                    \update_option( 'wpca_settings', $updated_settings );
+                    $updated_settings = ( \function_exists( '\wpak_merge_settings' ) ? \wpak_merge_settings( $default_settings, $current_settings ) : $current_settings );
+                    \update_option( 'wpak_settings', $updated_settings );
                 }
 
                 // Flush rewrite rules
@@ -117,8 +117,8 @@ if ( \function_exists( '\register_activation_hook' ) ) {
                 }
             } catch ( \Throwable $e ) {
                 // Log error if activation fails
-                wpca_log_error( 'Admin Kit Chan Activation Error: ' . $e->getMessage() );
-                wpca_log_error( 'Admin Kit Chan Activation Error Trace: ' . $e->getTraceAsString() );
+                wpak_log_error( 'Admin Kit Chan Activation Error: ' . $e->getMessage() );
+                wpak_log_error( 'Admin Kit Chan Activation Error Trace: ' . $e->getTraceAsString() );
             }
         }
     );
@@ -132,7 +132,7 @@ if ( \function_exists( '\register_deactivation_hook' ) ) {
             try {
                 // 停用后不再执行插件自己的定时清理任务，避免“已停用仍在跑”的隐性行为。
                 if ( \function_exists( '\wp_clear_scheduled_hook' ) ) {
-                    \wp_clear_scheduled_hook( 'wpca_cache_cleanup' );
+                    \wp_clear_scheduled_hook( 'wpak_cache_cleanup' );
                 }
 
                 // Flush rewrite rules
@@ -141,8 +141,8 @@ if ( \function_exists( '\register_deactivation_hook' ) ) {
                 }
             } catch ( \Throwable $e ) {
                 // Log error if deactivation fails
-                wpca_log_error( 'Admin Kit Chan Deactivation Error: ' . $e->getMessage() );
-                wpca_log_error( 'Admin Kit Chan Deactivation Error Trace: ' . $e->getTraceAsString() );
+                wpak_log_error( 'Admin Kit Chan Deactivation Error: ' . $e->getMessage() );
+                wpak_log_error( 'Admin Kit Chan Deactivation Error Trace: ' . $e->getTraceAsString() );
             }
         }
     );
@@ -155,10 +155,10 @@ if ( \function_exists( '\register_deactivation_hook' ) ) {
  * @return array Modified plugin action links with settings link.
  * @since 1.8.0
  */
-function wpca_add_plugin_action_links( $links ) {
+function wpak_add_plugin_action_links( $links ) {
     if ( \function_exists( '\admin_url' ) && \function_exists( '\esc_url' ) && \function_exists( '\esc_html' ) && \function_exists( '\__' ) ) {
         $settings_link = array(
-            '<a id="wpca-plugin-settings-link" href="' . \esc_url( \admin_url( 'options-general.php?page=admin-kit-chan' ) ) . '">' . \esc_html( \__( 'Settings', 'admin-kit-chan' ) ) . '</a>',
+            '<a id="wpak-plugin-settings-link" href="' . \esc_url( \admin_url( 'options-general.php?page=admin-kit-chan' ) ) . '">' . \esc_html( \__( 'Settings', 'admin-kit-chan' ) ) . '</a>',
         );
         return \array_merge( $settings_link, $links );
     }
@@ -167,8 +167,8 @@ function wpca_add_plugin_action_links( $links ) {
 
 // Hook into plugin action links
 if ( \function_exists( '\add_filter' ) && \function_exists( '\plugin_basename' ) ) {
-    $wpca_plugin_basename = \plugin_basename( __FILE__ );
-    if ( \is_string( $wpca_plugin_basename ) ) {
-        \add_filter( 'plugin_action_links_' . $wpca_plugin_basename, 'wpca_add_plugin_action_links' );
+    $wpak_plugin_basename = \plugin_basename( __FILE__ );
+    if ( \is_string( $wpak_plugin_basename ) ) {
+        \add_filter( 'plugin_action_links_' . $wpak_plugin_basename, 'wpak_add_plugin_action_links' );
     }
 }

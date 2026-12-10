@@ -31,7 +31,7 @@ trait LoginStyleEnqueueTasks {
      */
     public function filter_login_header_url( $url ): string {
         // Load settings
-        $settings = \wpca_get_settings();
+        $settings = \wpak_get_settings();
 
         // Change login header URL if custom URL is set
         if ( isset( $settings['login'] ) && isset( $settings['login']['login_header_url'] ) && ! empty( $settings['login']['login_header_url'] ) ) {
@@ -49,7 +49,7 @@ trait LoginStyleEnqueueTasks {
      */
     public function filter_login_header_title( string $title ): string {
         // Load settings
-        $settings = \wpca_get_settings();
+        $settings = \wpak_get_settings();
 
         // Change login header title if custom title is set
         if ( isset( $settings['login'] ) && isset( $settings['login']['login_header_title'] ) && ! empty( $settings['login']['login_header_title'] ) ) {
@@ -66,7 +66,7 @@ trait LoginStyleEnqueueTasks {
      */
     public function add_login_footer_content(): void {
         // Load settings
-        $settings = \wpca_get_settings();
+        $settings = \wpak_get_settings();
 
         // Add custom footer content if set
         if ( isset( $settings['login'] ) && isset( $settings['login']['login_footer_content'] ) && ! empty( $settings['login']['login_footer_content'] ) ) {
@@ -82,7 +82,7 @@ trait LoginStyleEnqueueTasks {
      */
     public function filter_login_body_class( $classes ): array {
         // Load settings
-        $settings = \wpca_get_settings();
+        $settings = \wpak_get_settings();
 
         // Add custom body class if set
         if ( isset( $settings['login'] ) && isset( $settings['login']['login_body_class'] ) && ! empty( $settings['login']['login_body_class'] ) ) {

@@ -39,8 +39,8 @@ if ( ! function_exists( 'get_option' ) ) {
      * @return mixed
      */
     function get_option( $key = '', $default = false ) {
-        return array_key_exists( $key, $GLOBALS['wpca_test_options'] )
-            ? $GLOBALS['wpca_test_options'][ $key ]
+        return array_key_exists( $key, $GLOBALS['wpak_test_options'] )
+            ? $GLOBALS['wpak_test_options'][ $key ]
             : $default;
     }
 }
@@ -54,12 +54,12 @@ if ( ! function_exists( 'update_option' ) ) {
      * @return mixed
      */
     function update_option( $key = '', $value = '' ) {
-        if ( array_key_exists( $key, $GLOBALS['wpca_test_options'] ) && $GLOBALS['wpca_test_options'][ $key ] === $value ) {
+        if ( array_key_exists( $key, $GLOBALS['wpak_test_options'] ) && $GLOBALS['wpak_test_options'][ $key ] === $value ) {
             // 与 WordPress 行为一致：值未变化时返回 false，供“未变更也算成功”的回归测试使用。
             return false;
         }
 
-        $GLOBALS['wpca_test_options'][ $key ] = $value;
+        $GLOBALS['wpak_test_options'][ $key ] = $value;
         return true;
     }
 }
@@ -72,17 +72,17 @@ if ( ! function_exists( 'delete_option' ) ) {
      * @return mixed
      */
     function delete_option( $key = '' ) {
-        if ( ! array_key_exists( $key, $GLOBALS['wpca_test_options'] ) ) {
+        if ( ! array_key_exists( $key, $GLOBALS['wpak_test_options'] ) ) {
             return false;
         }
 
-        unset( $GLOBALS['wpca_test_options'][ $key ] );
+        unset( $GLOBALS['wpak_test_options'][ $key ] );
         return true;
     }
 }
 
-if ( ! isset( $GLOBALS['wpca_test_options'] ) ) {
-    $GLOBALS['wpca_test_options'] = array();
+if ( ! isset( $GLOBALS['wpak_test_options'] ) ) {
+    $GLOBALS['wpak_test_options'] = array();
 }
 
 if ( ! function_exists( 'sanitize_key' ) ) {

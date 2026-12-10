@@ -17,8 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-require_once __DIR__ . '/class-wpca-login-captcha-image-tasks.php';
-require_once __DIR__ . '/class-wpca-login-captcha-storage-tasks.php';
+require_once __DIR__ . '/class-wpak-login-captcha-image-tasks.php';
+require_once __DIR__ . '/class-wpak-login-captcha-storage-tasks.php';
 
 /**
  * 登录验证码类
@@ -54,7 +54,7 @@ class Login_Captcha {
         }
 
         // 未在设置中启用时完全不注册钩子，避免登录页被强制要求验证码
-        $settings = function_exists( '\wpca_get_settings' ) ? \wpca_get_settings() : array();
+        $settings = function_exists( '\wpak_get_settings' ) ? \wpak_get_settings() : array();
         if ( empty( $settings['login']['login_captcha'] ) ) {
             return;
         }
@@ -107,21 +107,21 @@ class Login_Captcha {
         $current_url = $scheme . $host . $request_uri;
 
         // Generate CAPTCHA image URL
-        $captcha_url = function_exists( '\add_query_arg' ) ? \add_query_arg( array( 'wpca_captcha' => '1' ), $current_url ) : $current_url;
+        $captcha_url = function_exists( '\add_query_arg' ) ? \add_query_arg( array( 'wpak_captcha' => '1' ), $current_url ) : $current_url;
 
         // Add cache buster
         $captcha_url = function_exists( '\add_query_arg' ) ? \add_query_arg( array( 't' => time() ), $captcha_url ) : $captcha_url;
 
         ?>
-        <div class="wpca-captcha-form">
+        <div class="wpak-captcha-form">
             <p>
-                <label for="wpca_captcha"><?php echo \esc_html( \__( 'CAPTCHA', 'admin-kit-chan' ) ); ?></label>
+                <label for="wpak_captcha"><?php echo \esc_html( \__( 'CAPTCHA', 'admin-kit-chan' ) ); ?></label>
                 <br />
-                <img src="<?php echo \esc_url( $captcha_url ); ?>" alt="CAPTCHA" class="wpca-captcha-image" />
+                <img src="<?php echo \esc_url( $captcha_url ); ?>" alt="CAPTCHA" class="wpak-captcha-image" />
                 <br />
-                <input type="text" name="wpca_captcha" id="wpca_captcha" class="input" value="" size="20" maxlength="6" autocomplete="off" placeholder="<?php echo \esc_attr( \__( 'Enter CAPTCHA code', 'admin-kit-chan' ) ); ?>" />
+                <input type="text" name="wpak_captcha" id="wpak_captcha" class="input" value="" size="20" maxlength="6" autocomplete="off" placeholder="<?php echo \esc_attr( \__( 'Enter CAPTCHA code', 'admin-kit-chan' ) ); ?>" />
                 <br />
-                <small><a href="<?php echo \esc_url( $current_url ); ?>" class="wpca-refresh-captcha"><?php echo \esc_html( \__( 'Refresh CAPTCHA', 'admin-kit-chan' ) ); ?></a></small>
+                <small><a href="<?php echo \esc_url( $current_url ); ?>" class="wpak-refresh-captcha"><?php echo \esc_html( \__( 'Refresh CAPTCHA', 'admin-kit-chan' ) ); ?></a></small>
             </p>
         </div>
         <?php
@@ -142,13 +142,13 @@ class Login_Captcha {
         }
 
         // 该过滤器仅在验证码启用时注册，因此此处必须校验验证码：
-        // 若请求未携带 wpca_captcha 字段，直接拒绝，避免“不提交字段即绕过验证码”。
-        if ( ! isset( $_POST['wpca_captcha'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
+        // 若请求未携带 wpak_captcha 字段，直接拒绝，避免“不提交字段即绕过验证码”。
+        if ( ! isset( $_POST['wpak_captcha'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
             return new \WP_Error( 'invalid_captcha', \__( 'Invalid CAPTCHA code. Please try again.', 'admin-kit-chan' ) );
         }
 
-        $raw_code       = ( function_exists( '\wp_unslash' ) && is_scalar( $_POST['wpca_captcha'] ) ) // phpcs:ignore WordPress.Security.NonceVerification.Missing -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
-            ? \wp_unslash( $_POST['wpca_captcha'] ) // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
+        $raw_code       = ( function_exists( '\wp_unslash' ) && is_scalar( $_POST['wpak_captcha'] ) ) // phpcs:ignore WordPress.Security.NonceVerification.Missing -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
+            ? \wp_unslash( $_POST['wpak_captcha'] ) // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
             : '';
         $submitted_code = function_exists( '\sanitize_text_field' ) ? \sanitize_text_field( $raw_code ) : $raw_code;
 

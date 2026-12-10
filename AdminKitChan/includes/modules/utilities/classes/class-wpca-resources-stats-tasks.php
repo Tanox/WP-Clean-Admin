@@ -61,7 +61,7 @@ trait ResourcesStatsTasks {
      * @return array Resource optimization status
      */
     public function get_optimization_status(): array {
-        $settings = \wpca_get_settings();
+        $settings = \wpak_get_settings();
 
         return array(
             'emojis_disabled' => isset( $settings['resources']['disable_emojis'] ) ? $settings['resources']['disable_emojis'] : false,

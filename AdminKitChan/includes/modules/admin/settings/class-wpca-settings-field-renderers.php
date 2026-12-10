@@ -17,8 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-require_once __DIR__ . '/class-wpca-settings-field-renderers-input-tasks.php';
-require_once __DIR__ . '/class-wpca-settings-field-renderers-extra-tasks.php';
+require_once __DIR__ . '/class-wpak-settings-field-renderers-input-tasks.php';
+require_once __DIR__ . '/class-wpak-settings-field-renderers-extra-tasks.php';
 
 /**
  * 字段渲染器类

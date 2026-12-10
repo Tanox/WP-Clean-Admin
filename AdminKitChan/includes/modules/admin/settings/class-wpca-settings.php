@@ -15,10 +15,10 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-require_once __DIR__ . '/class-wpca-settings-page.php';
-require_once __DIR__ . '/class-wpca-settings-registration-tasks.php';
-require_once __DIR__ . '/class-wpca-settings-render-tasks.php';
-require_once __DIR__ . '/class-wpca-settings-enqueue-tasks.php';
+require_once __DIR__ . '/class-wpak-settings-page.php';
+require_once __DIR__ . '/class-wpak-settings-registration-tasks.php';
+require_once __DIR__ . '/class-wpak-settings-render-tasks.php';
+require_once __DIR__ . '/class-wpak-settings-enqueue-tasks.php';
 
 /**
  * Settings 类。

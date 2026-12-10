@@ -22,7 +22,7 @@
 | 仓库名称 | `WP-Clean-Admin`，已含核心品牌词 |
 | 仓库描述 | 仅中文体验型文案，缺少英文检索词与具体功能词 |
 | Topics | 9 个：`admin`、`cleanup`、`customization`、`dashboard`、`php`、`web`、`wordpress`、`wordpress-admin`、`wordpress-plugin` |
-| Homepage | `wpca.ewuse.com`；DNS 无法解析，`curl` 返回 `Could not resolve host` |
+| Homepage | `wpak.ewuse.com`；DNS 无法解析，`curl` 返回 `Could not resolve host` |
 | Wiki | 关闭（`has_wiki=false`） |
 | README.md | 约 5,668 字节；无目录、速览表、安装示例、FAQ、徽章与集中链接区 |
 | README.en.md | 约 5,601 字节；与中文结构基本镜像，但同样缺少结构化检索信息 |
@@ -57,7 +57,7 @@
 
 - 新名称 `Admin-Kit-Chan`：仓库页标题、Open Graph 标题、clone 地址与 Release 下载地址统一带品牌词；slug 层面（`admin-kit-chan`）由插件、文本域与文档承担检索词。
 - 旧地址 `https://github.com/sutchan/WP-Clean-Admin` 由 GitHub 自动重定向，历史链接（`CHANGELOG.md`、`docs/archive/`、`docs/releases/`）不追溯改写。
-- About 区同步更新：description 前置品牌名，Homepage 由已失效的 `wpca.appti.cn` 改为仓库 README 锚点 `https://github.com/sutchan/Admin-Kit-Chan#readme`。
+- About 区同步更新：description 前置品牌名，Homepage 由已失效的 `wpak.appti.cn` 改为仓库 README 锚点 `https://github.com/sutchan/Admin-Kit-Chan#readme`。
 - Topics 增加 `admin-kit-chan`，受 GitHub 20 个上限限制移除低检索价值的 `gpl-2`（许可证已在 README、`composer.json` 与 `readme.txt` 中声明）。
 - 仓库可见性、协作设置与发布流程不变；本地 `origin` 已指向新地址。
 
@@ -106,7 +106,7 @@
 - `CITATION.cff`：标准软件引用元数据，GitHub 可直接展示“Cite this repository”。
 - `README.md` 的“项目速览”“核心功能”“兼容性与边界”“常见问题”“给搜索引擎与 AI 的简短摘要”。
 - `docs/wiki/`：面向最终用户的短页面，避免把 AI 引用引向过长的过程文档。
-- `docs/openapi.yaml`：HTTP 契约的机器可读来源；插件无自定义 `wpca/v1` REST 路由，AI 不得虚构接口。
+- `docs/openapi.yaml`：HTTP 契约的机器可读来源；插件无自定义 `wpak/v1` REST 路由，AI 不得虚构接口。
 
 ### 6.4 供外部文档站复用的 JSON-LD 示例
 
@@ -172,7 +172,7 @@ GitHub 没有公开 social preview 上传 API。需打开 `https://github.com/su
 | 指标 | 优化前 | 当前实测 | 目标 |
 |------|--------|----------|------|
 | 仓库名称 | `WP-Clean-Admin`（旧品牌） | `Admin-Kit-Chan` | 与插件品牌一致、可被检索 |
-| Homepage | `wpca.appti.cn`（DNS 已失效） | 仓库 README 锚点，HTTP 可访问 | 可访问、无失效域名 |
+| Homepage | `wpak.appti.cn`（DNS 已失效） | 仓库 README 锚点，HTTP 可访问 | 可访问、无失效域名 |
 | About 描述 | 中文旧文案，无英文功能词 | 中英双语，含核心功能词 | 无乱码、含核心功能词 |
 | Topics | 9 | 20 | ≥ 12 且覆盖核心能力 |
 | README.md 结构 | 无目录/速览/FAQ/链接区 | 16 个二级章节，含速览/FAQ/链接/AI 摘要 | 含目录、速览、安装、FAQ、链接、AI 摘要 |

@@ -46,12 +46,12 @@ trait DiagnosticsHealthChecksTasks {
             $checks[] = $this->issue( 'debug_display', 'medium', \__( 'Debug mode is displaying errors on screen; disable WP_DEBUG_DISPLAY in production.', 'admin-kit-chan' ) );
         }
 
-        $security = function_exists( '\wpca_get_settings' ) ? \wpca_get_settings( 'security', array() ) : array();
+        $security = function_exists( '\wpak_get_settings' ) ? \wpak_get_settings( 'security', array() ) : array();
         if ( is_array( $security ) && empty( $security['restrict_rest_api'] ) ) {
             $checks[] = $this->issue( 'rest_api_open', 'medium', \__( 'Anonymous REST API requests are allowed; enable the REST restriction in Security settings.', 'admin-kit-chan' ) );
         }
 
-        $login = function_exists( '\wpca_get_settings' ) ? \wpca_get_settings( 'login', array() ) : array();
+        $login = function_exists( '\wpak_get_settings' ) ? \wpak_get_settings( 'login', array() ) : array();
         if ( is_array( $login ) && ! empty( $login['login_captcha'] ) && ! function_exists( 'imagecreatetruecolor' ) ) {
             $checks[] = $this->issue( 'captcha_gd_missing', 'medium', \__( 'Login CAPTCHA is enabled but the GD extension is unavailable; CAPTCHA enforcement is skipped to avoid locking users out.', 'admin-kit-chan' ) );
         }

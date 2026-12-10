@@ -17,8 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-require_once __DIR__ . '/class-wpca-user-roles-data-capabilities-tasks.php';
-require_once __DIR__ . '/class-wpca-user-roles-data-crud-tasks.php';
+require_once __DIR__ . '/class-wpak-user-roles-data-capabilities-tasks.php';
+require_once __DIR__ . '/class-wpak-user-roles-data-crud-tasks.php';
 
 /**
  * 用户角色数据/操作类

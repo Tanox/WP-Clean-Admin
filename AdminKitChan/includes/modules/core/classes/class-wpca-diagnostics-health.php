@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-require_once __DIR__ . '/class-wpca-diagnostics-health-checks-tasks.php';
+require_once __DIR__ . '/class-wpak-diagnostics-health-checks-tasks.php';
 
 /**
  * 站点健康诊断
@@ -32,7 +32,7 @@ class Diagnostics_Health {
     /**
      * 报告缓存键
      */
-    private const REPORT_KEY = 'wpca_health_report';
+    private const REPORT_KEY = 'wpak_health_report';
 
     /**
      * 缓存时长（12 小时）
@@ -75,7 +75,7 @@ class Diagnostics_Health {
      * @return array
      */
     private function get_settings(): array {
-        $settings = function_exists( '\wpca_get_settings' ) ? \wpca_get_settings( 'diagnostics', array() ) : array();
+        $settings = function_exists( '\wpak_get_settings' ) ? \wpak_get_settings( 'diagnostics', array() ) : array();
 
         if ( ! is_array( $settings ) ) {
             $settings = array();
@@ -119,7 +119,7 @@ class Diagnostics_Health {
         }
 
         // 仅在插件设置页展示：健康告警属「按情境」通知，避免全站常驻（Guideline 11）。
-        if ( function_exists( '\wpca_is_settings_page' ) && ! \wpca_is_settings_page() ) {
+        if ( function_exists( '\wpak_is_settings_page' ) && ! \wpak_is_settings_page() ) {
             return;
         }
 
@@ -133,7 +133,7 @@ class Diagnostics_Health {
         $severity = isset( $issues[0]['severity'] ) ? (string) $issues[0]['severity'] : 'medium';
         $class    = ( 'critical' === $severity ) ? 'notice-error' : 'notice-warning';
 
-        echo '<div class="notice ' . \esc_attr( $class ) . ' is-dismissible wpca-health-notice" id="wpca-health-notice">';
+        echo '<div class="notice ' . \esc_attr( $class ) . ' is-dismissible wpak-health-notice" id="wpak-health-notice">';
         echo '<p><strong>' . \esc_html( \__( 'Admin Kit Chan health check', 'admin-kit-chan' ) ) . '</strong></p><ul>';
 
         foreach ( $issues as $issue ) {
@@ -143,7 +143,7 @@ class Diagnostics_Health {
         echo '</ul>';
 
         // 给出解决入口，避免只报问题不给操作路径。
-        $url = function_exists( '\wpca_get_settings_url' ) ? \wpca_get_settings_url( 'diagnostics' ) : '';
+        $url = function_exists( '\wpak_get_settings_url' ) ? \wpak_get_settings_url( 'diagnostics' ) : '';
         if ( '' !== $url ) {
             echo '<p><a class="button" href="' . \esc_url( $url ) . '">' . \esc_html( \__( 'Diagnostics', 'admin-kit-chan' ) ) . '</a></p>';
         }

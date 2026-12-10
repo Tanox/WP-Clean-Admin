@@ -36,7 +36,7 @@ class Error_Config {
      * @return void
      */
     public function load_log_level(): void {
-        $settings = ( function_exists( 'get_option' ) ? \get_option( 'wpca_settings', array() ) : array() );
+        $settings = ( function_exists( 'get_option' ) ? \get_option( 'wpak_settings', array() ) : array() );
         if ( isset( $settings['general'] ) && isset( $settings['general']['log_level'] ) ) {
             $log_level = $settings['general']['log_level'];
             if ( isset( self::$LOG_LEVELS[ $log_level ] ) ) {

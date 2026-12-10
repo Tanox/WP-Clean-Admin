@@ -15,11 +15,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // 引入拆分出的 Cache trait
-require_once __DIR__ . '/class-wpca-cache-api-tasks.php';
-require_once __DIR__ . '/class-wpca-cache-memory-tasks.php';
-require_once __DIR__ . '/class-wpca-cache-database-tasks.php';
-require_once __DIR__ . '/class-wpca-cache-file-tasks.php';
-require_once __DIR__ . '/class-wpca-cache-file-cleanup-tasks.php';
+require_once __DIR__ . '/class-wpak-cache-api-tasks.php';
+require_once __DIR__ . '/class-wpak-cache-memory-tasks.php';
+require_once __DIR__ . '/class-wpak-cache-database-tasks.php';
+require_once __DIR__ . '/class-wpak-cache-file-tasks.php';
+require_once __DIR__ . '/class-wpak-cache-file-cleanup-tasks.php';
 
 /**
  * Cache manager class
@@ -104,10 +104,10 @@ class Cache {
             return;
         }
 
-        \add_action( 'wpca_cache_cleanup', array( $this, 'run_cache_cleanup' ) );
+        \add_action( 'wpak_cache_cleanup', array( $this, 'run_cache_cleanup' ) );
 
-        if ( ! \wp_next_scheduled( 'wpca_cache_cleanup' ) ) {
-            \wp_schedule_event( \time() + 3600, 'hourly', 'wpca_cache_cleanup' );
+        if ( ! \wp_next_scheduled( 'wpak_cache_cleanup' ) ) {
+            \wp_schedule_event( \time() + 3600, 'hourly', 'wpak_cache_cleanup' );
         }
     }
 
@@ -126,7 +126,7 @@ class Cache {
      * @return void
      */
     private function load_cache_settings() {
-        $settings = ( function_exists( 'get_option' ) ? \get_option( 'wpca_settings', array() ) : array() );
+        $settings = ( function_exists( 'get_option' ) ? \get_option( 'wpak_settings', array() ) : array() );
 
         if ( isset( $settings['performance'] ) ) {
             if ( isset( $settings['performance']['cache_enabled'] ) ) {

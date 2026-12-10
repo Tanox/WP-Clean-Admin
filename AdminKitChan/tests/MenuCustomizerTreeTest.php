@@ -27,7 +27,7 @@ class MenuCustomizerTreeTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpca_test_options'] = array();
+        $GLOBALS['wpak_test_options'] = array();
         $GLOBALS['menu']              = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具
         $GLOBALS['submenu']           = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具
     }
@@ -39,7 +39,7 @@ class MenuCustomizerTreeTest extends TestCase {
      */
     protected function tearDown(): void {
         unset( $GLOBALS['menu'], $GLOBALS['submenu'] );
-        $GLOBALS['wpca_test_options'] = array();
+        $GLOBALS['wpak_test_options'] = array();
     }
 
     /**
@@ -112,7 +112,7 @@ class MenuCustomizerTreeTest extends TestCase {
         );
         // 排序不能覆盖 WordPress 菜单项索引 5 的 hookname。
         $this->assertSame( 5, $menu[0][5] );
-        $this->assertArrayNotHasKey( '_wpca_order', $menu[0] );
+        $this->assertArrayNotHasKey( '_wpak_order', $menu[0] );
     }
 
     /**

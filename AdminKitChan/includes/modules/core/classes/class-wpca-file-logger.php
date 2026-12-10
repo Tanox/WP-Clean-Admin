@@ -38,7 +38,7 @@ class File_Logger {
             return;
         }
 
-        $log_dir = \rtrim( $upload_dir['basedir'], '/\\' ) . '/wpca-logs';
+        $log_dir = \rtrim( $upload_dir['basedir'], '/\\' ) . '/wpak-logs';
 
         // 创建日志目录（wp_mkdir_p 为 WordPress 提供的递归建目录实现）
         if ( ! \is_dir( $log_dir ) ) {
@@ -48,7 +48,7 @@ class File_Logger {
         // 日志目录禁止 Web 直接访问，并放置 index.php 防止目录列表。
         $this->protect_log_dir( $log_dir );
 
-        $log_file = $log_dir . '/wpca-' . \gmdate( 'Y-m-d' ) . '.log';
+        $log_file = $log_dir . '/wpak-' . \gmdate( 'Y-m-d' ) . '.log';
         $message  = sprintf(
             "[%s] [%s] %s: %s in %s:%d\n",
             \gmdate( 'Y-m-d H:i:s' ),

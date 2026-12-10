@@ -30,7 +30,7 @@ trait ResourcesOptimizationTasks {
      */
     public function optimize_frontend_resources(): void {
         // Load settings
-        $settings = \wpca_get_settings();
+        $settings = \wpak_get_settings();
 
         // Apply frontend resource optimizations based on settings
         if ( isset( $settings['resources'] ) ) {
@@ -68,7 +68,7 @@ trait ResourcesOptimizationTasks {
      * @return void
      */
     public function optimize_admin_resources(): void {
-        $settings = function_exists( '\wpca_get_settings' ) ? \wpca_get_settings() : array();
+        $settings = function_exists( '\wpak_get_settings' ) ? \wpak_get_settings() : array();
 
         // 后台心跳：先移除旧版核心的入队回调，再注销脚本句柄（见 deregister_heartbeat()）
         if ( ! empty( $settings['resources']['disable_heartbeat'] ) ) {
@@ -119,7 +119,7 @@ trait ResourcesOptimizationTasks {
             return;
         }
 
-        $settings = function_exists( '\wpca_get_settings' ) ? \wpca_get_settings() : array();
+        $settings = function_exists( '\wpak_get_settings' ) ? \wpak_get_settings() : array();
         $enabled  = ! empty( $settings['security']['restrict_rest_api'] )
             || ! empty( $settings['resources']['disable_rest_api'] );
 

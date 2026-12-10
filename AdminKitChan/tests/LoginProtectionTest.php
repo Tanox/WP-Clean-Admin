@@ -30,10 +30,10 @@ class LoginProtectionTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpca_test_options'] = array();
-        $GLOBALS['wpca_test_actions'] = array();
-        $GLOBALS['wpca_test_filters'] = array();
-        wpca_flush_settings_cache();
+        $GLOBALS['wpak_test_options'] = array();
+        $GLOBALS['wpak_test_actions'] = array();
+        $GLOBALS['wpak_test_filters'] = array();
+        wpak_flush_settings_cache();
     }
 
     /**
@@ -42,10 +42,10 @@ class LoginProtectionTest extends TestCase {
      * @return void
      */
     protected function tearDown(): void {
-        $GLOBALS['wpca_test_options'] = array();
-        $GLOBALS['wpca_test_actions'] = array();
-        $GLOBALS['wpca_test_filters'] = array();
-        wpca_flush_settings_cache();
+        $GLOBALS['wpak_test_options'] = array();
+        $GLOBALS['wpak_test_actions'] = array();
+        $GLOBALS['wpak_test_filters'] = array();
+        wpak_flush_settings_cache();
     }
 
     /**
@@ -55,8 +55,8 @@ class LoginProtectionTest extends TestCase {
      * @return void
      */
     private function set_settings( array $settings ): void {
-        $GLOBALS['wpca_test_options']['wpca_settings'] = $settings;
-        wpca_flush_settings_cache();
+        $GLOBALS['wpak_test_options']['wpak_settings'] = $settings;
+        wpak_flush_settings_cache();
     }
 
     /**
@@ -69,8 +69,8 @@ class LoginProtectionTest extends TestCase {
 
         ( new Login_Captcha() )->init();
 
-        $this->assertArrayNotHasKey( 'authenticate', $GLOBALS['wpca_test_filters'] );
-        $this->assertArrayNotHasKey( 'login_form', $GLOBALS['wpca_test_actions'] );
+        $this->assertArrayNotHasKey( 'authenticate', $GLOBALS['wpak_test_filters'] );
+        $this->assertArrayNotHasKey( 'login_form', $GLOBALS['wpak_test_actions'] );
     }
 
     /**
@@ -83,8 +83,8 @@ class LoginProtectionTest extends TestCase {
 
         ( new Login_Captcha() )->init();
 
-        $this->assertArrayHasKey( 'authenticate', $GLOBALS['wpca_test_filters'] );
-        $this->assertArrayHasKey( 'login_form', $GLOBALS['wpca_test_actions'] );
+        $this->assertArrayHasKey( 'authenticate', $GLOBALS['wpak_test_filters'] );
+        $this->assertArrayHasKey( 'login_form', $GLOBALS['wpak_test_actions'] );
     }
 
     /**
@@ -97,8 +97,8 @@ class LoginProtectionTest extends TestCase {
 
         ( new Login_Attempts() )->init();
 
-        $this->assertArrayNotHasKey( 'authenticate', $GLOBALS['wpca_test_filters'] );
-        $this->assertArrayNotHasKey( 'wp_login_failed', $GLOBALS['wpca_test_actions'] );
+        $this->assertArrayNotHasKey( 'authenticate', $GLOBALS['wpak_test_filters'] );
+        $this->assertArrayNotHasKey( 'wp_login_failed', $GLOBALS['wpak_test_actions'] );
     }
 
     /**
@@ -111,9 +111,9 @@ class LoginProtectionTest extends TestCase {
 
         ( new Login_Attempts() )->init();
 
-        $this->assertArrayHasKey( 'authenticate', $GLOBALS['wpca_test_filters'] );
-        $this->assertArrayHasKey( 'wp_login_failed', $GLOBALS['wpca_test_actions'] );
-        $this->assertArrayHasKey( 'wp_login', $GLOBALS['wpca_test_actions'] );
+        $this->assertArrayHasKey( 'authenticate', $GLOBALS['wpak_test_filters'] );
+        $this->assertArrayHasKey( 'wp_login_failed', $GLOBALS['wpak_test_actions'] );
+        $this->assertArrayHasKey( 'wp_login', $GLOBALS['wpak_test_actions'] );
     }
 
     /**
@@ -126,8 +126,8 @@ class LoginProtectionTest extends TestCase {
 
         ( new Login_TwoFactor() )->init();
 
-        $this->assertArrayNotHasKey( 'wp_authenticate_user', $GLOBALS['wpca_test_filters'] );
-        $this->assertArrayNotHasKey( 'show_user_profile', $GLOBALS['wpca_test_actions'] );
+        $this->assertArrayNotHasKey( 'wp_authenticate_user', $GLOBALS['wpak_test_filters'] );
+        $this->assertArrayNotHasKey( 'show_user_profile', $GLOBALS['wpak_test_actions'] );
     }
 
     /**
@@ -140,9 +140,9 @@ class LoginProtectionTest extends TestCase {
 
         ( new Login_TwoFactor() )->init();
 
-        $this->assertArrayHasKey( 'wp_authenticate_user', $GLOBALS['wpca_test_filters'] );
-        $this->assertArrayHasKey( 'show_user_profile', $GLOBALS['wpca_test_actions'] );
-        $this->assertArrayHasKey( 'edit_user_profile', $GLOBALS['wpca_test_actions'] );
+        $this->assertArrayHasKey( 'wp_authenticate_user', $GLOBALS['wpak_test_filters'] );
+        $this->assertArrayHasKey( 'show_user_profile', $GLOBALS['wpak_test_actions'] );
+        $this->assertArrayHasKey( 'edit_user_profile', $GLOBALS['wpak_test_actions'] );
     }
 
     /**

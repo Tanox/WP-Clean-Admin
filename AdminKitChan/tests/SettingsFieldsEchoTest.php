@@ -34,20 +34,20 @@ class SettingsFieldsEchoTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpca_test_options'] = array();
-        wpca_flush_settings_cache();
+        $GLOBALS['wpak_test_options'] = array();
+        wpak_flush_settings_cache();
     }
 
     /**
-     * 执行 test_echo_prefers_nested_wpca_settings_value。
+     * 执行 test_echo_prefers_nested_wpak_settings_value。
      *
      * @return void
      */
-    public function test_echo_prefers_nested_wpca_settings_value(): void {
-        $GLOBALS['wpca_test_options']['wpca_settings']   = array(
+    public function test_echo_prefers_nested_wpak_settings_value(): void {
+        $GLOBALS['wpak_test_options']['wpak_settings']   = array(
             'general' => array( 'clean_admin_bar' => 0 ),
         );
-        $GLOBALS['wpca_test_options']['clean_admin_bar'] = 1;
+        $GLOBALS['wpak_test_options']['clean_admin_bar'] = 1;
 
         $html = $this->render(
             array(
@@ -58,7 +58,7 @@ class SettingsFieldsEchoTest extends TestCase {
             )
         );
 
-        $this->assertStringContainsString( 'name="wpca_settings[general][clean_admin_bar]"', $html );
+        $this->assertStringContainsString( 'name="wpak_settings[general][clean_admin_bar]"', $html );
         $this->assertStringNotContainsString( 'checked="checked"', $html );
     }
 
@@ -68,7 +68,7 @@ class SettingsFieldsEchoTest extends TestCase {
      * @return void
      */
     public function test_echo_falls_back_to_standalone_option(): void {
-        $GLOBALS['wpca_test_options']['clean_dashboard'] = 1;
+        $GLOBALS['wpak_test_options']['clean_dashboard'] = 1;
 
         $html = $this->render(
             array(

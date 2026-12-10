@@ -7,16 +7,16 @@
  * @version 1.11.2
  */
 
-.wpca-settings-wrap {
-    --wpca-accent: var(--wp-admin-theme-color, #3858e9);
-    --wpca-line: #c3c4c7;
-    --wpca-ink: #1d2327;
-    --wpca-muted: #646970;
+.wpak-settings-wrap {
+    --wpak-accent: var(--wp-admin-theme-color, #3858e9);
+    --wpak-line: #c3c4c7;
+    --wpak-ink: #1d2327;
+    --wpak-muted: #646970;
 
-    color: var(--wpca-ink);
+    color: var(--wpak-ink);
 }
 
-.wpca-settings-wrap .wpca-settings-form {
+.wpak-settings-wrap .wpak-settings-form {
     margin-top: 14px;
     padding: 0;
     background: transparent;
@@ -24,26 +24,26 @@
     border-radius: 0;
 }
 
-.wpca-settings-wrap .wpca-settings-tabs {
+.wpak-settings-wrap .wpak-settings-tabs {
     display: block;
 }
 
 /* 与核心 .nav-tab-wrapper 一致的水平分组标签。 */
-.wpca-settings-wrap .wpca-tabs-nav {
+.wpak-settings-wrap .wpak-tabs-nav {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
     margin: 0 0 18px;
     padding-top: 9px;
-    border-bottom: 1px solid var(--wpca-line);
+    border-bottom: 1px solid var(--wpak-line);
 }
 
-.wpca-settings-wrap .wpca-tab-button {
+.wpak-settings-wrap .wpak-tab-button {
     display: inline-flex;
     align-items: center;
     margin: 0 0 0 4px;
     padding: 5px 10px;
-    border: 1px solid var(--wpca-line);
+    border: 1px solid var(--wpak-line);
     border-bottom: 0;
     background: #dcdcde;
     color: #50575e;
@@ -55,36 +55,36 @@
     white-space: nowrap;
 }
 
-.wpca-settings-wrap .wpca-tab-button:first-child {
+.wpak-settings-wrap .wpak-tab-button:first-child {
     margin-left: 0;
 }
 
-.wpca-settings-wrap .wpca-tab-button:hover {
+.wpak-settings-wrap .wpak-tab-button:hover {
     background: #fff;
     color: #3c434a;
 }
 
-.wpca-settings-wrap .wpca-tab-button.active {
+.wpak-settings-wrap .wpak-tab-button.active {
     margin-bottom: -1px;
     border-bottom: 1px solid #f0f0f1;
     background: #f0f0f1;
     color: #000;
 }
 
-.wpca-settings-wrap .wpca-tab-button:focus-visible {
+.wpak-settings-wrap .wpak-tab-button:focus-visible {
     outline: 2px solid transparent;
-    box-shadow: 0 0 0 var(--wp-admin-border-width-focus, 1.5px) var(--wpca-accent);
+    box-shadow: 0 0 0 var(--wp-admin-border-width-focus, 1.5px) var(--wpak-accent);
 }
 
-.wpca-settings-wrap .wpca-tab-button .dashicons {
+.wpak-settings-wrap .wpak-tab-button .dashicons {
     display: none;
 }
 
-.wpca-settings-wrap .wpca-tabs-content {
+.wpak-settings-wrap .wpak-tabs-content {
     min-width: 0;
 }
 
-.wpca-settings-wrap .wpca-tab-content {
+.wpak-settings-wrap .wpak-tab-content {
     display: none;
     padding: 0;
     background: transparent;
@@ -92,27 +92,27 @@
     border-radius: 0;
 }
 
-.wpca-settings-wrap .wpca-tab-content.active {
+.wpak-settings-wrap .wpak-tab-content.active {
     display: block;
 }
 
-.wpca-settings-wrap .wpca-tab-content > h2 {
+.wpak-settings-wrap .wpak-tab-content > h2 {
     margin: 0 0 12px;
     font-size: 20px;
     font-weight: 600;
     line-height: 1.4;
 }
 
-.wpca-settings-wrap .wpca-tab-content > p {
+.wpak-settings-wrap .wpak-tab-content > p {
     margin: 0 0 16px;
-    color: var(--wpca-muted);
+    color: var(--wpak-muted);
 }
 
-.wpca-settings-wrap .wpca-settings-submit {
+.wpak-settings-wrap .wpak-settings-submit {
     display: flex;
     align-items: center;
     gap: 12px;
     margin-top: 20px;
     padding-top: 16px;
-    border-top: 1px solid var(--wpca-line);
+    border-top: 1px solid var(--wpak-line);
 }

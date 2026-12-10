@@ -44,7 +44,7 @@ class Menu_Manager_Restrict {
         $user_roles = $current_user->roles;
 
         // Load settings
-        $settings = \wpca_get_settings();
+        $settings = \wpak_get_settings();
 
         // Check if role-based menu restrictions are enabled
         if ( ! isset( $settings['menu']['role_based_restrictions'] ) || ! $settings['menu']['role_based_restrictions'] ) {

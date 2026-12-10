@@ -17,10 +17,10 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-require_once __DIR__ . '/class-wpca-login-totp.php';
-require_once __DIR__ . '/class-wpca-login-two-factor-secret-tasks.php';
-require_once __DIR__ . '/class-wpca-login-two-factor-auth-tasks.php';
-require_once __DIR__ . '/class-wpca-login-two-factor-profile-tasks.php';
+require_once __DIR__ . '/class-wpak-login-totp.php';
+require_once __DIR__ . '/class-wpak-login-two-factor-secret-tasks.php';
+require_once __DIR__ . '/class-wpak-login-two-factor-auth-tasks.php';
+require_once __DIR__ . '/class-wpak-login-two-factor-profile-tasks.php';
 
 /**
  * 双因素认证类
@@ -60,7 +60,7 @@ class Login_TwoFactor {
             return;
         }
 
-        $settings = function_exists( '\wpca_get_settings' ) ? \wpca_get_settings() : array();
+        $settings = function_exists( '\wpak_get_settings' ) ? \wpak_get_settings() : array();
         if ( empty( $settings['security']['two_factor_auth'] ) ) {
             return;
         }

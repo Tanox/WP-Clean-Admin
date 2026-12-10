@@ -16,15 +16,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // 引入拆分出的 Helpers trait
-require_once __DIR__ . '/class-wpca-helpers-format-tasks.php';
-require_once __DIR__ . '/class-wpca-helpers-error-tasks.php';
-require_once __DIR__ . '/class-wpca-helpers-logging-tasks.php';
-require_once __DIR__ . '/class-wpca-helpers-validation-tasks.php';
+require_once __DIR__ . '/class-wpak-helpers-format-tasks.php';
+require_once __DIR__ . '/class-wpak-helpers-error-tasks.php';
+require_once __DIR__ . '/class-wpak-helpers-logging-tasks.php';
+require_once __DIR__ . '/class-wpak-helpers-validation-tasks.php';
 
 /**
  * Error codes for WPCleanAdmin plugin
  */
-abstract class WPCA_Errors {
+abstract class WPAK_Errors {
     /**
      * 成员说明。
      *

@@ -44,7 +44,7 @@ Admin Kit Chan 是 WordPress 后台清理与优化插件，当前版本 **1.11.2
 - **归档层**：`includes/` 根下的 legacy 类（115 个文件）已于 1.9.12 归档至 `archive/legacy-includes-1.9.12/`，只读且运行期不加载、不引用
 - 目标：清理后台冗余菜单与功能、优化加载性能、增强安全性、提供菜单定制、提供只读数据库概览
 
-**关键边界**：运行期不发送 CSP；GD 缺失时登录验证码钩子不注册，既不显示也不强制校验。2FA user meta 为 `wpca_two_factor_enabled` / `wpca_two_factor_secret`；登录失败计数按 IP + 用户名并使用固定窗口 TTL，验证码 transient 按 IP + 浏览器指纹。数据库管理仅提供数据库体积、transients、孤立 postmeta/termmeta 的只读统计，不含备份、恢复或表优化。
+**关键边界**：运行期不发送 CSP；GD 缺失时登录验证码钩子不注册，既不显示也不强制校验。2FA user meta 为 `wpak_two_factor_enabled` / `wpak_two_factor_secret`；登录失败计数按 IP + 用户名并使用固定窗口 TTL，验证码 transient 按 IP + 浏览器指纹。数据库管理仅提供数据库体积、transients、孤立 postmeta/termmeta 的只读统计，不含备份、恢复或表优化。
 
 ## 4. docs 文档结构（规范与提案已并入）
 
@@ -103,7 +103,7 @@ docs/
 ### 6.2 版本管理
 
 - MAJOR：不兼容的公开 API 变更；MINOR：向后兼容的新功能；PATCH：向后兼容的修复、重构拆分
-- 版本号唯一来源：仓库根 `VERSION`（单行 `MAJOR.MINOR.PATCH`）；插件头 `Version:` 与 `WPCA_VERSION` 为派生声明
+- 版本号唯一来源：仓库根 `VERSION`（单行 `MAJOR.MINOR.PATCH`）；插件头 `Version:` 与 `WPAK_VERSION` 为派生声明
 - 只改 `VERSION`，运行 `php tools/version-sync.php --write` 同步；`php tools/version-sync.php` 校验，CI `version-consistency` 阻断漂移
 - **纯文档/规范变更不提升插件版本**，仅写入 `CHANGELOG.md` 的 `[Unreleased]` 段
 - 完整规范见 [`docs/版本管理规范.md`](docs/版本管理规范.md)；同步清单与发布步骤见 `.github/CONTRIBUTING.md` §9
@@ -129,7 +129,7 @@ docs/
 
 **AI 助手执行要点**：
 
-1. 拆分超 200 行文件用「主类 `require_once` + `use` 任务 trait」或「组合 trait」范式，公开 API 保持不变；函数桩已按分区拆为 `wpca-wordpress-stubs-*.php`（loader 仅 require），引导主文件已降至 200 行以内，**当前无登记排除项**（>200 行 PHP 文件实测为 0）。
+1. 拆分超 200 行文件用「主类 `require_once` + `use` 任务 trait」或「组合 trait」范式，公开 API 保持不变；函数桩已按分区拆为 `wpak-wordpress-stubs-*.php`（loader 仅 require），引导主文件已降至 200 行以内，**当前无登记排除项**（>200 行 PHP 文件实测为 0）。
 2. 类名禁止下划线（autoload 会产生双连字符文件名导致加载失败）。
 3. 本机无全局 PHP 时不得声称测试通过；临时便携运行时位于 `.tmp/php/php.exe`（不入库），可用于本地只读校验，仍以 CI 全绿为最终门禁，提交信息须标注「待 CI/PHP 环境验证」。
 4. 提交后按项目约定执行 `git push origin main` 同步远端。
@@ -137,17 +137,17 @@ docs/
 
 ## 8. 核心功能域
 
-下表按**权威体系的功能域**列出，具体类与状态以 `AdminKitChan/includes/modules/core/classes/class-wpca-module-loader.php` 的实例化清单和 `docs/tasks.md` 为准。
+下表按**权威体系的功能域**列出，具体类与状态以 `AdminKitChan/includes/modules/core/classes/class-wpak-module-loader.php` 的实例化清单和 `docs/tasks.md` 为准。
 
 | 功能域 | 位置 | 说明 |
 |--------|------|------|
 | 核心引导 / 错误处理 | `modules/core/classes/` | `Core`、`Module_Loader`、`Error_Handler`；Core 直接注册 `Security_Headers`、`Security_Hardening`、`Diagnostics_Health` |
 | 设置管理 | `modules/admin/settings/` | 8 Tab：`general` / `menu` / `cleanup` / `performance` / `access` / `security` / `login` / `diagnostics`；其中 7 个 settings section，`menu` 独立渲染；共 32 个字段（Access 7 / Login 7，Security 4） |
-| 诊断 | `modules/core/classes/` | `Diagnostics_Health` 六项规则：`php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open`；报告 transient `wpca_health_report` 缓存 12 小时 |
+| 诊断 | `modules/core/classes/` | `Diagnostics_Health` 六项规则：`php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open`；报告 transient `wpak_health_report` 缓存 12 小时 |
 | 后台功能 | `modules/admin/classes/` | 仪表盘、菜单管理、菜单定制、用户角色、登录相关 |
 | 工具 | `modules/utilities/classes/` | 缓存、助手、资源、i18n |
-| AJAX 处理器 | `includes/ajax/` | 5 个 action：`wpca_save_menu_customizer`、`wpca_reset_menu_customizer`、`wpca_export_menu_customizer`、`wpca_import_menu_customizer`、`wpca_dashboard_stats`；nonce 字段 `_wpnonce`、nonce action `wpca_ajax_nonce`、能力 `manage_options` |
-| 核心函数库 | `includes/wpca-core*-functions.php` | `wpca_get_settings()` 等全局函数 |
+| AJAX 处理器 | `includes/ajax/` | 5 个 action：`wpak_save_menu_customizer`、`wpak_reset_menu_customizer`、`wpak_export_menu_customizer`、`wpak_import_menu_customizer`、`wpak_dashboard_stats`；nonce 字段 `_wpnonce`、nonce action `wpak_ajax_nonce`、能力 `manage_options` |
+| 核心函数库 | `includes/wpak-core*-functions.php` | `wpak_get_settings()` 等全局函数 |
 
 ## 9. 重要链接
 
