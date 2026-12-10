@@ -31,7 +31,7 @@ foreach ( $wpak_options as $wpak_option ) {
 // Remove any remaining plugin options, transients and their timeouts.
 global $wpdb;
 
-$wpak_like       = $wpdb->esc_like( 'wpak_' ) . '%';
+$wpak_like        = $wpdb->esc_like( 'wpak_' ) . '%';
 $wpak_legacy_like = $wpdb->esc_like( 'wpca_' ) . '%';
 
 $wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s", $wpak_like, $wpak_legacy_like ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery

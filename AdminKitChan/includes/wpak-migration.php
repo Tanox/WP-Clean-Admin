@@ -71,7 +71,7 @@ function wpak_migrate_rename_options( $wpdb ) {
         }
 
         foreach ( $names as $old_name ) {
-            $new_name = $new_prefix . substr( $old_name, strlen( $old_prefix ) );
+            $new_name  = $new_prefix . substr( $old_name, strlen( $old_prefix ) );
             $option_id = $wpdb->get_var( $wpdb->prepare( "SELECT option_id FROM {$wpdb->options} WHERE option_name = %s", $old_name ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 
             if ( ! $option_id ) {
