@@ -11,8 +11,8 @@ Admin Kit Chan 是一个开源的 WordPress 后台清理、菜单管理与安全
 - [配置说明](Configuration)
 - [常见问题](FAQ)
 - [故障排除](Troubleshooting)
-- [GitHub 仓库](https://github.com/sutchan/WP-Clean-Admin)
-- [Releases](https://github.com/sutchan/WP-Clean-Admin/releases)
+- [GitHub 仓库](https://github.com/sutchan/Admin-Kit-Chan)
+- [Releases](https://github.com/sutchan/Admin-Kit-Chan/releases)
 
 ## 项目定位
 

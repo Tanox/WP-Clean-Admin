@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Admin Kit Chan
- * Plugin URI: https://github.com/sutchan/WP-Clean-Admin
+ * Plugin URI: https://github.com/sutchan/Admin-Kit-Chan
  * Description: A comprehensive WordPress admin cleanup and optimization plugin
  * Version: 1.11.2
  * Author: Tanox

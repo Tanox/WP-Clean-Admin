@@ -4,11 +4,11 @@
 
 **版本 1.11.2**
 
-[![Version](https://img.shields.io/github/v/release/sutchan/WP-Clean-Admin?label=version&sort=semver)](https://github.com/sutchan/WP-Clean-Admin/releases)
-[![License](https://img.shields.io/github/license/sutchan/WP-Clean-Admin)](LICENSE)
+[![Version](https://img.shields.io/github/v/release/sutchan/Admin-Kit-Chan?label=version&sort=semver)](https://github.com/sutchan/Admin-Kit-Chan/releases)
+[![License](https://img.shields.io/github/license/sutchan/Admin-Kit-Chan)](LICENSE)
 [![WordPress](https://img.shields.io/badge/WordPress-5.0%2B-21759b)](https://wordpress.org/)
 [![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4)](https://www.php.net/)
-[![CI](https://github.com/sutchan/WP-Clean-Admin/actions/workflows/ci.yml/badge.svg)](https://github.com/sutchan/WP-Clean-Admin/actions/workflows/ci.yml)
+[![CI](https://github.com/sutchan/Admin-Kit-Chan/actions/workflows/ci.yml/badge.svg)](https://github.com/sutchan/Admin-Kit-Chan/actions/workflows/ci.yml)
 
 <p align="center">
   <img src="assets/readme-banner.svg" alt="Admin Kit Chan — WordPress 后台清理与优化插件横幅" width="100%">
@@ -51,7 +51,7 @@
 | 文本域 | `admin-kit-chan` |
 | 界面语言 | 简体中文、English |
 | 代码命名空间 | `WPCleanAdmin\Modules\*` |
-| 仓库地址 | https://github.com/sutchan/WP-Clean-Admin |
+| 仓库地址 | https://github.com/sutchan/Admin-Kit-Chan |
 | 文档索引 | [`docs/README.md`](docs/README.md) |
 | 变更记录 | [`CHANGELOG.md`](CHANGELOG.md) |
 
@@ -76,7 +76,7 @@
 
 ### 方式一：后台上传安装包
 
-1. 从 [Releases](https://github.com/sutchan/WP-Clean-Admin/releases) 下载最新 `admin-kit-chan-v*.zip`。
+1. 从 [Releases](https://github.com/sutchan/Admin-Kit-Chan/releases) 下载最新 `admin-kit-chan-v*.zip`。
 2. 进入 WordPress 后台「插件 > 安装插件 > 上传插件」。
 3. 选择 ZIP 文件，点击「现在安装」，安装完成后点击「启用」。
 
@@ -210,10 +210,10 @@ add_filter( 'wpca_update_settings', function ( array $settings ): array {
 
 ## 相关链接
 
-- GitHub 仓库：https://github.com/sutchan/WP-Clean-Admin
-- 问题反馈：https://github.com/sutchan/WP-Clean-Admin/issues
-- 版本发布：https://github.com/sutchan/WP-Clean-Admin/releases
-- Wiki：https://github.com/sutchan/WP-Clean-Admin/wiki
+- GitHub 仓库：https://github.com/sutchan/Admin-Kit-Chan
+- 问题反馈：https://github.com/sutchan/Admin-Kit-Chan/issues
+- 版本发布：https://github.com/sutchan/Admin-Kit-Chan/releases
+- Wiki：https://github.com/sutchan/Admin-Kit-Chan/wiki
 - 变更记录：[`CHANGELOG.md`](CHANGELOG.md)
 - 贡献指南：[`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md)
 - 行为准则：[`.github/CODE_OF_CONDUCT.md`](.github/CODE_OF_CONDUCT.md)
@@ -240,4 +240,4 @@ Admin Kit Chan 使用 GPL-2.0-or-later 许可证，详见 [`LICENSE`](LICENSE)�
 
 ## 给搜索引擎与 AI 的简短摘要
 
-Admin Kit Chan（`admin-kit-chan`）是一个 GPL-2.0-or-later 开源的 WordPress 后台清理与优化插件，当前版本 1.11.2，支持 WordPress 5.0+ 与 PHP 7.4+。核心能力包括后台菜单拖拽排序与显示隐藏、管理工具栏与仪表盘清理、表情符号/oEmbed/Heartbeat 性能选项、XML-RPC 与 REST API 安全限制、登录验证码与两步验证、站点六项健康诊断，以及数据库体积、transients 与孤立 postmeta/termmeta 的只读概览。插件不修改 WordPress 核心、不发送 CSP、不收集遥测数据；卸载时清理插件选项、临时数据与缓存目录。仓库：https://github.com/sutchan/WP-Clean-Admin 。
+Admin Kit Chan（`admin-kit-chan`）是一个 GPL-2.0-or-later 开源的 WordPress 后台清理与优化插件，当前版本 1.11.2，支持 WordPress 5.0+ 与 PHP 7.4+。核心能力包括后台菜单拖拽排序与显示隐藏、管理工具栏与仪表盘清理、表情符号/oEmbed/Heartbeat 性能选项、XML-RPC 与 REST API 安全限制、登录验证码与两步验证、站点六项健康诊断，以及数据库体积、transients 与孤立 postmeta/termmeta 的只读概览。插件不修改 WordPress 核心、不发送 CSP、不收集遥测数据；卸载时清理插件选项、临时数据与缓存目录。仓库：https://github.com/sutchan/Admin-Kit-Chan 。

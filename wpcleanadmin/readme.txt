@@ -25,7 +25,7 @@ Admin Kit Chan helps you keep your WordPress dashboard fast, clean and secure:
 = Contribute =
 
 Development and issue tracking take place on GitHub:
-https://github.com/sutchan/WP-Clean-Admin
+https://github.com/sutchan/Admin-Kit-Chan
 
 == Installation ==
 
@@ -79,7 +79,7 @@ plugin is uninstalled.
 * Docs: clarified that database management is read-only dashboard statistics; no backup, restore or table optimization is provided.
 
 For older releases and the full changelog, see CHANGELOG.md in the plugin repository:
-https://github.com/sutchan/WP-Clean-Admin/blob/main/CHANGELOG.md
+https://github.com/sutchan/Admin-Kit-Chan/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
 

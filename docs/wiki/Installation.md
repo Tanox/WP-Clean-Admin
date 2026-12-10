@@ -14,7 +14,7 @@
 
 ## 后台上传
 
-1. 从 [Releases](https://github.com/sutchan/WP-Clean-Admin/releases) 下载 `admin-kit-chan-v1.11.2.zip`。
+1. 从 [Releases](https://github.com/sutchan/Admin-Kit-Chan/releases) 下载 `admin-kit-chan-v1.11.2.zip`。
 2. 进入 WordPress 后台「插件 > 安装插件 > 上传插件」。
 3. 选择 ZIP，点击「现在安装」，完成后点击「启用」。
 4. 进入「设置 > Clean Admin / 后台优化」。

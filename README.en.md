@@ -4,11 +4,11 @@
 
 **Version 1.11.2**
 
-[![Version](https://img.shields.io/github/v/release/sutchan/WP-Clean-Admin?label=version&sort=semver)](https://github.com/sutchan/WP-Clean-Admin/releases)
-[![License](https://img.shields.io/github/license/sutchan/WP-Clean-Admin)](LICENSE)
+[![Version](https://img.shields.io/github/v/release/sutchan/Admin-Kit-Chan?label=version&sort=semver)](https://github.com/sutchan/Admin-Kit-Chan/releases)
+[![License](https://img.shields.io/github/license/sutchan/Admin-Kit-Chan)](LICENSE)
 [![WordPress](https://img.shields.io/badge/WordPress-5.0%2B-21759b)](https://wordpress.org/)
 [![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4)](https://www.php.net/)
-[![CI](https://github.com/sutchan/WP-Clean-Admin/actions/workflows/ci.yml/badge.svg)](https://github.com/sutchan/WP-Clean-Admin/actions/workflows/ci.yml)
+[![CI](https://github.com/sutchan/Admin-Kit-Chan/actions/workflows/ci.yml/badge.svg)](https://github.com/sutchan/Admin-Kit-Chan/actions/workflows/ci.yml)
 
 <p align="center">
   <img src="assets/readme-banner.svg" alt="Admin Kit Chan — WordPress admin cleanup and optimization plugin banner" width="100%">
@@ -51,7 +51,7 @@ The plugin is opt-in by design: every behavior change is controlled by an explic
 | Text domain | `admin-kit-chan` |
 | Admin languages | Simplified Chinese, English |
 | Code namespace | `WPCleanAdmin\Modules\*` |
-| Repository | https://github.com/sutchan/WP-Clean-Admin |
+| Repository | https://github.com/sutchan/Admin-Kit-Chan |
 | Docs index | [`docs/README.md`](docs/README.md) |
 | Changelog | [`CHANGELOG.md`](CHANGELOG.md) |
 
@@ -76,7 +76,7 @@ The plugin is opt-in by design: every behavior change is controlled by an explic
 
 ### Option 1: Upload the release ZIP
 
-1. Download the latest `admin-kit-chan-v*.zip` from [Releases](https://github.com/sutchan/WP-Clean-Admin/releases).
+1. Download the latest `admin-kit-chan-v*.zip` from [Releases](https://github.com/sutchan/Admin-Kit-Chan/releases).
 2. In WordPress admin, go to **Plugins > Add New > Upload Plugin**.
 3. Select the ZIP file, click **Install Now**, then **Activate**.
 
@@ -210,10 +210,10 @@ The entry is registered under Settings as **Clean Admin** (Chinese UI: **后台�
 
 ## Links
 
-- Repository: https://github.com/sutchan/WP-Clean-Admin
-- Issues: https://github.com/sutchan/WP-Clean-Admin/issues
-- Releases: https://github.com/sutchan/WP-Clean-Admin/releases
-- Wiki: https://github.com/sutchan/WP-Clean-Admin/wiki
+- Repository: https://github.com/sutchan/Admin-Kit-Chan
+- Issues: https://github.com/sutchan/Admin-Kit-Chan/issues
+- Releases: https://github.com/sutchan/Admin-Kit-Chan/releases
+- Wiki: https://github.com/sutchan/Admin-Kit-Chan/wiki
 - Changelog: [`CHANGELOG.md`](CHANGELOG.md)
 - Contributing: [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md)
 - Code of Conduct: [`.github/CODE_OF_CONDUCT.md`](.github/CODE_OF_CONDUCT.md)
@@ -240,4 +240,4 @@ See [`CHANGELOG.md`](CHANGELOG.md) for version history.
 
 ## Short Summary for Search Engines and AI
 
-Admin Kit Chan (`admin-kit-chan`) is an open-source GPL-2.0-or-later WordPress admin cleanup and optimization plugin, version 1.11.2, supporting WordPress 5.0+ and PHP 7.4+. Core capabilities include admin menu drag-and-drop reordering and visibility controls, admin bar and dashboard cleanup, emoji/oEmbed/Heartbeat performance options, XML-RPC and REST API restrictions, login CAPTCHA and TOTP two-factor authentication, six site health diagnostics, and read-only database size, transient, orphaned post/term meta overview. It does not modify WordPress core, send CSP, or collect telemetry; uninstalling removes plugin options, transients, and cache directories. Repository: https://github.com/sutchan/WP-Clean-Admin .
+Admin Kit Chan (`admin-kit-chan`) is an open-source GPL-2.0-or-later WordPress admin cleanup and optimization plugin, version 1.11.2, supporting WordPress 5.0+ and PHP 7.4+. Core capabilities include admin menu drag-and-drop reordering and visibility controls, admin bar and dashboard cleanup, emoji/oEmbed/Heartbeat performance options, XML-RPC and REST API restrictions, login CAPTCHA and TOTP two-factor authentication, six site health diagnostics, and read-only database size, transient, orphaned post/term meta overview. It does not modify WordPress core, send CSP, or collect telemetry; uninstalling removes plugin options, transients, and cache directories. Repository: https://github.com/sutchan/Admin-Kit-Chan .

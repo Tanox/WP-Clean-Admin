@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Repository SEO/GEO check for sutchan/WP-Clean-Admin.
+"""Repository SEO/GEO check for sutchan/Admin-Kit-Chan.
 
 Usage:
-  python tools/repo_seo_check.py --owner sutchan --repo WP-Clean-Admin \
+  python tools/repo_seo_check.py --owner sutchan --repo Admin-Kit-Chan \
     --output docs/seo-after-20261207.json
 
 Exit code 0 means every check passed. GITHUB_TOKEN is optional but raises the
@@ -23,7 +23,7 @@ from repo_seo_lib import run
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--owner", default="sutchan")
-    parser.add_argument("--repo", default="WP-Clean-Admin")
+    parser.add_argument("--repo", default="Admin-Kit-Chan")
     parser.add_argument("--token", default=os.getenv("GITHUB_TOKEN"))
     parser.add_argument("--output", default="")
     args = parser.parse_args()

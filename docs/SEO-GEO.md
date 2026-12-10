@@ -2,7 +2,7 @@
 
 > **适用基线**：1.11.2　|　**更新日期**：2026-12-10　|　**状态**：进行中（Wiki 首页初始化待 GitHub 网页端）
 
-本文记录 `sutchan/WP-Clean-Admin` 仓库页面的搜索引擎优化（SEO）与生成式引擎优化（GEO）基线、实际改动、验收口径和可重复执行的检查方法。
+本文记录 `sutchan/Admin-Kit-Chan` 仓库页面的搜索引擎优化（SEO）与生成式引擎优化（GEO）基线、实际改动、验收口径和可重复执行的检查方法。
 > §2–§5、§8 中标注 2026-12-07 的观测值是当时的历史快照，不追溯改写；当前版本以根 `VERSION` 与 `CHANGELOG.md` 为准，开发规范以 [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) 为准。
 
 ## 1. 目标与边界
@@ -36,10 +36,10 @@
 
 | 项目 | 当前状态 | 验证方式 |
 |------|----------|----------|
-| 仓库名称 | 保留 `WP-Clean-Admin`，避免破坏链接与发布流程 | GitHub API `name` |
+| 仓库名称 | `Admin-Kit-Chan`（2026-12-10 由 `WP-Clean-Admin` 改名，旧地址由 GitHub 重定向） | GitHub API `name` |
 | 仓库描述 | 中英双语，覆盖 WordPress、后台清理、菜单管理、性能、安全、XML-RPC/REST、诊断 | GitHub API `description` |
-| Topics | 20 个：`wordpress`、`wordpress-plugin`、`dashboard`、`php`、`wordpress-admin`、`diagnostics`、`menu-manager`、`admin-cleanup`、`admin-bar`、`admin-menu`、`gpl-2`、`login-security`、`rest-api`、`site-health`、`two-factor-authentication`、`wp-admin`、`xml-rpc`、`database`、`performance`、`security` | GitHub API `/topics` |
-| Homepage | `https://github.com/sutchan/WP-Clean-Admin#readme`，HTTP 可访问 | 检查脚本 `homepage_live` |
+| Topics | 20 个：`wordpress`、`wordpress-plugin`、`dashboard`、`php`、`wordpress-admin`、`diagnostics`、`menu-manager`、`admin-cleanup`、`admin-bar`、`admin-menu`、`admin-kit-chan`、`login-security`、`rest-api`、`site-health`、`two-factor-authentication`、`wp-admin`、`xml-rpc`、`database`、`performance`、`security` | GitHub API `/topics` |
+| Homepage | `https://github.com/sutchan/Admin-Kit-Chan#readme`，HTTP 可访问 | 检查脚本 `homepage_live` |
 | Wiki | `has_wiki=true`；内容源 `docs/wiki/` 已就绪，首页需网页端初始化 | GitHub API + 本地文件 |
 | README.md | 16 个二级章节：目录、项目简介、项目速览、核心功能、安装、快速上手、使用示例、兼容性、FAQ、开发者文档、安全、链接、许可证、原型、更新日志、AI 摘要 | 本地统计 + 检查脚本 |
 | README.en.md | 与中文镜像对齐，同样包含 16 个二级章节 | 本地统计 |
@@ -53,11 +53,13 @@
 
 ## 4. 仓库名称决策
 
-仓库名称保留 `WP-Clean-Admin`，不执行改名。原因：
+2026-12-10 前，仓库名称为 `WP-Clean-Admin`（旧插件 brand 的遗留），本方案当时选择不改名。插件更名为 Admin Kit Chan（slug `admin-kit-chan`）后，仓库名与品牌、slug、Composer 包名、CI 打包目录不一致的问题必须收口，因此执行了改名：
 
-- 名称已包含 `WP`、`Clean`、`Admin` 三个核心检索词，与插件品牌、插件 slug、文档和 Release 资产一致。
-- 改名会改变远端地址、徽章链接、Release 下载地址、Wiki 地址和外部引用，短期收益低于链接断裂风险。
-- 检索意图的补充主要通过 description、Topics、README 首屏与 `llms.txt` 完成，而不是依赖仓库名堆词。
+- 新名称 `Admin-Kit-Chan`：仓库页标题、Open Graph 标题、clone 地址与 Release 下载地址统一带品牌词；slug 层面（`admin-kit-chan`）由插件、文本域与文档承担检索词。
+- 旧地址 `https://github.com/sutchan/WP-Clean-Admin` 由 GitHub 自动重定向，历史链接（`CHANGELOG.md`、`docs/archive/`、`docs/releases/`）不追溯改写。
+- About 区同步更新：description 前置品牌名，Homepage 由已失效的 `wpca.appti.cn` 改为仓库 README 锚点 `https://github.com/sutchan/Admin-Kit-Chan#readme`。
+- Topics 增加 `admin-kit-chan`，受 GitHub 20 个上限限制移除低检索价值的 `gpl-2`（许可证已在 README、`composer.json` 与 `readme.txt` 中声明）。
+- 仓库可见性、协作设置与发布流程不变；本地 `origin` 已指向新地址。
 
 ## 5. 改动清单
 
@@ -70,7 +72,8 @@
 - `tools/repo_seo_check.py` + `tools/repo_seo_lib.py`：通过 GitHub REST API 检查仓库元数据、README 结构、社区文件、Release 说明与 GEO 文件。
 - `tools/version-sync-declarations.php`：把 `README.md` / `README.en.md` / `CITATION.cff` / `llms.txt` 的版本展示纳入版本一致性门禁。
 - `.github/CONTRIBUTING.md` / `.github/SECURITY.md` / `.github/SUPPORT.md`：刷新适用基线与支持版本表。
-- GitHub 远端：description、topics、homepage、has_wiki 已通过 REST API 更新；Release body 已更新。
+- GitHub 远端：仓库名改为 `Admin-Kit-Chan`，description、topics、homepage、has_wiki 已通过 REST API 更新；Release body 已更新。
+- 仓库内引用：`README*`、`AGENTS.md`、`CITATION.cff`、`index.html`、`llms.txt`、`docs/wiki/*`、`docs/specs/*`、`.github/*`、插件头 `Plugin URI`、`readme.txt`、语言包 `Report-Msgid-Bugs-To` 与 `tools/repo_seo_*.py` 默认仓库名统一为新地址。
 
 ## 6. 面向生成式引擎的内容结构
 
@@ -80,7 +83,7 @@
 - 中文显示名：后台优化
 - 别名：`admin-kit-chan`、Admin Kit Chan WordPress plugin、WordPress 后台清理插件
 - 实体类型：WordPress admin cleanup and optimization plugin
-- 仓库：`https://github.com/sutchan/WP-Clean-Admin`
+- 仓库：`https://github.com/sutchan/Admin-Kit-Chan`
 - 版本：1.11.2
 - 许可证：GPL-2.0-or-later
 - 运行环境：WordPress 5.0+、PHP 7.4+、MySQL 5.6+
@@ -118,7 +121,7 @@ GitHub 会剥离 README 中的 `<script>`，因此不在 README 内联 JSON-LD�
   "operatingSystem": "WordPress 5.0+, PHP 7.4+",
   "softwareVersion": "1.11.2",
   "license": "https://spdx.org/licenses/GPL-2.0-or-later.html",
-  "url": "https://github.com/sutchan/WP-Clean-Admin",
+  "url": "https://github.com/sutchan/Admin-Kit-Chan",
   "description": "WordPress admin cleanup, menu management, performance, security hardening and diagnostics plugin."
 }
 ```
@@ -128,7 +131,7 @@ GitHub 会剥离 README 中的 `<script>`，因此不在 README 内联 JSON-LD�
 ### 7.1 远端检查（推送后）
 
 ```bash
-python tools/repo_seo_check.py --owner sutchan --repo WP-Clean-Admin \
+python tools/repo_seo_check.py --owner sutchan --repo Admin-Kit-Chan \
   --output docs/seo-after-20261207.json
 ```
 
@@ -162,12 +165,14 @@ python tools/repo_seo_check.py --owner sutchan --repo WP-Clean-Admin \
 
 ### 7.4 社交预览验证
 
-GitHub 没有公开 social preview 上传 API。需打开 `https://github.com/sutchan/WP-Clean-Admin/settings`，在 Social preview 中上传 `assets/social-preview.jpg`。上传后已通过仓库页面 `og:image` 校验：返回 1280×640、148,992 字节，SHA256 与本地 `assets/social-preview.jpg` 一致。可用 Slack / X / LinkedIn 分享预览或第三方 OG 调试器复核；平台可能缓存旧图，需等待刷新或手动 Scrape Again。
+GitHub 没有公开 social preview 上传 API。需打开 `https://github.com/sutchan/Admin-Kit-Chan/settings`，在 Social preview 中上传 `assets/social-preview.jpg`。上传后已通过仓库页面 `og:image` 校验：返回 1280×640、148,992 字节，SHA256 与本地 `assets/social-preview.jpg` 一致。可用 Slack / X / LinkedIn 分享预览或第三方 OG 调试器复核；平台可能缓存旧图，需等待刷新或手动 Scrape Again。
 
 ## 8. 效果评估口径
 
 | 指标 | 优化前 | 当前实测 | 目标 |
 |------|--------|----------|------|
+| 仓库名称 | `WP-Clean-Admin`（旧品牌） | `Admin-Kit-Chan` | 与插件品牌一致、可被检索 |
+| Homepage | `wpca.appti.cn`（DNS 已失效） | 仓库 README 锚点，HTTP 可访问 | 可访问、无失效域名 |
 | About 描述 | 中文旧文案，无英文功能词 | 中英双语，含核心功能词 | 无乱码、含核心功能词 |
 | Topics | 9 | 20 | ≥ 12 且覆盖核心能力 |
 | README.md 结构 | 无目录/速览/FAQ/链接区 | 16 个二级章节，含速览/FAQ/链接/AI 摘要 | 含目录、速览、安装、FAQ、链接、AI 摘要 |
@@ -199,3 +204,4 @@ GitHub 没有公开 social preview 上传 API。需打开 `https://github.com/su
 | `README.en.md` | 1.10.1 | 英文镜像同步 |
 | `docs/SEO-GEO.md` | 1.10.7 | 复核当前版本基线、中文显示名与社区规范入口；1.10.1 行为历史快照 |
 | `docs/SEO-GEO.md` | 1.11.2 | 同步 Admin Kit Chan / admin-kit-chan 与 1.11.2 验证基线；1.10.7 及更早为历史快照 |
+| `docs/SEO-GEO.md` | 1.11.2 | 记录 GitHub 仓库改名 `Admin-Kit-Chan`、About/Homepage/Topics 更新与仓库内链接同步 |

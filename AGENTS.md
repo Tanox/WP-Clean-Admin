@@ -151,11 +151,11 @@ docs/
 
 ## 9. 重要链接
 
-- GitHub: https://github.com/sutchan/WP-Clean-Admin
+- GitHub: https://github.com/sutchan/Admin-Kit-Chan
 - 开发规范: [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md)
 - 文档索引: [`docs/README.md`](docs/README.md)
 - 任务清单: [`docs/tasks.md`](docs/tasks.md)
-- 规范与提案: https://github.com/sutchan/WP-Clean-Admin/tree/main/docs/specs
+- 规范与提案: https://github.com/sutchan/Admin-Kit-Chan/tree/main/docs/specs
 - 提交规范: [`docs/插件提交规范.md`](docs/插件提交规范.md)（提交包、`readme.txt` 元数据、命名政策、Plugin Check 处置口径）
 - WordPress.org: 自动发布流水线已就绪（opt-in，待首次人工提交/审核与 SVN 凭据）
 

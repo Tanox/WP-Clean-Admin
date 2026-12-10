@@ -1,7 +1,7 @@
 # Admin Kit Chan 贡献与开发规范
 
 > **状态**：权威（本项目开发规范的唯一来源）　|　**适用基线**：1.11.2　|　**生效日期**：2026-12-10
-> **维护者**：Tanox　|　**仓库**：https://github.com/sutchan/WP-Clean-Admin
+> **维护者**：Tanox　|　**仓库**：https://github.com/sutchan/Admin-Kit-Chan
 
 本文档定义 Admin Kit Chan 的编码风格、命名约定、目录组织、提交信息格式、分支管理、代码审查流程、测试、版本管理与发布流程。**所有贡献者（含 AI 助手）在修改代码或文档前必须阅读本文**。
 

@@ -14,10 +14,10 @@
 
 中文显示名为「后台优化」，英文品牌为 Admin Kit Chan；设置入口为「设置 > Clean Admin / 后台优化」。页面内容与 1.11.2 代码事实保持一致。
 
-GitHub Wiki 是独立 Git 仓库，且 REST API 不提供“创建首页”端点。仓库启用 Wiki 后，需要先在网页端创建任意首页，之后才能通过 `sutchan/WP-Clean-Admin.wiki.git` 克隆、提交并推送本目录内容。发布步骤：
+GitHub Wiki 是独立 Git 仓库，且 REST API 不提供“创建首页”端点。仓库启用 Wiki 后，需要先在网页端创建任意首页，之后才能通过 `sutchan/Admin-Kit-Chan.wiki.git` 克隆、提交并推送本目录内容。发布步骤：
 
 ```bash
-git clone https://github.com/sutchan/WP-Clean-Admin.wiki.git wiki
+git clone https://github.com/sutchan/Admin-Kit-Chan.wiki.git wiki
 cp docs/wiki/*.md wiki/
 cd wiki
 git add .

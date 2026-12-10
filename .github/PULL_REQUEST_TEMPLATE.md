@@ -1,5 +1,5 @@
 <!-- 请填写以下 PR 描述，标题遵循 `<type>: <描述>` 格式；适用基线 1.11.2 -->
-<!-- 完整流程与自检清单见 CONTRIBUTING.md §7（https://github.com/sutchan/WP-Clean-Admin/blob/main/.github/CONTRIBUTING.md），分支约定见 §6 -->
+<!-- 完整流程与自检清单见 CONTRIBUTING.md §7（https://github.com/sutchan/Admin-Kit-Chan/blob/main/.github/CONTRIBUTING.md），分支约定见 §6 -->
 
 ## 变更总结
 
