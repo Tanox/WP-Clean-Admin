@@ -149,8 +149,8 @@ jobs:
   plugin-check:
     name: WordPress Plugin Check
     runs-on: ubuntu-latest
-    # Blocking gate: ERROR baseline is 0 (2026-12-09). Remaining findings are the
-    # two `trademarked_term` WARNINGs tracked in docs/插件提交规范.md §4.
+    # Blocking gate: packaged plugin baseline is 0 ERROR / 0 WARNING under
+    # Plugin Check 2.2.0 (baseline and inline ignores: docs/插件提交规范.md §5.2/§5.3).
     steps:
       - name: Checkout
         uses: actions/checkout@v4
