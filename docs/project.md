@@ -305,7 +305,7 @@ docs/
 - `composer.json` 的 PSR-4 声明 `WPCleanAdmin\ => includes/` 仅用于开发工具，运行时以插件自带 autoloader 为准
 
 ### 测试
-- 编写单元测试；覆盖率门禁阈值 70%，1.11.2 实测 29.53%（1166/3949）为非阻塞基线（见 `docs/tasks.md` 的 VERIFY-005 / TASK-DOC-012A）
+- 编写单元测试；覆盖率门禁阈值 70%，2.0.0 实测 29.78%（1201/4033）为非阻塞基线（见 `docs/tasks.md` 的 VERIFY-005 / TASK-DOC-012A）
 - 提交前运行 `composer test`、`composer phpcs` 与全量 `php -l`
 - 本机无 PHP 运行时不得声称测试通过，须标注「待 CI/PHP 环境验证」
 

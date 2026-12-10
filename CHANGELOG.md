@@ -20,7 +20,7 @@
 - docs: 同步 1.11.2 更名后的现行文档、开发规范、社区模板、项目介绍页与 AI/引用元数据；移除已删除 `prototype/` 的现行引用
 - docs: 修正文档索引与任务清单中的旧版本、旧任务数与覆盖率口径；合并重复的 `1.11.1` 变更段落
 - docs: 全量核对现行文档（91 份），把适用基线统一到 1.11.2，修正旧门禁数字（108/431、147/0、151/0、29.53%）、八 Tab / 7 section 口径、OpenAPI 版本、SEO/Wiki 与社区模板版本；历史归档与版本控制表旧行保留
-- docs: 修正 `docs/project.md` 的现行事实——品牌与入口改为 Admin Kit Chan / `admin-kit-chan.php`、覆盖率基线改为 29.53%（1166/3949）、目录树标注 1.11.2；把「清理 / 资源管理 / 重置」模块改写为实际能力并显式标注未实现的数据库、媒体、评论、cron、短代码清理与 CSS/JS 合并；`docs/installation-guide.en.md` 的 six tabs 改为 eight tabs，`docs/README.md` 与 `docs/README.en.md` 补登 `video-tutorial.md`，`developer-guide` 规范移除已删除的 `prototype/` 引用
+- docs: 修正 `docs/project.md` 的现行事实——品牌与入口改为 Admin Kit Chan / `admin-kit-chan.php`、覆盖率基线改为 2.0.0 实测 29.78%（1201/4033）、目录树标注当前版本；把「清理 / 资源管理 / 重置」模块改写为实际能力并显式标注未实现的数据库、媒体、评论、cron、短代码清理与 CSS/JS 合并；`docs/installation-guide.en.md` 的 six tabs 改为 eight tabs，`docs/README.md` 与 `docs/README.en.md` 补登 `video-tutorial.md`，`developer-guide` 规范移除已删除的 `prototype/` 引用
 
 ### 变更（Changed）
 

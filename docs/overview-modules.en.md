@@ -103,8 +103,8 @@
 | OPT-001~012 | Fixed | See [`optimizations.en.md`](optimizations.en.md) |
 | DOC-010A | Implemented | Dashboard stats filled asynchronously via `wp_ajax_wpak_dashboard_stats` (not a residual item) |
 | `permissions.restrict_features` | Completed | Fields and defaults added in 1.10.7; hooks `user_has_cap` only when enabled, off by default |
-| PHPCS gate | Blocking | 1.11.2 verified 147 files / 0 violations |
-| Coverage gate | Below target (non-blocking) | 29.53% (1166/3949 statements) < 70%; see VERIFY-005 / TASK-DOC-012A |
+| PHPCS gate | Blocking | 1.11.2 verified 149 files / 0 violations |
+| Coverage gate | Below target (non-blocking) | 29.78% (1201/4033 statements) < 70%; see VERIFY-005 / TASK-DOC-012A |
 | Real-site verification | Partially open | VERIFY-001~004 archived; VERIFY-006/008/009 still require the target environments |
 
 ## 9. Document version control

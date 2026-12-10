@@ -256,7 +256,7 @@ class Dashboard {
 ### 7.1 提交前自检清单（必须逐项确认）
 
 - [ ] `cd AdminKitChan && composer test` 通过（2.0.0 基线 109 tests / 435 assertions；无全局 PHP 时可用临时 `.tmp/php/php.exe`，不可用时标注「待 CI/PHP 环境验证」）
-- [ ] `composer phpcs` 无新增错误（2.0.0 基线 150 文件 0 违规）
+- [ ] `composer phpcs` 无新增错误（2.0.0 基线 149 文件 0 违规）
 - [ ] 全量 PHP 语法检查：`find AdminKitChan tools -name '*.php' -print0 | xargs -0 -n1 php -l`（2.0.0 基线 153 文件 0 失败，排除 `vendor/`）
 - [ ] JS 语法检查：`node --check`（2.0.0 基线 6 文件 0 失败）
 - [ ] 新增/修改的 PHP 文件 ≤ 200 行（当前登记排除项为 0）
@@ -272,7 +272,7 @@ class Dashboard {
 1. 从 `main` 创建短分支，按 §5 提交。
 2. 推送分支并创建 PR，**标题遵循 `<type>: <描述>`**，填写 `.github/PULL_REQUEST_TEMPLATE.md`（变更总结、动机、类型、测试说明）。
 3. CI 自动运行 `.github/workflows/ci.yml`：`php-lint`（PHP 8.1）、`phpcs`、`phpunit`（PHP 7.4/8.0/8.1/8.2/8.3 矩阵）；`main` 上全部 job 成功后由 `.github/workflows/release.yml` 自动发布 Release（见 §9.4）。
-   > `phpcs` 与 `plugin-check` 均为阻塞门禁（2.0.0 本地 PHPCS 150 文件 0 违规、Plugin Check 0 ERROR）；`coverage` 仍为非阻塞基线（29.53%），达标后再转阻塞。
+   > `phpcs` 与 `plugin-check` 均为阻塞门禁（2.0.0 本地 PHPCS 149 文件 0 违规、Plugin Check 0 ERROR）；`coverage` 仍为非阻塞基线（29.78%），达标后再转阻塞。
 4. 审查者核对 §7.1 清单，重点关注：公开 API 兼容性、安全基线、与 `docs/specs/` 对应功能规范的一致性、文档同步。
 5. 至少一名维护者批准后合并到 `main`；合并后删除来源分支并 `git push origin main`（若为直推则跳过 PR 步骤）。
 6. 功能变更需在 `CHANGELOG.md` 追加条目；破坏性变更须同步 `docs/` 规范并提升 MAJOR。
