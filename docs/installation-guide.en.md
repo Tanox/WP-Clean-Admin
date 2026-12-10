@@ -35,7 +35,7 @@
 
 1. Recommended: download `admin-kit-chan.zip` from GitHub Releases (published automatically by `release.yml` once CI is green).
 2. Development/testing: check out the `main` branch and run `composer install --no-dev` inside `AdminKitChan/` (requires a local PHP/Composer setup).
-3. Validation: confirm the package contains `admin-kit-chan.php` (`Version: 1.11.2`), `includes/autoload.php`, `includes/modules/` and `uninstall.php`. A package missing any of these is incomplete.
+3. Validation: confirm the package contains `admin-kit-chan.php` (`Version: 2.0.0`), `includes/autoload.php`, `includes/modules/` and `uninstall.php`. A package missing any of these is incomplete.
 
 ## 3. Standard Installation
 
@@ -128,7 +128,7 @@ sequenceDiagram
 | Staging | Same-version Release zip as production | Copy production configuration with sensitive data redacted; enable diagnostics `show_warnings` | Same PHP/WP version as production; `#wpak-health-notice` respects severity filters |
 | Production (single site) | Release zip uploaded through the admin | Enable only verified switches; `WP_DEBUG=false` | First-screen performance, login flow, REST/captcha behaviour, site-level backup/restore process run by operations tools |
 | Production (multisite) | Network activation or per-site activation | `Helpers::is_network_activated()` provides network-activation detection; settings are stored per site | Each site's `wpak_settings` is independent; verify roles and menu customization per site; do not assume network-wide unified settings |
-| CI | `composer install` + `composer test/phpstan/phpcs` | Uses `phpunit.xml.dist` / `phpstan.neon.dist` / `phpcs.xml.dist` | 1.11.2 gate record is in §6; `Coverage Gate` remains a non-blocking baseline |
+| CI | `composer install` + `composer test/phpstan/phpcs` | Uses `phpunit.xml.dist` / `phpstan.neon.dist` / `phpcs.xml.dist` | 2.0.0 gate record is in §6; `Coverage Gate` remains a non-blocking baseline |
 
 > Always use the same package version across environments; configuration differences are managed through WordPress options rather than environment-variable branches in code.
 
@@ -145,7 +145,7 @@ sequenceDiagram
 | Diagnostics checks | Open the Diagnostics tab | Six checks (see user guide §6.5) and the 12-hour report cache are visible |
 | Uninstall cleanup | Delete the plugin on a test site, then inspect options/usermeta | `wpak_%` keys are removed; cron events, cache directory and log directory contents are cleaned up |
 
-2.0.0 release gates (documented baseline, not re-run during this documentation edit): PHPUnit 109/435, PHPCS 149/0, lint 153/0, JS 6/0; coverage 29.78% is non-blocking.
+2.0.0 release gates (documented baseline, not re-run during this documentation edit): PHPUnit 109/435, PHPCS 150/0, lint 153/0, JS 6/0; coverage 29.78% is non-blocking.
 
 ## 7. Upgrade, Rollback and Uninstall
 

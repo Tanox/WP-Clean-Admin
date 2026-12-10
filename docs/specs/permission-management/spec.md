@@ -1,6 +1,6 @@
 # Admin Kit Chan 权限管理规范
 
-> **状态**：历史/设计层规范　|　**适用基线**：1.11.2　|　**更新日期**：2026-12-10
+> **状态**：历史/设计层规范　|　**适用基线**：2.0.0　|　**更新日期**：2026-12-10
 > **现行边界**：本文保留当时需求正文；当前设置键以 `permissions.*` 为准，包括 `restrict_admin_access`、`restrict_specific_pages`、`restricted_pages` 与 `restrict_features`。旧键 `feature_restrictions` 不存在；所有写操作仍要求 `manage_options`。
 
 ## 设计参考

@@ -197,7 +197,7 @@ The entry is registered under Settings as **Clean Admin** (Chinese UI: **后台�
 - AI-readable summary: [`llms.txt`](llms.txt)
 - Citation metadata: [`CITATION.cff`](CITATION.cff)
 
-**2.0.0 verification baseline**: PHPUnit **109 tests / 435 assertions**, PHPCS **149 files / 0 violations**, PHP lint **153 files / 0 failures**, JS syntax **6 files / 0 failures**, Plugin Check **0 findings**; coverage **29.78% (non-blocking)**. The version-sync check lives in `.github/CONTRIBUTING.md`, and `php tools/version-sync.php` read-only validation passes.
+**2.0.0 verification baseline**: PHPUnit **109 tests / 435 assertions**, PHPCS **150 files / 0 violations**, PHP lint **153 files / 0 failures**, JS syntax **6 files / 0 failures**, Plugin Check **0 findings**; coverage **29.78% (non-blocking)**. The version-sync check lives in `.github/CONTRIBUTING.md`, and `php tools/version-sync.php` read-only validation passes.
 
 ## Security and Privacy
 

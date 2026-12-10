@@ -484,6 +484,14 @@
 - 本地门禁复跑：PHPUnit 108 tests / 431 assertions、PHPCS 147 文件 0 违规、PHP lint 151 文件 0 失败、JS 语法 7 文件 0 失败、版本一致性通过。
 - 变更记录见根 `CHANGELOG.md` 的 `[Unreleased]` 小节。
 
+## 十八、2.0.0 前缀迁移拆分（REFACTOR-001，已完成）
+
+- **编号**：REFACTOR-001　|　**类型**：重构　|　**优先级**：P2　|　**责任人**：Tanox
+- **背景**：2.0.0 新增的 `includes/wpak-migration.php`（206 行）与 `tests/LegacyMigrationTest.php`（264 行）超过 200 行红线。
+- **处理**：迁移逻辑拆为 `includes/wpak-migration.php`（编排与 filter 桥接，75 行）和 `includes/wpak-migration-data.php`（option / user meta / 目录 / cron 改名，149 行）；测试桩拆为 `tests/legacy-migration-fake-wpdb.php`（193 行），测试主文件降至 87 行。公开函数签名与测试行为不变。
+- **验证**：PHP lint 4/4 通过；PHPUnit **109 tests / 435 assertions** 全绿；4 个文件 PHPCS **0 违规**；行数均 ≤200。
+- **状态变更**：从 `docs/tasks.md` 移出并归档。
+
 ---
 
 *归档文件，只读；如需恢复某项请移回 `docs/tasks.md`。*

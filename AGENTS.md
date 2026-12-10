@@ -129,7 +129,7 @@ docs/
 
 **AI 助手执行要点**：
 
-1. 拆分超 200 行文件用「主类 `require_once` + `use` 任务 trait」或「组合 trait」范式，公开 API 保持不变；函数桩已按分区拆为 `wpak-wordpress-stubs-*.php`（loader 仅 require），引导主文件已降至 200 行以内，**当前无登记排除项**（>200 行 PHP 文件实测为 0）。
+1. 拆分超 200 行文件用「主类 `require_once` + `use` 任务 trait」或「组合 trait」范式，公开 API 保持不变；函数桩已按分区拆为 `wpak-wordpress-stubs-*.php`（loader 仅 require），引导主文件已降至 200 行以内，**登记排除项 0**；当前有 2 个 2.0.0 新增文件待拆分（`includes/wpak-migration.php` 206 行、`tests/LegacyMigrationTest.php` 264 行），任务见 `docs/tasks.md` 的 REFACTOR-001。
 2. 类名禁止下划线（autoload 会产生双连字符文件名导致加载失败）。
 3. 本机无全局 PHP 时不得声称测试通过；临时便携运行时位于 `.tmp/php/php.exe`（不入库），可用于本地只读校验，仍以 CI 全绿为最终门禁，提交信息须标注「待 CI/PHP 环境验证」。
 4. 提交后按项目约定执行 `git push origin main` 同步远端。

@@ -21,12 +21,26 @@
 - docs: 修正文档索引与任务清单中的旧版本、旧任务数与覆盖率口径；合并重复的 `1.11.1` 变更段落
 - docs: 全量核对现行文档（91 份），把适用基线统一到 1.11.2，修正旧门禁数字（108/431、147/0、151/0、29.53%）、八 Tab / 7 section 口径、OpenAPI 版本、SEO/Wiki 与社区模板版本；历史归档与版本控制表旧行保留
 - docs: 修正 `docs/project.md` 的现行事实——品牌与入口改为 Admin Kit Chan / `admin-kit-chan.php`、覆盖率基线改为 2.0.0 实测 29.78%（1201/4033）、目录树标注当前版本；把「清理 / 资源管理 / 重置」模块改写为实际能力并显式标注未实现的数据库、媒体、评论、cron、短代码清理与 CSS/JS 合并；`docs/installation-guide.en.md` 的 six tabs 改为 eight tabs，`docs/README.md` 与 `docs/README.en.md` 补登 `video-tutorial.md`，`developer-guide` 规范移除已删除的 `prototype/` 引用
+- docs: 按本机实跑复核 2.0.0 门禁口径并统一全站表述——PHPUnit 109/435、PHPCS 149 文件 0 违规、PHP lint 153 文件 0 失败、JS 6 文件 0 失败、覆盖率 29.78%（1201/4033）；同步 `README`、`DEVELOPMENT.md`、`.github/CONTRIBUTING.md` 与 `docs/*`；新增 REFACTOR-001 登记 2.0.0 引入的两个 >200 行文件（`includes/wpak-migration.php` 206 行、`tests/LegacyMigrationTest.php` 264 行）待拆分，未完成项由 6 项调整至 7 项
 
 ### 变更（Changed）
 
 - chore(repo): 仓库内插件目录 `wpcleanadmin/` 重命名为 `AdminKitChan/`；`.github/workflows/*` 的归档与工作目录、`.github/dependabot.yml`、`.gitattributes` 的 `export-ignore`、`tools/version-sync-declarations.php` 及现行文档中的路径同步更新。发布包内目录仍重命名为 `admin-kit-chan`，WordPress 安装目录、slug 与文本域不受影响；`archive/`、`docs/archive/`、`CHANGELOG` 历史段与 `wp-worklog/` 保留原貌
 - chore(repo): GitHub 仓库由 `sutchan/WP-Clean-Admin` 改名为 `sutchan/Admin-Kit-Chan`；About 描述前置品牌名，Homepage 由已失效域名 `wpca.appti.cn`（DNS 无解析）改为仓库 README 锚点，Topics 增补 `admin-kit-chan`（受 20 个上限移除 `gpl-2`）；旧地址由 GitHub 301 重定向，仓库可见性与发布流程不变
 - chore(links): 插件头 `Plugin URI`、`readme.txt`、语言包 `Report-Msgid-Bugs-To`（并重编译 MO）、README 徽章、`CITATION.cff`、`llms.txt`、`index.html`、`AGENTS.md`、`docs/wiki/*`、`docs/specs/*`、`.github/*` 与 `tools/repo_seo_*.py` 的默认仓库名同步为新地址；`CHANGELOG.md` 历史段、`docs/archive/`、`docs/releases/` 保留原貌
+
+### 验证（Verification）
+
+- 本机实跑（便携 PHP 8.3.37 + Xdebug）：PHPUnit **109 tests / 435 assertions**、PHPCS **149 文件 0 违规**、PHP lint **153 文件 0 失败**、JS `node --check` **6 文件 0 失败**、覆盖率 **29.78%（1201/4033 statements，阈值 70%，非阻塞）**、`php tools/version-sync.php` 通过、`git diff --check` 通过；远端 CI 与 Plugin Check 复验待下推
+
+### 重构（Refactor）
+
+- refactor(split): 迁移层拆为 `wpak-migration.php`（编排）与 `wpak-migration-data.php`（数据改名），测试桩拆为 `legacy-migration-fake-wpdb.php`；公开函数签名与测试行为不变，全部源文件恢复 ≤200 行
+
+### 验证（Verification）
+
+- PHPUnit **109 tests / 435 assertions**、PHPCS **150 文件 0 违规**、PHP lint **153 文件 0 失败**、JS 语法 **6 文件 0 失败**、版本一致性通过
+- Xdebug 覆盖率 **29.78%（1201/4033 statements）**，低于 70% 阈值，保持非阻塞基线
 
 ## [1.11.2] - 2026-12-10
 

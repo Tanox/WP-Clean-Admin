@@ -184,7 +184,7 @@ WPCleanAdmin\AJAX\Settings::sanitize_settings( $value ); // 委托 Helpers::getI
 
 ## 9. 契约差异与已知边界
 
-| 问题 | 状态（1.11.2） | 说明 |
+| 问题 | 状态（2.0.0） | 说明 |
 |------|---------------|------|
 | 响应载荷不统一 | **已修复** | 5 个 handler 统一经 `WPCleanAdmin\AJAX\Response` 输出，错误响应携带 `error_code` |
 | 设置 AJAX 死 handler | **已移除** | 删除 3 个未注册处理器，`sanitize_settings()` 下沉至 `Helpers` 并保留静态代理 |

@@ -63,6 +63,10 @@ plugin is uninstalled.
 
 == Changelog ==
 
+= 2.0.0 =
+* Refactor: internal prefixes changed from `wpca_*` / `WPCA_*` to `wpak_*` / `WPAK_*` across functions, constants, file names, handles, DOM ids, AJAX actions, cron hooks and filters.
+* Compatibility: existing options, user meta, transients, cache/log directories and cron hooks are migrated automatically on upgrade; the legacy `wpca_update_settings` filter is bridged for one release.
+
 = 1.11.2 =
 * Changed: plugin renamed to Admin Kit Chan; slug and text domain are now `admin-kit-chan`.
 * Fix: English and Chinese translation catalogs recompiled under the new text domain.
@@ -82,6 +86,9 @@ For older releases and the full changelog, see CHANGELOG.md in the plugin reposi
 https://github.com/sutchan/Admin-Kit-Chan/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 2.0.0 =
+Internal prefixes migrated to wpak; settings and 2FA bindings are preserved automatically.
 
 = 1.11.2 =
 Renamed to Admin Kit Chan with a new slug and text domain; update bookmarks to the new settings URL.

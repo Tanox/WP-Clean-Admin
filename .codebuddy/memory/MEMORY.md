@@ -1,6 +1,6 @@
 # MEMORY.md — WPCleanAdmin 项目长期记忆
 
-> **整理日期**：2026-12-10　|　**适用基线**：1.11.2
+> **整理日期**：2026-12-10　|　**适用基线**：2.0.0
 > **用途**：跨会话快速检索架构、决策、限制与待办。标注「已证实」的条目均有代码 / 提交 / CI 旁证；历史日期文件仅作过程记录，不作为当前事实依据。
 > **权威来源**：开发规范 [`.github/CONTRIBUTING.md`](../../.github/CONTRIBUTING.md)；版本唯一源根 [`VERSION`](../../VERSION)；版本历史 [`CHANGELOG.md`](../../CHANGELOG.md)；未完成任务唯一来源 [`docs/tasks.md`](../../docs/tasks.md)。
 
@@ -16,7 +16,7 @@
 | 设置读取 | `wpak_get_settings()` 请求级记忆化（`$GLOBALS['wpak_settings_cache']`），`wpak_update_settings()` 写后失效；测试改选项后须显式 `wpak_flush_settings_cache()` | OPT-008 |
 | 缓存与日志 | 文件缓存默认 `uploads/wpak-cache/`，错误日志写 `uploads/wpak-logs/`，不再写插件目录或 `WP_CONTENT_DIR`；过期项由 hourly cron 回收 | 1.11.1 整改 |
 | 对外接口 | 仅 5 个 AJAX action（4 个菜单定制 + `wpak_dashboard_stats`）；nonce 字段 `_wpnonce`、动作 `wpak_ajax_nonce`、能力 `manage_options`；**无 `wpak/v1` REST 路由** | OPT-001 / OPT-002 |
-| 诊断 | `Diagnostics_Health` 6 项自检；报告 transient `wpak_health_report` 12h；Diagnostics Tab 支持严重级别过滤 | 1.9.19 → 1.11.2 |
+| 诊断 | `Diagnostics_Health` 6 项自检；报告 transient `wpak_health_report` 12h；Diagnostics Tab 支持严重级别过滤 | 1.9.19 → 2.0.0 |
 | 安全 | 运行期不发送 CSP；GD 缺失时不注册 `login_form` / `authenticate` 验证码钩子；2FA meta 为 `wpak_two_factor_enabled` / `wpak_two_factor_secret`；登录失败计数按「IP + 用户名」固定窗口，验证码按「IP + 浏览器指纹」隔离 | 1.10.2 / 1.11.1 |
 | 数据库管理 | 无备份、恢复或表优化；仅仪表盘只读统计数据库体积、transients、孤立 postmeta/termmeta | 事实复核 |
 | 发布 | CI 全绿 → `release.yml` 读取根 `VERSION` 并校验插件头/常量 → 打包 `admin-kit-chan-v<版本>.zip` → 创建 Release；WordPress.org 为 opt-in，尚未首次提交 | `release.yml` / `docs/插件提交规范.md` |
@@ -27,24 +27,24 @@
 |------|------|-------------|--------|
 | E-1 架构定论 | `Modules\*` 为运行期唯一权威体系；legacy 死代码归档只读 | 2026-11-05 / 1.9.12–1.9.13 | 已证实（代码 + 提交） |
 | E-2 资源抽离 | 设置页内联 CSS/JS 抽至 `assets/`，由 `Settings_Styles` / `Settings_Scripts` 注入 | 2026-11-07 / 1.9.17 | 已证实（代码） |
-| A-3 治理拆分 | >200 行源文件拆为任务 trait / 组合 trait；1.11.2 复核为 **0 个超限文件、0 个登记排除项** | 2026-11-07 → 2026-12-10 | 已证实（原始行数复测） |
+| A-3 治理拆分 | >200 行源文件拆为任务 trait / 组合 trait；2.0.0 复核为 **0 个超限文件、0 个登记排除项** | 2026-11-07 → 2026-12-10 | 已证实（原始行数复测） |
 | 默认设置单一来源 | `wpak_default_settings()` + `wpak_merge_settings()` 递归深合并 | 2026-12-02 / 1.9.19 | 已证实（代码 + 单测） |
 | OPT-001 单一数据源 | 菜单定制读写统一到 `wpak_menu_customizer_settings`，5 个 AJAX action，旧键幂等迁移 | 2026-11-25 → 1.10.3 | 已证实（CI 全绿） |
 | OPT-002 响应契约 | 统一 `Response` DTO，`wp_json_encode()` 降级兜底 | 2026-11-25 / 1.9.18 | 已证实（代码 + CI） |
-| 质量门禁策略 | PHPCS 与 Plugin Check 转阻塞；1.11.2 实测 PHPCS 147 文件 0 违规、Plugin Check 0 发现；覆盖率 29.53% 低于 70%、非阻塞 | 2026-12-10 / 1.11.2 | 已证实（本地 + CI 口径） |
+| 质量门禁策略 | PHPCS 与 Plugin Check 转阻塞；2.0.0 实测 PHPCS 150 文件 0 违规、Plugin Check 0 发现；覆盖率 29.78% 低于 70%、非阻塞 | 2026-12-10 / 2.0.0 | 已证实（本地 + CI 口径） |
 | 1.11.0 八 Tab 重排 | 新增 Access / Login，32 字段存储键不变；VERIFY-010 完成 1440px / 390px 复验 | 2026-12-09 / 1.11.0 | 已证实（真机） |
 | 1.11.1 合规整改 | 更名 `Admin Clean Kit` / `admin-clean-kit`；删除外部二维码 URL、健康通知收敛、Plugin Check 清零；删除 `prototype/` | 2026-12-09 / 1.11.1 | 已证实（变更记录） |
 | 1.11.2 再次更名 | 更名 `Admin Kit Chan` / `admin-kit-chan`，语言包重编译，真实 WP 冒烟通过 | 2026-12-10 / 1.11.2 | 已证实（变更记录） |
-| 版本源 | 根 `VERSION` 唯一人工编辑入口；插件头 `Version:`、`WPAK_VERSION`、`readme.txt`、`@version`、文档基线均为派生声明；`php tools/version-sync.php --write` 同步，只读校验阻断 CI | 2026-12-03 → 1.11.2 | 权威规范 |
+| 版本源 | 根 `VERSION` 唯一人工编辑入口；插件头 `Version:`、`WPAK_VERSION`、`readme.txt`、`@version`、文档基线均为派生声明；`php tools/version-sync.php --write` 同步，只读校验阻断 CI | 2026-12-03 → 2.0.0 | 权威规范 |
 
 ## 3. 关键事实速查（时效敏感）
 
 | 事实 | 当前值 | 核实时效 | 来源 |
 |------|--------|----------|------|
-| 插件版本 | **1.11.2** | 2026-12-10 | 根 `VERSION` |
-| 最新已知提交 | `e3c3370`（docs: 同步 1.11.2 更名后的文档与基线统计） | 2026-12-10 | `git rev-parse --short HEAD` |
-| 验证基线 | PHPUnit **108 tests / 431 assertions**；PHPCS **147 文件 0 违规**；PHP lint **151 文件 0 失败**；JS **7 文件 0 失败**；Plugin Check **0 发现** | 2026-12-10 | `CHANGELOG.md` 1.11.2 / `docs/tasks.md` |
-| 覆盖率 | **29.53%（1166/3949 statements）**，非阻塞，阈值 70% | 2026-12-10 | `docs/tasks.md` |
+| 插件版本 | **2.0.0** | 2026-12-10 | 根 `VERSION` |
+| 最新已知提交 | `4ac0cc5`（docs: 同步文档中的验证基线至 2.0.0） | 2026-12-10 | `git rev-parse --short HEAD` |
+| 验证基线 | PHPUnit **109 tests / 435 assertions**；PHPCS **150 文件 0 违规**；PHP lint **153 文件 0 失败**；JS **6 文件 0 失败**；Plugin Check **0 发现** | 2026-12-10 | `CHANGELOG.md` 2.0.0 / `docs/tasks.md` |
+| 覆盖率 | **29.78%（1201/4033 statements）**，非阻塞，阈值 70% | 2026-12-10 | `docs/tasks.md` |
 | 最低 PHP / WordPress | 7.4 / 5.0 | 2026-12-10 | 插件头 / `composer.json` |
 | 运行时入口 | `admin-kit-chan.php` → `plugins_loaded` → `Core::init` | 2026-12-10 | 引导主文件 |
 | 长期分支 | 仅 `main`（无 `develop`） | 2026-12-10 | `.github/CONTRIBUTING.md` §6 |
@@ -62,7 +62,7 @@
 3. **验证码依赖 GD**：GD 缺失时不显示也不强制校验，属有意降级。
 4. **数据库管理只读**：没有备份、恢复、表优化或实际清理功能。
 5. **多站点未做统一配置验证**：设置按站点存各自 `wpak_settings`。
-6. **覆盖率仍非阻塞**：29.53% 低于 70% 阈值；PHPCS 与 Plugin Check 已转阻塞。
+6. **覆盖率仍非阻塞**：29.78% 低于 70% 阈值；PHPCS 与 Plugin Check 已转阻塞。
 7. **安全头不含 CSP**：刻意不注入，避免破坏 WordPress 后台内联脚本。
 8. **2FA meta 固定键**：`wpak_two_factor_enabled` / `wpak_two_factor_secret` 为当前唯一绑定存储。
 
@@ -87,6 +87,7 @@
 | 2026-12-09 | 1.10.4–1.10.7：WP.org opt-in、原生风格、中文显示名、登录隔离与验证基线 |
 | 2026-12-09 | 1.11.0：八 Tab / 7 section / 32 字段；1.11.1：`Admin Clean Kit`、Plugin Check 清零、删除 `prototype/` |
 | 2026-12-10 | **1.11.2**：再次更名 `Admin Kit Chan` / `admin-kit-chan`，全量文档与记忆同步 |
+| 2026-12-10 | **2.0.0**：全量 `wpca` → `wpak`，新增旧数据迁移与单元测试，MAJOR 发布 |
 
 ## 7. 环境与协作约束
 

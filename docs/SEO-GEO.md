@@ -49,7 +49,7 @@
 | Release 工作流 | 从 `CHANGELOG.md` 提取当前版本段落，生成结构化 notes；不再只靠 `--generate-notes` | `.github/workflows/release.yml` |
 | GEO 文件 | 新增 `llms.txt`、`CITATION.cff`、`docs/SEO-GEO.md`、`tools/repo_seo_check.py` 与 `tools/repo_seo_lib.py` | 本地文件 + 检查脚本 |
 | Wiki 内容源 | `docs/wiki/` 提供 Home、Installation、Configuration、FAQ、Troubleshooting 与发布说明 | 本地文件 |
-| 社区健康文件 | 历史快照：2026-12-07 同步到 1.10.1；当前已同步到 1.11.2，`.github/SECURITY.md` 支持表为 1.11.x | `git diff` / `.github/` 文件头 |
+| 社区健康文件 | 历史快照：2026-12-07 同步到 1.10.1；当前已同步到 2.0.0，`.github/SECURITY.md` 支持表为 1.11.x | `git diff` / `.github/` 文件头 |
 
 ## 4. 仓库名称决策
 
@@ -84,7 +84,7 @@
 - 别名：`admin-kit-chan`、Admin Kit Chan WordPress plugin、WordPress 后台清理插件
 - 实体类型：WordPress admin cleanup and optimization plugin
 - 仓库：`https://github.com/sutchan/Admin-Kit-Chan`
-- 版本：1.11.2
+- 版本：2.0.0
 - 许可证：GPL-2.0-or-later
 - 运行环境：WordPress 5.0+、PHP 7.4+、MySQL 5.6+
 
@@ -119,7 +119,7 @@ GitHub 会剥离 README 中的 `<script>`，因此不在 README 内联 JSON-LD�
   "name": "Admin Kit Chan",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "WordPress 5.0+, PHP 7.4+",
-  "softwareVersion": "1.11.2",
+  "softwareVersion": "2.0.0",
   "license": "https://spdx.org/licenses/GPL-2.0-or-later.html",
   "url": "https://github.com/sutchan/Admin-Kit-Chan",
   "description": "WordPress admin cleanup, menu management, performance, security hardening and diagnostics plugin."
