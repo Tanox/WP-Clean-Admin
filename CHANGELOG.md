@@ -3,6 +3,19 @@
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `WPCA_VERSION` 为派生声明。
 > 变更格式见 `.github/CONTRIBUTING.md` §5；版本更新与同步流程见 `.github/CONTRIBUTING.md` §9 与 [`docs/版本管理规范.md`](docs/版本管理规范.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。历史段落中的旧引用保留原貌。
 
+## [1.11.2] - 2026-12-10
+
+### 变更（Changed）
+
+- refactor(brand): 插件名由 **Admin Clean Kit** 改为 **Admin Kit Chan**，slug、文本域、设置页 slug、包目录、引导主文件与语言包统一为 `admin-kit-chan`；已核实 WordPress.org 目录未占用该 slug
+- chore(version): 根 `VERSION` 提升至 `1.11.2`，受管声明全部同步；重新编译 `admin-kit-chan-en_US.mo` 与 `admin-kit-chan-zh_CN.mo`
+
+### 验证（Verification）
+
+- PHPUnit **108 tests / 431 assertions**、PHPCS **147 文件 0 违规**、PHP lint **151 文件 0 失败**、JS 语法 **7 文件 0 失败**、版本一致性通过
+- 真实 WordPress 7.1.5 + SQLite 冒烟：插件名 `Admin Kit Chan` / 版本 `1.11.2` / 文本域 `admin-kit-chan`，设置页 URL 为 `...?page=admin-kit-chan&tab=diagnostics`
+- Plugin Check 2.2.0 干净包实测 **0 error / 0 warning**
+
 ## [1.11.1] - 2026-12-09
 
 ### 变更（Changed）

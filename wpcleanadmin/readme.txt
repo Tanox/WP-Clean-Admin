@@ -63,8 +63,12 @@ plugin is uninstalled.
 
 == Changelog ==
 
-= 1.11.1 =
+= 1.11.2 =
 * Changed: plugin renamed to Admin Kit Chan; slug and text domain are now `admin-kit-chan`.
+* Fix: English and Chinese translation catalogs recompiled under the new text domain.
+
+= 1.11.1 =
+* Changed: plugin renamed to Admin Clean Kit; slug and text domain are now `admin-clean-kit`.
 * Fix: error logs are written to `uploads/wpca-logs`, file cache falls back to the system temp directory, and the plugin no longer writes inside its own folder; uninstall cleans both new and legacy locations.
 * Fix: removed the deprecated Google Charts QR helper, so no external URL is generated and TOTP secrets never leave the site.
 * Fix: health-check notice is limited to the plugin settings screen, is dismissible and links to the Diagnostics tab.
@@ -79,8 +83,11 @@ https://github.com/sutchan/WP-Clean-Admin/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
 
+= 1.11.2 =
+Renamed to Admin Kit Chan with a new slug and text domain; update bookmarks to the new settings URL.
+
 = 1.11.1 =
-Renamed to Admin Kit Chan with a new slug and text domain; logs move to uploads and the external QR helper is removed. Update bookmarks to the new settings URL.
+Renamed to Admin Clean Kit with a new slug and text domain; logs move to uploads and the external QR helper is removed.
 
 = 1.10.7 =
 Recommended: fixes login isolation, numeric setting validation and plugin-header translation; database features remain read-only statistics.

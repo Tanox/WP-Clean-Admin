@@ -49,7 +49,7 @@
 | 运行时入口 | `admin-kit-chan.php` → `plugins_loaded` → `Core::init`；`Core::init` 直接实例化并注册 `Security_Headers`、`Security_Hardening`、`Diagnostics_Health`，另由 `Module_Loader::safe_init()` 加载 `includes/modules/` 登记模块 | `admin-kit-chan.php` / `class-wpca-core.php` / `class-wpca-module-loader.php` |
 | 权威命名空间 | `WPCleanAdmin\Modules\*` | `class-wpca-module-loader.php` 实例化清单 |
 | 自动加载 | `includes/autoload.php`（主）+ 主文件 fallback | 见 §3.2 |
-| 测试 | PHPUnit 9，22 个测试文件；1.11.1 基线 108 tests / 431 assertions | `wpcleanadmin/tests/`、`phpunit.xml.dist` |
+| 测试 | PHPUnit 9，22 个测试文件；1.11.2 基线 108 tests / 431 assertions | `wpcleanadmin/tests/`、`phpunit.xml.dist` |
 | CI | `.github/workflows/ci.yml` | lint / phpcs / phpunit 矩阵 |
 | Release | `.github/workflows/release.yml` | CI 全绿后自动发布 GitHub Release（见 §9.4） |
 
@@ -259,9 +259,9 @@ class Dashboard {
 
 ### 7.1 提交前自检清单（必须逐项确认）
 
-- [ ] `cd wpcleanadmin && composer test` 通过（1.11.1 基线 108 tests / 431 assertions；无全局 PHP 时可用临时 `.tmp/php/php.exe`，不可用时标注「待 CI/PHP 环境验证」）
-- [ ] `composer phpcs` 无新增错误（1.11.1 基线 147 文件 0 违规）
-- [ ] 全量 PHP 语法检查：`find wpcleanadmin tools -name '*.php' -print0 | xargs -0 -n1 php -l`（1.11.1 基线 151 文件 0 失败，排除 `vendor/`）
+- [ ] `cd wpcleanadmin && composer test` 通过（1.11.2 基线 108 tests / 431 assertions；无全局 PHP 时可用临时 `.tmp/php/php.exe`，不可用时标注「待 CI/PHP 环境验证」）
+- [ ] `composer phpcs` 无新增错误（1.11.2 基线 147 文件 0 违规）
+- [ ] 全量 PHP 语法检查：`find wpcleanadmin tools -name '*.php' -print0 | xargs -0 -n1 php -l`（1.11.2 基线 151 文件 0 失败，排除 `vendor/`）
 - [ ] JS 语法检查：`node --check`（1.11.0 基线 7 文件 0 失败）
 - [ ] 新增/修改的 PHP 文件 ≤ 200 行（当前登记排除项为 0）
 - [ ] 所有新公开方法、类、trait 有 PHPDoc；文件头 `@version` 已更新
