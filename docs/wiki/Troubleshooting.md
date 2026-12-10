@@ -5,7 +5,7 @@
 
 ## 插件列表名称为空
 
-确认 `wpcleanadmin/languages/admin-kit-chan-zh_CN.mo` 未把英文品牌名 `Admin Kit Chan` 翻译为空字符串。中文显示名「后台优化」可翻译，品牌名按约定保留原文。
+确认 `AdminKitChan/languages/admin-kit-chan-zh_CN.mo` 未把英文品牌名 `Admin Kit Chan` 翻译为空字符串。中文显示名「后台优化」可翻译，品牌名按约定保留原文。
 
 ## 设置页空白或页签不切换
 

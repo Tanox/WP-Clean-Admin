@@ -33,7 +33,7 @@ Check whether `login.login_captcha` is ticked under Security (off by default; no
 Use the 6-digit rotating code from your authenticator app; the form nonce field is `wpca_nonce`. If the binding is lost, clear that user's `wpca_two_factor_enabled` and `wpca_two_factor_secret` user meta through the database (back up first) or ask an administrator to help restore access. **Recovery codes are not provided in the current release**.
 
 **Q6: The file cache misbehaves or serves stale content.**
-The file cache directory is `wp-content/uploads/wpca-cache/` (with `index.php` and `.htaccess` protection), writes use a temporary file plus an atomic `rename()`, and cleanup is handled by the hourly cron job. Delete the `.cache` files in that directory to flush it; corrupted or legacy serialized files are discarded automatically on read. If problems persist, switch off `performance.cache_enabled` or change the cache backend. The old `wpcleanadmin/cache/` directory can be removed manually.
+The file cache directory is `wp-content/uploads/wpca-cache/` (with `index.php` and `.htaccess` protection), writes use a temporary file plus an atomic `rename()`, and cleanup is handled by the hourly cron job. Delete the `.cache` files in that directory to flush it; corrupted or legacy serialized files are discarded automatically on read. If problems persist, switch off `performance.cache_enabled` or change the cache backend. The old `AdminKitChan/cache/` directory can be removed manually.
 
 **Q7: Why can anonymous REST requests still reach the API?**
 `security.restrict_rest_api` registers the `rest_authentication_errors` filter during `rest_api_init`; anonymous requests receive HTTP 403 (error code `rest_not_logged_in`) while logged-in users are unaffected (OPT-005). Note that this switch only covers the REST API — **do not treat it as your only security boundary**; add server-level restrictions if you need to close REST entirely.
@@ -54,7 +54,7 @@ Open the browser developer tools' Network panel and inspect the `admin-ajax.php`
 Inspect the `wpca_settings` option (the `wp_options` row, or `wpca_get_settings()`). Permission settings live under `permissions.*` (restrict admin access, restrict specific pages, page list and restrict privileged features); activation defaults are listed in [`installation-guide.en.md`](installation-guide.en.md) §4.2.
 
 **Q13: What happens to menu and cache data after upgrading from an older version?**
-Legacy menu customization data is migrated **idempotently** from `wpca_settings.menu_customizer` to `wpca_menu_customizer_settings` on first read; the old data is kept, not deleted. Activation defaults never overwrite existing settings. The file cache moved to `uploads/wpca-cache/`; the old `wpcleanadmin/cache/` directory is no longer used and can be removed manually after verification. If customizations do not appear after upgrading, flush the object cache and retry (see Q2).
+Legacy menu customization data is migrated **idempotently** from `wpca_settings.menu_customizer` to `wpca_menu_customizer_settings` on first read; the old data is kept, not deleted. Activation defaults never overwrite existing settings. The file cache moved to `uploads/wpca-cache/`; the old `AdminKitChan/cache/` directory is no longer used and can be removed manually after verification. If customizations do not appear after upgrading, flush the object cache and retry (see Q2).
 
 **Q14: Does the plugin send a CSP header?**
 No. The runtime does not emit Content-Security-Policy. Do not treat CSP as an implemented security header of this plugin or infer compliance from it.
@@ -69,7 +69,7 @@ No. The runtime does not emit Content-Security-Policy. Do not treat CSP as an im
 | Menu customization saves but has no effect | Object cache not flushed / migrated data not written | Compare `wpca_menu_customizer_settings` with `wpca_settings`; inspect the Network response | Four menu actions are registered unconditionally with a single data source; flush the object cache and retry | Q2 |
 | Hidden menu cannot be restored | The hidden item remains in the list with "Show" unticked | Open the Menu tab and locate the item | Tick it and save; protected items cannot be hidden | User guide §5 |
 | Captcha image does not show | Switch off / GD missing | Confirm `login.login_captcha` in Security; `php -m \| grep gd` or the hosting panel | Enable the switch and install GD; without GD the captcha is neither shown nor enforced, and `captcha_gd_missing` is informational only | FAQ Q4 |
-| File cache keeps failing | Directory not writable / legacy serialized files | Check the permissions of `uploads/wpca-cache/` and whether file contents are JSON | Grant write permission or disable the built-in cache; the old `wpcleanadmin/cache/` can be deleted | FAQ Q6 |
+| File cache keeps failing | Directory not writable / legacy serialized files | Check the permissions of `uploads/wpca-cache/` and whether file contents are JSON | Grant write permission or disable the built-in cache; the old `AdminKitChan/cache/` can be deleted | FAQ Q6 |
 | REST restriction has no effect | Switch not enabled / the server layer allows access anyway | Request `/wp-json` directly and observe the status code | Anonymous requests receive 403; server-level restrictions are still recommended | Q7 |
 | Diagnostics reports `captcha_gd_missing` | Captcha enabled but GD unavailable | Review the Diagnostics notice and `php -m` | Install GD; without it login is not rejected, captcha enforcement is skipped | FAQ Q4 |
 | Leftover `wpca_*` data after uninstall | The uninstall routine does not cover custom keys | `SELECT option_name FROM wp_options WHERE option_name LIKE 'wpca_%'` | Delete manually (back up first) | FAQ Q8 |
@@ -83,7 +83,7 @@ No. The runtime does not emit Content-Security-Policy. Do not treat CSP as an im
 3. **Browser developer tools**: check console errors, the `admin-ajax.php` requests and responses in Network, and the settings page semantic IDs (`wpca-settings-tabs` and so on).
 4. **Database verification**: query `wpca_%` in `wp_options`; the cache entry prefix is `wpca_cache_%`; user meta uses the `wpca_` prefix; 2FA uses `wpca_two_factor_enabled` / `wpca_two_factor_secret`.
 5. **Autoload smoke test**: `tests/PluginAutoloadSmokeTest.php` verifies that the classes load (requires a PHP environment; executed by CI).
-6. **Version verification**: the root `VERSION` file is the single source of truth; `Version:` and `WPCA_VERSION` in `wpcleanadmin/admin-kit-chan.php` are synchronized by `tools/version-sync.php --write`. Run `php tools/version-sync.php` to verify consistency. Version history lives in `CHANGELOG.md`.
+6. **Version verification**: the root `VERSION` file is the single source of truth; `Version:` and `WPCA_VERSION` in `AdminKitChan/admin-kit-chan.php` are synchronized by `tools/version-sync.php --write`. Run `php tools/version-sync.php` to verify consistency. Version history lives in `CHANGELOG.md`.
 
 ## 4. Emergency Recovery
 

@@ -36,6 +36,7 @@
 | [`功能模块说明.md`](功能模块说明.md) / [`overview-modules.en.md`](overview-modules.en.md) | Per-module core features, business flow diagrams and key logic | Current (ZH / EN) |
 | [`API接口文档.md`](API接口文档.md) / [`openapi.yaml`](openapi.yaml) | HTTP interface: path / method / parameters / responses / error codes / examples; OpenAPI 3.1 machine-readable contract (5 registered AJAX actions) | Current (ZH; `openapi.yaml` is language-neutral) |
 | [`user-guide.md`](user-guide.md) / [`user-guide.en.md`](user-guide.en.md) | Roles and capabilities, operation flow diagrams, step-by-step procedures | Current (ZH / EN) |
+| [`video-tutorial.md`](video-tutorial.md) | Video tutorial script and storyboard: episode plan, narration, on-screen actions and asset checklist (T015) | Current (no English mirror) |
 | [`FAQ与故障排除.md`](FAQ与故障排除.md) / [`faq-troubleshooting.en.md`](faq-troubleshooting.en.md) | Frequently asked questions, troubleshooting matrix, diagnostics, emergency recovery | Current (ZH / EN) |
 | [`优化建议.md`](优化建议.md) / [`optimizations.en.md`](optimizations.en.md) | Code / architecture / performance / UX evaluation with 12 optimization proposals (background, plan, impact, priority, implementation status) | Evaluation (12 implemented; coverage/multisite verification still open) |
 | [`api-reference.md`](api-reference.md) / [`api-reference.en.md`](api-reference.en.md) | Quick reference for global functions, filters, options and core classes (T014) | Quick reference; the OpenAPI documents above are authoritative for the HTTP contract |
@@ -51,7 +52,7 @@
 
 | Directory | Contents | Rules |
 |-----------|----------|-------|
-| [`specs/`](specs/) | Feature specs (formerly `openspec/specs/`, 1.11.2 baseline) | Spec baseline; current implementation lives in `wpcleanadmin/includes/modules/` |
+| [`specs/`](specs/) | Feature specs (formerly `openspec/specs/`, 1.11.2 baseline) | Spec baseline; current implementation lives in `AdminKitChan/includes/modules/` |
 | [`changes/`](changes/) | Change proposals (formerly `openspec/changes/`) | Proposal records; move to `archive/` when complete |
 | [`docs/archive/`](archive/) | Archived specs and old proposals (formerly `openspec/archive/`) | **Read-only history** — not current facts |
 | [`project.md`](project.md) / [`spec-config.yaml`](spec-config.yaml) / [`spec-changelog.md`](spec-changelog.md) | Former OpenSpec project context, tool config and spec changelog | Historical snapshot/config; spec changelog no longer maintained |
@@ -75,10 +76,10 @@
 
 1. **Headings**: ATX (`#`), continuously numbered sections, **no duplicate numbering within one document**; `##` is a top-level section, `###` a subsection.
 2. **Language**: Simplified Chinese is primary. English documents use the `<original-name>.en.md` naming convention (e.g. `user-guide.en.md`) and mirror the Chinese original section by section. Technical identifiers (class names, function names, paths, commands) use inline code backticks.
-3. **Path references**: use repository-root-relative paths written as `` `wpcleanadmin/includes/autoload.php:46` `` (path:line). Never reference paths that no longer exist.
+3. **Path references**: use repository-root-relative paths written as `` `AdminKitChan/includes/autoload.php:46` `` (path:line). Never reference paths that no longer exist.
 4. **Tables**: used for lists, mappings and status comparisons; headers and separator rows must be complete; status values are standardized to `待办` / `进行中` / `已完成` / `阻塞` (todo / in progress / done / blocked).
 5. **Task lists**: use `- [ ]` / `- [x]`; `docs/tasks.md` holds unfinished items only, completed items move to `docs/tasks-done.md`.
-6. **Code blocks**: must declare a language (`php`, `bash`, `json`, `text`); commands run at the repository root by default, and must state `cd wpcleanadmin` explicitly when they need to run inside `wpcleanadmin/`.
+6. **Code blocks**: must declare a language (`php`, `bash`, `json`, `text`); commands run at the repository root by default, and must state `cd AdminKitChan` explicitly when they need to run inside `AdminKitChan/`.
 7. **OPENSPEC markers are retired**: the former `openspec/` directory has been merged into `docs/`; all documents follow this format section and **must not** use `<!-- OPENSPEC:START -->` / `<!-- OPENSPEC:END -->`.
 8. **File naming**: dated snapshots use `name_YYYYMMDD.md`; stable documents use fixed names. Historical files keep their original names and are never renamed.
 9. **Encoding**: UTF-8 without BOM, LF line endings, trailing newline preserved.
@@ -117,7 +118,7 @@ After changing code, check whether documentation needs syncing using the table b
 | Change type | Documents that must be updated |
 |-------------|------------------------------|
 | Version bump | Edit only the root `VERSION`, then run `php tools/version-sync.php --write`; derived plugin header / `WPCA_VERSION`, `readme.txt`, `README.md`/`README.en.md`, language file headers, `@version` and governance-document baselines are synced automatically. Add a version section to `CHANGELOG.md` manually. Documentation-only changes do not bump the version. See [`版本管理规范.md`](版本管理规范.md) |
-| Directory layout change | `.github/CONTRIBUTING.md` §2, `DEVELOPMENT.md`, `AGENTS.md` §2, this file §1, `wpcleanadmin/includes/modules/README.md` |
+| Directory layout change | `.github/CONTRIBUTING.md` §2, `DEVELOPMENT.md`, `AGENTS.md` §2, this file §1, `AdminKitChan/includes/modules/README.md` |
 | New or changed public API | `CHANGELOG.md`, the matching `docs/specs/<feature>/spec.md` |
 | Completed governance split | `docs/tasks.md` (move out) → `docs/tasks-done.md` (archive), `CHANGELOG.md` |
 | CI / branching policy change | `.github/workflows/ci.yml`, `.github/CONTRIBUTING.md` §6/§7, `docs/tasks.md` |
@@ -170,7 +171,7 @@ After changing code, check whether documentation needs syncing using the table b
 | `AGENTS.md` | Two `## 3.` headings, §5.2 claiming every document needs OPENSPEC markers, §7 module table listing archived legacy class names | Corrected |
 | `.github/PULL_REQUEST_TEMPLATE.md` | Referenced `CONTRIBUTING.md`, which did not exist at the time | File created; the latest commit moved the standard to `.github/CONTRIBUTING.md` and deleted the root copy, and the template reference was synced |
 | `README.md` / `README.en.md` / `SECURITY.md` / former `openspec/AGENTS.md` (removed, content merged into §6) | Inconsistent historical version labels (1.9.13 / 1.9.10 / 1.8.x / 1.8.5) | Unified to 1.9.14 on 2026-11-07, then kept in sync with each release (current baseline 1.11.2) |
-| `wpcleanadmin/includes/modules/README.md` | Described non-existent `frontend/`, `admin/ajax/` and `Core::init_modules()` | Rewritten against the actual directories |
+| `AdminKitChan/includes/modules/README.md` | Described non-existent `frontend/`, `admin/ajax/` and `Core::init_modules()` | Rewritten against the actual directories |
 | `.github/workflows/ci.yml` | Triggered on a non-existent `develop` branch | Aligned to `main` + PRs |
 | `docs/设计规范_20260808.md`, `docs/审计报告_20260808.md` | Based on the 1.8.3 baseline, describing an obsolete prototype layout | Deleted on 2026-11-25 (content had become invalid and no longer matched the current code); this index no longer references them |
 

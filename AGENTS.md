@@ -9,13 +9,13 @@
 - 引入新功能、破坏性变更、架构调整或重大性能/安全工作
 - 需求模糊，需要权威规范作为参考
 - 需要检查和整理规范与提案文档
-- 需要确认目录边界（哪些文件可以写进 `/wpcleanadmin`）
+- 需要确认目录边界（哪些文件可以写进 `/AdminKitChan`）
 
 > 涉及编码与提交流程时，优先查阅 `.github/CONTRIBUTING.md`；本文件与 `DEVELOPMENT.md` 仅提供流程与快速参考。
 
 ## 2. 目录边界约定（重要）
 
-**`/wpcleanadmin` 为插件目录，只用于存放插件运行所需的代码文件**：
+**`/AdminKitChan` 为插件目录，只用于存放插件运行所需的代码文件**：
 
 - `admin-kit-chan.php`（引导主文件）
 - `includes/`（autoload、核心函数库、CLI 函数桩、`ajax/`、`modules/`）
@@ -24,7 +24,7 @@
 - `tests/`、`composer.json`、`phpunit.xml.dist`、`phpcs.xml.dist`
 - `readme.txt`、`uninstall.php`
 
-**以下项目级文件禁止放入 `/wpcleanadmin`，统一放仓库根目录对应位置**：
+**以下项目级文件禁止放入 `/AdminKitChan`，统一放仓库根目录对应位置**：
 
 | 内容 | 位置 |
 |------|------|
@@ -33,7 +33,7 @@
 | 项目级文档 | `README.md`、`README.en.md`、`CHANGELOG.md`、`DEVELOPMENT.md`、`AGENTS.md`、`LICENSE`；唯一开发规范为 `.github/CONTRIBUTING.md` |
 | CI 与社区模板 | `.github/` |
 
-> **规则**：非插件运行时必需文件一律不得写入 `/wpcleanadmin`；`archive/` 为只读归档，禁止 `require`、`use` 或复制回插件目录。
+> **规则**：非插件运行时必需文件一律不得写入 `/AdminKitChan`；`archive/` 为只读归档，禁止 `require`、`use` 或复制回插件目录。
 
 ## 3. 项目概述
 
@@ -84,7 +84,7 @@ docs/
 
 ### 5.3 修复 Bug 流程
 
-1. 定位模块（优先 `wpcleanadmin/includes/modules/`）
+1. 定位模块（优先 `AdminKitChan/includes/modules/`）
 2. 查看对应规范
 3. 修复并补充回归测试
 4. 更新 `CHANGELOG.md`
@@ -137,7 +137,7 @@ docs/
 
 ## 8. 核心功能域
 
-下表按**权威体系的功能域**列出，具体类与状态以 `wpcleanadmin/includes/modules/core/classes/class-wpca-module-loader.php` 的实例化清单和 `docs/tasks.md` 为准。
+下表按**权威体系的功能域**列出，具体类与状态以 `AdminKitChan/includes/modules/core/classes/class-wpca-module-loader.php` 的实例化清单和 `docs/tasks.md` 为准。
 
 | 功能域 | 位置 | 说明 |
 |--------|------|------|

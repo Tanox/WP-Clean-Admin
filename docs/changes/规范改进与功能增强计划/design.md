@@ -552,7 +552,7 @@ function wpca_generate_security_report() {
 
 ```php
 class WPCA_Extension_Market {
-    private $api_url = 'https://api.wpcleanadmin.com/extensions';
+    private $api_url = 'https://api.AdminKitChan.com/extensions';
     private $cache_key = 'wpca_extension_market';
     private $cache_time = 3600; // 1 小时
     

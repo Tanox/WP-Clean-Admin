@@ -41,11 +41,11 @@ jobs:
             echo "::error::VERSION must be a plain MAJOR.MINOR.PATCH value"
             exit 1
           fi
-          grep -q "^ \* Version: $VERSION$" wpcleanadmin/admin-kit-chan.php || {
+          grep -q "^ \* Version: $VERSION$" AdminKitChan/admin-kit-chan.php || {
             echo "::error::Plugin header Version does not match VERSION=$VERSION"
             exit 1
           }
-          grep -q "define( 'WPCA_VERSION', '$VERSION' );" wpcleanadmin/admin-kit-chan.php || {
+          grep -q "define( 'WPCA_VERSION', '$VERSION' );" AdminKitChan/admin-kit-chan.php || {
             echo "::error::WPCA_VERSION does not match VERSION=$VERSION"
             exit 1
           }
@@ -68,8 +68,8 @@ jobs:
           mkdir -p build
           # git archive 尊重 .gitattributes 的 export-ignore，
           # 自动排除 tests/.github/docs/prototype/archive/composer.* 等非运行时文件。
-          git archive --format=tar "${{ github.event.workflow_run.head_sha }}" wpcleanadmin | tar -x -C build
-          mv build/wpcleanadmin build/admin-kit-chan
+          git archive --format=tar "${{ github.event.workflow_run.head_sha }}" AdminKitChan | tar -x -C build
+          mv build/AdminKitChan build/admin-kit-chan
           cd build
           zip -r "../admin-kit-chan-v${{ steps.ver.outputs.version }}.zip" admin-kit-chan
 
@@ -146,8 +146,8 @@ jobs:
         # top level must be the plugin files, not a nested admin-kit-chan/.
         run: |
           mkdir -p build
-          git archive --format=tar "${{ github.event.workflow_run.head_sha }}" wpcleanadmin | tar -x -C build
-          mv build/wpcleanadmin build/admin-kit-chan
+          git archive --format=tar "${{ github.event.workflow_run.head_sha }}" AdminKitChan | tar -x -C build
+          mv build/AdminKitChan build/admin-kit-chan
 
       - name: Deploy to WordPress.org SVN
         uses: 10up/action-wordpress-plugin-deploy@stable

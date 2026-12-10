@@ -50,7 +50,7 @@ The project introduced the modular `modules/` structure in 1.8.0; 1.9.12–1.9.1
 | Autoloading | `includes/autoload.php` (kebab-case → file name) | `WPCleanAdmin\Modules\*` → `includes/modules/{admin,core,utilities}/...`; `WPCleanAdmin\AJAX\Response` → `includes/ajax/response-ajax.php`; the bootstrap only requires this loader, with no fallback |
 | Code organization | Namespaces + task traits + composed traits | No source file exceeds 200 lines (except registered exemptions); public APIs stay stable; see `.github/CONTRIBUTING.md` §4.5 |
 | Front end | Native admin jQuery and plain CSS, no build step | Assets are injected through `wp_enqueue_script`/`wp_enqueue_style`; settings page assets live in `modules/admin/settings/assets/` |
-| Internationalization | `WPCA_TEXT_DOMAIN = 'admin-kit-chan'`, POT/PO/MO | Translation files live in `wpcleanadmin/languages/` |
+| Internationalization | `WPCA_TEXT_DOMAIN = 'admin-kit-chan'`, POT/PO/MO | Translation files live in `AdminKitChan/languages/` |
 | Tooling | Composer + PHPUnit + PHPCS | Configuration files are ready (`phpunit.xml.dist`, `phpcs.xml.dist`); 1.11.2 verified: PHPUnit 108/431, PHPCS 147/0, lint 151/0, JS 7/0, coverage 29.53% (non-blocking) |
 | Release | GitHub Actions CI green → automatic Release via `release.yml` | Single long-lived branch `main`; see `.github/CONTRIBUTING.md` §9.4 |
 | License | GPLv2 or later | See [`LICENSE`](../LICENSE) |
@@ -76,7 +76,7 @@ flowchart TD
 
 | Step | Location | Behaviour |
 |------|----------|-----------|
-| Constant definitions | `wpcleanadmin/admin-kit-chan.php:23-26` | `WPCA_VERSION`, `WPCA_PLUGIN_DIR`, `WPCA_PLUGIN_URL`, `WPCA_TEXT_DOMAIN` |
+| Constant definitions | `AdminKitChan/admin-kit-chan.php:23-26` | `WPCA_VERSION`, `WPCA_PLUGIN_DIR`, `WPCA_PLUGIN_URL`, `WPCA_TEXT_DOMAIN` |
 | Autoload registration | `admin-kit-chan.php:29-31`, `includes/autoload.php:32-105` | PSR-4 mapping for the module classes and `WPCleanAdmin\AJAX\Settings`; fallback loader at `:40-60` |
 | Initialization hook | `admin-kit-chan.php:70-101` | `plugins_loaded` → `wpca_init()`: loads the textdomain (`:76`) and instantiates `Core::getInstance()` (`:81-83`); exceptions are logged |
 | Core assembly | `modules/core/classes/class-wpca-core.php:97-112` | Includes core functions and default settings; `Core::init()` **directly instantiates and registers** `Security_Headers`, `Security_Hardening`, `Diagnostics_Health` (each gated by its settings), then `Module_Loader` loads `modules/`; never loads `archive/` legacy code |
@@ -113,7 +113,7 @@ flowchart LR
 ## 5. Source Tree Tour
 
 ```text
-wpcleanadmin/
+AdminKitChan/
 ├── admin-kit-chan.php              # Bootstrap main file: constants, autoload, init, activation/deactivation
 ├── uninstall.php                   # Uninstall cleanup
 ├── includes/

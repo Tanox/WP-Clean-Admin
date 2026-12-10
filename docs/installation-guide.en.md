@@ -34,7 +34,7 @@
 ## 2. Obtaining the Distribution Package
 
 1. Recommended: download `admin-kit-chan.zip` from GitHub Releases (published automatically by `release.yml` once CI is green).
-2. Development/testing: check out the `main` branch and run `composer install --no-dev` inside `wpcleanadmin/` (requires a local PHP/Composer setup).
+2. Development/testing: check out the `main` branch and run `composer install --no-dev` inside `AdminKitChan/` (requires a local PHP/Composer setup).
 3. Validation: confirm the package contains `admin-kit-chan.php` (`Version: 1.11.2`), `includes/autoload.php`, `includes/modules/` and `uninstall.php`. A package missing any of these is incomplete.
 
 ## 3. Standard Installation
@@ -51,7 +51,7 @@ Admin → Plugins → Add New → Upload Plugin → choose admin-kit-chan.zip �
 
 ### 3.2 Manual FTP installation
 
-1. Extract the archive and upload the `wpcleanadmin/` directory to `wp-content/plugins/` (for example `wp-content/plugins/admin-kit-chan/`).
+1. Extract the archive and upload the `AdminKitChan/` directory to `wp-content/plugins/` (for example `wp-content/plugins/admin-kit-chan/`).
 2. Admin → Plugins → Installed Plugins → activate Admin Kit Chan (Chinese display name 「后台优化」).
 3. If the directory is not named `admin-kit-chan` the plugin still runs (constants are derived from `WPCA_PLUGIN_DIR`/`WPCA_PLUGIN_URL`), but language files and update checks may be affected; keeping the standard directory name is recommended.
 
@@ -124,7 +124,7 @@ sequenceDiagram
 
 | Environment | Installation method | Configuration differences | Verification focus |
 |-------------|---------------------|---------------------------|---------------------|
-| Local development | Source checkout + `composer install`; symlink or copy the plugin directory into `wp-content/plugins/` | `WP_DEBUG=true`; use the file/memory cache backend; disable enforced 2FA to ease debugging | No plugin exceptions in `wpca_init()`; all six tabs visible; AJAX nonce valid |
+| Local development | Source checkout + `composer install`; symlink or copy the plugin directory into `wp-content/plugins/` | `WP_DEBUG=true`; use the file/memory cache backend; disable enforced 2FA to ease debugging | No plugin exceptions in `wpca_init()`; all eight tabs visible; AJAX nonce valid |
 | Staging | Same-version Release zip as production | Copy production configuration with sensitive data redacted; enable diagnostics `show_warnings` | Same PHP/WP version as production; `#wpca-health-notice` respects severity filters |
 | Production (single site) | Release zip uploaded through the admin | Enable only verified switches; `WP_DEBUG=false` | First-screen performance, login flow, REST/captcha behaviour, site-level backup/restore process run by operations tools |
 | Production (multisite) | Network activation or per-site activation | `Helpers::is_network_activated()` provides network-activation detection; settings are stored per site | Each site's `wpca_settings` is independent; verify roles and menu customization per site; do not assume network-wide unified settings |
@@ -138,7 +138,7 @@ sequenceDiagram
 |-------------------|--------|-----------------|
 | Plugin load | Activate and check the admin menu plus the Settings link in the plugin list | Menu and link appear; no plugin exceptions with `WP_DEBUG` enabled |
 | Default configuration | Read the `wpca_settings` option | Contains the eight groups / 32 default fields from §4.2; existing values are not overwritten |
-| Settings page rendering | Open the settings page and inspect the semantic IDs in the browser | All six tabs render; `wpca-settings-tabs` / `wpca-tab-*` exist; styles and scripts load from `assets/` |
+| Settings page rendering | Open the settings page and inspect the semantic IDs in the browser | All eight tabs render; `wpca-settings-tabs` / `wpca-tab-*` exist; styles and scripts load from `assets/` |
 | AJAX write | Save the menu customizer settings in the browser | Returns `success:true`; `wpca_menu_customizer_settings` is updated |
 | Security check | Issue an AJAX request while logged out, and one without `_wpnonce` | Both are rejected; nonce action is `wpca_ajax_nonce`, capability is `manage_options`; see [`API接口文档.md`](API接口文档.md) |
 | Cache behaviour | Write and read once through each `Cache::set/get/clear` backend | Values match; expired entries are cleaned up; the file cache is JSON stored under `uploads/wpca-cache/` |

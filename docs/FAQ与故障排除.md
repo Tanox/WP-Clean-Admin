@@ -32,7 +32,7 @@
 先确认该用户已在个人资料页完成绑定（保存资料生成密钥 → 录入当前 6 位动态码启用）。登录时输入密码后按提示填入验证器 App 的 6 位动态码；表单 nonce 字段为 `wpca_nonce`。若丢失绑定，通过数据库清除该用户的 `wpca_two_factor_enabled` 与 `wpca_two_factor_secret` user meta（先备份），或由管理员协助恢复。**当前版本不提供恢复码**。
 
 **Q6：文件缓存异常或内容陈旧？**
-文件缓存目录为 `wp-content/uploads/wpca-cache/`（含 `index.php` 与 `.htaccess` 防护），写入采用临时文件 + `rename()` 原子替换，清理交由 hourly cron 承担。删除该目录下的 `.cache` 文件即可清空；读取时损坏或旧序列化文件会被自动丢弃。频繁异常时把 `performance.cache_enabled` 关掉，或改用其他缓存后端。旧目录 `wpcleanadmin/cache/` 可手动删除。
+文件缓存目录为 `wp-content/uploads/wpca-cache/`（含 `index.php` 与 `.htaccess` 防护），写入采用临时文件 + `rename()` 原子替换，清理交由 hourly cron 承担。删除该目录下的 `.cache` 文件即可清空；读取时损坏或旧序列化文件会被自动丢弃。频繁异常时把 `performance.cache_enabled` 关掉，或改用其他缓存后端。旧目录 `AdminKitChan/cache/` 可手动删除。
 
 **Q7：为什么匿名 REST 请求仍可访问？**
 `security.restrict_rest_api` 在 `rest_api_init` 阶段注册 `rest_authentication_errors`，匿名请求返回 `403`（错误码 `rest_not_logged_in`），已登录用户不受影响（OPT-005）。该开关只拦截 REST API，**不要将其作为唯一安全边界**；需要彻底关闭时仍建议在服务器层额外限制。
@@ -53,7 +53,7 @@
 查看 `wpca_settings` 选项（数据库 `wp_options` 或 `wpca_get_settings()`）；权限项在 `permissions.*`（限制后台访问、限制指定页面、页面列表、限制特权功能），激活默认值见 [`安装部署指南.md`](安装部署指南.md) §4.2。
 
 **Q13：从旧版本升级后，菜单与缓存数据会怎样？**
-菜单定制数据会在首次读取时从 `wpca_settings.menu_customizer` **幂等迁移**到 `wpca_menu_customizer_settings`，旧数据保留不删除；插件激活时的默认设置不会覆盖已有值。文件缓存已迁至 `uploads/wpca-cache/`，旧目录 `wpcleanadmin/cache/` 不再使用，可在确认后手动删除。若升级后定制项未生效，先清空对象缓存再重试（见 Q2）。
+菜单定制数据会在首次读取时从 `wpca_settings.menu_customizer` **幂等迁移**到 `wpca_menu_customizer_settings`，旧数据保留不删除；插件激活时的默认设置不会覆盖已有值。文件缓存已迁至 `uploads/wpca-cache/`，旧目录 `AdminKitChan/cache/` 不再使用，可在确认后手动删除。若升级后定制项未生效，先清空对象缓存再重试（见 Q2）。
 
 **Q14：插件是否发送 CSP 安全头？**
 不发送。运行期没有 Content-Security-Policy 输出，不要将 CSP 当作已实现安全头或据此判断站点合规状态。
@@ -68,7 +68,7 @@
 | 菜单定制保存成功但无效 | 对象缓存未刷新 / 迁移期数据未写入 | 对比 `wpca_menu_customizer_settings` 与 `wpca_settings`；查看 Network 响应 | 统一数据源并无条件注册 4 个菜单 action；清空对象缓存后重试 | Q2 |
 | 隐藏菜单后找不到恢复入口 | 隐藏项仍在列表但未勾选「显示」 | 打开 Menu Tab 查看被隐藏项 | 勾选后保存；受保护项无法隐藏 | 用户指南 §5 |
 | 验证码不显示 | 开关未开启 / GD 缺失 | Security 页确认 `login.login_captcha`；`php -m \| grep gd` 或主机面板 | 勾选开关并安装 GD；GD 缺失时不会显示也不会校验，诊断 `captcha_gd_missing` 仅提示 | FAQ Q4 |
-| 文件缓存反复失效 | 目录不可写 / 旧序列化文件 | 检查 `uploads/wpca-cache/` 权限与文件内容是否 JSON | 赋写权限或关闭内置缓存；旧 `wpcleanadmin/cache/` 可删除 | FAQ Q6 |
+| 文件缓存反复失效 | 目录不可写 / 旧序列化文件 | 检查 `uploads/wpca-cache/` 权限与文件内容是否 JSON | 赋写权限或关闭内置缓存；旧 `AdminKitChan/cache/` 可删除 | FAQ Q6 |
 | REST 限制无效 | 开关未开启 / 服务器层另有放行 | 直接请求 `/wp-json` 观察状态码 | 匿名请求返回 403；仍建议服务器层额外限制 | Q7 |
 | 诊断提示 `captcha_gd_missing` | 已开启验证码但 GD 不可用 | 查看 Diagnostics 告警与 `php -m` | 安装 GD；不安装也不会拒绝登录，仅跳过验证码 | FAQ Q4 |
 | 卸载后残留 `wpca_*` 数据 | 卸载未覆盖自定义键 | SQL `SELECT option_name FROM wp_options WHERE option_name LIKE 'wpca_%'` | 手动删除（先备份） | FAQ Q8 |
@@ -82,7 +82,7 @@
 3. **浏览器开发者工具**：检查控制台错误、Network 中 `admin-ajax.php` 请求与响应、设置页语义 ID（`wpca-settings-tabs` 等）。
 4. **数据库核对**：`wp_options` 中查询 `wpca_%`；缓存项前缀 `wpca_cache_%`；用户元数据前缀 `wpca_`；2FA 使用 `wpca_two_factor_enabled` / `wpca_two_factor_secret`。
 5. **自动加载冒烟测试**：`tests/PluginAutoloadSmokeTest.php` 检查类可加载（需 PHP 环境，由 CI 执行）。
-6. **版本核对**：根目录 `VERSION` 是唯一版本源，`wpcleanadmin/admin-kit-chan.php` 的 `Version:` 与 `WPCA_VERSION` 由 `tools/version-sync.php --write` 同步；运行 `php tools/version-sync.php` 校验一致性。版本历史见 `CHANGELOG.md`。
+6. **版本核对**：根目录 `VERSION` 是唯一版本源，`AdminKitChan/admin-kit-chan.php` 的 `Version:` 与 `WPCA_VERSION` 由 `tools/version-sync.php --write` 同步；运行 `php tools/version-sync.php` 校验一致性。版本历史见 `CHANGELOG.md`。
 
 ## 4. 紧急恢复
 

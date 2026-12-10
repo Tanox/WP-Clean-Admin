@@ -21,7 +21,7 @@
 
 ## 手动上传
 
-将解压后的 `wpcleanadmin/` 放入 `wp-content/plugins/admin-kit-chan/`，然后在插件页面启用。
+将解压后的 `AdminKitChan/` 放入 `wp-content/plugins/admin-kit-chan/`，然后在插件页面启用。
 
 ## WP-CLI
 

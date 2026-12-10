@@ -7,14 +7,14 @@
 
 - PHP 7.4+（CI 矩阵：7.4 / 8.0 / 8.1 / 8.2 / 8.3）
 - WordPress 5.0+
-- Composer 2（依赖清单位于 `wpcleanadmin/composer.json`）
+- Composer 2（依赖清单位于 `AdminKitChan/composer.json`）
 - 可选：Node.js（仅用于本地 JavaScript 语法检查）
 
 ## 2. 目录速览
 
 ```
 仓库根/
-├── wpcleanadmin/          # 插件运行时代码（唯一可部署目录）
+├── AdminKitChan/          # 插件运行时代码（唯一可部署目录）
 │   ├── admin-kit-chan.php # 引导主文件：常量、autoload、初始化钩子
 │   ├── includes/
 │   │   ├── autoload.php   # 主自动加载器
@@ -37,7 +37,7 @@
 依赖与测试均在**插件子目录**执行：
 
 ```bash
-cd wpcleanadmin
+cd AdminKitChan
 composer install          # 安装 PHPUnit / WPCS 等开发依赖
 composer test             # PHPUnit（bootstrap: tests/bootstrap.php）
 composer phpcs            # WordPress Coding Standards 检查
@@ -47,14 +47,14 @@ composer phpcbf           # 自动修复格式问题
 全量语法检查（仓库根执行）：
 
 ```bash
-find wpcleanadmin -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+find AdminKitChan -type f -name '*.php' -print0 | xargs -0 -n1 php -l
 ```
 
 本机无全局 PHP 时，可临时使用 `.tmp/php/php.exe`（不入库）执行只读校验，例如 `.tmp/php/php.exe tools/version-sync.php`；不得据此声称完整测试通过。按 `.github/CONTRIBUTING.md` §8 在提交信息标注「待 CI/PHP 环境验证」，最终以 `.github/workflows/ci.yml` 全绿为准。
 
 ## 4. 添加一个新模块
 
-1. 在 `wpcleanadmin/includes/modules/{admin,core,utilities}/` 对应子目录创建 `class-wpca-<kebab-case>.php`。
+1. 在 `AdminKitChan/includes/modules/{admin,core,utilities}/` 对应子目录创建 `class-wpca-<kebab-case>.php`。
 2. 命名空间使用 `WPCleanAdmin\Modules\<域>\<层>`；类名 PascalCase 且**不含下划线**（否则 autoload 会生成双连字符文件名而加载失败）。
 3. 在 `includes/modules/core/classes/class-wpca-module-loader.php` 的实例化清单中登记（通过 `safe_init()`）。
 4. 文件超过 200 行时按 `.github/CONTRIBUTING.md` §4.5 拆为任务 trait。

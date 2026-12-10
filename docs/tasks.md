@@ -16,7 +16,7 @@
 | 代码治理（>200 行拆分） | **已清零**：PHP/JS/CSS 均无超限文件、0 个登记排除项；设置页两份样式为 118 / 47 行 |
 | 文档与规范 | 中文权威 + 8 份英文镜像；`prototype/` 已删除，设置页八 Tab/语义化 ID 已复验 |
 | 状态字段筛选 | 1.10.3 真机批次归档 VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001；2026-12-09 归档 VERIFY-009 / VERIFY-010 与 FIX-I18N-001；当前保留 **6 项**未完成项（含 WPORG-001） |
-| CI / 本地门禁 | 真实 WordPress 7.1.5 + SQLite：插件列表已显示「后台优化（Admin Kit Chan）/ 一个全面的 WordPress 后台清理与优化插件 / 1.11.2 版本」；设置页原生风格在 1.10.7 已完成 1440px / 390px 视口复验；1.11.0 八 Tab / 7 section / 32 字段已逐项保存回显并完成 1440px / 390px 视口复验（VERIFY-010 已归档）；PHPUnit **108 tests / 431 assertions**、PHPCS **147 文件 0 违规（0 error / 0 warning）**、PHP lint **151 文件 0 失败**（`wpcleanadmin/` + `tools/`，排除 `vendor/`）、JS 语法 **7 文件 0 失败**、覆盖率 **29.53%（1166/3949，阈值 70%）**、版本一致性通过；Plugin Check 本地实测 **318 → 0 条**（P1+P2+P0 与更名全部清零，CI job 为阻断门禁），远端复验待下推 |
+| CI / 本地门禁 | 真实 WordPress 7.1.5 + SQLite：插件列表已显示「后台优化（Admin Kit Chan）/ 一个全面的 WordPress 后台清理与优化插件 / 1.11.2 版本」；设置页原生风格在 1.10.7 已完成 1440px / 390px 视口复验；1.11.0 八 Tab / 7 section / 32 字段已逐项保存回显并完成 1440px / 390px 视口复验（VERIFY-010 已归档）；PHPUnit **108 tests / 431 assertions**、PHPCS **147 文件 0 违规（0 error / 0 warning）**、PHP lint **151 文件 0 失败**（`AdminKitChan/` + `tools/`，排除 `vendor/`）、JS 语法 **7 文件 0 失败**、覆盖率 **29.53%（1166/3949，阈值 70%）**、版本一致性通过；Plugin Check 本地实测 **318 → 0 条**（P1+P2+P0 与更名全部清零，CI job 为阻断门禁），远端复验待下推 |
 | 客观阻塞 | 本机已具备 PHP / Composer / PHPCS / Xdebug 与 WordPress 7.1.5 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境，覆盖率距 70% 仍差约 40 个百分点；WordPress.org 插件未收录且 SVN 未开通，WPORG-001 阻塞；相关项不作虚假完成标记 |
 
 ---

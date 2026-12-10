@@ -1,7 +1,7 @@
 # Admin Kit Chan — Functional Module Reference
 
 > **Applies to baseline**: 1.11.2 | **Updated**: 2026-12-03 | **Status**: current
-> Authoritative implementation: `wpcleanadmin/includes/modules/**` (legacy root classes are archived under `archive/`, read-only and not an implementation reference). Terminology: `.github/CONTRIBUTING.md` §10. Optimizations: [`optimizations.en.md`](optimizations.en.md). The Chinese display name is 「后台优化」 and the English brand is Admin Kit Chan; the version comes solely from the root `VERSION` (currently 1.11.2) and documentation-only changes go to `CHANGELOG.md [Unreleased]` without a version bump.
+> Authoritative implementation: `AdminKitChan/includes/modules/**` (legacy root classes are archived under `archive/`, read-only and not an implementation reference). Terminology: `.github/CONTRIBUTING.md` §10. Optimizations: [`optimizations.en.md`](optimizations.en.md). The Chinese display name is 「后台优化」 and the English brand is Admin Kit Chan; the version comes solely from the root `VERSION` (currently 1.11.2) and documentation-only changes go to `CHANGELOG.md [Unreleased]` without a version bump.
 
 ## Contents
 

@@ -426,7 +426,7 @@
 
 - **编号**：FIX-MENU-SUBMIT-001　|　**类型**：修复　|　**优先级**：P1　|　**责任人**：Tanox
 - **发现与根因**：真机验证子菜单隐藏时，数据库 `submenu_items` 始终为空。`Menu.collect()` 直接复用 `wpcaMenuManager.settings.submenu_items`，该值在默认状态下是 PHP 空数组经 JSON 序列化得到的 `[]`；以字符串 slug 为键写入数组后，jQuery `$.param()` 会忽略数组的字符串属性，导致子菜单设置未进入 POST 载荷。
-- **修复**：`wpcleanadmin/assets/js/wpca-menu-manager.js` 改为 `var subItems = $.extend(true, {}, settings.submenu_items || {});`，以普通对象承载 slug 键；公开 API 与界面行为不变。
+- **修复**：`AdminKitChan/assets/js/wpca-menu-manager.js` 改为 `var subItems = $.extend(true, {}, settings.submenu_items || {});`，以普通对象承载 slug 键；公开 API 与界面行为不变。
 - **验证**：修复前 `jQuery.param()` 中不出现 `submenu_items[...]`；修复后载荷包含 `settings[submenu_items][edit-comments.php][edit-comments.php][hidden]=1`，保存后数据库回读为 1，刷新正确回显；`node --check` 7 个 JS 文件 0 失败。
 - **版本**：根 `VERSION` 提升至 `1.10.3`，`php tools/version-sync.php --write` 同步 159 个受管声明。
 

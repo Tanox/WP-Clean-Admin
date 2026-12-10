@@ -1,7 +1,7 @@
 # Admin Kit Chan 详细设计文档
 
 > **状态**：历史/设计层规范（1.8.5 基线，2026-09 校正）　|　**适用基线**：1.11.2　|　**更新日期**：2026-12-10
-> **历史/设计层规格提示**：本文描述架构设计与历史方案，**不代表当前运行期实现**。当前实现以 `wpcleanadmin/includes/modules/` 为准，机器可读接口契约以 [`docs/openapi.yaml`](../../openapi.yaml) 为准；数据库备份、恢复、表优化、严格 CSP 与自定义 REST 路由均未实现或已移除。
+> **历史/设计层规格提示**：本文描述架构设计与历史方案，**不代表当前运行期实现**。当前实现以 `AdminKitChan/includes/modules/` 为准，机器可读接口契约以 [`docs/openapi.yaml`](../../openapi.yaml) 为准；数据库备份、恢复、表优化、严格 CSP 与自定义 REST 路由均未实现或已移除。
 > 版本历史以根 `CHANGELOG.md` 为准；开发规范以 [`../../../.github/CONTRIBUTING.md`](../../../.github/CONTRIBUTING.md) 为准。
 > 文中示例代码里的版本号、目录路径仅作示意，落地时按 `../../../.github/CONTRIBUTING.md` §3/§9 执行。
 
@@ -28,7 +28,7 @@ Admin Kit Chan 是一个 WordPress 插件，用于管理后台清理和优化；
 ### 2.1 插件主目录结构
 
 ```
-wpcleanadmin/
+AdminKitChan/
 ├── assets/                    # 静态资源目录
 │   ├── css/                   # CSS 文件
 │   │   ├── wpca-admin.css     # 后台管理样式
@@ -1085,7 +1085,7 @@ wpca_restrict_specific_admin_pages();
 - **校验顺序**：`wp_verify_nonce` → `current_user_can` → 分发；失败返回 JSON `{success:false,data:{message:<code>}}` 与对应 HTTP 状态码（详见 api.md §2.4）
 
 > **历史设计说明**：下方映射出自 1.8.3 设计基线。`prototype/php/` 目录与 `Module_*` 骨架类均已不存在；
-> 当前实际 AJAX action 以 `wpcleanadmin/includes/ajax/` 与 `Module_Loader` 注册清单为准，本表仅作设计参考。
+> 当前实际 AJAX action 以 `AdminKitChan/includes/ajax/` 与 `Module_Loader` 注册清单为准，本表仅作设计参考。
 
 **模块 → AJAX action 映射**（历史设计基线）：
 

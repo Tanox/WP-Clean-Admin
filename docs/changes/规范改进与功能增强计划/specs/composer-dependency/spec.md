@@ -1,6 +1,6 @@
 # Composer 依赖管理规范（T007）
 
-> **范围**：`wpcleanadmin/composer.json` 的依赖声明、自动加载与脚本约定；依赖 T003（安全审计清单）。
+> **范围**：`AdminKitChan/composer.json` 的依赖声明、自动加载与脚本约定；依赖 T003（安全审计清单）。
 
 ## ADDED Requirements
 

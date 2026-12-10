@@ -1,11 +1,11 @@
 # 项目上下文
 
-> **适用基线**：1.11.2　|　**更新日期**：2026-11-07
+> **适用基线**：1.11.2　|　**更新日期**：2026-12-10
 > 本文为原 OpenSpec 需求/设计层的项目上下文（已并入 docs）。**开发规范（编码风格、命名、目录、提交、分支、审查）以 `.github/CONTRIBUTING.md` 为唯一权威来源（原根 `CONTRIBUTING.md` 已删除）；版本变更历史以根 `CHANGELOG.md` 为准**；两者与本文冲突时以权威来源为准。
 > 架构定论：`WPCleanAdmin\Modules\*` 为运行期唯一权威体系，根 `includes/` legacy 类已归档至 `archive/`（只读）。
 
 ## 目的
-WP Clean Admin 是一个全面的 WordPress 后台清理和优化插件，旨在帮助管理员清理和优化 WordPress 后台，提高网站性能和管理效率。
+Admin Kit Chan（中文显示名「后台优化」，slug / 文本域 `admin-kit-chan`）是一个全面的 WordPress 后台清理和优化插件，旨在帮助管理员清理和优化 WordPress 后台，提高网站性能和管理效率。
 
 ## 技术栈
 - PHP 7.4+
@@ -39,7 +39,7 @@ WP Clean Admin 是一个全面的 WordPress 后台清理和优化插件，旨在
 - 集成测试：测试模块之间的集成
 - 手动测试：验证用户界面和功能完整性
 - 兼容性测试：测试不同 WordPress 版本和主题的兼容性
-- 代码覆盖率：门禁阈值 70%，1.10.7 实测 22.79%（862/3783 statements），当前为非阻塞基线，须补测后转阻塞门禁（见 `docs/tasks.md` 的 VERIFY-005 / TASK-DOC-012A）
+- 代码覆盖率：门禁阈值 70%，1.11.2 实测 29.53%（1166/3949 statements），当前为非阻塞基线，须补测后转阻塞门禁（见 `docs/tasks.md` 的 VERIFY-005 / TASK-DOC-012A）
 
 ### Git 工作流程
 > 完整规范见 `.github/CONTRIBUTING.md` §5–§7。
@@ -69,13 +69,13 @@ WordPress 插件开发领域，专注于后台管理优化和性能提升。插�
 
 ## 目录结构
 
-### 插件主目录结构（当前 1.10.7）
+### 插件主目录结构（当前 1.11.2）
 ```
-wpcleanadmin/
-├── wp-clean-admin.php         # 引导主文件（常量、autoload、初始化钩子）
+AdminKitChan/
+├── admin-kit-chan.php         # 引导主文件（常量、autoload、初始化钩子）
 ├── includes/
 │   ├── autoload.php           # 主自动加载器
-│   ├── wpca-wordpress-stubs.php      # CLI/PHPUnit 环境 WP 函数桩
+│   ├── wpca-wordpress-stubs-*.php    # 按分区拆分的 CLI/PHPUnit 环境 WP 函数桩
 │   ├── wpca-core-functions.php       # 核心函数库入口
 │   ├── wpca-core-{admin,path,settings,util}-functions.php
 │   ├── class-wpca-helpers.php        # 兼容层助手类
@@ -130,18 +130,15 @@ docs/
 - 显示系统信息和统计数据
 - 隐藏不需要的仪表盘小工具
 
-### 4. 清理模块 (Cleanup)
-- 提供数据库、媒体、评论和内容清理功能
-- 清理过期的transients
-- 清理孤儿元数据
-- 清理过期的cron事件
-- 清理孤儿媒体和未使用的媒体
-- 清理垃圾评论、回收站评论和未批准评论
-- 清理未使用的短代码和空帖子
+### 4. 清理模块 (Cleanup，对应「清理」Tab)
+- 实际能力为三个后台清理开关：`general.clean_admin_bar`（精简工具栏）、`general.clean_dashboard`（移除默认仪表盘挂件与欢迎面板）、`general.remove_wp_logo`（隐藏工具栏 WP 标识）
+- `resources.remove_admin_toolbar`（隐藏前台工具栏）同样渲染在「清理」Tab
+- Transients 与缓存回收由缓存门面负责（见 §5），不属于本模块
+- **未实现，不做**：数据库清理、媒体清理、评论清理、cron 事件清理、短代码清理——旧文档中的相关描述已失效
 
 ### 5. 性能优化模块 (Performance)
 - 优化 WordPress 网站性能
-- 禁用不必要的功能（Emojis、Embed、XML-RPC、REST API、Heartbeat）
+- 关闭不必要的资源开销（Emojis、Embed、Heartbeat，详见 §12）；XML-RPC / REST API 限制属安全模块
 - 清理 Transients（分批 + cron 兜底）
 - 提供缓存清理功能（memory / database / file 三级门面）
 - 提供性能统计信息
@@ -177,18 +174,19 @@ docs/
 - 增强登录页面安全性
 
 ### 11. 数据库管理模块 (Database)
-- **未实现，不做**：1.10.7 运行期没有数据库备份、恢复或表优化功能；旧文档中相关描述已失效。
+- **未实现，不做**：1.11.2 运行期没有数据库备份、恢复或表优化功能；旧文档中相关描述已失效。
 - 当前仅提供**仪表盘只读统计**：数据库体积、transients 数量、孤立 postmeta / termmeta 数量（见 `Dashboard_Data::get_dashboard_stats()`），不做任何写操作。
 - 缓存清理中的 transients 回收属于缓存门面行为，不等于数据库表优化。
 
 ### 12. 资源管理模块 (Resources)
-- 管理和优化 WordPress 资源
-- 优化 CSS 和 JavaScript 加载
-- 处理静态资源
+- 四个资源开关：禁用 Emoji 检测脚本与样式、禁用 oEmbed、注销 `heartbeat` 脚本句柄、隐藏前台工具栏
+- `Resources_Stats` 汇总资源开关状态，供仪表盘只读展示
+- **未实现，不做**：CSS/JS 压缩合并、资源预加载、静态资源 CDN——旧文档中的相关描述已失效
 
-### 13. 重置模块 (Reset)
-- 提供插件设置的重置功能
-- 允许重置特定模块或全部设置
+### 13. 重置（无独立模块）
+- **未实现，不做**：插件没有独立的 Reset 模块，也没有全局「恢复默认设置」入口
+- 仅菜单定制提供重置：AJAX action `wpca_reset_menu_customizer`（`Menu_Customizer::reset_settings()`）清空 `wpca_menu_customizer_settings`
+- 彻底清理由 `uninstall.php` 负责：删除插件选项、transients、user meta 及缓存 / 日志目录
 
 ### 14. AJAX 模块 (AJAX)
 - 处理插件的 AJAX 请求
@@ -307,7 +305,7 @@ docs/
 - `composer.json` 的 PSR-4 声明 `WPCleanAdmin\ => includes/` 仅用于开发工具，运行时以插件自带 autoloader 为准
 
 ### 测试
-- 编写单元测试；覆盖率门禁阈值 70%，1.10.7 实测 22.79% 为非阻塞基线（见 `docs/tasks.md` 的 VERIFY-005 / TASK-DOC-012A）
+- 编写单元测试；覆盖率门禁阈值 70%，1.11.2 实测 29.53%（1166/3949）为非阻塞基线（见 `docs/tasks.md` 的 VERIFY-005 / TASK-DOC-012A）
 - 提交前运行 `composer test`、`composer phpcs` 与全量 `php -l`
 - 本机无 PHP 运行时不得声称测试通过，须标注「待 CI/PHP 环境验证」
 
@@ -453,5 +451,5 @@ docs/
 
 ## 许可证
 
-WP Clean Admin 插件遵循 GPLv2 或更高版本许可证。
+Admin Kit Chan 插件遵循 GPLv2 或更高版本许可证。
 

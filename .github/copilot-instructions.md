@@ -5,7 +5,7 @@
 
 ## 1. 硬约束（不可违反）
 
-1. `wpcleanadmin/` 只放插件运行时必需文件；文档、原型、归档、工程配置一律放仓库根对应位置。
+1. `AdminKitChan/` 只放插件运行时必需文件；文档、原型、归档、工程配置一律放仓库根对应位置。
 2. `archive/` 为只读历史归档：不得 `require`、`use`、引用或复制回插件目录。
 3. 运行期只加载 `WPCleanAdmin\Modules\*`（`admin/` / `core/` / `utilities/`）；类名禁止下划线。
 4. 单个 PHP 源文件不得超过 200 行，超出按「主类 + 任务 trait」或「组合 trait」拆分，公开 API 保持不变。
@@ -14,7 +14,7 @@
 7. 用户输入必须校验与转义（XSS / SQL 注入防护），SQL 一律 `$wpdb->prepare()`；禁止提交密钥、Token。
 8. 本机无 PHP 运行时不得声称测试通过，须标注「待 CI/PHP 环境验证」。
 
-## 2. 常用命令（在 `wpcleanadmin/` 下执行）
+## 2. 常用命令（在 `AdminKitChan/` 下执行）
 
 ```bash
 composer install

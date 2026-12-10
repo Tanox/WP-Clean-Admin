@@ -30,7 +30,7 @@ paths:
         `wpca_reset_menu_customizer`、`wpca_export_menu_customizer`、`wpca_import_menu_customizer`）
         与仪表盘统计 1 个（`wpca_dashboard_stats`）。
         注册位置：`class-wpca-menu-customizer.php` 与 `class-wpca-dashboard.php`（均位于
-        `wpcleanadmin/includes/modules/admin/classes/`）。
+        `AdminKitChan/includes/modules/admin/classes/`）。
       security:
         - wpcaNonce: []
       requestBody:

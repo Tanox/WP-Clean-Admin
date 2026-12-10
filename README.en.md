@@ -228,7 +228,7 @@ Admin Kit Chan is licensed under GPL-2.0-or-later. See [`LICENSE`](LICENSE).
 
 Design tokens and component styles are defined by the plugin runtime assets:
 
-- **Design system** (`wpcleanadmin/assets/css/wpca-components.css`): the single source of shadcn/ui-style tokens covering color, typography, spacing, radius, shadow, motion, component library, and responsive rules. `wpca-admin.css` and other styles reuse the same token classes.
+- **Design system** (`AdminKitChan/assets/css/wpca-components.css`): the single source of shadcn/ui-style tokens covering color, typography, spacing, radius, shadow, motion, component library, and responsive rules. `wpca-admin.css` and other styles reuse the same token classes.
 - **Contribution rules**: [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) ｜ **Docs index**: [`docs/README.md`](docs/README.md) ｜ **Docs index (EN)**: [`docs/README.en.md`](docs/README.en.md)
 - **Specs and proposals**: [`docs/specs/`](docs/specs/) — feature specs, change proposals and archive merged into docs
 

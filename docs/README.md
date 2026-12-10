@@ -35,6 +35,7 @@
 | [`功能模块说明.md`](功能模块说明.md) / [`overview-modules.en.md`](overview-modules.en.md) | 按模块的核心功能、业务流程图与关键逻辑 | 现行文档（中/英） |
 | [`API接口文档.md`](API接口文档.md) / [`openapi.yaml`](openapi.yaml) | HTTP 接口：路径/方法/参数/响应/错误码/示例；OpenAPI 3.1 机器可读契约（含 5 个 AJAX action） | 现行文档 |
 | [`user-guide.md`](user-guide.md) / [`user-guide.en.md`](user-guide.en.md) | 角色权限、操作流程图与详细步骤（含 T013 内容） | 现行文档（中/英） |
+| [`video-tutorial.md`](video-tutorial.md) | 视频教程脚本与分镜：分集规划、逐字旁白、屏幕操作与素材清单（T015） | 现行文档（英文镜像未翻译） |
 | [`FAQ与故障排除.md`](FAQ与故障排除.md) / [`faq-troubleshooting.en.md`](faq-troubleshooting.en.md) | 常见问题、排障矩阵、诊断方法与紧急恢复 | 现行文档（中/英） |
 | [`优化建议.md`](优化建议.md) / [`optimizations.en.md`](optimizations.en.md) | 代码/架构/性能/UX 评估结论与 12 项优化建议（背景/方案/效果/优先级/实施状态） | 评估结论（12 项已实施；覆盖率、多站点等验证项未闭环） |
 | [`api-reference.md`](api-reference.md) / [`api-reference.en.md`](api-reference.en.md) | 全局函数、过滤器、选项与核心类速查（T014） | 快速参考；HTTP 契约以上方 OpenAPI 文档为准 |
@@ -51,7 +52,7 @@
 
 | 目录 | 内容 | 规则 |
 |------|------|------|
-| [`specs/`](specs/) | 功能规范（原 `openspec/specs/`，历史设计层，已统一标注 1.11.2 现行边界） | 规范/需求基线；现行实现以 `wpcleanadmin/includes/modules/` 与 `docs/openapi.yaml` 为准 |
+| [`specs/`](specs/) | 功能规范（原 `openspec/specs/`，历史设计层，已统一标注 1.11.2 现行边界） | 规范/需求基线；现行实现以 `AdminKitChan/includes/modules/` 与 `docs/openapi.yaml` 为准 |
 | [`changes/`](changes/) | 变更提案（原 `openspec/changes/`） | 提案记录，完成后移入 `archive/` |
 | [`docs/archive/`](archive/) | 归档的规范文档与旧提案（原 `openspec/archive/`） | **只读历史归档**，不作为当前事实依据 |
 | [`project.md`](project.md) / [`spec-config.yaml`](spec-config.yaml) / [`spec-changelog.md`](spec-changelog.md) | 原 OpenSpec 项目上下文、工具配置、规范文档变更记录 | 历史快照/配置，规范文档变更记录已停更 |
@@ -75,10 +76,10 @@
 
 1. **标题**：ATX（`#`），章节连续编号，**同一文档内不得重复编号**；`##` 为一级章节，`###` 为子节。
 2. **语言**：简体中文为主；英文文档采用 `<原文件名>.en.md` 命名（如 `user-guide.en.md`），与中文原文逐节对应。技术标识符（类名、函数名、路径、命令）使用行内代码反引号。
-3. **路径引用**：使用仓库根相对路径，写成 `` `wpcleanadmin/includes/autoload.php:46` `` 形式（路径:行号）。禁止引用已不存在的路径。
+3. **路径引用**：使用仓库根相对路径，写成 `` `AdminKitChan/includes/autoload.php:46` `` 形式（路径:行号）。禁止引用已不存在的路径。
 4. **表格**：用于清单、映射、状态对照；表头与分隔行齐全，状态值统一为 `待办` / `进行中` / `已完成` / `阻塞`。
 5. **任务清单**：使用 `- [ ]` / `- [x]`；`docs/tasks.md` 只放未完成项，完成项移入 `docs/tasks-done.md`。
-6. **代码块**：必须标注语言（`php`、`bash`、`json`、`text`）；命令默认在仓库根执行，若需在 `wpcleanadmin/` 执行须显式写出 `cd wpcleanadmin`。
+6. **代码块**：必须标注语言（`php`、`bash`、`json`、`text`）；命令默认在仓库根执行，若需在 `AdminKitChan/` 执行须显式写出 `cd AdminKitChan`。
 7. **OPENSPEC 标记已废止**：原 `openspec/` 已并入 `docs/`，所有文档统一遵循本节格式，**不得**再使用 `<!-- OPENSPEC:START -->` / `<!-- OPENSPEC:END -->`。
 8. **文件命名**：带日期的快照用 `名称_YYYYMMDD.md`；稳定文档用固定名。历史文件保留原名不重命名。
 9. **编码**：UTF-8 无 BOM，行尾 LF，末尾保留换行。
@@ -118,7 +119,7 @@
 |----------|----------------|
 | 版本号变化 | 只改根 `VERSION`，运行 `php tools/version-sync.php --write`；派生插件头/常量、`readme.txt`、`README.md`/`README.en.md`、语言文件头、`@version`、治理文档适用基线；`CHANGELOG.md` 人工补版本小节；详见 [`版本管理规范.md`](版本管理规范.md) |
 | 新增/变更英文镜像 | 对应中文原文的 `.en.md` 文件（含「适用基线」头与文末版本控制表）；新增中文文档时同步登记英文镜像状态（未翻译须在本文 §1.2 明确标注） |
-| 目录结构变化 | `.github/CONTRIBUTING.md` §2、`DEVELOPMENT.md`、`AGENTS.md` §2、本文 §1、`wpcleanadmin/includes/modules/README.md` |
+| 目录结构变化 | `.github/CONTRIBUTING.md` §2、`DEVELOPMENT.md`、`AGENTS.md` §2、本文 §1、`AdminKitChan/includes/modules/README.md` |
 | 新增/修改公开 API | `CHANGELOG.md`、对应 `docs/specs/<功能>/spec.md` |
 | 治理拆分完成 | `docs/tasks.md`（移出）→ `docs/tasks-done.md`（归档）、`CHANGELOG.md` |
 | CI / 分支策略变化 | `.github/workflows/ci.yml`、`.github/CONTRIBUTING.md` §6/§7、`docs/tasks.md` |
@@ -171,7 +172,7 @@
 | `AGENTS.md` | 两个 `## 3.`、§5.2 声称所有文档须带 OPENSPEC 标记、§7 模块表为已归档 legacy 类名 | 已修正 |
 | `.github/PULL_REQUEST_TEMPLATE.md` | 引用当时不存在的 `CONTRIBUTING.md` | 已补建；最新提交将规范迁至 `.github/CONTRIBUTING.md` 并删除根目录副本，模板引用已同步 |
 | `README.md` / `README.en.md` / `SECURITY.md` / 原 `openspec/AGENTS.md`（已删除，内容并入本文 §6） | 历史版本标注不一致（1.9.13 / 1.9.10 / 1.8.x / 1.8.5） | 2026-11-07 治理节点统一至 1.9.14，此后随根 `VERSION` 继续同步 |
-| `wpcleanadmin/includes/modules/README.md` | 描述不存在的 `frontend/`、`admin/ajax/` 与 `Core::init_modules()` | 已按实际目录重写 |
+| `AdminKitChan/includes/modules/README.md` | 描述不存在的 `frontend/`、`admin/ajax/` 与 `Core::init_modules()` | 已按实际目录重写 |
 | `.github/workflows/ci.yml` | 触发不存在的 `develop` 分支 | 已对齐为 `main` + PR |
 | `docs/设计规范_20260808.md`、`docs/审计报告_20260808.md` | 基于 1.8.3 基线，描述已废弃的原型目录结构 | 已于 2026-11-25 删除（内容已失效且与现行代码不符），本索引同步移除引用 |
 

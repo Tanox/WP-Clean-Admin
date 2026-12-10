@@ -228,7 +228,7 @@ Admin Kit Chan 使用 GPL-2.0-or-later 许可证，详见 [`LICENSE`](LICENSE)�
 
 设计令牌与组件样式以插件运行时文件为准：
 
-- **设计系统**（`wpcleanadmin/assets/css/wpca-components.css`）：shadcn/ui 风格单一令牌来源，含色彩、字体、间距、圆角、阴影、动效令牌与组件库；`wpca-admin.css` 等样式复用同源同名类。
+- **设计系统**（`AdminKitChan/assets/css/wpca-components.css`）：shadcn/ui 风格单一令牌来源，含色彩、字体、间距、圆角、阴影、动效令牌与组件库；`wpca-admin.css` 等样式复用同源同名类。
 - **开发规范**：[`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) ｜ **文档索引**：[`docs/README.md`](docs/README.md) ｜ **英文索引**：[`docs/README.en.md`](docs/README.en.md)
 - **规范与提案**：[`docs/specs/`](docs/specs/) — 已并入 docs 的功能规范、变更提案与归档
 

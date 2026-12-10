@@ -37,4 +37,4 @@
 
 - 安全审计：`specs/security-audit/spec.md`
 - 扩展开发：`specs/extension-api/spec.md` 与 `examples/`（示例代码）
-- 原型对照：`prototype/index.html`（语义化 ID 规范见 CONTRIBUTING §3.3）
+- 原型对照：`prototype/` 已于 1.11.1 删除；语义化 ID 规范以 `.github/CONTRIBUTING.md` §3.3 为准，界面参照改为运行期设置页代码（`AdminKitChan/includes/modules/admin/settings/`）

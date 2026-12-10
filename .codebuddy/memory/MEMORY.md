@@ -8,10 +8,10 @@
 
 | 层次 | 事实 | 依据 |
 |------|------|------|
-| 品牌与入口 | 插件名 `Admin Kit Chan`，中文显示名「后台优化」，slug / 文本域 / 包目录均为 `admin-kit-chan`；入口 `wpcleanadmin/admin-kit-chan.php` → `plugins_loaded` → `Core::init`，Core 直接注册 `Security_Headers`、`Security_Hardening`、`Diagnostics_Health`，另由 `Module_Loader::safe_init()` 加载 `includes/modules/` | 插件头 / 常量 / 引导主文件 |
+| 品牌与入口 | 插件名 `Admin Kit Chan`，中文显示名「后台优化」，slug / 文本域 / 包目录均为 `admin-kit-chan`；入口 `AdminKitChan/admin-kit-chan.php` → `plugins_loaded` → `Core::init`，Core 直接注册 `Security_Headers`、`Security_Hardening`、`Diagnostics_Health`，另由 `Module_Loader::safe_init()` 加载 `includes/modules/` | 插件头 / 常量 / 引导主文件 |
 | 唯一权威体系 | `WPCleanAdmin\Modules\*`（`admin/` / `core/` / `utilities/`）；任务类普遍采用「主类 `require_once` + `use` 任务 trait」组合范式 | `includes/modules/` 实测 |
 | 归档层 | `archive/legacy-includes-1.9.12/` 含 115 个 legacy 类，只读、不加载、不 `require`、不复制回插件目录 | E-1 决策 / `AGENTS.md` §2 |
-| 目录边界 | 插件运行文件仅放 `wpcleanadmin/`；文档、规范、CI 与社区模板放仓库根对应目录；`prototype/` 已于 1.11.1 删除；唯一开发规范为 `.github/CONTRIBUTING.md`（根副本已删除，不恢复） | `AGENTS.md` §2 / 1.11.1 变更记录 |
+| 目录边界 | 插件运行文件仅放 `AdminKitChan/`；文档、规范、CI 与社区模板放仓库根对应目录；`prototype/` 已于 1.11.1 删除；唯一开发规范为 `.github/CONTRIBUTING.md`（根副本已删除，不恢复） | `AGENTS.md` §2 / 1.11.1 变更记录 |
 | 设置数据源 | `wpca_settings`（按 group 嵌套）；设置页 8 Tab：`general` / `menu` / `cleanup` / `performance` / `access` / `security` / `login` / `diagnostics`，其中 7 个 settings section、Menu 独立渲染，共 32 字段；菜单定制唯一键 `wpca_menu_customizer_settings` | 1.11.0 字段分布 / `docs/tasks.md` |
 | 设置读取 | `wpca_get_settings()` 请求级记忆化（`$GLOBALS['wpca_settings_cache']`），`wpca_update_settings()` 写后失效；测试改选项后须显式 `wpca_flush_settings_cache()` | OPT-008 |
 | 缓存与日志 | 文件缓存默认 `uploads/wpca-cache/`，错误日志写 `uploads/wpca-logs/`，不再写插件目录或 `WP_CONTENT_DIR`；过期项由 hourly cron 回收 | 1.11.1 整改 |
@@ -50,7 +50,7 @@
 | 长期分支 | 仅 `main`（无 `develop`） | 2026-12-10 | `.github/CONTRIBUTING.md` §6 |
 | >200 行治理 | **0 个超限文件、0 个登记排除项** | 2026-12-10 | `docs/tasks.md` |
 | 未完成任务 | **6 项**（VERIFY-005、TASK-DOC-012A、WPORG-001、VERIFY-006、VERIFY-008、B-T015） | 2026-12-10 | `docs/tasks.md` |
-| 本机 PHP / Composer | 全局无 `php` / `composer`；`.tmp/php/php.exe`、`.tmp/composer-home/`、`wpcleanadmin/vendor/bin/` 可用；`.tmp/wp-runtime/` + `.tmp/wp-cli.phar` 提供 WP 运行时 | 2026-12-10 | 环境探测 |
+| 本机 PHP / Composer | 全局无 `php` / `composer`；`.tmp/php/php.exe`、`.tmp/composer-home/`、`AdminKitChan/vendor/bin/` 可用；`.tmp/wp-runtime/` + `.tmp/wp-cli.phar` 提供 WP 运行时 | 2026-12-10 | 环境探测 |
 | git 身份 | 本机已配置 `Sut <xepinchan@qq.com>` | 2026-12-10 | `git config` |
 | 推送代理 | GitHub 直连失败时使用 `http://192.168.10.100:20172` | 2026-12-10 | 历史网络实测 |
 | 临时目录 | 统一 `.tmp/`（已 gitignore），会话产物用完即删 | 2026-12-10 | `.gitignore` / `docs/临时文件管理规范.md` |
@@ -90,7 +90,7 @@
 
 ## 7. 环境与协作约束
 
-- **PHP 运行时**：全局无 `php` / `Composer`；便携运行时与工具链位于 `.tmp/`、`wpcleanadmin/vendor/bin/`，不保证常驻；PHP 改动以 CI 全绿为最终门禁。
+- **PHP 运行时**：全局无 `php` / `Composer`；便携运行时与工具链位于 `.tmp/`、`AdminKitChan/vendor/bin/`，不保证常驻；PHP 改动以 CI 全绿为最终门禁。
 - **git 身份**：本机已配置 `Sut <xepinchan@qq.com>`，无需一次性身份参数。
 - **推送代理**：github.com:443 直连失败时使用 `-c http.proxy=http://192.168.10.100:20172 -c https.proxy=http://192.168.10.100:20172`；不要改 git config。
 - **并发会话**：外部轮次可能在工具调用之间改盘；动手前和提交前实查 `git log` / `git status`，禁止 `git add -A` 盲提交。
