@@ -70,6 +70,8 @@ function wpak_migrate_legacy_filter_bridge() {
  * @return array Settings after legacy callbacks.
  */
 function wpak_apply_legacy_update_settings( $settings ) {
+    // 旧 filter 名属 1.x 公开契约，2.0.0 兼容桥保留一个版本，名称不可改为 wpak_ 前缀。
+    // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- 1.x 兼容桥，2.1 起移除
     $legacy = \apply_filters( 'wpca_update_settings', $settings );
     return is_array( $legacy ) ? $legacy : $settings;
 }

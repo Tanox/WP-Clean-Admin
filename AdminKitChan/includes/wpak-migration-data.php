@@ -125,6 +125,9 @@ function wpak_migrate_legacy_directories() {
         if ( ! \is_dir( $old_dir ) || \is_dir( $new_dir ) ) {
             continue;
         }
+        // 同分区目录改名是原子操作；WP_Filesystem::move() 需先复制再删除，
+        // 迁移大目录时会短暂出现两份数据并可能丢失权限，故保留 rename()。
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename -- 同分区目录原子迁移，WP_Filesystem::move() 非原子
         if ( ! \rename( $old_dir, $new_dir ) ) {
             $success = false;
         }
