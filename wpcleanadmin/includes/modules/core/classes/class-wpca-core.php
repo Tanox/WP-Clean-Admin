@@ -3,7 +3,7 @@
  * WPCleanAdmin Core Class
  *
  * @package WPCleanAdmin\Modules\Core\Classes
- * @version 1.11.1
+ * @version 1.11.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15

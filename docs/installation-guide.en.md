@@ -1,6 +1,6 @@
 # Admin Kit Chan Installation and Deployment Guide (English)
 
-> **Applies to**: 1.11.1  |  **Last updated**: 2026-12-09  |  **Status**: Current document
+> **Applies to**: 1.11.2  |  **Last updated**: 2026-12-09  |  **Status**: Current document
 > The Chinese display name is 「后台优化」; the English brand is Admin Kit Chan. Open the settings at **Settings > Clean Admin / 后台优化**. Audience: site administrators, operations staff and developers. Read [§1 Environment Requirements](#1-environment-requirements) before installing; feature details live in [`功能模块说明.md`](功能模块说明.md).
 > The Simplified Chinese original is [`安装部署指南.md`](安装部署指南.md); when the two diverge, the Chinese original wins.
 

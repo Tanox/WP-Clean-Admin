@@ -6,7 +6,7 @@
  * 主类 `Menu_Customizer_Render` 通过 `use MenuCustomizerStructureSortTasks;` 组合。
  *
  * @package WPCleanAdmin
- * @version 1.11.1
+ * @version 1.11.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.11.0

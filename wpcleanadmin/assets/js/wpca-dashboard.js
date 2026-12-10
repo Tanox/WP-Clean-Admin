@@ -2,7 +2,7 @@
  * Admin Kit Chan Dashboard JS
  *
  * @package WPCA
- * @version 1.11.1
+ * @version 1.11.2
  */
 jQuery(document).ready(function($) {
     /**
