@@ -51,7 +51,7 @@ The project introduced the modular `modules/` structure in 1.8.0; 1.9.12–1.9.1
 | Code organization | Namespaces + task traits + composed traits | No source file exceeds 200 lines (except registered exemptions); public APIs stay stable; see `.github/CONTRIBUTING.md` §4.5 |
 | Front end | Native admin jQuery and plain CSS, no build step | Assets are injected through `wp_enqueue_script`/`wp_enqueue_style`; settings page assets live in `modules/admin/settings/assets/` |
 | Internationalization | `WPAK_TEXT_DOMAIN = 'admin-kit-chan'`, POT/PO/MO | Translation files live in `AdminKitChan/languages/` |
-| Tooling | Composer + PHPUnit + PHPCS | Configuration files are ready (`phpunit.xml.dist`, `phpcs.xml.dist`); 1.11.2 verified: PHPUnit 108/431, PHPCS 147/0, lint 151/0, JS 7/0, coverage 29.53% (non-blocking) |
+| Tooling | Composer + PHPUnit + PHPCS | Configuration files are ready (`phpunit.xml.dist`, `phpcs.xml.dist`); 2.0.0 verified: PHPUnit 109/435, PHPCS 150/0, lint 153/0, JS 6/0, coverage 29.53% (non-blocking) |
 | Release | GitHub Actions CI green → automatic Release via `release.yml` | Single long-lived branch `main`; see `.github/CONTRIBUTING.md` §9.4 |
 | License | GPLv2 or later | See [`LICENSE`](../LICENSE) |
 

@@ -116,7 +116,7 @@ class LegacyMigrationFakeWpdb {
             $count = 0;
             foreach ( $rows as $row ) {
                 if ( $needle === (string) $row[ $key ] ) {
-                    $count++;
+                    ++$count;
                 }
             }
             return $count;
@@ -217,16 +217,32 @@ class LegacyMigrationTest extends TestCase {
      * @return void
      */
     public function test_renames_legacy_keys_and_drops_duplicates(): void {
-        $db                = new LegacyMigrationFakeWpdb();
-        $db->option_rows   = array(
-            array( 'option_id' => 1, 'option_name' => 'wpca_settings', 'option_value' => array( 'a' => 1 ) ),
-            array( 'option_id' => 2, 'option_name' => '_transient_wpca_health_report', 'option_value' => 'cached' ),
-            array( 'option_id' => 3, 'option_name' => 'wpak_settings', 'option_value' => array( 'b' => 2 ) ),
+        $db              = new LegacyMigrationFakeWpdb();
+        $db->option_rows = array(
+            array(
+		'option_id' => 1,
+		'option_name' => 'wpca_settings',
+		'option_value' => array( 'a' => 1 ),
+		),
+            array(
+		'option_id' => 2,
+		'option_name' => '_transient_wpca_health_report',
+		'option_value' => 'cached',
+		),
+            array(
+		'option_id' => 3,
+		'option_name' => 'wpak_settings',
+		'option_value' => array( 'b' => 2 ),
+		),
         );
-        $db->meta_rows     = array(
-            array( 'umeta_id' => 1, 'meta_key' => 'wpca_two_factor_secret', 'meta_value' => 'secret' ),
+        $db->meta_rows   = array(
+            array(
+		'umeta_id' => 1,
+		'meta_key' => 'wpca_two_factor_secret', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- 迁移测试数据
+		'meta_value' => 'secret', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- 迁移测试数据
+		),
         );
-        $GLOBALS['wpdb']   = $db;
+        $GLOBALS['wpdb'] = $db;
 
         $this->assertTrue( wpak_migrate_rename_options( $db ) );
         $this->assertTrue( wpak_migrate_rename_usermeta( $db ) );

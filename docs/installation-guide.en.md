@@ -145,7 +145,7 @@ sequenceDiagram
 | Diagnostics checks | Open the Diagnostics tab | Six checks (see user guide §6.5) and the 12-hour report cache are visible |
 | Uninstall cleanup | Delete the plugin on a test site, then inspect options/usermeta | `wpak_%` keys are removed; cron events, cache directory and log directory contents are cleaned up |
 
-1.11.2 release gates (documented baseline, not re-run during this documentation edit): PHPUnit 108/431, PHPCS 147/0, lint 151/0, JS 7/0; coverage 29.53% is non-blocking.
+2.0.0 release gates (documented baseline, not re-run during this documentation edit): PHPUnit 109/435, PHPCS 150/0, lint 153/0, JS 6/0; coverage 29.53% is non-blocking.
 
 ## 7. Upgrade, Rollback and Uninstall
 
