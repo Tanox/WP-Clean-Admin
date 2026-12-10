@@ -3,6 +3,12 @@
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `WPAK_VERSION` 为派生声明。
 > 变更格式见 `.github/CONTRIBUTING.md` §5；版本更新与同步流程见 `.github/CONTRIBUTING.md` §9 与 [`docs/版本管理规范.md`](docs/版本管理规范.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。历史段落中的旧引用保留原貌。
 
+## [Unreleased]
+
+### 文档（Docs）
+
+- docs(tasks): 按状态字段复核任务清单——已完成 0 项、迁移 0 项；6 项未完成任务逐项重评并标注 2026-12-10 13:31 +0800 时间戳，覆盖率缺口实测 1623 statements；归档文档同步登记本次复核，纯文档变更不提升插件版本
+
 ## [2.0.0] - 2026-12-10
 
 ### 破坏性变更（Breaking）
@@ -30,9 +36,13 @@
 - chore(repo): GitHub 仓库由 `sutchan/WP-Clean-Admin` 改名为 `sutchan/Admin-Kit-Chan`；About 描述前置品牌名，Homepage 由已失效域名 `wpca.appti.cn`（DNS 无解析）改为仓库 README 锚点，Topics 增补 `admin-kit-chan`（受 20 个上限移除 `gpl-2`）；旧地址由 GitHub 301 重定向，仓库可见性与发布流程不变
 - chore(links): 插件头 `Plugin URI`、`readme.txt`、语言包 `Report-Msgid-Bugs-To`（并重编译 MO）、README 徽章、`CITATION.cff`、`llms.txt`、`index.html`、`AGENTS.md`、`docs/wiki/*`、`docs/specs/*`、`.github/*` 与 `tools/repo_seo_*.py` 的默认仓库名同步为新地址；`CHANGELOG.md` 历史段、`docs/archive/`、`docs/releases/` 保留原貌
 
+### 修复（Fixed）
+
+- fix(plugin-check): 迁移层拆分后 `includes/wpak-migration-data.php` 的目录 `rename()` 丢失就地忽略、`includes/wpak-migration.php` 的 `wpca_update_settings` 兼容桥缺忽略注释，干净包退回 1 ERROR / 1 WARNING；补回带理由的 `phpcs:ignore` 后 Plugin Check 回到 0 发现（不改变运行行为）
+
 ### 验证（Verification）
 
-- 本机实跑（便携 PHP 8.3.37 + Xdebug）：PHPUnit **109 tests / 435 assertions**、PHPCS **151 文件 0 违规**、PHP lint **155 文件 0 失败**、JS `node --check` **6 文件 0 失败**、覆盖率 **29.78%（1201/4033 statements，阈值 70%，非阻塞）**、`php tools/version-sync.php` 与 `git diff --check` 通过；远端 CI 与 Plugin Check 复验待下推
+- 本机实跑（便携 PHP 8.3.37 + Xdebug）：PHPUnit **109 tests / 435 assertions**、PHPCS **151 文件 0 违规**、PHP lint **155 文件 0 失败**、JS `node --check` **6 文件 0 失败**、覆盖率 **29.78%（1201/4033 statements，阈值 70%，非阻塞）**、`php tools/version-sync.php` 与 `git diff --check` 通过；按发布口径构建的干净包（125 文件、约 884 KB）安装在 WP 7.1.5 上运行 `wp plugin check` 输出 `Success: Checks complete. No errors found.`（0 ERROR / 0 WARNING）；远端 CI 复验待下推
 
 ### 重构（Refactor）
 
