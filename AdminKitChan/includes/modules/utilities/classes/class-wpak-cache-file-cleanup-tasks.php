@@ -5,7 +5,7 @@
  * 承载文件缓存的过期回收与临时文件清理逻辑，从 CacheFileTasks 抽取。
  *
  * @package WPCleanAdmin
- * @version  1.11.2
+ * @version  2.0.0
  * @author Tanox
  * @since 1.9.18
  */

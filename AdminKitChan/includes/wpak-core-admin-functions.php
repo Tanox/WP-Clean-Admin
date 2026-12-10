@@ -6,7 +6,7 @@
  * 从 wpak-core-functions.php 按职责抽取。
  *
  * @package WPCleanAdmin
- * @version 1.11.2
+ * @version 2.0.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.10

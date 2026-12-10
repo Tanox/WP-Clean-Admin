@@ -2,7 +2,7 @@
  * Admin Kit Chan Dashboard JS
  *
  * @package WPAK
- * @version 1.11.2
+ * @version 2.0.0
  */
 jQuery(document).ready(function($) {
     /**

@@ -3,7 +3,17 @@
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `WPAK_VERSION` 为派生声明。
 > 变更格式见 `.github/CONTRIBUTING.md` §5；版本更新与同步流程见 `.github/CONTRIBUTING.md` §9 与 [`docs/版本管理规范.md`](docs/版本管理规范.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。历史段落中的旧引用保留原貌。
 
-## [Unreleased]
+## [2.0.0] - 2026-12-10
+
+### 破坏性变更（Breaking）
+
+- refactor(prefix): 全量将内部前缀 `wpca` / `WPCA` 改为 `wpak` / `WPAK`，覆盖函数、常量、类名、文件路径、CSS/JS handle、DOM id、AJAX action、nonce action、cron hook、公开 filter 与文档标识符
+- chore(version): 根 `VERSION` 升至 `2.0.0`；公开 filter 与命名契约变更按 MAJOR 版本发布
+
+### 新增（Added）
+
+- feat(migration): 新增一次性迁移层，升级后自动把旧 `wpca_*` option、user meta、transient、缓存/日志目录与 cron hook 迁移到 `wpak_*`；旧 `wpca_update_settings` filter 保留一版桥接
+- fix(uninstall): 卸载时同时清理新旧两套前缀的数据与目录，避免迁移未执行时留下孤儿数据
 
 ### 文档（Docs）
 

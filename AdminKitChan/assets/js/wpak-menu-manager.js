@@ -4,7 +4,7 @@
  * 收集表单状态并通过 AJAX 保存/重置；界面交互见 wpak-menu-manager-ui.js。
  *
  * @package WPCleanAdmin
- * @version 1.11.2
+ * @version 2.0.0
  * @author Tanox
  * @since 1.10.0
  */

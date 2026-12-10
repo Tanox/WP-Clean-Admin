@@ -6,7 +6,7 @@
  * is deleted through the WordPress admin. Triggered by WordPress core only.
  *
  * @package WPCleanAdmin
- * @version 1.11.2
+ * @version 2.0.0
  */
 
 // Exit if not uninstalling from WordPress admin.
@@ -56,6 +56,9 @@ $wpak_cache_dirs = array(
     $wpak_upload_basedir . '/wpak-cache',      // 文件缓存的默认位置
     $wpak_upload_basedir . '/wpak-logs',       // 错误日志的默认位置
     rtrim( sys_get_temp_dir(), '/\\' ) . '/wpak-cache', // 系统临时目录兜底
+    $wpak_upload_basedir . '/wpca-cache',      // 前缀迁移前的旧目录
+    $wpak_upload_basedir . '/wpca-logs',
+    rtrim( sys_get_temp_dir(), '/\\' ) . '/wpca-cache',
     __DIR__ . '/cache',                        // 旧版本写在插件目录的遗留数据
     __DIR__ . '/logs',
 );

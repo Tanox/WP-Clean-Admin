@@ -1,6 +1,6 @@
 # Admin Kit Chan — Optimization Assessment & Roadmap
 
-> **Applies to baseline**: 1.11.2 | **Updated**: 2026-12-09 | **Status**: assessment (12 items implemented; landed items marked "implemented", open items kept as proposals)
+> **Applies to baseline**: 2.0.0 | **Updated**: 2026-12-09 | **Status**: assessment (12 items implemented; landed items marked "implemented", open items kept as proposals)
 > Scope: authoritative `AdminKitChan/includes/modules/**` plus runtime-loaded root files (`wpak-core-*.php`, `admin-kit-chan.php`, `uninstall.php`); excludes `archive/`, `tests/`, `vendor/`.
 > Method: static code review, cross-reference and local verification. 1.11.2 baseline: PHPUnit **108 tests / 431 assertions**, PHPCS **147 files / 0 violations** (blocking gate), PHP lint **151 files / 0 failures**, JS syntax **7 files / 0 failures**, coverage **29.53% (1166/3949) below the 70% threshold and non-blocking**.
 > Open items (coverage re-testing, multisite review, large-site benchmarking, WordPress.org release) are kept as proposals and tracked in [`tasks.md`](tasks.md). The authoritative standard is `.github/CONTRIBUTING.md` (the former root `CONTRIBUTING.md` has been removed); the version comes solely from the root `VERSION`, and documentation-only changes go to `CHANGELOG.md [Unreleased]` without a version bump.

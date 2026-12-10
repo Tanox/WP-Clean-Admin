@@ -5,7 +5,7 @@
  * 承载时间格式化逻辑，由 HelpersFormatTasks 以组合 trait 方式引入。
  *
  * @package WPCleanAdmin
- * @version  1.11.2
+ * @version  2.0.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.11.0
