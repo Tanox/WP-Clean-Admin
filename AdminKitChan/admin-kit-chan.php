@@ -55,6 +55,15 @@ if ( \file_exists( $wpak_autoloader_path ) ) {
     wpak_log_error( 'Admin Kit Chan Error: Autoloader file not found at ' . $wpak_autoloader_path );
 }
 
+// Load one-time legacy data migration before Core initializes.
+$wpak_migration_path = WPAK_PLUGIN_DIR . 'includes/wpak-migration.php';
+if ( \file_exists( $wpak_migration_path ) ) {
+    require_once $wpak_migration_path;
+    if ( \function_exists( '\add_action' ) ) {
+        \add_action( 'plugins_loaded', 'wpak_migrate_legacy_data', 0 );
+    }
+}
+
 /**
  * Initialize the Admin Kit Chan plugin
  *

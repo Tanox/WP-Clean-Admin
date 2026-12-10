@@ -11,7 +11,7 @@
 | 维度 | 状态（2026-12-10 08:45 +08:00） |
 |------|--------------------------------------|
 | 版本 | **1.11.2**（根 `VERSION` 为唯一来源；`php tools/version-sync.php` 只读校验通过） |
-| 架构 | `WPCleanAdmin\Modules\*` 为运行期唯一权威体系；legacy 死代码归档只读；设置默认值收敛到 `includes/wpak-default-settings.php` 单一来源 |
+| 架构 | `WPCleanAdmin\Modules\*` 为运行期唯一权威体系；legacy 死代码归档只读；设置默认值收敛到 `includes/wpca-default-settings.php` 单一来源 |
 | 12 项优化（OPT-001~012） | **全部已实施**（OPT-012 部分闭环）；PHPCS 门禁已转阻塞且实测 **147 文件 0 违规**，覆盖率 29.53% 低于 70%、为非阻塞基线 |
 | 代码治理（>200 行拆分） | **已清零**：PHP/JS/CSS 均无超限文件、0 个登记排除项；设置页两份样式为 118 / 47 行 |
 | 文档与规范 | 中文权威 + 8 份英文镜像；`prototype/` 已删除，设置页八 Tab/语义化 ID 已复验 |

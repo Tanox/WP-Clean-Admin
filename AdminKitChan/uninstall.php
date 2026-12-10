@@ -31,17 +31,19 @@ foreach ( $wpak_options as $wpak_option ) {
 // Remove any remaining plugin options, transients and their timeouts.
 global $wpdb;
 
-$wpak_like = $wpdb->esc_like( 'wpak_' ) . '%';
+$wpak_like       = $wpdb->esc_like( 'wpak_' ) . '%';
+$wpak_legacy_like = $wpdb->esc_like( 'wpca_' ) . '%';
 
-$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", $wpak_like ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s", '\_transient\_wpak\_%', '\_transient\_timeout\_wpak\_%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s", $wpak_like, $wpak_legacy_like ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s", '\_transient\_wpak\_%', '\_transient\_timeout\_wpak\_%', '\_transient\_wpca\_%', '\_transient\_timeout\_wpca\_%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 
 // Remove plugin user meta (2FA secret, enabled flag, captcha prefs, etc.).
-$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->usermeta} WHERE meta_key LIKE %s", $wpak_like ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->usermeta} WHERE meta_key LIKE %s OR meta_key LIKE %s", $wpak_like, $wpak_legacy_like ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 
-// Clear scheduled cleanup events.
+// Clear scheduled cleanup events, including the legacy hook from before the prefix migration.
 if ( function_exists( 'wp_clear_scheduled_hook' ) ) {
     wp_clear_scheduled_hook( 'wpak_cache_cleanup' );
+    wp_clear_scheduled_hook( 'wpca_cache_cleanup' );
 }
 
 // Remove cache directories created by the file cache backend.
