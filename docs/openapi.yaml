@@ -5,8 +5,8 @@ info:
   summary: 当前运行时真实存在的 AJAX 接口契约（无 REST 路由）
   description: |
     插件当前**不注册任何 REST 路由**；所有 HTTP 接口均为 WordPress 后台 `admin-ajax.php` 上的 AJAX action。
-    请求须登录且具备 `manage_options`，并在表单字段中携带 `_wpnonce`（动作串 `wpca_ajax_nonce`）。
-    本文对应 `docs/API接口文档.md`；错误码取自 `WPCA_Errors`，已注册 handler 的响应结构见下方 schema 与 x-resolved-issues。
+    请求须登录且具备 `manage_options`，并在表单字段中携带 `_wpnonce`（动作串 `wpak_ajax_nonce`）。
+    本文对应 `docs/API接口文档.md`；错误码取自 `WPAK_Errors`，已注册 handler 的响应结构见下方 schema 与 x-resolved-issues。
   license:
     name: GPL-2.0-or-later
 servers:
@@ -23,16 +23,16 @@ paths:
   /admin-ajax.php:
     post:
       tags: [MenuCustomizer, Dashboard]
-      operationId: wpcaAdminAjax
+      operationId: wpakAdminAjax
       summary: 通过 action 字段分发的后台 AJAX 接口
       description: |
-        五个已注册 action：菜单定制器 4 个（`wpca_save_menu_customizer`、
-        `wpca_reset_menu_customizer`、`wpca_export_menu_customizer`、`wpca_import_menu_customizer`）
-        与仪表盘统计 1 个（`wpca_dashboard_stats`）。
-        注册位置：`class-wpca-menu-customizer.php` 与 `class-wpca-dashboard.php`（均位于
+        五个已注册 action：菜单定制器 4 个（`wpak_save_menu_customizer`、
+        `wpak_reset_menu_customizer`、`wpak_export_menu_customizer`、`wpak_import_menu_customizer`）
+        与仪表盘统计 1 个（`wpak_dashboard_stats`）。
+        注册位置：`class-wpak-menu-customizer.php` 与 `class-wpak-dashboard.php`（均位于
         `AdminKitChan/includes/modules/admin/classes/`）。
       security:
-        - wpcaNonce: []
+        - wpakNonce: []
       requestBody:
         required: true
         content:
@@ -47,16 +47,16 @@ paths:
               discriminator:
                 propertyName: action
                 mapping:
-                  wpca_save_menu_customizer: '#/components/schemas/SaveMenuCustomizerRequest'
-                  wpca_reset_menu_customizer: '#/components/schemas/ResetMenuCustomizerRequest'
-                  wpca_export_menu_customizer: '#/components/schemas/ExportMenuCustomizerRequest'
-                  wpca_import_menu_customizer: '#/components/schemas/ImportMenuCustomizerRequest'
-                  wpca_dashboard_stats: '#/components/schemas/DashboardStatsRequest'
+                  wpak_save_menu_customizer: '#/components/schemas/SaveMenuCustomizerRequest'
+                  wpak_reset_menu_customizer: '#/components/schemas/ResetMenuCustomizerRequest'
+                  wpak_export_menu_customizer: '#/components/schemas/ExportMenuCustomizerRequest'
+                  wpak_import_menu_customizer: '#/components/schemas/ImportMenuCustomizerRequest'
+                  wpak_dashboard_stats: '#/components/schemas/DashboardStatsRequest'
             examples:
               save:
                 summary: 保存菜单定制设置
                 value:
-                  action: wpca_save_menu_customizer
+                  action: wpak_save_menu_customizer
                   _wpnonce: 0123456789abcdef
                   settings:
                     enabled: true
@@ -65,7 +65,7 @@ paths:
               import:
                 summary: 导入菜单定制设置
                 value:
-                  action: wpca_import_menu_customizer
+                  action: wpak_import_menu_customizer
                   _wpnonce: 0123456789abcdef
                   import_data: '{"menu_items":{"edit.php":{"hidden":true}}}'
       responses:
@@ -93,12 +93,12 @@ paths:
 
 components:
   securitySchemes:
-    wpcaNonce:
+    wpakNonce:
       type: apiKey
       in: query
       name: _wpnonce
       description: |
-        实际由 x-www-form-urlencoded 表单字段提交（`wpca_ajax_nonce` 动作串），
+        实际由 x-www-form-urlencoded 表单字段提交（`wpak_ajax_nonce` 动作串），
         此处以 query apiKey 近似表达；由 `wp_verify_nonce()` 手动校验。
     loggedInCookie:
       type: apiKey
@@ -114,15 +114,15 @@ components:
         action:
           type: string
           enum:
-            - wpca_save_menu_customizer
-            - wpca_reset_menu_customizer
-            - wpca_export_menu_customizer
-            - wpca_import_menu_customizer
-            - wpca_dashboard_stats
+            - wpak_save_menu_customizer
+            - wpak_reset_menu_customizer
+            - wpak_export_menu_customizer
+            - wpak_import_menu_customizer
+            - wpak_dashboard_stats
           description: 分发动作（由 WordPress admin-ajax 读取）
         _wpnonce:
           type: string
-          description: wp_create_nonce('wpca_ajax_nonce') 生成的 nonce
+          description: wp_create_nonce('wpak_ajax_nonce') 生成的 nonce
     SaveMenuCustomizerRequest:
       allOf:
         - $ref: '#/components/schemas/RequestBase'
@@ -149,7 +149,7 @@ components:
               oneOf:
                 - type: object
                 - type: string
-              description: JSON 字符串或已解析数组，写入 wpca_menu_customizer_settings
+              description: JSON 字符串或已解析数组，写入 wpak_menu_customizer_settings
     DashboardStatsRequest:
       allOf:
         - $ref: '#/components/schemas/RequestBase'
@@ -170,7 +170,7 @@ components:
         success: { type: boolean, const: false }
         error_code:
           type: integer
-          description: WPCA_Errors 错误码（1002 权限 / 1005 AJAX / 1007 认证 / 9999 未知）
+          description: WPAK_Errors 错误码（1002 权限 / 1005 AJAX / 1007 认证 / 9999 未知）
         message: { type: string }
         data:
           type: object
@@ -192,17 +192,17 @@ components:
       type: integer
       enum: [0, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 9999]
       description: |
-        WPCA_Errors：0 无错误 / 1001 数据库 / 1002 权限 / 1003 输入 / 1004 文件 /
+        WPAK_Errors：0 无错误 / 1001 数据库 / 1002 权限 / 1003 输入 / 1004 文件 /
         1005 AJAX / 1006 校验 / 1007 认证 / 9999 未知。
         标准 DTO 位于 Helpers，当前已注册 handler 未使用该字段。
 
   x-resolved-issues:
     - id: OPT-001
       resolved_in: 1.9.18
-      summary: 菜单定制器统一 wpca_menu_customizer_settings 单一数据源，4 个 action 无条件注册，含 legacy 迁移
+      summary: 菜单定制器统一 wpak_menu_customizer_settings 单一数据源，4 个 action 无条件注册，含 legacy 迁移
     - id: OPT-002
       resolved_in: 1.9.18
       summary: 统一 WPCleanAdmin\AJAX\Response 契约（success/message/data 与 success/error_code/message/data），移除未挂载的 settings handler
     - id: API-005
       resolved_in: 1.10.3
-      summary: 新增 wpca_dashboard_stats 只读统计接口，已注册 AJAX action 由 4 个增至 5 个
+      summary: 新增 wpak_dashboard_stats 只读统计接口，已注册 AJAX action 由 4 个增至 5 个

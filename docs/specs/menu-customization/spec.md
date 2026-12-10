@@ -1,7 +1,7 @@
 # Admin Kit Chan 菜单定制规范
 
 > **状态**：历史/设计层规范　|　**适用基线**：1.11.2　|　**更新日期**：2026-12-10
-> **现行边界**：本文保留当时需求正文；当前实现以 `AdminKitChan/includes/modules/` 为准。已实现顶级菜单拖拽/上下排序、顶级与子菜单显示隐藏、导出/导入；自定义菜单组、修改菜单标题/图标/位置未实现。菜单数据唯一键为 `wpca_menu_customizer_settings`，4 个菜单定制 AJAX action 与 `wpca_dashboard_stats` 合计 5 个。
+> **现行边界**：本文保留当时需求正文；当前实现以 `AdminKitChan/includes/modules/` 为准。已实现顶级菜单拖拽/上下排序、顶级与子菜单显示隐藏、导出/导入；自定义菜单组、修改菜单标题/图标/位置未实现。菜单数据唯一键为 `wpak_menu_customizer_settings`，4 个菜单定制 AJAX action 与 `wpak_dashboard_stats` 合计 5 个。
 
 ## 设计参考
 
@@ -82,30 +82,30 @@
 - 使用 JSON 格式导出/导入菜单定制设置
 
 ### 相关文件
-- `includes/class-wpca-menu-customizer.php` - 菜单定制核心类
-- `includes/class-wpca-menu-manager.php` - 菜单管理类
+- `includes/class-wpak-menu-customizer.php` - 菜单定制核心类
+- `includes/class-wpak-menu-manager.php` - 菜单管理类
 
 ### 相关API
 
 ```php
 // 获取菜单定制设置
-wpca_get_menu_customizer_settings();
+wpak_get_menu_customizer_settings();
 
 // 保存菜单定制设置
-wpca_save_menu_customizer_settings( $settings );
+wpak_save_menu_customizer_settings( $settings );
 
 // 重置菜单定制设置
-wpca_reset_menu_customizer_settings();
+wpak_reset_menu_customizer_settings();
 
 // 获取后台菜单结构
-wpca_get_admin_menu_structure();
+wpak_get_admin_menu_structure();
 
 // 获取管理栏结构
-wpca_get_admin_bar_structure();
+wpak_get_admin_bar_structure();
 
 // 导出菜单定制设置
-wpca_export_menu_customizer_settings();
+wpak_export_menu_customizer_settings();
 
 // 导入菜单定制设置
-wpca_import_menu_customizer_settings( $imported_settings );
+wpak_import_menu_customizer_settings( $imported_settings );
 ```

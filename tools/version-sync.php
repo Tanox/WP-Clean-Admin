@@ -41,7 +41,7 @@ $write_mode = in_array( '--write', $argv, true );
 $errors     = array();
 $updated    = array();
 
-wpca_sync_declarations( $root, $version, $write_mode, $errors, $updated );
+wpak_sync_declarations( $root, $version, $write_mode, $errors, $updated );
 
 if ( $write_mode ) {
 	foreach ( $updated as $path ) {

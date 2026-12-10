@@ -36,7 +36,7 @@
 | T013 | 编写用户使用文档 | 已完成（docs/user-guide.md，含排障与卸载） | Sut |
 | T014 | 编写 API 参考文档 | 已完成（docs/api-reference.md，仅登记代码真实存在的接口；扩展 API 标注规范阶段） | Sut |
 | T015 | 创建视频教程 | 阻塞（需视频制作资源与工具链，非代码库可交付项） | Sut |
-| T016 | 完善示例代码 | 已完成（examples/sample-extension.php：wpca_update_settings 过滤器 + Cache + Helpers 用法） | Sut |
+| T016 | 完善示例代码 | 已完成（examples/sample-extension.php：wpak_update_settings 过滤器 + Cache + Helpers 用法） | Sut |
 
 ## 时间估算
 

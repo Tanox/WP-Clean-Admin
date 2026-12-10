@@ -92,7 +92,7 @@
 #### Elementor 缓存检测
 
 ```php
-class WPCA_Elementor_Cache_Manager {
+class WPAK_Elementor_Cache_Manager {
     public function get_cache_info() {
         return array(
             'css_cache' => $this->get_css_cache_size(),
@@ -139,11 +139,11 @@ class WPCA_Elementor_Cache_Manager {
 #### Elementor 小工具管理
 
 ```php
-class WPCA_Elementor_Widget_Manager {
+class WPAK_Elementor_Widget_Manager {
     private $disabled_widgets = array();
     
     public function __construct() {
-        $this->disabled_widgets = get_option('wpca_elementor_disabled_widgets', array());
+        $this->disabled_widgets = get_option('wpak_elementor_disabled_widgets', array());
         
         add_filter('elementor/widgets/black_list', array($this, 'filter_widgets'));
         add_action('elementor/frontend/after_enqueue_styles', array($this, 'optimize_styles'));
@@ -160,7 +160,7 @@ class WPCA_Elementor_Widget_Manager {
     public function disable_widget($widget_name) {
         if (!in_array($widget_name, $this->disabled_widgets)) {
             $this->disabled_widgets[] = $widget_name;
-            update_option('wpca_elementor_disabled_widgets', $this->disabled_widgets);
+            update_option('wpak_elementor_disabled_widgets', $this->disabled_widgets);
         }
     }
     
@@ -168,7 +168,7 @@ class WPCA_Elementor_Widget_Manager {
         $key = array_search($widget_name, $this->disabled_widgets);
         if ($key !== false) {
             unset($this->disabled_widgets[$key]);
-            update_option('wpca_elementor_disabled_widgets', $this->disabled_widgets);
+            update_option('wpak_elementor_disabled_widgets', $this->disabled_widgets);
         }
     }
 }
@@ -177,7 +177,7 @@ class WPCA_Elementor_Widget_Manager {
 #### Elementor 数据清理
 
 ```php
-class WPCA_Elementor_Data_Cleaner {
+class WPAK_Elementor_Data_Cleaner {
     public function find_orphan_metadata() {
         global $wpdb;
         
@@ -235,39 +235,39 @@ class WPCA_Elementor_Data_Cleaner {
 
 ### 相关文件
 
-- `includes/class-wpca-elementor.php` - Elementor 优化核心类
-- `includes/class-wpca-cleanup.php` - 清理功能核心类
+- `includes/class-wpak-elementor.php` - Elementor 优化核心类
+- `includes/class-wpak-cleanup.php` - 清理功能核心类
 
 ### 相关 API
 
 ```php
 // 获取 Elementor 缓存信息
-wpca_elementor_get_cache_info();
+wpak_elementor_get_cache_info();
 
 // 清理 Elementor 所有缓存
-wpca_elementor_clear_cache();
+wpak_elementor_clear_cache();
 
 // 清理 Elementor CSS 缓存
-wpca_elementor_clear_css_cache();
+wpak_elementor_clear_css_cache();
 
 // 获取禁用的小工具列表
-wpca_elementor_get_disabled_widgets();
+wpak_elementor_get_disabled_widgets();
 
 // 禁用小工具
-wpca_elementor_disable_widget($widget_name);
+wpak_elementor_disable_widget($widget_name);
 
 // 启用小工具
-wpca_elementor_enable_widget($widget_name);
+wpak_elementor_enable_widget($widget_name);
 
 // 查找孤儿数据
-wpca_elementor_find_orphan_metadata();
+wpak_elementor_find_orphan_metadata();
 
 // 清理孤儿数据
-wpca_elementor_clean_orphan_metadata();
+wpak_elementor_clean_orphan_metadata();
 
 // 查找未使用的模板
-wpca_elementor_find_unused_templates();
+wpak_elementor_find_unused_templates();
 
 // 删除未使用的模板
-wpca_elementor_delete_unused_templates($template_ids);
+wpak_elementor_delete_unused_templates($template_ids);
 ```

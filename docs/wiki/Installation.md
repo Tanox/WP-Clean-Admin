@@ -9,7 +9,7 @@
 - PHP 7.4 或更高版本
 - MySQL 5.6 或更高版本
 - 当前用户具备 `manage_options` 权限
-- 使用文件缓存时，`wp-content/uploads/wpca-cache/` 需可写；否则改用 memory/database 后端或关闭内置缓存
+- 使用文件缓存时，`wp-content/uploads/wpak-cache/` 需可写；否则改用 memory/database 后端或关闭内置缓存
 - 使用登录验证码时需要 PHP GD；GD 缺失时验证码不显示也不强制校验，不会拒绝请求
 
 ## 后台上传

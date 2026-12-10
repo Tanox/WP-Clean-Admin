@@ -12,16 +12,16 @@ Admin Kit Chan API 提供了一系列用于管理和配置 Admin Kit Chan 插件
 ## 2. 基本信息
 
 ### 2.1 API 版本
-插件版本与 API 版本同源，唯一来源为仓库根 `VERSION`（派生到插件头 `Version:` 与 `WPCA_VERSION`）；变更记录见根 `CHANGELOG.md`。本文不写死当前版本号，避免文档漂移。
+插件版本与 API 版本同源，唯一来源为仓库根 `VERSION`（派生到插件头 `Version:` 与 `WPAK_VERSION`）；变更记录见根 `CHANGELOG.md`。本文不写死当前版本号，避免文档漂移。
 
 ### 2.2 命名空间
-- 全局函数：`wpca_` 前缀，直接可用（见第 3 节）
+- 全局函数：`wpak_` 前缀，直接可用（见第 3 节）
 - 模块化类：`WPCleanAdmin\Modules\<Domain>\Classes\Module_<Name>`
 - AJAX 网关：`WPCleanAdmin\AJAX\Gateway_Base`（统一 nonce + capability 校验）
 - 旧式 `WPCleanAdmin\Core` / `Menu_Manager` / `Permissions` / `Login` 已迁移至模块化架构，下版删除
 
 ### 2.3 前缀
-全局函数使用 `wpca_` 前缀，例如 `wpca_get_settings()`。
+全局函数使用 `wpak_` 前缀，例如 `wpak_get_settings()`。
 
 ## 2.4 AJAX 接口标准（权威契约）
 
@@ -32,8 +32,8 @@ Admin Kit Chan API 提供了一系列用于管理和配置 Admin Kit Chan 插件
 |------|-----|
 | 后端注册 | `add_action('wp_ajax_<action>', ...)` |
 | 请求体 `action` | `<action>` |
-| nonce 字段名 | **`_wpnonce`**（固定，前端经 `wp_nonce_field('wpca_ajax_nonce', '_wpnonce')` 注入） |
-| nonce action | **`wpca_ajax_nonce`**（全局唯一，所有 handler 共用） |
+| nonce 字段名 | **`_wpnonce`**（固定，前端经 `wp_nonce_field('wpak_ajax_nonce', '_wpnonce')` 注入） |
+| nonce action | **`wpak_ajax_nonce`**（全局唯一，所有 handler 共用） |
 | 权限 | `current_user_can('manage_options')`（公开 handler 除外） |
 
 ### 2.4.2 成功响应
@@ -55,15 +55,15 @@ Admin Kit Chan API 提供了一系列用于管理和配置 Admin Kit Chan 插件
 ### 2.4.4 已注册 AJAX action 一览
 | action | 模块 | 说明 |
 |--------|------|------|
-| `wpca_dashboard_scan` | Dashboard | 一键体检，返回 metrics |
-| `wpca_cleanup_run` | Cleanup | 执行清理，参数 `task` |
-| `wpca_perf_toggle` | Performance | 切换优化项，参数 `option`/`value` |
-| `wpca_security_save` | Security | 保存菜单可见性，参数 `menus` |
-| `wpca_db_backup` | Database | 备份数据库 |
-| `wpca_db_optimize` | Database | 优化数据表 |
-| `wpca_diag_run` | Diagnostics | 运行环境诊断 |
-| `wpca_settings_save` | Settings | 保存全局设置，参数 `settings`（JSON） |
-| `wpca_settings_load` | Settings | 读取全局设置 |
+| `wpak_dashboard_scan` | Dashboard | 一键体检，返回 metrics |
+| `wpak_cleanup_run` | Cleanup | 执行清理，参数 `task` |
+| `wpak_perf_toggle` | Performance | 切换优化项，参数 `option`/`value` |
+| `wpak_security_save` | Security | 保存菜单可见性，参数 `menus` |
+| `wpak_db_backup` | Database | 备份数据库 |
+| `wpak_db_optimize` | Database | 优化数据表 |
+| `wpak_diag_run` | Diagnostics | 运行环境诊断 |
+| `wpak_settings_save` | Settings | 保存全局设置，参数 `settings`（JSON） |
+| `wpak_settings_load` | Settings | 读取全局设置 |
 
 ### 2.4.5 业务数据结构（Schema）
 | 模块 | 关键字段 | 类型约束 |
@@ -85,7 +85,7 @@ type SettingsConfig = {
 }
 ```
 - 写入前递归 `sanitize_settings`（`Module_Base` 提供）
-- 存储于 `wp_options` 键 `wpca_settings`；菜单可见性另存 `wpca_menu_visibility`
+- 存储于 `wp_options` 键 `wpak_settings`；菜单可见性另存 `wpak_menu_visibility`
 - 保存时合并默认值（业务规则 R4）
 
 ## 3. 核心 API
@@ -100,7 +100,7 @@ type SettingsConfig = {
  * @param mixed $default 可选，默认值
  * @return mixed 插件设置值或数组
  */
-function wpca_get_settings( $key = '', $default = false ) {}
+function wpak_get_settings( $key = '', $default = false ) {}
 ```
 
 **参数**：
@@ -121,7 +121,7 @@ function wpca_get_settings( $key = '', $default = false ) {}
  * @param array $settings 要更新的设置数组
  * @return bool 更新是否成功
  */
-function wpca_update_settings( $settings ) {}
+function wpak_update_settings( $settings ) {}
 ```
 
 **参数**：
@@ -141,7 +141,7 @@ function wpca_update_settings( $settings ) {}
  * @param mixed $default 可选，默认值
  * @return mixed 数据库设置值或数组
  */
-function wpca_get_database_settings( $key = '', $default = false ) {}
+function wpak_get_database_settings( $key = '', $default = false ) {}
 ```
 
 **参数**：
@@ -163,7 +163,7 @@ function wpca_get_database_settings( $key = '', $default = false ) {}
  * @param mixed $default 可选，默认值
  * @return mixed 性能设置值或数组
  */
-function wpca_get_performance_settings( $key = '', $default = false ) {}
+function wpak_get_performance_settings( $key = '', $default = false ) {}
 ```
 
 **参数**：
@@ -179,11 +179,11 @@ function wpca_get_performance_settings( $key = '', $default = false ) {}
 
 ```php
 /**
- * 检查当前用户是否有访问 WPCA 功能的权限
+ * 检查当前用户是否有访问 WPAK 功能的权限
  *
  * @return bool True if user has access, false otherwise
  */
-function wpca_current_user_can() {}
+function wpak_current_user_can() {}
 ```
 
 **返回值**：
@@ -199,7 +199,7 @@ function wpca_current_user_can() {}
  * @param string $path 可选，插件目录相对路径
  * @return string 完整插件 URL
  */
-function wpca_get_plugin_url( $path = '' ) {}
+function wpak_get_plugin_url( $path = '' ) {}
 ```
 
 **参数**：
@@ -217,7 +217,7 @@ function wpca_get_plugin_url( $path = '' ) {}
  * @param string $path 可选，插件目录相对路径
  * @return string 完整插件目录路径
  */
-function wpca_get_plugin_dir( $path = '' ) {}
+function wpak_get_plugin_dir( $path = '' ) {}
 ```
 
 **参数**：
@@ -235,7 +235,7 @@ function wpca_get_plugin_dir( $path = '' ) {}
  * @param string $asset_path 可选，资源相对路径
  * @return string 完整资源 URL
  */
-function wpca_get_asset_url( $asset_path = '' ) {}
+function wpak_get_asset_url( $asset_path = '' ) {}
 ```
 
 **参数**：
@@ -253,7 +253,7 @@ function wpca_get_asset_url( $asset_path = '' ) {}
  * @param string $template_name 模板名称
  * @return string 完整模板路径
  */
-function wpca_get_template_path( $template_name ) {}
+function wpak_get_template_path( $template_name ) {}
 ```
 
 **参数**：
@@ -271,7 +271,7 @@ function wpca_get_template_path( $template_name ) {}
  * @param string $template_name 模板名称
  * @param array $args 可选，传递给模板的参数
  */
-function wpca_load_template( $template_name, $args = array() ) {}
+function wpak_load_template( $template_name, $args = array() ) {}
 ```
 
 **参数**：
@@ -287,7 +287,7 @@ function wpca_load_template( $template_name, $args = array() ) {}
  * @param string $message 通知消息
  * @param string $type 通知类型（success, error, warning, info）
  */
-function wpca_admin_notice( $message, $type = 'info' ) {}
+function wpak_admin_notice( $message, $type = 'info' ) {}
 ```
 
 **参数**：
@@ -302,7 +302,7 @@ function wpca_admin_notice( $message, $type = 'info' ) {}
  *
  * @return string 插件版本号
  */
-function wpca_get_version() {}
+function wpak_get_version() {}
 ```
 
 **返回值**：
@@ -316,7 +316,7 @@ function wpca_get_version() {}
  *
  * @return bool True if debug mode is enabled, false otherwise
  */
-function wpca_is_debug() {}
+function wpak_is_debug() {}
 ```
 
 **返回值**：
@@ -332,7 +332,7 @@ function wpca_is_debug() {}
  * @param mixed $message 要记录的消息
  * @param string $context 日志上下文
  */
-function wpca_log( $message, $context = 'general' ) {}
+function wpak_log( $message, $context = 'general' ) {}
 ```
 
 **参数**：
@@ -348,7 +348,7 @@ function wpca_log( $message, $context = 'general' ) {}
  * @param array $data 要净化的数据
  * @return array 净化后的数据
  */
-function wpca_sanitize_array( $data ) {}
+function wpak_sanitize_array( $data ) {}
 ```
 
 **参数**：
@@ -366,7 +366,7 @@ function wpca_sanitize_array( $data ) {}
  * @param string $default 可选，默认标签
  * @return string 当前标签
  */
-function wpca_get_current_tab( $default = 'dashboard' ) {}
+function wpak_get_current_tab( $default = 'dashboard' ) {}
 ```
 
 **参数**：
@@ -384,7 +384,7 @@ function wpca_get_current_tab( $default = 'dashboard' ) {}
  * @param string $tab 可选，标签
  * @return string 设置页面 URL
  */
-function wpca_get_settings_url( $tab = '' ) {}
+function wpak_get_settings_url( $tab = '' ) {}
 ```
 
 **参数**：
@@ -397,16 +397,16 @@ function wpca_get_settings_url( $tab = '' ) {}
 
 ```php
 /**
- * 检查当前页面是否为 WPCA 设置页面
+ * 检查当前页面是否为 WPAK 设置页面
  *
- * @return bool True if current page is WPCA settings page, false otherwise
+ * @return bool True if current page is WPAK settings page, false otherwise
  */
-function wpca_is_settings_page() {}
+function wpak_is_settings_page() {}
 ```
 
 **返回值**：
-- `true`：当前页面是 WPCA 设置页面
-- `false`：当前页面不是 WPCA 设置页面
+- `true`：当前页面是 WPAK 设置页面
+- `false`：当前页面不是 WPAK 设置页面
 
 ### 3.19 获取插件菜单 slug
 
@@ -416,7 +416,7 @@ function wpca_is_settings_page() {}
  *
  * @return string 插件菜单 slug
  */
-function wpca_get_menu_slug() {}
+function wpak_get_menu_slug() {}
 ```
 
 **返回值**：
@@ -430,7 +430,7 @@ function wpca_get_menu_slug() {}
  *
  * @return string 插件文本域
  */
-function wpca_get_text_domain() {}
+function wpak_get_text_domain() {}
 ```
 
 **返回值**：
@@ -445,7 +445,7 @@ function wpca_get_text_domain() {}
  * @param string $version 要检查的版本
  * @return bool True if WordPress version is greater than or equal to specified version, false otherwise
  */
-function wpca_is_wp_version_gte( $version ) {}
+function wpak_is_wp_version_gte( $version ) {}
 ```
 
 **参数**：
@@ -464,7 +464,7 @@ function wpca_is_wp_version_gte( $version ) {}
  * @param string $tab 当前标签
  * @return string 管理页面标题
  */
-function wpca_get_admin_page_title( $tab = '' ) {}
+function wpak_get_admin_page_title( $tab = '' ) {}
 ```
 
 **参数**：
@@ -708,14 +708,14 @@ WPCleanAdmin\Core::getInstance()->deactivate();
 
 ```php
 // 获取当前设置
-$settings = wpca_get_settings();
+$settings = wpak_get_settings();
 
 // 修改设置
 $settings['general']['clean_admin_bar'] = 1;
 $settings['menu']['simplify_admin_menu'] = 1;
 
 // 保存设置
-wpca_update_settings( $settings );
+wpak_update_settings( $settings );
 ```
 
 ### 10.2 示例：为用户生成双因素认证密钥
@@ -758,7 +758,7 @@ if ( WPCleanAdmin\Permissions::getInstance()->has_feature_permission( 'manage_op
 
 | 版本 | 日期 | 变更内容 |
 |------|------|----------|
-| 1.8.3 | 2026-08-08 | 增补 AJAX 接口标准（统一网关 _wpnonce/wpca_ajax_nonce、错误码、已注册 action、业务数据结构）、设置模块数据结构；同步模块化架构命名空间 |
+| 1.8.3 | 2026-08-08 | 增补 AJAX 接口标准（统一网关 _wpnonce/wpak_ajax_nonce、错误码、已注册 action、业务数据结构）、设置模块数据结构；同步模块化架构命名空间 |
 | 1.8.1 | 2026-05-17 | 修复了诊断模块 API 引用，完善了诊断功能文档 |
 | 1.8.0 | 2026-01-02 | 更新了API文档，添加了所有实际存在的函数 |
 | 1.7.15 | 2025-11-30 | 初始 API 文档 |

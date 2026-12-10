@@ -68,8 +68,8 @@
 try {
     // 操作代码
 } catch (Exception $e) {
-    wpca_log_error($e, 'operation_name');
-    wpca_admin_notice($e->getMessage(), 'error');
+    wpak_log_error($e, 'operation_name');
+    wpak_admin_notice($e->getMessage(), 'error');
 }
 ```
 

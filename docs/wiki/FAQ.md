@@ -13,11 +13,11 @@
 
 ## 隐藏菜单后如何恢复？
 
-进入「设置 > Clean Admin / 后台优化 > 菜单」，重新勾选并保存。设置页与插件入口受保护。如果无法进入后台，可临时停用插件，或在数据库中删除 `wpca_menu_customizer_settings` 选项。
+进入「设置 > Clean Admin / 后台优化 > 菜单」，重新勾选并保存。设置页与插件入口受保护。如果无法进入后台，可临时停用插件，或在数据库中删除 `wpak_menu_customizer_settings` 选项。
 
 ## 支持多站点吗？
 
-多站点网络未列入官方测试矩阵。单站点可用；网络启用前请在测试环境验证菜单、权限与登录功能。设置按站点存入各自 `wpca_settings`，不假设网络级统一配置。
+多站点网络未列入官方测试矩阵。单站点可用；网络启用前请在测试环境验证菜单、权限与登录功能。设置按站点存入各自 `wpak_settings`，不假设网络级统一配置。
 
 ## 卸载会删除数据吗？
 
@@ -41,7 +41,7 @@
 
 ## 2FA 无法登录怎么办？
 
-确认服务器时间同步，并输入验证器 App 的 6 位动态码。若丢失绑定，可通过数据库清除该用户的 `wpca_two_factor_enabled` / `wpca_two_factor_secret` user meta 后重新登录。当前版本不提供恢复码。
+确认服务器时间同步，并输入验证器 App 的 6 位动态码。若丢失绑定，可通过数据库清除该用户的 `wpak_two_factor_enabled` / `wpak_two_factor_secret` user meta 后重新登录。当前版本不提供恢复码。
 
 ## 插件发送 CSP 安全头吗？
 
@@ -49,4 +49,4 @@
 
 ## AJAX 请求怎么鉴权？
 
-共 5 个 action（`wpca_save_menu_customizer`、`wpca_reset_menu_customizer`、`wpca_export_menu_customizer`、`wpca_import_menu_customizer`、`wpca_dashboard_stats`）。请求字段 `action` 指定 action，nonce 字段名是 `_wpnonce`，nonce 动作串是 `wpca_ajax_nonce`，能力要求 `manage_options`。
+共 5 个 action（`wpak_save_menu_customizer`、`wpak_reset_menu_customizer`、`wpak_export_menu_customizer`、`wpak_import_menu_customizer`、`wpak_dashboard_stats`）。请求字段 `action` 指定 action，nonce 字段名是 `_wpnonce`，nonce 动作串是 `wpak_ajax_nonce`，能力要求 `manage_options`。

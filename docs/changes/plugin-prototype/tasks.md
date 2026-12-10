@@ -18,7 +18,7 @@
 
 ## 阶段三：前端 UI 原型（高保真）
 - [x] 后台多页签布局 index.html（shadcn 风格 + 响应式 960/600px 抽屉导航）
-- [x] 完整组件库样式 wpca-components.css（card/btn/badge/switch/progress/modal/toast 等 shadcn 风格）
+- [x] 完整组件库样式 wpak-components.css（card/btn/badge/switch/progress/modal/toast 等 shadcn 风格）
 - [x] 交互脚本 app.js（页签切换、mock 数据渲染、AJAX 封装、危险操作二次确认、toast）
 - [x] 设计规范文档 设计规范_20260808.md（IA/令牌/组件/交互/可访问性）
 
@@ -28,7 +28,7 @@
 - [ ] 在有 PHP 环境实跑 `composer test` 验证
 
 ## 阶段五：与原型同步 docs 规范（2026-08-08）
-- [x] api.md 增补 AJAX 接口标准（_wpnonce/wpca_ajax_nonce、错误码、已注册 action、业务数据结构）、版本 1.8.3
+- [x] api.md 增补 AJAX 接口标准（_wpnonce/wpak_ajax_nonce、错误码、已注册 action、业务数据结构）、版本 1.8.3
 - [x] plugin-architecture/design.md 增补 AJAX 网关决策 + 原型基线决策，架构层次模块化
 - [x] plugin-architecture/detailed-design.md 同步版本 1.8.3、AJAX 网关标准章节、模块→action 映射
 

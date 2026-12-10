@@ -103,33 +103,33 @@
 - 使用 WordPress 钩子 `tiny_mce_plugins` 禁用 TinyMCE 中的 Emojis 插件
 
 ### 相关文件
-- `includes/class-wpca-performance.php` - 性能优化核心类
-- `includes/class-wpca-performance-settings.php` - 性能优化设置类
+- `includes/class-wpak-performance.php` - 性能优化核心类
+- `includes/class-wpak-performance-settings.php` - 性能优化设置类
 
 ### 相关API
 
 ```php
 // 获取性能统计信息
-wpca_get_performance_stats();
+wpak_get_performance_stats();
 
 // 清除缓存
-wpca_clear_cache();
+wpak_clear_cache();
 
 // 禁用 Emojis
-wpca_disable_emojis();
+wpak_disable_emojis();
 
 // 禁用 XML-RPC
-wpca_disable_xmlrpc();
+wpak_disable_xmlrpc();
 
 // 禁用 REST API
-wpca_disable_rest_api();
+wpak_disable_rest_api();
 
 // 禁用 Heartbeat
-wpca_disable_heartbeat();
+wpak_disable_heartbeat();
 
 // 优化数据库
-wpca_optimize_database();
+wpak_optimize_database();
 
 // 清理 Transients
-wpca_clean_transients();
+wpak_clean_transients();
 ```

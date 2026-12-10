@@ -69,24 +69,24 @@
 - 使用 WordPress 函数 `get_current_user_id` 和 `get_user_by` 获取用户信息
 
 ### 相关文件
-- `includes/class-wpca-permissions.php` - 权限管理核心类
-- `includes/class-wpca-user-roles.php` - 用户角色管理类
+- `includes/class-wpak-permissions.php` - 权限管理核心类
+- `includes/class-wpak-user-roles.php` - 用户角色管理类
 
 ### 相关API
 
 ```php
 // 过滤用户权限
-wpca_filter_user_capabilities( $allcaps, $caps, $args );
+wpak_filter_user_capabilities( $allcaps, $caps, $args );
 
 // 检查用户是否有特定功能的访问权限
-wpca_has_feature_permission( $feature, $user_id );
+wpak_has_feature_permission( $feature, $user_id );
 
 // 获取用户权限信息
-wpca_get_user_permissions( $user_id );
+wpak_get_user_permissions( $user_id );
 
 // 限制管理后台访问
-wpca_restrict_admin_access();
+wpak_restrict_admin_access();
 
 // 限制特定管理页面访问
-wpca_restrict_specific_admin_pages();
+wpak_restrict_specific_admin_pages();
 ```

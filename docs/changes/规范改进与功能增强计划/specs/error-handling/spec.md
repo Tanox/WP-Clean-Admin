@@ -1,6 +1,6 @@
 # 错误处理规范（T001）
 
-> **权威错误码来源**：`modules/utilities/classes/class-wpca-helpers.php` 中的 `WPCA_Errors` 抽象类（单一来源，禁止在其他文件重复定义错误码常量）。
+> **权威错误码来源**：`modules/utilities/classes/class-wpak-helpers.php` 中的 `WPAK_Errors` 抽象类（单一来源，禁止在其他文件重复定义错误码常量）。
 
 ## 设计参考
 
@@ -30,7 +30,7 @@
 #### Scenario: AJAX handler 返回错误
 - **WHEN** AJAX 处理器校验失败或执行异常
 - **THEN** 通过 `Helpers::create_error_response( $code, $message, $data )` 构建响应
-- **AND** `error_code` 必须取自 `WPCA_Errors` 常量，不得使用裸数字
+- **AND** `error_code` 必须取自 `WPAK_Errors` 常量，不得使用裸数字
 
 #### Scenario: AJAX 校验类失败直接终止
 - **WHEN** nonce 或权限校验失败
@@ -60,7 +60,7 @@
 - **AND** `WP_DEBUG` 关闭时不产生任何输出
 
 ### Requirement: 错误消息国际化
-面向用户的错误消息 SHALL 使用 `WPCA_Errors` 对应的 `get_error_message()` 文案或 `\__( ... , WPCA_TEXT_DOMAIN )` 包裹，禁止硬编码未翻译字符串。
+面向用户的错误消息 SHALL 使用 `WPAK_Errors` 对应的 `get_error_message()` 文案或 `\__( ... , WPAK_TEXT_DOMAIN )` 包裹，禁止硬编码未翻译字符串。
 
 #### Scenario: 未知错误码回退
 - **WHEN** 传入未登记的错误码

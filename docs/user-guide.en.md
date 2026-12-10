@@ -26,8 +26,8 @@
 
 | Role | Accessible scope | Key capabilities | Basis |
 |------|------------------|------------------|------|
-| Administrator | Settings page, menu customizer, permissions/roles, diagnostics, read-only database statistics | `manage_options`; all write operations require this capability | `modules/admin/classes/class-wpca-menu-customizer-ajax-tasks.php`, `includes/ajax/settings-ajax.php` |
-| Editor | Only the default WordPress capabilities; the plugin grants nothing extra | Affected by `Permissions::filter_user_capabilities()` | `modules/admin/classes/class-wpca-permissions.php` |
+| Administrator | Settings page, menu customizer, permissions/roles, diagnostics, read-only database statistics | `manage_options`; all write operations require this capability | `modules/admin/classes/class-wpak-menu-customizer-ajax-tasks.php`, `includes/ajax/settings-ajax.php` |
+| Editor | Only the default WordPress capabilities; the plugin grants nothing extra | Affected by `Permissions::filter_user_capabilities()` | `modules/admin/classes/class-wpak-permissions.php` |
 | Author / Contributor / Subscriber | Default WordPress capabilities | No plugin settings entry point | `UserRolesDataCapabilitiesTasks::get_default_role_capabilities()` |
 | Custom roles | Created by an administrator in the role manager | Capabilities can be added, removed, edited, and reset to built-in defaults | `UserRolesCapabilitiesTasks` |
 
@@ -71,13 +71,13 @@ sequenceDiagram
     participant U as Administrator
     participant P as Settings page / customizer
     participant A as admin-ajax.php
-    participant O as wpca_menu_customizer_settings
+    participant O as wpak_menu_customizer_settings
     U->>P: Open the menu customizer
-    P->>A: action=wpca_save_menu_customizer + _wpnonce + settings
-    A->>A: Verify nonce action=wpca_ajax_nonce and manage_options
+    P->>A: action=wpak_save_menu_customizer + _wpnonce + settings
+    A->>A: Verify nonce action=wpak_ajax_nonce and manage_options
     A->>O: Sanitize and save
     O-->>U: success=true
-    Note over U,O: wpca_menu_customizer_settings is the single data source;
+    Note over U,O: wpak_menu_customizer_settings is the single data source;
     saved changes take effect immediately
 ```
 
@@ -90,7 +90,7 @@ sequenceDiagram
     participant T as Login_TwoFactor
     U->>L: Submit username and password
     L->>T: wp_authenticate_user hook
-    T->>U: Render the 2FA form (wpca_nonce)
+    T->>U: Render the 2FA form (wpak_nonce)
     U->>T: Submit the TOTP code
     T->>T: Login_TOTP::verify()
     T-->>L: Success → logged in; failure → WP_Error
@@ -101,7 +101,7 @@ sequenceDiagram
 | Tab | Steps | Key settings | Effect scope |
 |-----|-------|--------------|--------------|
 | General | Pick the log level → Save | `general.log_level` | Plugin error log |
-| Menu | Drag top-level menus into order (or use `↑` / `↓`), then use `↑` / `↓` on a submenu row to reorder it within its group → tick/un-tick "Show" for menus and submenus → click "Save menu settings" | `wpca_menu_customizer_settings.menu_order` / `submenu_order.*` / `menu_items.*.hidden` / `submenu_items.*.*.hidden` | Admin menu, applied immediately; independently rendered |
+| Menu | Drag top-level menus into order (or use `↑` / `↓`), then use `↑` / `↓` on a submenu row to reorder it within its group → tick/un-tick "Show" for menus and submenus → click "Save menu settings" | `wpak_menu_customizer_settings.menu_order` / `submenu_order.*` / `menu_items.*.hidden` / `submenu_items.*.*.hidden` | Admin menu, applied immediately; independently rendered |
 | Cleanup | Tick the admin-cleaning switches → Save | `general.clean_admin_bar` / `clean_dashboard` / `remove_wp_logo` / `resources.remove_admin_toolbar` | Admin interface and front-end toolbar |
 | Performance | Enable emoji/oEmbed/heartbeat switches one by one → set the cache switch and TTL → Save | `resources.disable_emojis` / `disable_embed` / `disable_heartbeat`; `performance.cache_enabled` / `cache_expiration` (60–86400 seconds, default 3600) | Front-end requests and cache |
 | Access | Configure admin access scope, restricted pages and login lockout → Save | `permissions.restrict_admin_access` / `restrict_specific_pages` / `restricted_pages` / `restrict_features`; `login.restrict_login_attempts` / `max_login_attempts` / `lockout_duration` | Admin access and login throttling |
@@ -110,24 +110,24 @@ sequenceDiagram
 | Diagnostics | Enable diagnostics → optionally enable auto-run/warnings → pick a severity → Save | `diagnostics.enable_diagnostics` / `auto_run_diagnostics` / `show_warnings` / `severity_filter` | Admin notices and health report |
 
 - Of the eight tabs, `menu` is rendered independently and is not a settings section; the other seven contain 32 fields (General 1 / Cleanup 4 / Performance 5 / Access 7 / Security 4 / Login 7 / Diagnostics 4). Option keys are unchanged; only the presentation moved.
-- Diagnostics runs six checks: `php_version`, `wp_version`, `debug_display`, `rest_api_open`, `captcha_gd_missing` and `xmlrpc_open`. The report is cached for 12 hours (`wpca_health_report` transient), and `#wpca-health-notice` respects `show_warnings` / `severity_filter`.
-- Container IDs: `wpca-settings-wrap`, `wpca-settings-tabs`, `wpca-tabs-nav`, `wpca-tabs-content`; tab button IDs `wpca-tab-btn-general` / `-menu` / `-cleanup` / `-performance` / `-access` / `-security` / `-login` / `-diagnostics` (panels use `wpca-tab-{tab}`); save area `wpca-settings-submit` / `wpca-save-button` / `wpca-save-message`. The menu manager also exposes `wpca-menu-manager`, `wpca-menu-list`, `wpca-menu-save`, `wpca-menu-reset` and `wpca-menu-message`.
-- Note: settings are read on the next request through `wpca_get_settings()`. If you use an object-cache plugin, flush its cache so the updated option becomes visible.
+- Diagnostics runs six checks: `php_version`, `wp_version`, `debug_display`, `rest_api_open`, `captcha_gd_missing` and `xmlrpc_open`. The report is cached for 12 hours (`wpak_health_report` transient), and `#wpak-health-notice` respects `show_warnings` / `severity_filter`.
+- Container IDs: `wpak-settings-wrap`, `wpak-settings-tabs`, `wpak-tabs-nav`, `wpak-tabs-content`; tab button IDs `wpak-tab-btn-general` / `-menu` / `-cleanup` / `-performance` / `-access` / `-security` / `-login` / `-diagnostics` (panels use `wpak-tab-{tab}`); save area `wpak-settings-submit` / `wpak-save-button` / `wpak-save-message`. The menu manager also exposes `wpak-menu-manager`, `wpak-menu-list`, `wpak-menu-save`, `wpak-menu-reset` and `wpak-menu-message`.
+- Note: settings are read on the next request through `wpak_get_settings()`. If you use an object-cache plugin, flush its cache so the updated option becomes visible.
 
 ## 5. Menu manager
 
 1. Open **Settings > Clean Admin / 后台优化 → Menu**. The tab lists the admin menus and submenus available to the current user.
 2. Drag the `⋮⋮` handle to reorder top-level menus, or use the `↑` / `↓` buttons for fine adjustment. The order is stored in `menu_order`. Expanded submenu rows also expose `↑` / `↓`; they reorder the item inside its own parent group and are stored in `submenu_order`. The parent's own entry (e.g. "All Pages" under Pages) has no `↑` / `↓` and always stays first.
 3. Untick "Show" to hide a menu. Expand a top-level row with `▸` to manage its submenus. Hiding only affects the admin menu display; registrations and capabilities are untouched.
-4. Click "Save menu settings" (AJAX action `wpca_save_menu_customizer`); the page reloads after success. "Reset menu settings" deletes all menu customization data.
+4. Click "Save menu settings" (AJAX action `wpak_save_menu_customizer`); the page reloads after success. "Reset menu settings" deletes all menu customization data.
 5. **Protected items**: the Settings top-level menu and the plugin's own `admin-kit-chan` page are marked Protected and cannot be hidden, preventing lock-out.
-6. **Limitations**: top-level menus support dragging and `↑` / `↓` reordering; submenus can be reordered only inside their own parent group (no cross-group moves, no dragging). The parent's own entry is pinned first and never reorderable — WordPress derives a top-level menu's link target from the first submenu item, so moving it would send the top-level menu to the wrong page. All data uses the single `wpca_menu_customizer_settings` source, with legacy data migrated on first read.
+6. **Limitations**: top-level menus support dragging and `↑` / `↓` reordering; submenus can be reordered only inside their own parent group (no cross-group moves, no dragging). The parent's own entry is pinned first and never reorderable — WordPress derives a top-level menu's link target from the first submenu item, so moving it would send the top-level menu to the wrong page. All data uses the single `wpak_menu_customizer_settings` source, with legacy data migrated on first read.
 
 ## 6. Database, Cache and Security Operations
 
 ### 6.1 Database statistics (read-only)
 
-The plugin does **not** provide database backup, restore or table optimization. The dashboard only loads read-only statistics asynchronously through `wpca_dashboard_stats`:
+The plugin does **not** provide database backup, restore or table optimization. The dashboard only loads read-only statistics asynchronously through `wpak_dashboard_stats`:
 
 | Statistic | Response field | Notes |
 |-----------|----------------|-------|
@@ -144,7 +144,7 @@ These statistics never modify the database. Use site operations tools or a datab
 |---------|-------------------|-------|
 | Image captcha | Types the characters shown on the login page | Tick `login.login_captcha` under Security first; requires PHP GD. When GD is unavailable, `Login_Captcha::init()` registers neither `login_form` nor `authenticate`: the captcha is **neither displayed nor enforced**, and requests are not rejected. Diagnostic `captcha_gd_missing` is informational only |
 | Failed-attempt lockout | Temporarily locked after reaching the failure threshold | Enabled by `login.restrict_login_attempts`. The counter key is derived from **IP + username** with a fixed-window TTL. Threshold `login.max_login_attempts` (1–20, default 5) and `login.lockout_duration` (60–86400 seconds, default 300); a successful login clears that IP + username counter |
-| TOTP 2FA | Administrator ticks `security.two_factor_auth` → the user saves the profile to generate a secret → enters the current 6-digit code to enable → enters password plus code at login | Form nonce field `wpca_nonce`; user meta keys are `wpca_two_factor_enabled` / `wpca_two_factor_secret`; enabling and disabling require a valid code. No recovery codes are provided in this release; clear the user meta if the binding is lost |
+| TOTP 2FA | Administrator ticks `security.two_factor_auth` → the user saves the profile to generate a secret → enters the current 6-digit code to enable → enters password plus code at login | Form nonce field `wpak_nonce`; user meta keys are `wpak_two_factor_enabled` / `wpak_two_factor_secret`; enabling and disabling require a valid code. No recovery codes are provided in this release; clear the user meta if the binding is lost |
 | Login page customization | Sets the logo, background and title | Injected from `login.*` fields by the `Login_Style*` components |
 
 ### 6.3 REST restriction and CSP boundary
@@ -156,9 +156,9 @@ The runtime **does not send Content-Security-Policy (CSP)**. Do not treat CSP as
 ### 6.4 Cache backend and cleanup
 
 1. Set `performance.cache_enabled` and `cache_expiration` (60–86400 seconds, default 3600) on the Performance tab.
-2. The `Cache` module dispatches uniformly across the three backends (memory / database / file). The file backend writes to `wp-content/uploads/wpca-cache/` and needs that directory to be writable.
-3. To flush manually, delete the `.cache` files under `uploads/wpca-cache/`; database cache entries use the `wpca_cache_%` prefix.
-4. Expired entries are reclaimed by the hourly WP-Cron event `wpca_cache_cleanup`; the event is unscheduled when the plugin is deactivated or uninstalled.
+2. The `Cache` module dispatches uniformly across the three backends (memory / database / file). The file backend writes to `wp-content/uploads/wpak-cache/` and needs that directory to be writable.
+3. To flush manually, delete the `.cache` files under `uploads/wpak-cache/`; database cache entries use the `wpak_cache_%` prefix.
+4. Expired entries are reclaimed by the hourly WP-Cron event `wpak_cache_cleanup`; the event is unscheduled when the plugin is deactivated or uninstalled.
 
 ### 6.5 Diagnostics panel
 
@@ -172,20 +172,20 @@ The runtime **does not send Content-Security-Policy (CSP)**. Do not treat CSP as
 
 | Operation | Result | Risk note |
 |-----------|--------|-----------|
-| Save settings | Writes `wpca_settings`; recursive sanitization plus the `wpca_update_settings` filter | Nothing happens without a valid nonce and capability |
+| Save settings | Writes `wpak_settings`; recursive sanitization plus the `wpak_update_settings` filter | Nothing happens without a valid nonce and capability |
 | Reset settings | Deletes the corresponding option and falls back to defaults | Existing configuration is lost — export first |
-| Reset menus | Deletes `wpca_menu_customizer_settings` and restores default order/visibility | Irreversible; export first |
-| Import menu configuration | Writes JSON into `wpca_menu_customizer_settings` | The read key matches, so imports take effect immediately |
+| Reset menus | Deletes `wpak_menu_customizer_settings` and restores default order/visibility | Irreversible; export first |
+| Import menu configuration | Writes JSON into `wpak_menu_customizer_settings` | The read key matches, so imports take effect immediately |
 
-There are five AJAX actions. All require a logged-in user with `manage_options`; requests use the `action` field, the nonce field name is `_wpnonce`, the nonce action is `wpca_ajax_nonce`, and responses follow `{success, error_code?, message, data}`.
+There are five AJAX actions. All require a logged-in user with `manage_options`; requests use the `action` field, the nonce field name is `_wpnonce`, the nonce action is `wpak_ajax_nonce`, and responses follow `{success, error_code?, message, data}`.
 
 | AJAX action | Purpose | Key parameters |
 |-------------|---------|----------------|
-| `wpca_save_menu_customizer` | Save menu customization | `_wpnonce`, `settings` |
-| `wpca_reset_menu_customizer` | Reset menu customization | `_wpnonce` |
-| `wpca_export_menu_customizer` | Export menu customization | `_wpnonce` |
-| `wpca_import_menu_customizer` | Import menu customization | `_wpnonce`, `import_data` |
-| `wpca_dashboard_stats` | Load read-only dashboard statistics | `_wpnonce` |
+| `wpak_save_menu_customizer` | Save menu customization | `_wpnonce`, `settings` |
+| `wpak_reset_menu_customizer` | Reset menu customization | `_wpnonce` |
+| `wpak_export_menu_customizer` | Export menu customization | `_wpnonce` |
+| `wpak_import_menu_customizer` | Import menu customization | `_wpnonce`, `import_data` |
+| `wpak_dashboard_stats` | Load read-only dashboard statistics | `_wpnonce` |
 
 ## 8. Document Version Control and Verification Baseline
 

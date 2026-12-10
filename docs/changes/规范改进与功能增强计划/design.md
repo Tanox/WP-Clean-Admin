@@ -76,8 +76,8 @@ Extension_API::register_extension(array(
     'name' => '我的扩展',
     'version' => '1.0.0',
     'hooks' => array(
-        'wpca_before_cleanup' => 'my_cleanup_handler',
-        'wpca_after_optimize' => 'my_optimize_handler',
+        'wpak_before_cleanup' => 'my_cleanup_handler',
+        'wpak_after_optimize' => 'my_optimize_handler',
     ),
     'settings_page' => 'my-extension-settings',
     'permissions' => array('manage_options'),
@@ -104,13 +104,13 @@ $result = $pipeline->process($request);
 
 ```php
 // 触发事件
-do_action('wpca_extension_loaded', $extension);
+do_action('wpak_extension_loaded', $extension);
 
 // 带参数触发
-do_action('wpca_before_action', $action_name, $params);
+do_action('wpak_before_action', $action_name, $params);
 
 // 过滤器使用
-apply_filters('wpca_settings_values', $settings, $user_id);
+apply_filters('wpak_settings_values', $settings, $user_id);
 ```
 
 ## 错误处理模式
@@ -146,7 +146,7 @@ apply_filters('wpca_settings_values', $settings, $user_id);
 ```php
 namespace WPCleanAdmin\Exceptions;
 
-class WPCA_Exception extends \Exception implements \Stringable {
+class WPAK_Exception extends \Exception implements \Stringable {
     protected $error_code;
     protected $error_data;
     
@@ -159,10 +159,10 @@ class WPCA_Exception extends \Exception implements \Stringable {
     }
 }
 
-class WPCA_Validation_Exception extends WPCA_Exception {}
-class WPCA_Authentication_Exception extends WPCA_Exception {}
-class WPCA_Authorization_Exception extends WPCA_Exception {}
-class WPCA_NotFound_Exception extends WPCA_Exception {}
+class WPAK_Validation_Exception extends WPAK_Exception {}
+class WPAK_Authentication_Exception extends WPAK_Exception {}
+class WPAK_Authorization_Exception extends WPAK_Exception {}
+class WPAK_NotFound_Exception extends WPAK_Exception {}
 ```
 
 #### 标准错误处理
@@ -172,7 +172,7 @@ try {
     $result = $this->perform_operation($data);
     
     if ($result === false) {
-        throw new WPCA_Operation_Exception(
+        throw new WPAK_Operation_Exception(
             '操作失败',
             'operation_failed',
             $data
@@ -180,13 +180,13 @@ try {
     }
     
     return $result;
-} catch (WPCA_Exception $e) {
+} catch (WPAK_Exception $e) {
     // 记录错误日志
-    wpca_log_error($e, __METHOD__);
+    wpak_log_error($e, __METHOD__);
     
     // 显示管理通知
     if (current_user_can('manage_options')) {
-        wpca_admin_notice($e->getMessage(), 'error');
+        wpak_admin_notice($e->getMessage(), 'error');
     }
     
     return false;
@@ -196,7 +196,7 @@ try {
 #### API 结果对象
 
 ```php
-class WPCA_Result {
+class WPAK_Result {
     private $success;
     private $data;
     private $error;
@@ -232,7 +232,7 @@ class WPCA_Result {
 }
 
 // 使用示例
-$result = wpca_get_settings();
+$result = wpak_get_settings();
 if ($result->is_success()) {
     $settings = $result->get_data();
 } else {
@@ -272,7 +272,7 @@ if ($result->is_success()) {
 #### 性能指标收集
 
 ```php
-class WPCA_Performance_Monitor {
+class WPAK_Performance_Monitor {
     private static $instance;
     private $metrics = array();
     private $start_time;
@@ -331,7 +331,7 @@ $wpdb->query = function($query) use ($original_query) {
     $duration = microtime(true) - $start;
     
     if ($duration > 0.5) {
-        wpca_log_slow_query($query, $duration);
+        wpak_log_slow_query($query, $duration);
     }
     
     return $result;
@@ -341,8 +341,8 @@ $wpdb->query = function($query) use ($original_query) {
 #### 性能报告生成
 
 ```php
-function wpca_generate_performance_report() {
-    $monitor = WPCA_Performance_Monitor::getInstance();
+function wpak_generate_performance_report() {
+    $monitor = WPAK_Performance_Monitor::getInstance();
     $report = $monitor->get_report();
     
     $summary = array(
@@ -400,7 +400,7 @@ function wpca_generate_performance_report() {
 #### 安全审计清单
 
 ```php
-class WPCA_Security_Auditor {
+class WPAK_Security_Auditor {
     private $checkpoints = array();
     
     public function register_checkpoint($id, $callback, $severity = 'high') {
@@ -457,7 +457,7 @@ class WPCA_Security_Auditor {
 ```php
 // 输入验证检查
 $auditor->register_checkpoint('input_validation', function($data) {
-    if (!isset($data['nonce']) || !wp_verify_nonce($data['nonce'], 'wpca_security')) {
+    if (!isset($data['nonce']) || !wp_verify_nonce($data['nonce'], 'wpak_security')) {
         return 'Nonce 验证失败';
     }
     
@@ -491,11 +491,11 @@ $auditor->register_checkpoint('output_escaping', function($output) {
 #### 安全报告生成
 
 ```php
-function wpca_generate_security_report() {
-    $auditor = new WPCA_Security_Auditor();
+function wpak_generate_security_report() {
+    $auditor = new WPAK_Security_Auditor();
     
     // 注册安全检查点
-    wpca_register_security_checkpoints($auditor);
+    wpak_register_security_checkpoints($auditor);
     
     // 运行审计
     $context = array(
@@ -551,9 +551,9 @@ function wpca_generate_security_report() {
 #### 扩展市场集成
 
 ```php
-class WPCA_Extension_Market {
+class WPAK_Extension_Market {
     private $api_url = 'https://api.AdminKitChan.com/extensions';
-    private $cache_key = 'wpca_extension_market';
+    private $cache_key = 'wpak_extension_market';
     private $cache_time = 3600; // 1 小时
     
     public function get_extensions($filter = array()) {
@@ -581,14 +581,14 @@ class WPCA_Extension_Market {
         $extension = $this->get_extension_info($extension_id);
         
         if (!$extension) {
-            return new WPCA_Result_Error('扩展不存在');
+            return new WPAK_Result_Error('扩展不存在');
         }
         
         // 下载扩展包
         $package = download_url($extension['download_url']);
         
         if (is_wp_error($package)) {
-            return new WPCA_Result_Error('下载失败: ' . $package->get_error_message());
+            return new WPAK_Result_Error('下载失败: ' . $package->get_error_message());
         }
         
         // 解压安装
@@ -621,9 +621,9 @@ class WPCA_Extension_Market {
 #### 沙箱机制
 
 ```php
-class WPCA_Extension_Sandbox {
+class WPAK_Extension_Sandbox {
     private $allowed_hooks = array(
-        'wpca_*',
+        'wpak_*',
         'init',
         'admin_menu',
         'wp_ajax_*',
@@ -643,7 +643,7 @@ class WPCA_Extension_Sandbox {
         // 检查是否包含被禁止的函数调用
         foreach ($this->blocked_functions as $func) {
             if (preg_match('/\b' . preg_quote($func, '/') . '\s*\(/i', $extension_code)) {
-                return new WPCA_Result_Error("检测到被禁止的函数: {$func}");
+                return new WPAK_Result_Error("检测到被禁止的函数: {$func}");
             }
         }
         
@@ -660,11 +660,11 @@ class WPCA_Extension_Sandbox {
             }
             
             if (!$allowed) {
-                return new WPCA_Result_Error("不被允许的钩子: {$hook}");
+                return new WPAK_Result_Error("不被允许的钩子: {$hook}");
             }
         }
         
-        return new WPCA_Result_Success();
+        return new WPAK_Result_Success();
     }
     
     public function execute_in_sandbox($extension_code, $context) {
@@ -679,9 +679,9 @@ class WPCA_Extension_Sandbox {
         // 执行代码
         try {
             eval($extension_code);
-            return new WPCA_Result_Success();
+            return new WPAK_Result_Success();
         } catch (Throwable $e) {
-            return new WPCA_Result_Error("执行错误: " . $e->getMessage());
+            return new WPAK_Result_Error("执行错误: " . $e->getMessage());
         }
     }
 }
@@ -690,7 +690,7 @@ class WPCA_Extension_Sandbox {
 #### 开发者 API 文档生成
 
 ```php
-class WPCA_API_Docs_Generator {
+class WPAK_API_Docs_Generator {
     public function generate_docs($output_dir) {
         $classes = $this->discover_extension_classes();
         $docs = array();

@@ -15,7 +15,7 @@
 - 拖拽顶级菜单调整顺序，也可用上下按钮微调。
 - 取消勾选可隐藏顶级菜单或子菜单；隐藏不影响菜单注册与权限。
 - 「设置」和插件自身的设置页为受保护项，无法隐藏。
-- 支持展开/收起子菜单、保存与重置；保存走 `wpca_save_menu_customizer`，配置写入 `wpca_menu_customizer_settings`。
+- 支持展开/收起子菜单、保存与重置；保存走 `wpak_save_menu_customizer`，配置写入 `wpak_menu_customizer_settings`。
 
 ## 清理
 
@@ -52,5 +52,5 @@
 ## 数据库与 AJAX 边界
 
 - 仪表盘仅异步读取数据库体积、transients、孤立 postmeta/termmeta 的只读统计；不提供备份、恢复或表优化。
-- 共 5 个 AJAX action：`wpca_save_menu_customizer`、`wpca_reset_menu_customizer`、`wpca_export_menu_customizer`、`wpca_import_menu_customizer`、`wpca_dashboard_stats`。
-- 请求字段 `action`，nonce 字段名 `_wpnonce`，nonce 动作串 `wpca_ajax_nonce`，能力要求 `manage_options`。
+- 共 5 个 AJAX action：`wpak_save_menu_customizer`、`wpak_reset_menu_customizer`、`wpak_export_menu_customizer`、`wpak_import_menu_customizer`、`wpak_dashboard_stats`。
+- 请求字段 `action`，nonce 字段名 `_wpnonce`，nonce 动作串 `wpak_ajax_nonce`，能力要求 `manage_options`。

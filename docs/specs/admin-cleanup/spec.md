@@ -94,33 +94,33 @@
 - 使用 WordPress 钩子 `wp_dashboard_setup` 隐藏仪表盘小工具
 - 使用 WordPress 钩子 `admin_head` 和 `admin_footer` 清理后台头部和底部
 - 使用 WordPress 钩子 `login_enqueue_scripts` 优化登录页面样式
-- 使用 WordPress 钩子 `wpca_cleanup_database` 运行数据库清理
-- 使用 WordPress 钩子 `wpca_cleanup_media` 运行媒体清理
-- 使用 WordPress 钩子 `wpca_cleanup_comments` 运行评论清理
-- 使用 WordPress 钩子 `wpca_cleanup_content` 运行内容清理
+- 使用 WordPress 钩子 `wpak_cleanup_database` 运行数据库清理
+- 使用 WordPress 钩子 `wpak_cleanup_media` 运行媒体清理
+- 使用 WordPress 钩子 `wpak_cleanup_comments` 运行评论清理
+- 使用 WordPress 钩子 `wpak_cleanup_content` 运行内容清理
 
 ### 相关文件
-- `includes/class-wpca-cleanup.php` - 后台清理核心类
-- `includes/class-wpca-cleanup-media-task.php` - 媒体清理任务类（从 class-wpca-cleanup 抽离，复用 Cleanup_Helpers trait，覆盖孤儿/未使用/重复媒体清理）
-- `includes/class-wpca-menu-manager.php` - 菜单管理类
-- `includes/class-wpca-dashboard.php` - 仪表盘优化类
-- `includes/class-wpca-login.php` - 登录页面优化类
+- `includes/class-wpak-cleanup.php` - 后台清理核心类
+- `includes/class-wpak-cleanup-media-task.php` - 媒体清理任务类（从 class-wpak-cleanup 抽离，复用 Cleanup_Helpers trait，覆盖孤儿/未使用/重复媒体清理）
+- `includes/class-wpak-menu-manager.php` - 菜单管理类
+- `includes/class-wpak-dashboard.php` - 仪表盘优化类
+- `includes/class-wpak-login.php` - 登录页面优化类
 
 ### 相关API
 
 ```php
 // 获取清理统计信息
-wpca_get_cleanup_stats();
+wpak_get_cleanup_stats();
 
 // 运行数据库清理
-wpca_run_database_cleanup( $options );
+wpak_run_database_cleanup( $options );
 
 // 运行媒体清理
-wpca_run_media_cleanup( $options );
+wpak_run_media_cleanup( $options );
 
 // 运行评论清理
-wpca_run_comments_cleanup( $options );
+wpak_run_comments_cleanup( $options );
 
 // 运行内容清理
-wpca_run_content_cleanup( $options );
+wpak_run_content_cleanup( $options );
 ```

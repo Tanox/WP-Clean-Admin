@@ -1,6 +1,6 @@
 # 性能监控规范（T002）
 
-> **实现基座**：`modules/utilities/classes/class-wpca-cache.php`（组合 `CacheApiTasks` / `CacheMemoryTasks` / `CacheDatabaseTasks` / `CacheFileTasks`）；设置项 `wpca_settings.performance.*`。
+> **实现基座**：`modules/utilities/classes/class-wpak-cache.php`（组合 `CacheApiTasks` / `CacheMemoryTasks` / `CacheDatabaseTasks` / `CacheFileTasks`）；设置项 `wpak_settings.performance.*`。
 
 ## ADDED Requirements
 
@@ -9,7 +9,7 @@
 
 #### Scenario: 文件缓存写入
 - **WHEN** 调用 `Cache::set( $key, $value, $ttl, 'file' )`
-- **THEN** 内容以 `wp_json_encode` 写入 `WPCA_PLUGIN_DIR/cache/md5(key).cache`
+- **THEN** 内容以 `wp_json_encode` 写入 `WPAK_PLUGIN_DIR/cache/md5(key).cache`
 - **AND** 目录不存在时经 `wp_mkdir_p` 创建
 
 #### Scenario: 过期与旧格式清理
@@ -24,18 +24,18 @@
 - **THEN** `json_decode` 返回非数组 → 文件被删除并返回默认值，不触发对象实例化
 
 ### Requirement: 缓存可配置性
-`cache_enabled` 与 `cache_expiration` SHALL 从 `wpca_settings.performance` 读取，`expiration <= 0` 回退 3600 秒；运行期可通过 `set_cache_enabled()` / `set_cache_expiration()` 调整。
+`cache_enabled` 与 `cache_expiration` SHALL 从 `wpak_settings.performance` 读取，`expiration <= 0` 回退 3600 秒；运行期可通过 `set_cache_enabled()` / `set_cache_expiration()` 调整。
 
 #### Scenario: 设置禁用缓存
 - **WHEN** `performance.cache_enabled` 为 falsy
 - **THEN** `get/set` 直接返回默认值 / false，不触碰任何后端
 
 ### Requirement: 数据库缓存键空间
-数据库缓存键 SHALL 统一使用 `wpca_cache_` 前缀写入 options 表（autoload=false）；清空时按前缀 LIKE 批量删除。
+数据库缓存键 SHALL 统一使用 `wpak_cache_` 前缀写入 options 表（autoload=false）；清空时按前缀 LIKE 批量删除。
 
 #### Scenario: 清空数据库缓存
 - **WHEN** 调用 `Cache::clear( 'database' )`
-- **THEN** 仅删除 `wpca_cache_%` 前缀的选项，不影响业务设置
+- **THEN** 仅删除 `wpak_cache_%` 前缀的选项，不影响业务设置
 
 ### Requirement: 性能监控指标（规划）
 模块 SHALL 暴露缓存命中/写入/清空计数供诊断页展示（诊断数据经 `Diagnostics` 模块聚合）；监控数据本身 SHALL 经 `Cache::set(..., 'memory')` 短期暂存，SHALL NOT 写入文件后端形成放大开销。

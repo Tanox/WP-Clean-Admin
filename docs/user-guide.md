@@ -25,8 +25,8 @@
 
 | 角色 | 可访问范围 | 关键能力 | 依据 |
 |------|------------|----------|------|
-| 管理员（Administrator） | 设置页、菜单定制、权限/角色、诊断、只读数据库统计 | `manage_options`；所有写操作要求此能力 | `modules/admin/classes/class-wpca-menu-customizer-ajax-tasks.php`、`includes/ajax/settings-ajax.php` |
-| 编辑（Editor） | 仅其默认 WordPress 能力；插件不额外授权 | 受 `Permissions::filter_user_capabilities()` 影响 | `modules/admin/classes/class-wpca-permissions.php` |
+| 管理员（Administrator） | 设置页、菜单定制、权限/角色、诊断、只读数据库统计 | `manage_options`；所有写操作要求此能力 | `modules/admin/classes/class-wpak-menu-customizer-ajax-tasks.php`、`includes/ajax/settings-ajax.php` |
+| 编辑（Editor） | 仅其默认 WordPress 能力；插件不额外授权 | 受 `Permissions::filter_user_capabilities()` 影响 | `modules/admin/classes/class-wpak-permissions.php` |
 | 作者 / 投稿者 / 订阅者 | 默认 WordPress 能力 | 不提供插件设置入口 | `UserRolesDataCapabilitiesTasks::get_default_role_capabilities()` |
 | 自定义角色 | 由管理员在角色管理中创建 | 能力可增删改、可重置为内置默认值 | `UserRolesCapabilitiesTasks` |
 
@@ -70,13 +70,13 @@ sequenceDiagram
     participant U as 管理员
     participant P as 设置页/定制器
     participant A as admin-ajax.php
-    participant O as wpca_menu_customizer_settings
+    participant O as wpak_menu_customizer_settings
     U->>P: 打开菜单定制器
-    P->>A: action=wpca_save_menu_customizer + _wpnonce + settings
-    A->>A: 校验 nonce action=wpca_ajax_nonce 与 manage_options
+    P->>A: action=wpak_save_menu_customizer + _wpnonce + settings
+    A->>A: 校验 nonce action=wpak_ajax_nonce 与 manage_options
     A->>O: 递归消毒后保存
     O-->>U: success=true
-    Note over U,O: wpca_menu_customizer_settings 为唯一数据源，保存后立即生效
+    Note over U,O: wpak_menu_customizer_settings 为唯一数据源，保存后立即生效
 ```
 
 ### 3.3 管理员启用 TOTP 双因素流程
@@ -88,7 +88,7 @@ sequenceDiagram
     participant T as Login_TwoFactor
     U->>L: 输入账号密码
     L->>T: wp_authenticate_user 钩子
-    T->>U: 渲染 2FA 表单（wpca_nonce）
+    T->>U: 渲染 2FA 表单（wpak_nonce）
     U->>T: 提交 TOTP 验证码
     T->>T: Login_TOTP::verify()
     T-->>L: 成功 → 登录；失败 → WP_Error
@@ -99,7 +99,7 @@ sequenceDiagram
 | 选项卡 | 操作步骤 | 关键配置项 | 生效范围 |
 |--------|----------|------------|----------|
 | General（常规） | 选择日志级别 → 保存 | `general.log_level` | 插件错误日志 |
-| Menu（菜单） | 拖拽或 ↑/↓ 调整后台顶级菜单顺序 → 展开子菜单后用 ↑/↓ 在组内调整二级菜单顺序 → 勾选/取消各菜单与子菜单的「显示」→ 点击「保存菜单设置」 | `wpca_menu_customizer_settings.menu_order` / `submenu_order.*` / `menu_items.*.hidden` / `submenu_items.*.*.hidden` | 后台左侧菜单；即时生效；独立渲染 |
+| Menu（菜单） | 拖拽或 ↑/↓ 调整后台顶级菜单顺序 → 展开子菜单后用 ↑/↓ 在组内调整二级菜单顺序 → 勾选/取消各菜单与子菜单的「显示」→ 点击「保存菜单设置」 | `wpak_menu_customizer_settings.menu_order` / `submenu_order.*` / `menu_items.*.hidden` / `submenu_items.*.*.hidden` | 后台左侧菜单；即时生效；独立渲染 |
 | Cleanup（清理） | 勾选后台清理项 → 保存 | `general.clean_admin_bar` / `clean_dashboard` / `remove_wp_logo` / `resources.remove_admin_toolbar` | 后台界面与前台工具栏 |
 | Performance（性能） | 逐项启用 emoji/oEmbed/心跳 → 设置缓存开关与 TTL → 保存 | `resources.disable_emojis` / `disable_embed` / `disable_heartbeat`；`performance.cache_enabled` / `cache_expiration`（60–86400 秒，默认 3600） | 前台请求与缓存 |
 | Access（访问控制） | 设置后台访问范围、受限页面与登录失败锁定 → 保存 | `permissions.restrict_admin_access` / `restrict_specific_pages` / `restricted_pages` / `restrict_features`；`login.restrict_login_attempts` / `max_login_attempts` / `lockout_duration` | 后台访问与登录尝试限制 |
@@ -108,24 +108,24 @@ sequenceDiagram
 | Diagnostics（诊断） | 启用诊断 → 按需开启自动运行/告警 → 选择严重程度 → 保存 | `diagnostics.enable_diagnostics` / `auto_run_diagnostics` / `show_warnings` / `severity_filter` | 后台通知与健康报告 |
 
 - 八个 Tab 中，`menu` 独立渲染，不属于 settings section；其余七个 Tab 合计 32 个字段（General 1 / Cleanup 4 / Performance 5 / Access 7 / Security 4 / Login 7 / Diagnostics 4）。字段存储键不变，重排只影响展示位置。
-- 诊断共 6 项检查：`php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open`；报告缓存 12 小时（transient `wpca_health_report`），按 `show_warnings` / `severity_filter` 输出 `#wpca-health-notice` 通知。
-- 页面容器 ID：`wpca-settings-wrap`、`wpca-settings-tabs`、`wpca-tabs-nav`、`wpca-tabs-content`；Tab 按钮 ID：`wpca-tab-btn-general` / `-menu` / `-cleanup` / `-performance` / `-access` / `-security` / `-login` / `-diagnostics`（面板 ID 对应 `wpca-tab-{tab}`）；保存区 `wpca-settings-submit` / `wpca-save-button` / `wpca-save-message`。菜单管理额外提供 `wpca-menu-manager`、`wpca-menu-list`、`wpca-menu-save`、`wpca-menu-reset`、`wpca-menu-message`。
-- 设置保存后由下一次请求通过 `wpca_get_settings()` 读取；若使用对象缓存插件，请刷新其缓存以确保选项更新可见。
+- 诊断共 6 项检查：`php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open`；报告缓存 12 小时（transient `wpak_health_report`），按 `show_warnings` / `severity_filter` 输出 `#wpak-health-notice` 通知。
+- 页面容器 ID：`wpak-settings-wrap`、`wpak-settings-tabs`、`wpak-tabs-nav`、`wpak-tabs-content`；Tab 按钮 ID：`wpak-tab-btn-general` / `-menu` / `-cleanup` / `-performance` / `-access` / `-security` / `-login` / `-diagnostics`（面板 ID 对应 `wpak-tab-{tab}`）；保存区 `wpak-settings-submit` / `wpak-save-button` / `wpak-save-message`。菜单管理额外提供 `wpak-menu-manager`、`wpak-menu-list`、`wpak-menu-save`、`wpak-menu-reset`、`wpak-menu-message`。
+- 设置保存后由下一次请求通过 `wpak_get_settings()` 读取；若使用对象缓存插件，请刷新其缓存以确保选项更新可见。
 
 ## 5. 菜单定制器操作
 
 1. 进入 **设置 > Clean Admin / 后台优化 → Menu**，页面列出当前用户可访问的后台顶级菜单与子菜单。
 2. 拖拽行首的 `⋮⋮` 手柄调整顶级菜单顺序；也可用行尾 `↑` / `↓` 按钮微调。顺序会保存到 `menu_order`。子菜单展开后，行尾同样提供 `↑` / `↓`，只在当前父菜单组内调整二级菜单顺序，保存到 `submenu_order`；父菜单自身的条目（如「页面」下的「所有页面」）不显示 `↑` / `↓`，恒定置于首位。
 3. 取消「显示」复选框即可隐藏对应菜单；子菜单需先点击行首的 `▸` 展开。隐藏只影响后台菜单显示，不删除菜单注册与权限。
-4. 点击「保存菜单设置」（AJAX action `wpca_save_menu_customizer`）；成功后页面自动刷新，设置即时生效。点击「重置菜单设置」会删除全部菜单定制数据。
+4. 点击「保存菜单设置」（AJAX action `wpak_save_menu_customizer`）；成功后页面自动刷新，设置即时生效。点击「重置菜单设置」会删除全部菜单定制数据。
 5. **受保护项**：「设置」顶级菜单与插件自身设置页 `admin-kit-chan` 标记为 Protected，不能隐藏，防止锁死插件入口。
-6. **限制**：顶级菜单支持拖拽与上下移动；二级菜单仅能在所属父菜单组内上下移动，不支持跨父菜单移动，也不支持拖拽。父菜单自身的条目恒定置顶且不参与排序——WordPress 以首个二级菜单决定顶级菜单的链接目标，挪动它会让顶级菜单跳到其它页面。菜单定制统一使用 `wpca_menu_customizer_settings` 单一数据源，旧版遗留数据首次打开时自动迁移。
+6. **限制**：顶级菜单支持拖拽与上下移动；二级菜单仅能在所属父菜单组内上下移动，不支持跨父菜单移动，也不支持拖拽。父菜单自身的条目恒定置顶且不参与排序——WordPress 以首个二级菜单决定顶级菜单的链接目标，挪动它会让顶级菜单跳到其它页面。菜单定制统一使用 `wpak_menu_customizer_settings` 单一数据源，旧版遗留数据首次打开时自动迁移。
 
 ## 6. 数据库、缓存与安全操作
 
 ### 6.1 数据库统计（只读）
 
-插件**不提供**数据库备份、恢复或表优化功能。仪表盘仅通过 `wpca_dashboard_stats` 异步读取并显示只读统计：
+插件**不提供**数据库备份、恢复或表优化功能。仪表盘仅通过 `wpak_dashboard_stats` 异步读取并显示只读统计：
 
 | 统计项 | 返回字段 | 说明 |
 |--------|----------|------|
@@ -142,7 +142,7 @@ sequenceDiagram
 |------|----------|------|
 | 图形验证码 | 登录页输入图片字符 | 需先在 Security 勾选 `login.login_captcha`；依赖 PHP GD。GD 缺失时 `Login_Captcha::init()` 不注册 `login_form` 与 `authenticate`，验证码**不显示也不强制校验**，不会拒绝请求；诊断项 `captcha_gd_missing` 仅提示 |
 | 失败锁定 | 连续失败达到阈值后暂时锁定 | 勾选 `login.restrict_login_attempts` 后生效；计数键按 **IP + 用户名** 派生，使用固定窗口 TTL；阈值 `max_login_attempts`（1–20，默认 5）、`lockout_duration`（60–86400 秒，默认 300）；登录成功清除该 IP + 用户名的计数 |
-| TOTP 2FA | 管理员勾选 `security.two_factor_auth` → 用户在个人资料页保存资料生成密钥 → 录入当前 6 位动态码完成启用 → 登录时输入密码与动态码 | 表单 nonce 字段为 `wpca_nonce`；user meta 为 `wpca_two_factor_enabled` / `wpca_two_factor_secret`；启用与停用都要当前有效验证码；当前版本不提供恢复码，丢失绑定需清理对应 user meta |
+| TOTP 2FA | 管理员勾选 `security.two_factor_auth` → 用户在个人资料页保存资料生成密钥 → 录入当前 6 位动态码完成启用 → 登录时输入密码与动态码 | 表单 nonce 字段为 `wpak_nonce`；user meta 为 `wpak_two_factor_enabled` / `wpak_two_factor_secret`；启用与停用都要当前有效验证码；当前版本不提供恢复码，丢失绑定需清理对应 user meta |
 | 登录页定制 | 设置 LOGO/背景/标题 | 由 `login.*` 字段与 `Login_Style*` 组件注入 |
 
 ### 6.3 REST 限制与 CSP 边界
@@ -154,9 +154,9 @@ sequenceDiagram
 ### 6.4 缓存后端与清理
 
 1. 在 Performance 选项卡设置 `performance.cache_enabled` 与 `cache_expiration`（60–86400 秒，默认 3600）。
-2. 三种后端（memory / database / file）由 `Cache` 模块统一分发；选择 file 时写入 `wp-content/uploads/wpca-cache/`，目录需可写。
-3. 手动清空：删除 `uploads/wpca-cache/` 下的 `.cache` 文件即可；数据库缓存项前缀为 `wpca_cache_%`。
-4. 过期项由 hourly WP-Cron 事件 `wpca_cache_cleanup` 回收；停用/卸载插件时事件会被注销。
+2. 三种后端（memory / database / file）由 `Cache` 模块统一分发；选择 file 时写入 `wp-content/uploads/wpak-cache/`，目录需可写。
+3. 手动清空：删除 `uploads/wpak-cache/` 下的 `.cache` 文件即可；数据库缓存项前缀为 `wpak_cache_%`。
+4. 过期项由 hourly WP-Cron 事件 `wpak_cache_cleanup` 回收；停用/卸载插件时事件会被注销。
 
 ### 6.5 诊断面板
 
@@ -170,20 +170,20 @@ sequenceDiagram
 
 | 操作 | 结果 | 风险提示 |
 |------|------|----------|
-| 保存设置 | 写 `wpca_settings`；经递归消毒与 `wpca_update_settings` 过滤器 | 无 nonce/权限时不执行 |
+| 保存设置 | 写 `wpak_settings`；经递归消毒与 `wpak_update_settings` 过滤器 | 无 nonce/权限时不执行 |
 | 重置设置 | 删除对应选项并回落默认 | 会丢失已有配置，请先导出 |
-| 重置菜单 | 删除 `wpca_menu_customizer_settings`，恢复默认菜单顺序与显示状态 | 不可撤销，请先导出 |
-| 导入菜单配置 | JSON 写入 `wpca_menu_customizer_settings` | 读键一致，导入即时生效 |
+| 重置菜单 | 删除 `wpak_menu_customizer_settings`，恢复默认菜单顺序与显示状态 | 不可撤销，请先导出 |
+| 导入菜单配置 | JSON 写入 `wpak_menu_customizer_settings` | 读键一致，导入即时生效 |
 
-当前共 5 个 AJAX action，统一要求已登录且具备 `manage_options`；请求字段 `action`，nonce 字段名为 `_wpnonce`，nonce action 为 `wpca_ajax_nonce`，响应统一为 `{success, error_code?, message, data}`。
+当前共 5 个 AJAX action，统一要求已登录且具备 `manage_options`；请求字段 `action`，nonce 字段名为 `_wpnonce`，nonce action 为 `wpak_ajax_nonce`，响应统一为 `{success, error_code?, message, data}`。
 
 | AJAX action | 用途 | 关键参数 |
 |-------------|------|----------|
-| `wpca_save_menu_customizer` | 保存菜单定制 | `_wpnonce`、`settings` |
-| `wpca_reset_menu_customizer` | 重置菜单定制 | `_wpnonce` |
-| `wpca_export_menu_customizer` | 导出菜单定制 | `_wpnonce` |
-| `wpca_import_menu_customizer` | 导入菜单定制 | `_wpnonce`、`import_data` |
-| `wpca_dashboard_stats` | 异步读取只读仪表盘统计 | `_wpnonce` |
+| `wpak_save_menu_customizer` | 保存菜单定制 | `_wpnonce`、`settings` |
+| `wpak_reset_menu_customizer` | 重置菜单定制 | `_wpnonce` |
+| `wpak_export_menu_customizer` | 导出菜单定制 | `_wpnonce` |
+| `wpak_import_menu_customizer` | 导入菜单定制 | `_wpnonce`、`import_data` |
+| `wpak_dashboard_stats` | 异步读取只读仪表盘统计 | `_wpnonce` |
 
 ## 8. 文档版本控制与验证基线
 

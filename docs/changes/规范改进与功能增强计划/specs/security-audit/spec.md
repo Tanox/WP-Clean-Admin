@@ -20,7 +20,7 @@
 
 ### 2. AJAX 与权限（强制）
 - [ ] 每个 `wp_ajax_*` 注册对应 nonce 校验 + `current_user_can( 'manage_options' )`（统一网关，禁止裸 handler）
-- [ ] nonce 字段名统一（`_wpnonce` / `wpca_ajax_nonce`，见设计规范 §AJAX 网关）
+- [ ] nonce 字段名统一（`_wpnonce` / `wpak_ajax_nonce`，见设计规范 §AJAX 网关）
 
 ### 3. 文件与路径（强制）
 - [ ] 删除/恢复类文件操作：`basename` 剔除目录成分 + `realpath` 边界校验落在目标目录内 + 扩展名白名单（回归：1.9.2 备份删除路径遍历）

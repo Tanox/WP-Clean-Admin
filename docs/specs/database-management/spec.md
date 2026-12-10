@@ -69,24 +69,24 @@
 - 使用 PHP 函数 `exec` 或 `mysql` 恢复数据库
 
 ### 相关文件
-- `includes/class-wpca-database.php` - 数据库管理核心类
-- `includes/class-wpca-database-settings.php` - 数据库管理设置类
+- `includes/class-wpak-database.php` - 数据库管理核心类
+- `includes/class-wpak-database-settings.php` - 数据库管理设置类
 
 ### 相关API
 
 ```php
 // 清理数据库
-wpca_cleanup_database( $tables );
+wpak_cleanup_database( $tables );
 
 // 优化数据库
-wpca_optimize_database( $tables );
+wpak_optimize_database( $tables );
 
 // 备份数据库
-wpca_backup_database( $options );
+wpak_backup_database( $options );
 
 // 恢复数据库
-wpca_restore_database( $backup_file );
+wpak_restore_database( $backup_file );
 
 // 获取数据库表信息
-wpca_get_database_table_info();
+wpak_get_database_table_info();
 ```

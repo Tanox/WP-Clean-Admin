@@ -21,8 +21,8 @@ Admin Kit Chan（中文显示名「后台优化」，slug / 文本域 `admin-kit
 
 - 采用 WordPress 编码规范（WPCS 3.x，`phpcs.xml.dist`）
 - 类名 PascalCase 且**禁止下划线**（下划线会被 autoload 转成双连字符而加载失败）
-- 函数 / 变量 / 参数 snake_case，全局函数以 `wpca_` 为前缀
-- 常量全大写下划线，以 `WPCA_` 为前缀
+- 函数 / 变量 / 参数 snake_case，全局函数以 `wpak_` 为前缀
+- 常量全大写下划线，以 `WPAK_` 为前缀
 - 方法名沿用所在类既有风格，同类内保持一致
 - 缩进 4 个空格；文件编码 **UTF-8 无 BOM**；行尾 Unix LF
 - PHP 7.4+ 兼容，禁止 PHP 8.0+ 专有语法
@@ -75,10 +75,10 @@ AdminKitChan/
 ├── admin-kit-chan.php         # 引导主文件（常量、autoload、初始化钩子）
 ├── includes/
 │   ├── autoload.php           # 主自动加载器
-│   ├── wpca-wordpress-stubs-*.php    # 按分区拆分的 CLI/PHPUnit 环境 WP 函数桩
-│   ├── wpca-core-functions.php       # 核心函数库入口
-│   ├── wpca-core-{admin,path,settings,util}-functions.php
-│   ├── class-wpca-helpers.php        # 兼容层助手类
+│   ├── wpak-wordpress-stubs-*.php    # 按分区拆分的 CLI/PHPUnit 环境 WP 函数桩
+│   ├── wpak-core-functions.php       # 核心函数库入口
+│   ├── wpak-core-{admin,path,settings,util}-functions.php
+│   ├── class-wpak-helpers.php        # 兼容层助手类
 │   ├── ajax/                 # WPCleanAdmin\AJAX 处理器
 │   └── modules/              # ★ 权威业务实现
 │       ├── admin/            # classes / settings
@@ -185,7 +185,7 @@ docs/
 
 ### 13. 重置（无独立模块）
 - **未实现，不做**：插件没有独立的 Reset 模块，也没有全局「恢复默认设置」入口
-- 仅菜单定制提供重置：AJAX action `wpca_reset_menu_customizer`（`Menu_Customizer::reset_settings()`）清空 `wpca_menu_customizer_settings`
+- 仅菜单定制提供重置：AJAX action `wpak_reset_menu_customizer`（`Menu_Customizer::reset_settings()`）清空 `wpak_menu_customizer_settings`
 - 彻底清理由 `uninstall.php` 负责：删除插件选项、transients、user meta 及缓存 / 日志目录
 
 ### 14. AJAX 模块 (AJAX)
@@ -233,7 +233,7 @@ docs/
 
 ### 权限检查
 - 所有管理操作必须检查权限：防止未授权访问
-- 函数：`wpca_current_user_can()`, `current_user_can()`
+- 函数：`wpak_current_user_can()`, `current_user_can()`
 
 ### 安全头部
 - 添加安全 HTTP 头部：增强网站安全性
@@ -275,14 +275,14 @@ docs/
 - 版本控制：使用 Git 进行版本控制
 
 ### 错误处理
-- 日志记录：使用 `wpca_log()` 函数记录日志
+- 日志记录：使用 `wpak_log()` 函数记录日志
 - 异常处理：使用 `try/catch` 块处理异常
-- 管理通知：使用 `wpca_admin_notice()` 函数显示通知
+- 管理通知：使用 `wpak_admin_notice()` 函数显示通知
 
 ### 数据迁移
 - 设置迁移：支持菜单定制器设置的导入和导出
 - 数据库备份 / 恢复：**未实现，不做**
-- 升级迁移：`wpca_get_settings()` 以默认设置递归补齐，升级站点无需重新激活即可获得新增默认键
+- 升级迁移：`wpak_get_settings()` 以默认设置递归补齐，升级站点无需重新激活即可获得新增默认键
 
 ## 开发指南
 
@@ -290,8 +290,8 @@ docs/
 
 ### 代码规范
 - 遵循 WordPress 编码规范（WPCS 3.x）；PHP 7.4+ 兼容
-- 类名 PascalCase 且禁止下划线；函数/变量 snake_case（全局函数 `wpca_` 前缀）
-- 常量 `WPCA_` 全大写；文件编码 UTF-8 无 BOM、行尾 LF
+- 类名 PascalCase 且禁止下划线；函数/变量 snake_case（全局函数 `wpak_` 前缀）
+- 常量 `WPAK_` 全大写；文件编码 UTF-8 无 BOM、行尾 LF
 
 ### 命名空间
 - 根 `WPCleanAdmin`；AJAX 处理器 `WPCleanAdmin\AJAX`
@@ -299,7 +299,7 @@ docs/
 - 根 `includes/` 仅保留自动加载器、核心函数库、函数桩与兼容层助手类
 
 ### 自动加载
-- 由 `includes/autoload.php` 注册（类名 kebab-case → `class-wpca-<kebab>.php`）；引导主文件只 `require_once` 该加载器，不再注册 fallback
+- 由 `includes/autoload.php` 注册（类名 kebab-case → `class-wpak-<kebab>.php`）；引导主文件只 `require_once` 该加载器，不再注册 fallback
 - `Modules` 命名空间段映射到 `includes/modules/` 对应目录；`AJAX` 段映射到 `includes/ajax/<kebab>-ajax.php`
 - 类名含下划线会生成双连字符文件名导致类不可加载，属历史缺陷，禁止使用
 - `composer.json` 的 PSR-4 声明 `WPCleanAdmin\ => includes/` 仅用于开发工具，运行时以插件自带 autoloader 为准

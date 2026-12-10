@@ -1,7 +1,7 @@
 # Admin Kit Chan 安全增强规范
 
 > **状态**：历史/设计层规范　|　**适用基线**：1.11.2　|　**更新日期**：2026-12-10
-> **现行边界**：本文保留当时需求正文；当前实现包括隐藏版本号、XML-RPC 关闭、REST 匿名请求限制、后台/指定页面访问限制与 `permissions.restrict_features`。REST 限制不是完整关闭；运行期不发送 CSP；GD 缺失时验证码钩子不注册；2FA user meta 为 `wpca_two_factor_enabled` / `wpca_two_factor_secret`。
+> **现行边界**：本文保留当时需求正文；当前实现包括隐藏版本号、XML-RPC 关闭、REST 匿名请求限制、后台/指定页面访问限制与 `permissions.restrict_features`。REST 限制不是完整关闭；运行期不发送 CSP；GD 缺失时验证码钩子不注册；2FA user meta 为 `wpak_two_factor_enabled` / `wpak_two_factor_secret`。
 
 ## 设计参考
 
@@ -77,25 +77,25 @@
 - 使用 WordPress 函数 `wp_redirect` 重定向未授权用户
 
 ### 相关文件
-- `includes/class-wpca-performance.php` - 包含 XML-RPC 和 REST API 禁用功能
-- `includes/class-wpca-permissions.php` - 包含权限过滤和后台访问限制功能
-- `includes/class-wpca-login.php` - 登录页面相关功能
+- `includes/class-wpak-performance.php` - 包含 XML-RPC 和 REST API 禁用功能
+- `includes/class-wpak-permissions.php` - 包含权限过滤和后台访问限制功能
+- `includes/class-wpak-login.php` - 登录页面相关功能
 
 ### 相关API
 
 ```php
 // 禁用 XML-RPC
-wpca_disable_xmlrpc();
+wpak_disable_xmlrpc();
 
 // 禁用 REST API
-wpca_disable_rest_api();
+wpak_disable_rest_api();
 
 // 过滤用户权限
-wpca_filter_user_capabilities( $allcaps, $caps, $args );
+wpak_filter_user_capabilities( $allcaps, $caps, $args );
 
 // 限制管理后台访问
-wpca_restrict_admin_access();
+wpak_restrict_admin_access();
 
 // 限制特定管理页面访问
-wpca_restrict_specific_admin_pages();
+wpak_restrict_specific_admin_pages();
 ```

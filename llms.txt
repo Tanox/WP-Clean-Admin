@@ -21,11 +21,11 @@ Admin Kit Chan reduces WordPress admin clutter and adds opt-in protection contro
 - Admin cleanup: admin bar node cleanup, default dashboard widgets and welcome panel removal, WordPress logo hiding, front-end admin toolbar hiding.
 - Performance options: disable WordPress emoji scripts, disable front-end oEmbed scripts and discovery links, deregister Heartbeat API polling, built-in API/file cache layer with configurable lifetime.
 - Security hardening: hide WordPress generator version, disable XML-RPC authentication, restrict anonymous REST API requests, restrict wp-admin access by capability, restrict specific admin page slugs.
-- Login protection: image CAPTCHA, failed login attempt lockout, TOTP two-factor authentication, login logo/background/header/footer/body class customization. Runtime sends no CSP; when GD is missing, CAPTCHA hooks are not registered, so no CAPTCHA is displayed or enforced. Two-factor user meta: `wpca_two_factor_enabled` / `wpca_two_factor_secret`.
-- Diagnostics: six health rules (`php_version`, `wp_version`, `debug_display`, `rest_api_open`, `captcha_gd_missing`, `xmlrpc_open`), severity filter, admin notices; report cached in `wpca_health_report` transient for 12 hours.
+- Login protection: image CAPTCHA, failed login attempt lockout, TOTP two-factor authentication, login logo/background/header/footer/body class customization. Runtime sends no CSP; when GD is missing, CAPTCHA hooks are not registered, so no CAPTCHA is displayed or enforced. Two-factor user meta: `wpak_two_factor_enabled` / `wpak_two_factor_secret`.
+- Diagnostics: six health rules (`php_version`, `wp_version`, `debug_display`, `rest_api_open`, `captcha_gd_missing`, `xmlrpc_open`), severity filter, admin notices; report cached in `wpak_health_report` transient for 12 hours.
 - Dashboard overview: database size, transient count, orphaned post meta count, orphaned term meta count.
 - Internationalization: Simplified Chinese and English language packs.
-- AJAX surface: five actions (`wpca_save_menu_customizer`, `wpca_reset_menu_customizer`, `wpca_export_menu_customizer`, `wpca_import_menu_customizer`, `wpca_dashboard_stats`), nonce field `_wpnonce`, nonce action `wpca_ajax_nonce`, capability `manage_options`.
+- AJAX surface: five actions (`wpak_save_menu_customizer`, `wpak_reset_menu_customizer`, `wpak_export_menu_customizer`, `wpak_import_menu_customizer`, `wpak_dashboard_stats`), nonce field `_wpnonce`, nonce action `wpak_ajax_nonce`, capability `manage_options`.
 
 ## Installation
 

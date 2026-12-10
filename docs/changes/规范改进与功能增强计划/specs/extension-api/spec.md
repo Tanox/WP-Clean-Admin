@@ -56,9 +56,9 @@
 - **AND** 扩展的内存和时间使用受到限制
 
 #### Scenario: 钩子命名空间
-- **THEN** 扩展的钩子使用 `wpca_ext_*` 命名空间
-- **AND** 扩展的设置使用 `wpca_ext_*` 选项名
-- **AND** 扩展的菜单使用 `wpca-ext-*` 菜单 slug
+- **THEN** 扩展的钩子使用 `wpak_ext_*` 命名空间
+- **AND** 扩展的设置使用 `wpak_ext_*` 选项名
+- **AND** 扩展的菜单使用 `wpak-ext-*` 菜单 slug
 
 ### Requirement: 扩展市场集成
 系统SHALL提供扩展市场集成功能
@@ -85,7 +85,7 @@
 系统SHALL提供丰富的 API 接口供扩展使用
 
 #### Scenario: 获取插件设置
-- **WHEN** 扩展调用 `wpca_get_settings()` 函数
+- **WHEN** 扩展调用 `wpak_get_settings()` 函数
 - **THEN** 系统将返回当前插件设置
 - **AND** 扩展可以访问除敏感数据外的所有设置
 
@@ -103,20 +103,20 @@
 系统SHALL提供扩展配置管理功能
 
 #### Scenario: 保存扩展设置
-- **WHEN** 扩展调用 `wpca_save_extension_settings()` 保存设置
+- **WHEN** 扩展调用 `wpak_save_extension_settings()` 保存设置
 - **THEN** 系统将验证设置数据
 - **AND** 系统将保存设置到数据库
-- **AND** 系统将触发 `wpca_ext_settings_saved` 钩子
+- **AND** 系统将触发 `wpak_ext_settings_saved` 钩子
 
 #### Scenario: 获取扩展设置
-- **WHEN** 扩展调用 `wpca_get_extension_settings()` 获取设置
+- **WHEN** 扩展调用 `wpak_get_extension_settings()` 获取设置
 - **THEN** 系统将验证扩展权限
 - **AND** 系统将返回设置数据
 
 #### Scenario: 重置扩展设置
-- **WHEN** 扩展调用 `wpca_reset_extension_settings()` 重置设置
+- **WHEN** 扩展调用 `wpak_reset_extension_settings()` 重置设置
 - **THEN** 系统将恢复默认设置
-- **AND** 系统将触发 `wpca_ext_settings_reset` 钩子
+- **AND** 系统将触发 `wpak_ext_settings_reset` 钩子
 
 ### Requirement: 扩展安全性
 系统SHALL提供扩展安全机制
@@ -175,8 +175,8 @@ Extension_API::register_extension(array(
     'author_uri' => 'https://example.com',
     'text_domain' => 'my-extension',
     'hooks' => array(
-        'wpca_before_cleanup' => 'my_cleanup_handler',
-        'wpca_after_optimize' => 'my_optimize_handler',
+        'wpak_before_cleanup' => 'my_cleanup_handler',
+        'wpak_after_optimize' => 'my_optimize_handler',
     ),
     'settings_page' => 'my-extension-settings',
     'permissions' => array('manage_options'),
@@ -229,21 +229,21 @@ $sandbox = new Extension_Sandbox();
 $result = $sandbox->execute($extension_code, array(
     'memory_limit' => '64M',
     'time_limit' => 5,
-    'allowed_functions' => array('wpca_*', 'wp_*', 'add_*'),
+    'allowed_functions' => array('wpak_*', 'wp_*', 'add_*'),
     'blocked_functions' => array('eval', 'exec', 'shell_exec'),
 ));
 
 if (!$result->is_success()) {
     // 处理错误
-    wpca_admin_notice('扩展执行失败: ' . $result->get_error());
+    wpak_admin_notice('扩展执行失败: ' . $result->get_error());
 }
 ```
 
 ### 相关文件
 
-- `includes/class-wpca-extension-api.php` - 扩展 API 核心类
-- `includes/class-wpca-composer.php` - Composer 依赖管理
-- `includes/class-wpca-core.php` - 核心类（扩展集成）
+- `includes/class-wpak-extension-api.php` - 扩展 API 核心类
+- `includes/class-wpak-composer.php` - Composer 依赖管理
+- `includes/class-wpak-core.php` - 核心类（扩展集成）
 
 ### 相关 API
 
@@ -273,43 +273,43 @@ Extension_API::deactivate_extension($id);
 Extension_API::uninstall_extension($id);
 
 // 保存扩展设置
-wpca_save_extension_settings($id, $settings);
+wpak_save_extension_settings($id, $settings);
 
 // 获取扩展设置
-wpca_get_extension_settings($id);
+wpak_get_extension_settings($id);
 ```
 
 ### 扩展市场 API
 
 ```php
 // 获取扩展列表
-WPCA_Extension_Market::get_extensions($filter);
+WPAK_Extension_Market::get_extensions($filter);
 
 // 获取扩展详情
-WPCA_Extension_Market::get_extension_info($id);
+WPAK_Extension_Market::get_extension_info($id);
 
 // 安装扩展
-WPCA_Extension_Market::install_extension($id);
+WPAK_Extension_Market::install_extension($id);
 
 // 检查更新
-WPCA_Extension_Market::check_updates($installed_extensions);
+WPAK_Extension_Market::check_updates($installed_extensions);
 
 // 搜索扩展
-WPCA_Extension_Market::search_extensions($query);
+WPAK_Extension_Market::search_extensions($query);
 ```
 
 ### 安全相关 API
 
 ```php
 // 验证扩展签名
-WPCA_Security::verify_extension_signature($id);
+WPAK_Security::verify_extension_signature($id);
 
 // 检查扩展权限
-WPCA_Security::check_extension_permission($id, $capability);
+WPAK_Security::check_extension_permission($id, $capability);
 
 // 获取扩展安全评分
-WPCA_Security::get_extension_security_score($id);
+WPAK_Security::get_extension_security_score($id);
 
 // 记录安全日志
-WPCA_Security::log_extension_action($id, $action, $details);
+WPAK_Security::log_extension_action($id, $action, $details);
 ```

@@ -27,7 +27,7 @@ Admin Kit Chan 解决 WordPress 后台菜单杂乱、默认组件过多、登录
 - 登录验证码、失败尝试锁定、TOTP 两步验证、登录页外观定制。
 - 六项诊断检查：`php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open`；报告缓存 12 小时。
 - 仪表盘异步读取数据库体积、transients、孤立 postmeta/termmeta 的**只读**统计。
-- 5 个 AJAX action：`wpca_save_menu_customizer`、`wpca_reset_menu_customizer`、`wpca_export_menu_customizer`、`wpca_import_menu_customizer`、`wpca_dashboard_stats`。
+- 5 个 AJAX action：`wpak_save_menu_customizer`、`wpak_reset_menu_customizer`、`wpak_export_menu_customizer`、`wpak_import_menu_customizer`、`wpak_dashboard_stats`。
 
 ## 重要边界
 

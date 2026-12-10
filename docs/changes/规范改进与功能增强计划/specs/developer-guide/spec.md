@@ -19,15 +19,15 @@
 | 设置页（字段/样式/脚本） | `modules/admin/settings/` | `WPCleanAdmin\Modules\Admin\Settings` |
 | 缓存/资源/助手 | `modules/utilities/classes/` | `WPCleanAdmin\Modules\Utilities\Classes` |
 | 核心启动/模块加载 | `modules/core/classes/` | `WPCleanAdmin\Modules\Core\Classes` |
-| 全局函数库 | `includes/wpca-core-*-functions.php` | 全局函数（`wpca_*` 前缀） |
+| 全局函数库 | `includes/wpak-core-*-functions.php` | 全局函数（`wpak_*` 前缀） |
 
 **权威体系说明**：`modules/` 为运行期唯一入口；根 `includes/` 仅余 autoload、函数库、stubs 等 9 个活文件，legacy 类已归档至 `archive/legacy-includes-1.9.12/`（只读，禁止引用）。
 
 ## 修改代码的三条硬规则
 
-1. **单文件 ≤200 行**：超出按组合 trait 范式拆分（`class-wpca-xxx-tasks.php` + 主类 `use`；属性留主类，trait 只放方法）。
+1. **单文件 ≤200 行**：超出按组合 trait 范式拆分（`class-wpak-xxx-tasks.php` + 主类 `use`；属性留主类，trait 只放方法）。
 2. **错误码/日志/校验走 `Helpers`**：错误响应结构、nonce 校验、能力检查不得自造（见 `specs/error-handling/spec.md`）。
-3. **版本联动**：改插件版本须同步 `admin-kit-chan.php` 头注释 + `WPCA_VERSION` + `readme.txt` Stable tag（CONTRIBUTING §9.2）。
+3. **版本联动**：改插件版本须同步 `admin-kit-chan.php` 头注释 + `WPAK_VERSION` + `readme.txt` Stable tag（CONTRIBUTING §9.2）。
 
 ## 本地验证（当前限制）
 
