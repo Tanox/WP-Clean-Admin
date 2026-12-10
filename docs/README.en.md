@@ -181,6 +181,7 @@ After changing code, check whether documentation needs syncing using the table b
 
 | Document version | Applies to plugin version | Date | Maintainer | Summary |
 |------------------|---------------------------|------|------------|---------|
+| 1.5 | 2.0.0 | 2026-12-10 | Tanox | `插件提交规范.md`（Plugin Submission Guidelines）raised to 1.5: restored the inline ignores for the migration-layer `rename()` and the `wpca_update_settings` compatibility bridge, bringing the packaged plugin back to 0 ERROR / 0 WARNING; `Tested up to` raised to 7.2 after testing; documentation-only, no version bump |
 | 1.4 | 1.11.2 | 2026-12-10 | Tanox | Synced to the 2.0.0 baseline (Admin Kit Chan / admin-kit-chan, 108/431, 147/0, 151/0, Plugin Check 0 findings); documentation-only, no version bump |
 | 1.3 | 1.10.7 | 2026-12-09 | Tanox | Authoritative standard changed to `.github/CONTRIBUTING.md` (root copy deleted); de-duplicated the document map, registered all 8 English mirrors and the version/temporary-file spec rows, and synced the 1.10.7 verification baseline (documentation-only, no version bump) |
 | 1.2 | 1.10.6 | 2026-12-09 | Tanox | Merged the former `openspec/` into `docs/specs`, `docs/changes` and `docs/archive`, retired OPENSPEC markers, and added §6 Spec and Proposal Flow |

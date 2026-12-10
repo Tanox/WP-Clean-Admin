@@ -35,6 +35,7 @@
 - chore(repo): 仓库内插件目录 `wpcleanadmin/` 重命名为 `AdminKitChan/`；`.github/workflows/*` 的归档与工作目录、`.github/dependabot.yml`、`.gitattributes` 的 `export-ignore`、`tools/version-sync-declarations.php` 及现行文档中的路径同步更新。发布包内目录仍重命名为 `admin-kit-chan`，WordPress 安装目录、slug 与文本域不受影响；`archive/`、`docs/archive/`、`CHANGELOG` 历史段与 `wp-worklog/` 保留原貌
 - chore(repo): GitHub 仓库由 `sutchan/WP-Clean-Admin` 改名为 `sutchan/Admin-Kit-Chan`；About 描述前置品牌名，Homepage 由已失效域名 `wpca.appti.cn`（DNS 无解析）改为仓库 README 锚点，Topics 增补 `admin-kit-chan`（受 20 个上限移除 `gpl-2`）；旧地址由 GitHub 301 重定向，仓库可见性与发布流程不变
 - chore(links): 插件头 `Plugin URI`、`readme.txt`、语言包 `Report-Msgid-Bugs-To`（并重编译 MO）、README 徽章、`CITATION.cff`、`llms.txt`、`index.html`、`AGENTS.md`、`docs/wiki/*`、`docs/specs/*`、`.github/*` 与 `tools/repo_seo_*.py` 的默认仓库名同步为新地址；`CHANGELOG.md` 历史段、`docs/archive/`、`docs/releases/` 保留原貌
+- chore(readme): `Tested up to` 由 `7.1` 升至 `7.2`，依据 WP 7.2 上的安装、启用、设置读取与设置页渲染冒烟
 
 ### 修复（Fixed）
 
@@ -42,7 +43,7 @@
 
 ### 验证（Verification）
 
-- 本机实跑（便携 PHP 8.3.37 + Xdebug）：PHPUnit **109 tests / 435 assertions**、PHPCS **151 文件 0 违规**、PHP lint **155 文件 0 失败**、JS `node --check` **6 文件 0 失败**、覆盖率 **29.78%（1201/4033 statements，阈值 70%，非阻塞）**、`php tools/version-sync.php` 与 `git diff --check` 通过；按发布口径构建的干净包（125 文件、约 884 KB）安装在 WP 7.1.5 上运行 `wp plugin check` 输出 `Success: Checks complete. No errors found.`（0 ERROR / 0 WARNING）；远端 CI 复验待下推
+- 本机实跑（便携 PHP 8.3.37 + Xdebug）：PHPUnit **109 tests / 435 assertions**、PHPCS **151 文件 0 违规**、PHP lint **155 文件 0 失败**、JS `node --check` **6 文件 0 失败**、覆盖率 **29.78%（1201/4033 statements，阈值 70%，非阻塞）**、`php tools/version-sync.php` 与 `git diff --check` 通过；按发布口径构建的干净包（125 文件、约 884 KB）安装在 WP 7.1.5 上运行 `wp plugin check` 输出 `Success: Checks complete. No errors found.`（0 ERROR / 0 WARNING）；另在 WordPress 7.2 + SQLite 新站点完成安装、启用、`wpak_get_settings()` 读取（8 组）与设置页无头渲染（10.9 KB，含表单与 Tabs，无插件自身 PHP 告警），据此把 `Tested up to` 定为 7.2；远端 CI 复验待下推
 
 ### 重构（Refactor）
 
