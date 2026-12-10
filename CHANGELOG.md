@@ -21,7 +21,8 @@
 - docs: 修正文档索引与任务清单中的旧版本、旧任务数与覆盖率口径；合并重复的 `1.11.1` 变更段落
 - docs: 全量核对现行文档（91 份），把适用基线统一到 1.11.2，修正旧门禁数字（108/431、147/0、151/0、29.53%）、八 Tab / 7 section 口径、OpenAPI 版本、SEO/Wiki 与社区模板版本；历史归档与版本控制表旧行保留
 - docs: 修正 `docs/project.md` 的现行事实——品牌与入口改为 Admin Kit Chan / `admin-kit-chan.php`、覆盖率基线改为 2.0.0 实测 29.78%（1201/4033）、目录树标注当前版本；把「清理 / 资源管理 / 重置」模块改写为实际能力并显式标注未实现的数据库、媒体、评论、cron、短代码清理与 CSS/JS 合并；`docs/installation-guide.en.md` 的 six tabs 改为 eight tabs，`docs/README.md` 与 `docs/README.en.md` 补登 `video-tutorial.md`，`developer-guide` 规范移除已删除的 `prototype/` 引用
-- docs: 按本机实跑复核 2.0.0 门禁口径并统一全站表述——PHPUnit 109/435、PHPCS 149 文件 0 违规、PHP lint 153 文件 0 失败、JS 6 文件 0 失败、覆盖率 29.78%（1201/4033）；同步 `README`、`DEVELOPMENT.md`、`.github/CONTRIBUTING.md` 与 `docs/*`；新增 REFACTOR-001 登记 2.0.0 引入的两个 >200 行文件（`includes/wpak-migration.php` 206 行、`tests/LegacyMigrationTest.php` 264 行）待拆分，未完成项由 6 项调整至 7 项
+- docs: 按本机实跑复核 2.0.0 门禁口径并统一全站表述——PHPUnit 109/435、PHPCS 151 文件 0 违规、PHP lint 155 文件 0 失败、JS 6 文件 0 失败、覆盖率 29.78%（1201/4033）；同步 `README`、`DEVELOPMENT.md`、`.github/CONTRIBUTING.md` 与 `docs/*`；2.0.0 引入的 `includes/wpak-migration.php` 与 `tests/LegacyMigrationTest.php` 已按 REFACTOR-001 拆分归档（新增 `includes/wpak-migration-data.php`、`tests/legacy-migration-fake-wpdb.php`），`>200` 行源文件回到 0，未完成项维持 6 项
+- docs: 复核门禁口径的扫描范围——PHPCS 实测扫描 **151 文件**（`includes` 115 + `tests` 34 + 引导主文件与 `uninstall.php` 2，排除 `vendor/`），据此把全站「PHPCS 152 文件」更正为 151；PHP lint 的 155 文件口径（`AdminKitChan/` + `tools/`，排除 `vendor/`）不变；同时修正 `docs/overview-modules.en.md` 仍称 `VERSION` 为 1.11.2、`.github/CONTRIBUTING.md` §4.5「1.11.2 治理基线」两处过期表述
 
 ### 变更（Changed）
 
@@ -31,16 +32,11 @@
 
 ### 验证（Verification）
 
-- 本机实跑（便携 PHP 8.3.37 + Xdebug）：PHPUnit **109 tests / 435 assertions**、PHPCS **149 文件 0 违规**、PHP lint **153 文件 0 失败**、JS `node --check` **6 文件 0 失败**、覆盖率 **29.78%（1201/4033 statements，阈值 70%，非阻塞）**、`php tools/version-sync.php` 通过、`git diff --check` 通过；远端 CI 与 Plugin Check 复验待下推
+- 本机实跑（便携 PHP 8.3.37 + Xdebug）：PHPUnit **109 tests / 435 assertions**、PHPCS **151 文件 0 违规**、PHP lint **155 文件 0 失败**、JS `node --check` **6 文件 0 失败**、覆盖率 **29.78%（1201/4033 statements，阈值 70%，非阻塞）**、`php tools/version-sync.php` 与 `git diff --check` 通过；远端 CI 与 Plugin Check 复验待下推
 
 ### 重构（Refactor）
 
 - refactor(split): 迁移层拆为 `wpak-migration.php`（编排）与 `wpak-migration-data.php`（数据改名），测试桩拆为 `legacy-migration-fake-wpdb.php`；公开函数签名与测试行为不变，全部源文件恢复 ≤200 行
-
-### 验证（Verification）
-
-- PHPUnit **109 tests / 435 assertions**、PHPCS **150 文件 0 违规**、PHP lint **153 文件 0 失败**、JS 语法 **6 文件 0 失败**、版本一致性通过
-- Xdebug 覆盖率 **29.78%（1201/4033 statements）**，低于 70% 阈值，保持非阻塞基线
 
 ## [1.11.2] - 2026-12-10
 

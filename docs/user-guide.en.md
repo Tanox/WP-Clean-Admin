@@ -1,6 +1,6 @@
 # Admin Kit Chan User Guide (English)
 
-> **Applies to**: 2.0.0  |  **Last updated**: 2026-12-09  |  **Status**: User documentation
+> **Applies to**: 2.0.0  |  **Last updated**: 2026-12-10  |  **Status**: User documentation
 > The Chinese display name is 「后台优化」; the English brand is Admin Kit Chan. Open the settings at **Settings > Clean Admin / 后台优化**. This document is aimed at site administrators and editors. See [`installation-guide.en.md`](installation-guide.en.md) for installation and [`faq-troubleshooting.en.md`](faq-troubleshooting.en.md) for common questions.
 > The Simplified Chinese original is [`user-guide.md`](user-guide.md); when the two diverge, the Chinese original wins.
 
@@ -199,4 +199,4 @@ There are five AJAX actions. All require a logged-in user with `manage_options`;
 | 1.1 | 1.9.18 | 2026-11-25 | Tanox | Removed legacy database backup/restore wording, added cache backend and diagnostics sections; aligned with `user-guide.md` v1.2 |
 | 1.0 | 1.9.18 | 2026-11-25 | Tanox | English mirror of `user-guide.md`: roles and capabilities, operation flow diagrams, five-tab walkthrough, database/security operations and limitations |
 
-> 2.0.0 release gates (documented baseline, not re-run during this documentation edit): PHPUnit 109/435, PHPCS 150/0, lint 153/0, JS 6/0; coverage 29.78% is non-blocking.
+> 2.0.0 release gates (documented baseline, not re-run during this documentation edit): PHPUnit 109/435, PHPCS 151/0, lint 155/0, JS 6/0; coverage 29.78% is non-blocking.

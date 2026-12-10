@@ -1,6 +1,6 @@
 # Admin Kit Chan Installation and Deployment Guide (English)
 
-> **Applies to**: 2.0.0  |  **Last updated**: 2026-12-09  |  **Status**: Current document
+> **Applies to**: 2.0.0  |  **Last updated**: 2026-12-10  |  **Status**: Current document
 > The Chinese display name is 「后台优化」; the English brand is Admin Kit Chan. Open the settings at **Settings > Clean Admin / 后台优化**. Audience: site administrators, operations staff and developers. Read [§1 Environment Requirements](#1-environment-requirements) before installing; feature details live in [`功能模块说明.md`](功能模块说明.md).
 > The Simplified Chinese original is [`安装部署指南.md`](安装部署指南.md); when the two diverge, the Chinese original wins.
 
@@ -145,7 +145,7 @@ sequenceDiagram
 | Diagnostics checks | Open the Diagnostics tab | Six checks (see user guide §6.5) and the 12-hour report cache are visible |
 | Uninstall cleanup | Delete the plugin on a test site, then inspect options/usermeta | `wpak_%` keys are removed; cron events, cache directory and log directory contents are cleaned up |
 
-2.0.0 release gates (documented baseline, not re-run during this documentation edit): PHPUnit 109/435, PHPCS 150/0, lint 153/0, JS 6/0; coverage 29.78% is non-blocking.
+2.0.0 release gates (documented baseline, not re-run during this documentation edit): PHPUnit 109/435, PHPCS 151/0, lint 155/0, JS 6/0; coverage 29.78% is non-blocking.
 
 ## 7. Upgrade, Rollback and Uninstall
 

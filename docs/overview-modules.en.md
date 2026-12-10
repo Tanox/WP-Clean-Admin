@@ -1,7 +1,7 @@
 # Admin Kit Chan — Functional Module Reference
 
-> **Applies to baseline**: 2.0.0 | **Updated**: 2026-12-03 | **Status**: current
-> Authoritative implementation: `AdminKitChan/includes/modules/**` (legacy root classes are archived under `archive/`, read-only and not an implementation reference). Terminology: `.github/CONTRIBUTING.md` §10. Optimizations: [`optimizations.en.md`](optimizations.en.md). The Chinese display name is 「后台优化」 and the English brand is Admin Kit Chan; the version comes solely from the root `VERSION` (currently 1.11.2) and documentation-only changes go to `CHANGELOG.md [Unreleased]` without a version bump.
+> **Applies to baseline**: 2.0.0 | **Updated**: 2026-12-10 | **Status**: current
+> Authoritative implementation: `AdminKitChan/includes/modules/**` (legacy root classes are archived under `archive/`, read-only and not an implementation reference). Terminology: `.github/CONTRIBUTING.md` §10. Optimizations: [`optimizations.en.md`](optimizations.en.md). The Chinese display name is 「后台优化」 and the English brand is Admin Kit Chan; the version comes solely from the root `VERSION` (currently 2.0.0) and documentation-only changes go to `CHANGELOG.md [Unreleased]` without a version bump.
 
 ## Contents
 
@@ -103,7 +103,7 @@
 | OPT-001~012 | Fixed | See [`optimizations.en.md`](optimizations.en.md) |
 | DOC-010A | Implemented | Dashboard stats filled asynchronously via `wp_ajax_wpak_dashboard_stats` (not a residual item) |
 | `permissions.restrict_features` | Completed | Fields and defaults added in 1.10.7; hooks `user_has_cap` only when enabled, off by default |
-| PHPCS gate | Blocking | 2.0.0 verified 150 files / 0 violations |
+| PHPCS gate | Blocking | 2.0.0 verified 151 files / 0 violations |
 | Coverage gate | Below target (non-blocking) | 29.78% (1201/4033 statements) < 70%; see VERIFY-005 / TASK-DOC-012A |
 | Real-site verification | Partially open | VERIFY-001~004 archived; VERIFY-006/008/009 still require the target environments |
 

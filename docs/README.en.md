@@ -29,7 +29,7 @@
 |------|----------------|--------|
 | `README.md` (this file's Chinese original) | Documentation index, writing format, terminology and status-labeling rules | Meta standard |
 | `README.en.md` (this file) | English mirror of the documentation index | Meta standard (EN, 1 of 8) |
-| `tasks.md` | Active / backlog task list (7 open items) | Unfinished items only |
+| `tasks.md` | Active / backlog task list (6 open items) | Unfinished items only |
 | `tasks-done.md` | Archive of completed tasks | Append-only; keeps the main list compact |
 | [`项目概述.md`](项目概述.md) / [`overview.en.md`](overview.en.md) | Background, goals, technology stack, architecture design, directory tour | Current (ZH / EN) |
 | [`安装部署指南.md`](安装部署指南.md) / [`installation-guide.en.md`](installation-guide.en.md) | Environment requirements, installation and configuration, multi-environment setups, verification | Current (ZH / EN) |

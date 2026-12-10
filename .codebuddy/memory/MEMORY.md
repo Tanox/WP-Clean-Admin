@@ -31,7 +31,7 @@
 | 默认设置单一来源 | `wpak_default_settings()` + `wpak_merge_settings()` 递归深合并 | 2026-12-02 / 1.9.19 | 已证实（代码 + 单测） |
 | OPT-001 单一数据源 | 菜单定制读写统一到 `wpak_menu_customizer_settings`，5 个 AJAX action，旧键幂等迁移 | 2026-11-25 → 1.10.3 | 已证实（CI 全绿） |
 | OPT-002 响应契约 | 统一 `Response` DTO，`wp_json_encode()` 降级兜底 | 2026-11-25 / 1.9.18 | 已证实（代码 + CI） |
-| 质量门禁策略 | PHPCS 与 Plugin Check 转阻塞；2.0.0 实测 PHPCS 150 文件 0 违规、Plugin Check 0 发现；覆盖率 29.78% 低于 70%、非阻塞 | 2026-12-10 / 2.0.0 | 已证实（本地 + CI 口径） |
+| 质量门禁策略 | PHPCS 与 Plugin Check 转阻塞；2.0.0 实测 PHPCS 151 文件 0 违规、Plugin Check 0 发现；覆盖率 29.78% 低于 70%、非阻塞 | 2026-12-10 / 2.0.0 | 已证实（本地 + CI 口径） |
 | 1.11.0 八 Tab 重排 | 新增 Access / Login，32 字段存储键不变；VERIFY-010 完成 1440px / 390px 复验 | 2026-12-09 / 1.11.0 | 已证实（真机） |
 | 1.11.1 合规整改 | 更名 `Admin Clean Kit` / `admin-clean-kit`；删除外部二维码 URL、健康通知收敛、Plugin Check 清零；删除 `prototype/` | 2026-12-09 / 1.11.1 | 已证实（变更记录） |
 | 1.11.2 再次更名 | 更名 `Admin Kit Chan` / `admin-kit-chan`，语言包重编译，真实 WP 冒烟通过 | 2026-12-10 / 1.11.2 | 已证实（变更记录） |
@@ -43,7 +43,7 @@
 |------|--------|----------|------|
 | 插件版本 | **2.0.0** | 2026-12-10 | 根 `VERSION` |
 | 最新已知提交 | `4ac0cc5`（docs: 同步文档中的验证基线至 2.0.0） | 2026-12-10 | `git rev-parse --short HEAD` |
-| 验证基线 | PHPUnit **109 tests / 435 assertions**；PHPCS **150 文件 0 违规**；PHP lint **153 文件 0 失败**；JS **6 文件 0 失败**；Plugin Check **0 发现** | 2026-12-10 | `CHANGELOG.md` 2.0.0 / `docs/tasks.md` |
+| 验证基线 | PHPUnit **109 tests / 435 assertions**；PHPCS **151 文件 0 违规**；PHP lint **155 文件 0 失败**；JS **6 文件 0 失败**；Plugin Check **0 发现** | 2026-12-10 | `CHANGELOG.md` 2.0.0 / `docs/tasks.md` |
 | 覆盖率 | **29.78%（1201/4033 statements）**，非阻塞，阈值 70% | 2026-12-10 | `docs/tasks.md` |
 | 最低 PHP / WordPress | 7.4 / 5.0 | 2026-12-10 | 插件头 / `composer.json` |
 | 运行时入口 | `admin-kit-chan.php` → `plugins_loaded` → `Core::init` | 2026-12-10 | 引导主文件 |

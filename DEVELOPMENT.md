@@ -70,4 +70,4 @@ find AdminKitChan -type f -name '*.php' -print0 | xargs -0 -n1 php -l
 
 ## 6. 验证基线
 
-发布记录中的基线数据：PHPUnit **109 tests / 435 assertions**、PHPCS **150 文件 0 违规**、PHP lint **153 文件 0 失败**（含 `tools/`，排除 `vendor/`）、JS 语法 **6 文件 0 失败**；覆盖率 **29.78%（1201/4033，非阻塞）**。版本校验路径修正为 `.github/CONTRIBUTING.md` 后，`php tools/version-sync.php` 只读校验应通过；`git diff --check` 也须通过。
+发布记录中的基线数据：PHPUnit **109 tests / 435 assertions**、PHPCS **151 文件 0 违规**、PHP lint **155 文件 0 失败**（含 `tools/`，排除 `vendor/`）、JS 语法 **6 文件 0 失败**；覆盖率 **29.78%（1201/4033，非阻塞）**。版本校验路径修正为 `.github/CONTRIBUTING.md` 后，`php tools/version-sync.php` 只读校验应通过；`git diff --check` 也须通过。
