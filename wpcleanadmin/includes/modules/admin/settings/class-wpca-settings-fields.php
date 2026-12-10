@@ -78,7 +78,7 @@ class Settings_Fields {
                     $field['id'],
                     $field['title'],
                     array( $this, 'render_field' ),
-                    'admin-clean-kit-' . $tab,
+                    'admin-kit-chan-' . $tab,
                     $section,
                     $field
                 );

@@ -1,4 +1,4 @@
-=== Admin Clean Kit ===
+=== Admin Kit Chan ===
 Contributors: tanox
 Tags: admin, cleanup, performance, security, menu
 Requires at least: 5.0
@@ -12,7 +12,7 @@ A comprehensive WordPress admin cleanup and optimization plugin.
 
 == Description ==
 
-Admin Clean Kit helps you keep your WordPress dashboard fast, clean and secure:
+Admin Kit Chan helps you keep your WordPress dashboard fast, clean and secure:
 
 * Clean up redundant admin menus and features.
 * Optimize admin loading performance (scripts, styles, embeds, REST restrictions).
@@ -29,9 +29,9 @@ https://github.com/sutchan/WP-Clean-Admin
 
 == Installation ==
 
-1. Upload the `admin-clean-kit` folder to the `/wp-content/plugins/` directory.
-2. Activate "Admin Clean Kit" through the "Plugins" menu in WordPress.
-3. Configure the plugin from the "Admin Clean Kit" settings page.
+1. Upload the `admin-kit-chan` folder to the `/wp-content/plugins/` directory.
+2. Activate "Admin Kit Chan" through the "Plugins" menu in WordPress.
+3. Configure the plugin from the "Admin Kit Chan" settings page.
 
 == Frequently Asked Questions ==
 
@@ -48,7 +48,7 @@ database tooling for any cleanup outside the plugin.
 
 == Privacy ==
 
-Admin Clean Kit does not send any data to external servers and does not include
+Admin Kit Chan does not send any data to external servers and does not include
 tracking, analytics or third-party scripts. Everything it records stays on your
 own site:
 
@@ -64,11 +64,11 @@ plugin is uninstalled.
 == Changelog ==
 
 = 1.11.1 =
-* Changed: plugin renamed to Admin Clean Kit; slug and text domain are now `admin-clean-kit`.
+* Changed: plugin renamed to Admin Kit Chan; slug and text domain are now `admin-kit-chan`.
 * Fix: error logs are written to `uploads/wpca-logs`, file cache falls back to the system temp directory, and the plugin no longer writes inside its own folder; uninstall cleans both new and legacy locations.
 * Fix: removed the deprecated Google Charts QR helper, so no external URL is generated and TOTP secrets never leave the site.
 * Fix: health-check notice is limited to the plugin settings screen, is dismissible and links to the Diagnostics tab.
-* Fix: translation calls use the literal `admin-clean-kit` text domain.
+* Fix: translation calls use the literal `admin-kit-chan` text domain.
 
 = 1.10.7 =
 * Fix: plugin-header description translation, numeric setting validation, login isolation (IP + username attempts and IP + fingerprint captcha), prepared SQL in the uninstaller, and URL/version fallbacks.
@@ -80,7 +80,7 @@ https://github.com/sutchan/WP-Clean-Admin/blob/main/CHANGELOG.md
 == Upgrade Notice ==
 
 = 1.11.1 =
-Renamed to Admin Clean Kit with a new slug and text domain; logs move to uploads and the external QR helper is removed. Update bookmarks to the new settings URL.
+Renamed to Admin Kit Chan with a new slug and text domain; logs move to uploads and the external QR helper is removed. Update bookmarks to the new settings URL.
 
 = 1.10.7 =
 Recommended: fixes login isolation, numeric setting validation and plugin-header translation; database features remain read-only statistics.

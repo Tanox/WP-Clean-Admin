@@ -32,12 +32,12 @@ class Settings_Page {
     public function render(): void {
         ?>
         <div class="wrap wpca-settings-wrap" id="wpca-settings-wrap">
-            <h1><?php echo \esc_html( ( function_exists( 'get_admin_page_title' ) ? \get_admin_page_title() : 'Admin Clean Kit' ) ); ?></h1>
+            <h1><?php echo \esc_html( ( function_exists( 'get_admin_page_title' ) ? \get_admin_page_title() : 'Admin Kit Chan' ) ); ?></h1>
 
             <form method="post" action="options.php" id="wpca-settings-form" class="wpca-settings-form">
                 <?php
                 if ( function_exists( 'settings_fields' ) ) {
-                    \settings_fields( 'admin-clean-kit' );
+                    \settings_fields( 'admin-kit-chan' );
                 }
                 ?>
 
@@ -46,35 +46,35 @@ class Settings_Page {
                     <div class="wpca-tabs-nav" id="wpca-tabs-nav" role="tablist">
                         <button type="button" class="wpca-tab-button active" id="wpca-tab-btn-general" role="tab" aria-selected="true" aria-controls="wpca-tab-general" data-tab="general">
                             <span class="dashicons dashicons-admin-generic"></span>
-                            <?php echo \esc_html( \__( 'General', 'admin-clean-kit' ) ); ?>
+                            <?php echo \esc_html( \__( 'General', 'admin-kit-chan' ) ); ?>
                         </button>
                         <button type="button" class="wpca-tab-button" id="wpca-tab-btn-menu" role="tab" aria-selected="false" aria-controls="wpca-tab-menu" data-tab="menu">
                             <span class="dashicons dashicons-menu-alt"></span>
-                            <?php echo \esc_html( \__( 'Menu', 'admin-clean-kit' ) ); ?>
+                            <?php echo \esc_html( \__( 'Menu', 'admin-kit-chan' ) ); ?>
                         </button>
                         <button type="button" class="wpca-tab-button" id="wpca-tab-btn-cleanup" role="tab" aria-selected="false" aria-controls="wpca-tab-cleanup" data-tab="cleanup">
                             <span class="dashicons dashicons-clipboard"></span>
-                            <?php echo \esc_html( \__( 'Cleanup', 'admin-clean-kit' ) ); ?>
+                            <?php echo \esc_html( \__( 'Cleanup', 'admin-kit-chan' ) ); ?>
                         </button>
                         <button type="button" class="wpca-tab-button" id="wpca-tab-btn-performance" role="tab" aria-selected="false" aria-controls="wpca-tab-performance" data-tab="performance">
                             <span class="dashicons dashicons-chart-line"></span>
-                            <?php echo \esc_html( \__( 'Performance', 'admin-clean-kit' ) ); ?>
+                            <?php echo \esc_html( \__( 'Performance', 'admin-kit-chan' ) ); ?>
                         </button>
                         <button type="button" class="wpca-tab-button" id="wpca-tab-btn-access" role="tab" aria-selected="false" aria-controls="wpca-tab-access" data-tab="access">
                             <span class="dashicons dashicons-groups"></span>
-                            <?php echo \esc_html( \__( 'Access', 'admin-clean-kit' ) ); ?>
+                            <?php echo \esc_html( \__( 'Access', 'admin-kit-chan' ) ); ?>
                         </button>
                         <button type="button" class="wpca-tab-button" id="wpca-tab-btn-security" role="tab" aria-selected="false" aria-controls="wpca-tab-security" data-tab="security">
                             <span class="dashicons dashicons-shield"></span>
-                            <?php echo \esc_html( \__( 'Security', 'admin-clean-kit' ) ); ?>
+                            <?php echo \esc_html( \__( 'Security', 'admin-kit-chan' ) ); ?>
                         </button>
                         <button type="button" class="wpca-tab-button" id="wpca-tab-btn-login" role="tab" aria-selected="false" aria-controls="wpca-tab-login" data-tab="login">
                             <span class="dashicons dashicons-admin-users"></span>
-                            <?php echo \esc_html( \__( 'Login', 'admin-clean-kit' ) ); ?>
+                            <?php echo \esc_html( \__( 'Login', 'admin-kit-chan' ) ); ?>
                         </button>
                         <button type="button" class="wpca-tab-button" id="wpca-tab-btn-diagnostics" role="tab" aria-selected="false" aria-controls="wpca-tab-diagnostics" data-tab="diagnostics">
                             <span class="dashicons dashicons-heart"></span>
-                            <?php echo \esc_html( \__( 'Diagnostics', 'admin-clean-kit' ) ); ?>
+                            <?php echo \esc_html( \__( 'Diagnostics', 'admin-kit-chan' ) ); ?>
                         </button>
                     </div>
 
@@ -83,7 +83,7 @@ class Settings_Page {
                         <div class="wpca-tab-content active" id="wpca-tab-general" role="tabpanel" aria-labelledby="wpca-tab-btn-general">
                             <?php
                             if ( function_exists( 'do_settings_sections' ) ) {
-                                \do_settings_sections( 'admin-clean-kit-general' );
+                                \do_settings_sections( 'admin-kit-chan-general' );
                             }
                             ?>
                         </div>
@@ -100,7 +100,7 @@ class Settings_Page {
                         <div class="wpca-tab-content" id="wpca-tab-cleanup" role="tabpanel" aria-labelledby="wpca-tab-btn-cleanup">
                             <?php
                             if ( function_exists( 'do_settings_sections' ) ) {
-                                \do_settings_sections( 'admin-clean-kit-cleanup' );
+                                \do_settings_sections( 'admin-kit-chan-cleanup' );
                             }
                             ?>
                         </div>
@@ -109,7 +109,7 @@ class Settings_Page {
                         <div class="wpca-tab-content" id="wpca-tab-performance" role="tabpanel" aria-labelledby="wpca-tab-btn-performance">
                             <?php
                             if ( function_exists( 'do_settings_sections' ) ) {
-                                \do_settings_sections( 'admin-clean-kit-performance' );
+                                \do_settings_sections( 'admin-kit-chan-performance' );
                             }
                             ?>
                         </div>
@@ -118,7 +118,7 @@ class Settings_Page {
                         <div class="wpca-tab-content" id="wpca-tab-access" role="tabpanel" aria-labelledby="wpca-tab-btn-access">
                             <?php
                             if ( function_exists( 'do_settings_sections' ) ) {
-                                \do_settings_sections( 'admin-clean-kit-access' );
+                                \do_settings_sections( 'admin-kit-chan-access' );
                             }
                             ?>
                         </div>
@@ -127,7 +127,7 @@ class Settings_Page {
                         <div class="wpca-tab-content" id="wpca-tab-security" role="tabpanel" aria-labelledby="wpca-tab-btn-security">
                             <?php
                             if ( function_exists( 'do_settings_sections' ) ) {
-                                \do_settings_sections( 'admin-clean-kit-security' );
+                                \do_settings_sections( 'admin-kit-chan-security' );
                             }
                             ?>
                         </div>
@@ -136,7 +136,7 @@ class Settings_Page {
                         <div class="wpca-tab-content" id="wpca-tab-login" role="tabpanel" aria-labelledby="wpca-tab-btn-login">
                             <?php
                             if ( function_exists( 'do_settings_sections' ) ) {
-                                \do_settings_sections( 'admin-clean-kit-login' );
+                                \do_settings_sections( 'admin-kit-chan-login' );
                             }
                             ?>
                         </div>
@@ -145,7 +145,7 @@ class Settings_Page {
                         <div class="wpca-tab-content" id="wpca-tab-diagnostics" role="tabpanel" aria-labelledby="wpca-tab-btn-diagnostics">
                             <?php
                             if ( function_exists( 'do_settings_sections' ) ) {
-                                \do_settings_sections( 'admin-clean-kit-diagnostics' );
+                                \do_settings_sections( 'admin-kit-chan-diagnostics' );
                             }
                             ?>
                         </div>
@@ -156,7 +156,7 @@ class Settings_Page {
                 <div class="wpca-settings-submit" id="wpca-settings-submit">
                     <?php
                     if ( function_exists( 'submit_button' ) ) {
-                        \submit_button( \__( 'Save Changes', 'admin-clean-kit' ), 'primary', 'submit', false, array( 'id' => 'wpca-save-button' ) );
+                        \submit_button( \__( 'Save Changes', 'admin-kit-chan' ), 'primary', 'submit', false, array( 'id' => 'wpca-save-button' ) );
                     }
                     ?>
                     <div class="wpca-save-message" id="wpca-save-message" role="status" aria-live="polite"></div>

@@ -54,7 +54,7 @@ trait HelpersFormatTasks {
             return '';
         }
 
-        $plugin_data = \get_plugin_data( \WPCA_PLUGIN_DIR . 'admin-clean-kit.php' );
+        $plugin_data = \get_plugin_data( \WPCA_PLUGIN_DIR . 'admin-kit-chan.php' );
 
         if ( empty( $field ) ) {
             return $plugin_data;
@@ -122,7 +122,7 @@ trait HelpersFormatTasks {
         }
 
         if ( function_exists( 'plugin_basename' ) ) {
-            return \is_plugin_active_for_network( \plugin_basename( \WPCA_PLUGIN_DIR . 'admin-clean-kit.php' ) );
+            return \is_plugin_active_for_network( \plugin_basename( \WPCA_PLUGIN_DIR . 'admin-kit-chan.php' ) );
         }
 
         return false;
@@ -159,7 +159,7 @@ trait HelpersFormatTasks {
             return \wpca_get_settings_url( $tab );
         }
 
-        $url = \admin_url( 'options-general.php?page=admin-clean-kit' );
+        $url = \admin_url( 'options-general.php?page=admin-kit-chan' );
 
         if ( ! empty( $tab ) ) {
             $url = \add_query_arg( 'tab', $tab, $url );

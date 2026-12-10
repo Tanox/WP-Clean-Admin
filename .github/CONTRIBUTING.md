@@ -1,9 +1,9 @@
-# Admin Clean Kit 贡献与开发规范
+# Admin Kit Chan 贡献与开发规范
 
 > **状态**：权威（本项目开发规范的唯一来源）　|　**适用基线**：1.11.1　|　**生效日期**：2026-12-09
 > **维护者**：Tanox　|　**仓库**：https://github.com/sutchan/WP-Clean-Admin
 
-本文档定义 Admin Clean Kit 的编码风格、命名约定、目录组织、提交信息格式、分支管理、代码审查流程、测试、版本管理与发布流程。**所有贡献者（含 AI 助手）在修改代码或文档前必须阅读本文**。
+本文档定义 Admin Kit Chan 的编码风格、命名约定、目录组织、提交信息格式、分支管理、代码审查流程、测试、版本管理与发布流程。**所有贡献者（含 AI 助手）在修改代码或文档前必须阅读本文**。
 
 出现冲突时，优先级为：**代码实现 > 本规范 > `DEVELOPMENT.md` / `AGENTS.md` > `docs/specs/` 规范文档 > 历史报告**。任何文档与代码不一致时，以代码为准并同步修正文档。
 
@@ -30,7 +30,7 @@
 - 文件名：中文文档使用 `名称_YYYYMMDD.md`（如 `审计报告_20260808.md`）；规范类文档使用小写连字符英文或稳定中文名，不带日期。历史文件保留原名，不重命名。
 - 原 `<!-- OPENSPEC:START -->` / `<!-- OPENSPEC:END -->` 标记已废止；**所有文档均不得使用**。
 - Markdown 使用 ATX 标题（`#`）、四个空格或 `-` 列表、围栏代码块标注语言、表格对齐；**同一文档内章节编号不得重复**。
-- 每份文档须标注版本或基线；当前版本号必须与根 `VERSION` 及 `wpcleanadmin/admin-clean-kit.php` 的 `Version:` 一致。
+- 每份文档须标注版本或基线；当前版本号必须与根 `VERSION` 及 `wpcleanadmin/admin-kit-chan.php` 的 `Version:` 一致。
 
 ### 0.2 历史文档说明
 
@@ -45,8 +45,8 @@
 | 插件版本 | `1.11.1` | 根 `VERSION`（派生到插件头 `Version:` 与 `WPCA_VERSION`） |
 | 最低 PHP | 7.4 | 插件头 `Requires PHP` / `composer.json` |
 | 最低 WordPress | 5.0 | 插件头 `Requires at least` |
-| Text Domain | `admin-clean-kit`（统一通过常量 `WPCA_TEXT_DOMAIN` 引用） | 插件头 / 常量 `WPCA_TEXT_DOMAIN` |
-| 运行时入口 | `admin-clean-kit.php` → `plugins_loaded` → `Core::init`；`Core::init` 直接实例化并注册 `Security_Headers`、`Security_Hardening`、`Diagnostics_Health`，另由 `Module_Loader::safe_init()` 加载 `includes/modules/` 登记模块 | `admin-clean-kit.php` / `class-wpca-core.php` / `class-wpca-module-loader.php` |
+| Text Domain | `admin-kit-chan`（统一通过常量 `WPCA_TEXT_DOMAIN` 引用） | 插件头 / 常量 `WPCA_TEXT_DOMAIN` |
+| 运行时入口 | `admin-kit-chan.php` → `plugins_loaded` → `Core::init`；`Core::init` 直接实例化并注册 `Security_Headers`、`Security_Hardening`、`Diagnostics_Health`，另由 `Module_Loader::safe_init()` 加载 `includes/modules/` 登记模块 | `admin-kit-chan.php` / `class-wpca-core.php` / `class-wpca-module-loader.php` |
 | 权威命名空间 | `WPCleanAdmin\Modules\*` | `class-wpca-module-loader.php` 实例化清单 |
 | 自动加载 | `includes/autoload.php`（主）+ 主文件 fallback | 见 §3.2 |
 | 测试 | PHPUnit 9，22 个测试文件；1.11.1 基线 108 tests / 431 assertions | `wpcleanadmin/tests/`、`phpunit.xml.dist` |
@@ -62,7 +62,7 @@
 ```
 仓库根/
 ├── wpcleanadmin/                 # 插件运行时代码（唯一可部署目录）
-│   ├── admin-clean-kit.php        # 插件主文件：常量、autoload 注册、初始化钩子
+│   ├── admin-kit-chan.php        # 插件主文件：常量、autoload 注册、初始化钩子
 │   ├── includes/
 │   │   ├── autoload.php          # 主自动加载器
 │   │   ├── wpca-wordpress-stubs.php / wpca-wordpress-stubs-*.php
@@ -113,7 +113,7 @@
 | 变量 / 参数 | snake_case | `$menu_items` | `$menuItems` |
 | 常量 | `WPCA_` 全大写下划线 | `WPCA_TEXT_DOMAIN` | `wpcaTextDomain` |
 | 方法 | 项目现状为 snake_case（`get_dashboard_stats()`）；**同一类内保持一致**，新增方法沿用所在类风格 | — | 混用 camelCase |
-| 文本域 | 统一使用常量 `WPCA_TEXT_DOMAIN` | `__('Save', WPCA_TEXT_DOMAIN)` | `__('Save', 'admin-clean-kit')` |
+| 文本域 | 统一使用常量 `WPCA_TEXT_DOMAIN` | `__('Save', WPCA_TEXT_DOMAIN)` | `__('Save', 'admin-kit-chan')` |
 | option / transient | `wpca_` 前缀 | `wpca_settings` | `settings` |
 | AJAX action | `wpca_` 前缀 + snake_case；nonce 字段固定 `_wpnonce`，nonce 名 `wpca_ajax_nonce`，能力 `manage_options` | `wpca_dashboard_stats` | `getInfo` |
 | CSS 类 | `wpca-` 前缀 + BEM 风格 | `.wpca-menu-item__header` | `.menuItem` |
@@ -266,7 +266,7 @@ class Dashboard {
 - [ ] 新增/修改的 PHP 文件 ≤ 200 行（当前登记排除项为 0）
 - [ ] 所有新公开方法、类、trait 有 PHPDoc；文件头 `@version` 已更新
 - [ ] 写操作具备 nonce + capability 双校验；输出已转义；SQL 已 `prepare`
-- [ ] 文本域使用字面量 `'admin-clean-kit'`（Plugin Check 不接受变量/常量透传；确需包装时在调用处 `phpcs:ignore` 并注明理由）
+- [ ] 文本域使用字面量 `'admin-kit-chan'`（Plugin Check 不接受变量/常量透传；确需包装时在调用处 `phpcs:ignore` 并注明理由）
 - [ ] 未从 `archive/` 引用任何文件；未在 `wpcleanadmin/` 放入非运行时文件
 - [ ] 版本号、`CHANGELOG.md`、README 版本标注一致（见 §9）
 - [ ] 提交信息符合 §5 格式；原型/文档与代码同步更新
@@ -314,7 +314,7 @@ class Dashboard {
 | 文件 | 字段 |
 |------|------|
 | `VERSION` | 唯一人工编辑入口，格式见 §9.1 |
-| `wpcleanadmin/admin-clean-kit.php` | `Version:` 头 + `WPCA_VERSION` 常量 |
+| `wpcleanadmin/admin-kit-chan.php` | `Version:` 头 + `WPCA_VERSION` 常量 |
 | `wpcleanadmin/readme.txt` | `Stable tag`（历史 changelog 小节冻结） |
 | `README.md` / `README.en.md` | 首段版本标注 |
 | `prototype/index.html` | 顶部注释版本 + 页脚 `版本 X` |
@@ -341,9 +341,9 @@ class Dashboard {
 
 1. 从根 `VERSION` 读取发布版本，并校验插件头 `Version:` 与 `WPCA_VERSION` 同值；读取或校验失败即失败，不发布。
 2. 幂等检查：tag `v<版本>` 已存在则跳过（同版本不重复发布）。
-3. `git archive` 打包 `wpcleanadmin/` 为 `admin-clean-kit-v<版本>.zip`（目录重命名为 `admin-clean-kit`；`.gitattributes` 的 `export-ignore` 自动排除 `tests/`、`.github/`、`docs/`、`prototype/`、`archive/`、`composer.*` 等非运行时文件）。
+3. `git archive` 打包 `wpcleanadmin/` 为 `admin-kit-chan-v<版本>.zip`（目录重命名为 `admin-kit-chan`；`.gitattributes` 的 `export-ignore` 自动排除 `tests/`、`.github/`、`docs/`、`prototype/`、`archive/`、`composer.*` 等非运行时文件）。
 4. 从 `CHANGELOG.md` 提取 `## [<版本>]` 段落，拼接安装说明、本版本变更与 Full Changelog，生成结构化 `release-body.md`；再用 `gh release create v<版本> --notes-file release-body.md` 创建 GitHub Release 并上传 zip。
-5. WordPress.org（opt-in）：**仅当**仓库变量 `WPORG_ENABLED=true` 且 secrets `SVN_USERNAME` / `SVN_PASSWORD` 已配置时，`wporg` job 才会执行，用 `10up/action-wordpress-plugin-deploy@stable` 把同一份干净构建目录提交到 `plugins.svn.wordpress.org/admin-clean-kit` 的 `trunk` 与 `tags/<版本>`（Action 自带 tag 幂等）。默认关闭，首次审核前不会触发。
+5. WordPress.org（opt-in）：**仅当**仓库变量 `WPORG_ENABLED=true` 且 secrets `SVN_USERNAME` / `SVN_PASSWORD` 已配置时，`wporg` job 才会执行，用 `10up/action-wordpress-plugin-deploy@stable` 把同一份干净构建目录提交到 `plugins.svn.wordpress.org/admin-kit-chan` 的 `trunk` 与 `tags/<版本>`（Action 自带 tag 幂等）。默认关闭，首次审核前不会触发。
 
 > 本节只描述流水线行为。提交包内容、`readme.txt` 元数据、WordPress.org 命名政策与 Plugin Check 处置口径见 [`docs/插件提交规范.md`](../docs/插件提交规范.md)。
 
@@ -372,7 +372,7 @@ class Dashboard {
 | 组合 trait | 原 trait 保留文件名、内部 `use` 子 trait 的范式 | 「二次拆分」「trait 套 trait」 |
 | 治理拆分 | 单文件 >200 行按职责拆 trait 的工作 | 「重构（泛指）」 |
 | 原型 | `prototype/` 下 4 个静态文件 | 「`prototype/ui/`、`prototype/php/`」「高保真版/旧版双入口」 |
-| 引导主文件 | `wpcleanadmin/admin-clean-kit.php` | 「核心类 Core」 |
+| 引导主文件 | `wpcleanadmin/admin-kit-chan.php` | 「核心类 Core」 |
 | 版本源 | 根 `VERSION`（派生：插件头 `Version:` + `WPCA_VERSION`） | 「各文件各自维护版本号」 |
 
 ---

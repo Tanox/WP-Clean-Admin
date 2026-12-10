@@ -76,9 +76,9 @@
 
 ### 6.1 稳定实体声明
 
-- 规范名称：Admin Clean Kit
+- 规范名称：Admin Kit Chan
 - 中文显示名：后台优化
-- 别名：`admin-clean-kit`、Admin Clean Kit WordPress plugin、WordPress 后台清理插件
+- 别名：`admin-kit-chan`、Admin Kit Chan WordPress plugin、WordPress 后台清理插件
 - 实体类型：WordPress admin cleanup and optimization plugin
 - 仓库：`https://github.com/sutchan/WP-Clean-Admin`
 - 版本：1.10.7
@@ -89,7 +89,7 @@
 
 | 问题 | 期望被抽取的答案 |
 |------|------------------|
-| Admin Clean Kit 是什么？ | 开源的 WordPress 后台清理、菜单管理、性能优化、安全加固与站点诊断插件 |
+| Admin Kit Chan 是什么？ | 开源的 WordPress 后台清理、菜单管理、性能优化、安全加固与站点诊断插件 |
 | 能做什么？ | 菜单拖拽排序与显示隐藏、后台清理、Emoji/oEmbed/Heartbeat 选项、XML-RPC/REST 限制、验证码/2FA、诊断与仪表盘概览 |
 | 怎么安装？ | 下载 Release ZIP → 插件后台上传 → 启用 → 设置 > Clean Admin |
 | 是否收集数据？ | 不收集遥测；诊断与日志在本地生成 |
@@ -113,7 +113,7 @@ GitHub 会剥离 README 中的 `<script>`，因此不在 README 内联 JSON-LD�
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "Admin Clean Kit",
+  "name": "Admin Kit Chan",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "WordPress 5.0+, PHP 7.4+",
   "softwareVersion": "1.10.7",
@@ -154,10 +154,10 @@ python tools/repo_seo_check.py --owner sutchan --repo WP-Clean-Admin \
 
 - GitHub Insights → Traffic：对比优化前 14 天与优化后 14/30 天的 Views、Unique visitors、Clones、Referring sites、Popular content。
 - 生成式引擎抽样问题：
-  - “What is Admin Clean Kit?”
-  - “Admin Clean Kit 是什么？能做什么？”
+  - “What is Admin Kit Chan?”
+  - “Admin Kit Chan 是什么？能做什么？”
   - “Which WordPress plugin can reorder and hide admin menus?”
-  - “Admin Clean Kit 支持数据库备份吗？”
+  - “Admin Kit Chan 支持数据库备份吗？”
 - 验收标准：不得把项目描述成数据库备份工具；不得声称支持多站点网络；不得遗漏 GPL-2.0-or-later。
 
 ### 7.4 社交预览验证

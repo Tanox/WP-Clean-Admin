@@ -77,7 +77,7 @@ class Login_Attempts {
         $login_attempts = ( function_exists( '\get_transient' ) ? \get_transient( $this->get_key( $user_ip, $username ) ) : 0 );
 
         if ( is_numeric( $login_attempts ) && (int) $login_attempts >= $max_attempts ) {
-            return new \WP_Error( 'too_many_attempts', \__( 'Too many login attempts. Please try again later.', 'admin-clean-kit' ) );
+            return new \WP_Error( 'too_many_attempts', \__( 'Too many login attempts. Please try again later.', 'admin-kit-chan' ) );
         }
 
         return $user;

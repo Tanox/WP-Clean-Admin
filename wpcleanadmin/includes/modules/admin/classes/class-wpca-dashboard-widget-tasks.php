@@ -33,7 +33,7 @@ trait DashboardWidgetTasks {
         if ( function_exists( '\wp_add_dashboard_widget' ) ) {
             \wp_add_dashboard_widget(
                 'wpca_dashboard_widget',
-                \__( 'Admin Clean Kit', 'admin-clean-kit' ),
+                \__( 'Admin Kit Chan', 'admin-kit-chan' ),
                 array( $this, 'render_dashboard_widget' )
             );
         }
@@ -48,22 +48,22 @@ trait DashboardWidgetTasks {
         // 首屏先输出骨架，统计数据由 AJAX 异步填充，避免重型查询阻塞仪表盘渲染。
         ?>
         <div class="wpca-dashboard-widget" id="wpca-dashboard-widget">
-            <h3><?php \esc_html_e( 'Dashboard Overview', 'admin-clean-kit' ); ?></h3>
+            <h3><?php \esc_html_e( 'Dashboard Overview', 'admin-kit-chan' ); ?></h3>
             <div class="wpca-dashboard-stats" id="wpca-dashboard-stats" aria-busy="true">
                 <div class="wpca-stat-item wpca-stat-skeleton">
-                    <span class="wpca-stat-label"><?php \esc_html_e( 'Database Size', 'admin-clean-kit' ); ?></span>
+                    <span class="wpca-stat-label"><?php \esc_html_e( 'Database Size', 'admin-kit-chan' ); ?></span>
                     <span class="wpca-stat-value" data-stat="database_size">&hellip;</span>
                 </div>
                 <div class="wpca-stat-item wpca-stat-skeleton">
-                    <span class="wpca-stat-label"><?php \esc_html_e( 'Transients', 'admin-clean-kit' ); ?></span>
+                    <span class="wpca-stat-label"><?php \esc_html_e( 'Transients', 'admin-kit-chan' ); ?></span>
                     <span class="wpca-stat-value" data-stat="transients">&hellip;</span>
                 </div>
                 <div class="wpca-stat-item wpca-stat-skeleton">
-                    <span class="wpca-stat-label"><?php \esc_html_e( 'Orphaned Postmeta', 'admin-clean-kit' ); ?></span>
+                    <span class="wpca-stat-label"><?php \esc_html_e( 'Orphaned Postmeta', 'admin-kit-chan' ); ?></span>
                     <span class="wpca-stat-value" data-stat="orphaned_postmeta">&hellip;</span>
                 </div>
                 <div class="wpca-stat-item wpca-stat-skeleton">
-                    <span class="wpca-stat-label"><?php \esc_html_e( 'Orphaned Termmeta', 'admin-clean-kit' ); ?></span>
+                    <span class="wpca-stat-label"><?php \esc_html_e( 'Orphaned Termmeta', 'admin-kit-chan' ); ?></span>
                     <span class="wpca-stat-value" data-stat="orphaned_termmeta">&hellip;</span>
                 </div>
             </div>

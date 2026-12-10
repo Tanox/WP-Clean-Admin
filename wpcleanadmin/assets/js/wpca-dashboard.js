@@ -1,5 +1,5 @@
 /**
- * Admin Clean Kit Dashboard JS
+ * Admin Kit Chan Dashboard JS
  *
  * @package WPCA
  * @version 1.11.1

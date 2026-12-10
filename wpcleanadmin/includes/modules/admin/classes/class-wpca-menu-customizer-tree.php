@@ -29,14 +29,14 @@ class Menu_Customizer_Tree {
 
     /**
      * 不允许隐藏的顶级菜单：插件设置页位于「设置」下，隐藏后可能锁死管理入口；
-     * `admin-clean-kit` 同时列入，兼容未来改为顶级菜单的布局。
+     * `admin-kit-chan` 同时列入，兼容未来改为顶级菜单的布局。
      */
-    const PROTECTED_MENU_SLUGS = array( 'options-general.php', 'admin-clean-kit' );
+    const PROTECTED_MENU_SLUGS = array( 'options-general.php', 'admin-kit-chan' );
 
     /**
      * 不允许隐藏的子菜单：插件自身设置页。
      */
-    const PROTECTED_SUBMENU_SLUGS = array( 'admin-clean-kit' );
+    const PROTECTED_SUBMENU_SLUGS = array( 'admin-kit-chan' );
 
     use MenuCustomizerTreeCustomizeTasks;
     use MenuCustomizerTreeOrderTasks;

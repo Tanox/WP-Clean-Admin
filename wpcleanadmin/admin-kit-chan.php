@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: Admin Clean Kit
+ * Plugin Name: Admin Kit Chan
  * Plugin URI: https://github.com/sutchan/WP-Clean-Admin
  * Description: A comprehensive WordPress admin cleanup and optimization plugin
  * Version: 1.11.1
@@ -8,7 +8,7 @@
  * Author URI: https://github.com/Tanox
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: admin-clean-kit
+ * Text Domain: admin-kit-chan
  * Domain Path: /languages
  * Requires at least: 5.0
  * Requires PHP: 7.4
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'WPCA_VERSION', '1.11.1' );
 define( 'WPCA_PLUGIN_DIR', ( \function_exists( '\plugin_dir_path' ) ? \plugin_dir_path( __FILE__ ) : __DIR__ . '/' ) );
 define( 'WPCA_PLUGIN_URL', ( \function_exists( '\plugin_dir_url' ) ? \plugin_dir_url( __FILE__ ) : '' ) );
-define( 'WPCA_TEXT_DOMAIN', 'admin-clean-kit' );
+define( 'WPCA_TEXT_DOMAIN', 'admin-kit-chan' );
 
 /**
  * Log a bootstrap-stage error to the PHP error log.
@@ -52,11 +52,11 @@ $wpca_autoloader_path = WPCA_PLUGIN_DIR . 'includes/autoload.php';
 if ( \file_exists( $wpca_autoloader_path ) ) {
     require_once $wpca_autoloader_path;
 } else {
-    wpca_log_error( 'Admin Clean Kit Error: Autoloader file not found at ' . $wpca_autoloader_path );
+    wpca_log_error( 'Admin Kit Chan Error: Autoloader file not found at ' . $wpca_autoloader_path );
 }
 
 /**
- * Initialize the Admin Clean Kit plugin
+ * Initialize the Admin Kit Chan plugin
  *
  * This function loads the plugin text domain and initializes the core class.
  * It's hooked to the 'plugins_loaded' action.
@@ -80,12 +80,12 @@ function wpca_init() {
         if ( \class_exists( $core_class ) ) {
             $core_class::getInstance();
         } else {
-            wpca_log_error( 'Admin Clean Kit Error: Core class not found - ' . $core_class );
+            wpca_log_error( 'Admin Kit Chan Error: Core class not found - ' . $core_class );
         }
     } catch ( \Throwable $e ) {
         // Log any exceptions during initialization
-        wpca_log_error( 'Admin Clean Kit Error during initialization: ' . $e->getMessage() );
-        wpca_log_error( 'Admin Clean Kit Error trace: ' . $e->getTraceAsString() );
+        wpca_log_error( 'Admin Kit Chan Error during initialization: ' . $e->getMessage() );
+        wpca_log_error( 'Admin Kit Chan Error trace: ' . $e->getTraceAsString() );
     }
 }
 
@@ -117,8 +117,8 @@ if ( \function_exists( '\register_activation_hook' ) ) {
                 }
             } catch ( \Throwable $e ) {
                 // Log error if activation fails
-                wpca_log_error( 'Admin Clean Kit Activation Error: ' . $e->getMessage() );
-                wpca_log_error( 'Admin Clean Kit Activation Error Trace: ' . $e->getTraceAsString() );
+                wpca_log_error( 'Admin Kit Chan Activation Error: ' . $e->getMessage() );
+                wpca_log_error( 'Admin Kit Chan Activation Error Trace: ' . $e->getTraceAsString() );
             }
         }
     );
@@ -141,8 +141,8 @@ if ( \function_exists( '\register_deactivation_hook' ) ) {
                 }
             } catch ( \Throwable $e ) {
                 // Log error if deactivation fails
-                wpca_log_error( 'Admin Clean Kit Deactivation Error: ' . $e->getMessage() );
-                wpca_log_error( 'Admin Clean Kit Deactivation Error Trace: ' . $e->getTraceAsString() );
+                wpca_log_error( 'Admin Kit Chan Deactivation Error: ' . $e->getMessage() );
+                wpca_log_error( 'Admin Kit Chan Deactivation Error Trace: ' . $e->getTraceAsString() );
             }
         }
     );
@@ -158,7 +158,7 @@ if ( \function_exists( '\register_deactivation_hook' ) ) {
 function wpca_add_plugin_action_links( $links ) {
     if ( \function_exists( '\admin_url' ) && \function_exists( '\esc_url' ) && \function_exists( '\esc_html' ) && \function_exists( '\__' ) ) {
         $settings_link = array(
-            '<a id="wpca-plugin-settings-link" href="' . \esc_url( \admin_url( 'options-general.php?page=admin-clean-kit' ) ) . '">' . \esc_html( \__( 'Settings', 'admin-clean-kit' ) ) . '</a>',
+            '<a id="wpca-plugin-settings-link" href="' . \esc_url( \admin_url( 'options-general.php?page=admin-kit-chan' ) ) . '">' . \esc_html( \__( 'Settings', 'admin-kit-chan' ) ) . '</a>',
         );
         return \array_merge( $settings_link, $links );
     }

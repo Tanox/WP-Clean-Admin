@@ -1,5 +1,5 @@
 /**
- * Admin Clean Kit — 后台菜单管理核心
+ * Admin Kit Chan — 后台菜单管理核心
  *
  * 收集表单状态并通过 AJAX 保存/重置；界面交互见 wpca-menu-manager-ui.js。
  *

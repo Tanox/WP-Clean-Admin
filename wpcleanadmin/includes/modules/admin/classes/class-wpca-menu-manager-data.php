@@ -74,7 +74,7 @@ class Menu_Manager_Data {
     public function save_menu_items( $menu_items ): array {
         $results = array(
             'success' => true,
-            'message' => \__( 'Menu items saved successfully', 'admin-clean-kit' ),
+            'message' => \__( 'Menu items saved successfully', 'admin-kit-chan' ),
         );
 
         // Save menu items to options

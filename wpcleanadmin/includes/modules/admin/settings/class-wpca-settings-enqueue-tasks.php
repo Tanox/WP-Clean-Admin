@@ -30,7 +30,7 @@ trait SettingsEnqueueTasks {
      * @return mixed
      */
     public function enqueue_scripts( string $hook ) {
-        if ( \strpos( $hook, 'admin-clean-kit' ) === false ) {
+        if ( \strpos( $hook, 'admin-kit-chan' ) === false ) {
             return;
         }
 
@@ -84,10 +84,10 @@ trait SettingsEnqueueTasks {
                     'wpca-settings',
                     'wpcaSettingsLocalize',
                     array(
-                    'savingText' => \__( 'Saving...', 'admin-clean-kit' ),
-                    'successText' => \__( 'Settings saved successfully.', 'admin-clean-kit' ),
-                    'errorText' => \__( 'Error saving settings.', 'admin-clean-kit' ),
-                    'ajax_error' => \__( 'An AJAX request failed. Please try again.', 'admin-clean-kit' ),
+                    'savingText' => \__( 'Saving...', 'admin-kit-chan' ),
+                    'successText' => \__( 'Settings saved successfully.', 'admin-kit-chan' ),
+                    'errorText' => \__( 'Error saving settings.', 'admin-kit-chan' ),
+                    'ajax_error' => \__( 'An AJAX request failed. Please try again.', 'admin-kit-chan' ),
                     )
                 );
             }
@@ -139,13 +139,13 @@ trait SettingsEnqueueTasks {
                             'nonce'    => function_exists( 'wp_create_nonce' ) ? \wp_create_nonce( 'wpca_ajax_nonce' ) : '',
                             'ajaxUrl'  => function_exists( 'admin_url' ) ? \admin_url( 'admin-ajax.php' ) : '',
                             'messages' => array(
-                                'saving'      => \__( 'Saving menu settings...', 'admin-clean-kit' ),
-                                'saved'       => \__( 'Menu settings saved. Reloading...', 'admin-clean-kit' ),
-                                'error'       => \__( 'Failed to save menu settings.', 'admin-clean-kit' ),
-                                'confirmReset' => \__( 'Reset all menu customizations? This cannot be undone.', 'admin-clean-kit' ),
-                                'resetting'   => \__( 'Resetting menu settings...', 'admin-clean-kit' ),
-                                'reset'       => \__( 'Menu settings reset. Reloading...', 'admin-clean-kit' ),
-                                'resetError'  => \__( 'Failed to reset menu settings.', 'admin-clean-kit' ),
+                                'saving'      => \__( 'Saving menu settings...', 'admin-kit-chan' ),
+                                'saved'       => \__( 'Menu settings saved. Reloading...', 'admin-kit-chan' ),
+                                'error'       => \__( 'Failed to save menu settings.', 'admin-kit-chan' ),
+                                'confirmReset' => \__( 'Reset all menu customizations? This cannot be undone.', 'admin-kit-chan' ),
+                                'resetting'   => \__( 'Resetting menu settings...', 'admin-kit-chan' ),
+                                'reset'       => \__( 'Menu settings reset. Reloading...', 'admin-kit-chan' ),
+                                'resetError'  => \__( 'Failed to reset menu settings.', 'admin-kit-chan' ),
                             ),
                         )
                     );

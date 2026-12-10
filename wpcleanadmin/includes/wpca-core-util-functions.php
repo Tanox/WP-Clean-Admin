@@ -36,7 +36,7 @@ function wpca_get_version() {
 
     $fallback = '';
 
-    $bootstrap = dirname( __DIR__ ) . '/admin-clean-kit.php';
+    $bootstrap = dirname( __DIR__ ) . '/admin-kit-chan.php';
     if ( is_readable( $bootstrap ) ) {
         $header = file_get_contents( $bootstrap, false, null, 0, 2048 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- 读取自身插件头，非用户输入
         if ( is_string( $header ) && preg_match( '/^[ \t\/*#@]*Version:\s*([0-9]+(?:\.[0-9]+)*)/mi', $header, $matches ) ) {

@@ -65,7 +65,7 @@ function wpca_get_current_tab( $default = 'dashboard' ) {
  */
 function wpca_get_settings_url( $tab = '' ) {
     // 设置页通过 add_options_page() 注册，真实入口是 options-general.php（此前误用 admin.php 会 404）
-    $url = function_exists( 'admin_url' ) ? \admin_url( 'options-general.php?page=admin-clean-kit' ) : '';
+    $url = function_exists( 'admin_url' ) ? \admin_url( 'options-general.php?page=admin-kit-chan' ) : '';
 
     if ( ! empty( $tab ) ) {
         // 使用 add_query_arg 构建查询参数，避免手工拼接导致的 XSS / 重复转义问题
@@ -92,7 +92,7 @@ function wpca_is_settings_page() {
     $raw  = function_exists( '\wp_unslash' ) ? \wp_unslash( $_GET['page'] ) : $_GET['page']; // phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
     $page = function_exists( 'sanitize_key' ) ? \sanitize_key( $raw ) : preg_replace( '/[^a-z0-9_\-]/', '', strtolower( $raw ) );
 
-    return 'admin-clean-kit' === $page;
+    return 'admin-kit-chan' === $page;
 }
 
 /**
@@ -101,7 +101,7 @@ function wpca_is_settings_page() {
  * @return string Plugin menu slug
  */
 function wpca_get_menu_slug() {
-    return 'admin-clean-kit';
+    return 'admin-kit-chan';
 }
 
 /**
@@ -110,7 +110,7 @@ function wpca_get_menu_slug() {
  * @return string Plugin text domain
  */
 function wpca_get_text_domain() {
-    return defined( 'WPCA_TEXT_DOMAIN' ) ? WPCA_TEXT_DOMAIN : 'admin-clean-kit';
+    return defined( 'WPCA_TEXT_DOMAIN' ) ? WPCA_TEXT_DOMAIN : 'admin-kit-chan';
 }
 
 /**
@@ -121,17 +121,17 @@ function wpca_get_text_domain() {
  */
 function wpca_get_admin_page_title( $tab = '' ) {
     $titles = array(
-        'dashboard' => \__( 'Admin Clean Kit Dashboard', 'admin-clean-kit' ),
-        'settings' => \__( 'Admin Clean Kit Settings', 'admin-clean-kit' ),
-        'database' => \__( 'Database Optimization', 'admin-clean-kit' ),
-        'performance' => \__( 'Performance Settings', 'admin-clean-kit' ),
-        'menu' => \__( 'Menu Management', 'admin-clean-kit' ),
-        'permissions' => \__( 'Permissions', 'admin-clean-kit' ),
-        'login' => \__( 'Login Customization', 'admin-clean-kit' ),
-        'cleanup' => \__( 'Cleanup', 'admin-clean-kit' ),
-        'resources' => \__( 'Resource Optimization', 'admin-clean-kit' ),
-        'reset' => \__( 'Reset Settings', 'admin-clean-kit' ),
+        'dashboard' => \__( 'Admin Kit Chan Dashboard', 'admin-kit-chan' ),
+        'settings' => \__( 'Admin Kit Chan Settings', 'admin-kit-chan' ),
+        'database' => \__( 'Database Optimization', 'admin-kit-chan' ),
+        'performance' => \__( 'Performance Settings', 'admin-kit-chan' ),
+        'menu' => \__( 'Menu Management', 'admin-kit-chan' ),
+        'permissions' => \__( 'Permissions', 'admin-kit-chan' ),
+        'login' => \__( 'Login Customization', 'admin-kit-chan' ),
+        'cleanup' => \__( 'Cleanup', 'admin-kit-chan' ),
+        'resources' => \__( 'Resource Optimization', 'admin-kit-chan' ),
+        'reset' => \__( 'Reset Settings', 'admin-kit-chan' ),
     );
 
-    return isset( $titles[ $tab ] ) ? $titles[ $tab ] : \__( 'Admin Clean Kit', 'admin-clean-kit' );
+    return isset( $titles[ $tab ] ) ? $titles[ $tab ] : \__( 'Admin Kit Chan', 'admin-kit-chan' );
 }

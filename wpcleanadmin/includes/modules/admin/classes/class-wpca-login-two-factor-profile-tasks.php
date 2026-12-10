@@ -45,35 +45,35 @@ trait LoginTwoFactorProfileTasks {
         ?>
         <table class="form-table" role="presentation">
             <tr>
-                <th scope="row"><?php echo \esc_html( \__( 'Two-Factor Authentication', 'admin-clean-kit' ) ); ?></th>
+                <th scope="row"><?php echo \esc_html( \__( 'Two-Factor Authentication', 'admin-kit-chan' ) ); ?></th>
                 <td>
                     <?php if ( $enabled ) : ?>
-                        <p><strong><?php echo \esc_html( \__( 'Enabled', 'admin-clean-kit' ) ); ?></strong></p>
+                        <p><strong><?php echo \esc_html( \__( 'Enabled', 'admin-kit-chan' ) ); ?></strong></p>
                         <p>
-                            <label for="wpca_two_factor_code"><?php echo \esc_html( \__( 'Authentication Code', 'admin-clean-kit' ) ); ?></label><br />
+                            <label for="wpca_two_factor_code"><?php echo \esc_html( \__( 'Authentication Code', 'admin-kit-chan' ) ); ?></label><br />
                             <input type="text" class="small-text" id="wpca_two_factor_code" name="wpca_two_factor_code" maxlength="6" autocomplete="off" inputmode="numeric" value="" />
                         </p>
                         <label>
                             <input type="checkbox" name="wpca_two_factor_disable" value="1" />
-                            <?php echo \esc_html( \__( 'Disable two-factor authentication for this account (current code required).', 'admin-clean-kit' ) ); ?>
+                            <?php echo \esc_html( \__( 'Disable two-factor authentication for this account (current code required).', 'admin-kit-chan' ) ); ?>
                         </label>
                     <?php else : ?>
                         <label>
                             <input type="checkbox" name="wpca_two_factor_enable" value="1" />
-                            <?php echo \esc_html( \__( 'Enable two-factor authentication for this account.', 'admin-clean-kit' ) ); ?>
+                            <?php echo \esc_html( \__( 'Enable two-factor authentication for this account.', 'admin-kit-chan' ) ); ?>
                         </label>
                         <p class="description">
-                            <?php echo \esc_html( \__( 'First save the profile to generate your secret, then add it to your authenticator app and enter the current 6-digit code to finish enabling.', 'admin-clean-kit' ) ); ?>
+                            <?php echo \esc_html( \__( 'First save the profile to generate your secret, then add it to your authenticator app and enter the current 6-digit code to finish enabling.', 'admin-kit-chan' ) ); ?>
                         </p>
                         <p>
-                            <label for="wpca_two_factor_code"><?php echo \esc_html( \__( 'Authentication Code', 'admin-clean-kit' ) ); ?></label><br />
+                            <label for="wpca_two_factor_code"><?php echo \esc_html( \__( 'Authentication Code', 'admin-kit-chan' ) ); ?></label><br />
                             <input type="text" class="small-text" id="wpca_two_factor_code" name="wpca_two_factor_code" maxlength="6" autocomplete="off" inputmode="numeric" value="" />
                         </p>
                     <?php endif; ?>
 
                     <?php if ( '' !== $secret ) : ?>
                         <p>
-                            <?php echo \esc_html( \__( 'Secret:', 'admin-clean-kit' ) ); ?>
+                            <?php echo \esc_html( \__( 'Secret:', 'admin-kit-chan' ) ); ?>
                             <code><?php echo \esc_html( $secret ); ?></code>
                         </p>
                         <?php if ( '' !== $otpauth ) : ?>

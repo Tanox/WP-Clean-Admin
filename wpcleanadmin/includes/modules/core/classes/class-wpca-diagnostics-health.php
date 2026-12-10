@@ -134,7 +134,7 @@ class Diagnostics_Health {
         $class    = ( 'critical' === $severity ) ? 'notice-error' : 'notice-warning';
 
         echo '<div class="notice ' . \esc_attr( $class ) . ' is-dismissible wpca-health-notice" id="wpca-health-notice">';
-        echo '<p><strong>' . \esc_html( \__( 'Admin Clean Kit health check', 'admin-clean-kit' ) ) . '</strong></p><ul>';
+        echo '<p><strong>' . \esc_html( \__( 'Admin Kit Chan health check', 'admin-kit-chan' ) ) . '</strong></p><ul>';
 
         foreach ( $issues as $issue ) {
             echo '<li>' . \esc_html( isset( $issue['message'] ) ? (string) $issue['message'] : '' ) . '</li>';
@@ -145,7 +145,7 @@ class Diagnostics_Health {
         // 给出解决入口，避免只报问题不给操作路径。
         $url = function_exists( '\wpca_get_settings_url' ) ? \wpca_get_settings_url( 'diagnostics' ) : '';
         if ( '' !== $url ) {
-            echo '<p><a class="button" href="' . \esc_url( $url ) . '">' . \esc_html( \__( 'Diagnostics', 'admin-clean-kit' ) ) . '</a></p>';
+            echo '<p><a class="button" href="' . \esc_url( $url ) . '">' . \esc_html( \__( 'Diagnostics', 'admin-kit-chan' ) ) . '</a></p>';
         }
 
         echo '</div>';

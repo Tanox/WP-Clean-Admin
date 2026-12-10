@@ -46,7 +46,7 @@ trait ErrorLoggingTasks {
             // Log to WordPress debug log
             if ( \defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ) {
                 $message = sprintf(
-                    '[Admin Clean Kit] %s: %s in %s:%d',
+                    '[Admin Kit Chan] %s: %s in %s:%d',
                     strtoupper( $error['level'] ),
                     $error['message'],
                     $error['file'],

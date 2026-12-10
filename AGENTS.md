@@ -1,4 +1,4 @@
-# Admin Clean Kit AI 助手指令
+# Admin Kit Chan AI 助手指令
 
 > **适用基线**：1.11.1　|　**更新日期**：2026-12-09
 > 本文档为 AI 助手提供工作指南与目录边界。**编码风格、命名约定、提交格式、分支管理、代码审查、测试与版本管理的完整规范以 [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) 为唯一权威来源**；本文不重复其条文。
@@ -17,7 +17,7 @@
 
 **`/wpcleanadmin` 为插件目录，只用于存放插件运行所需的代码文件**：
 
-- `admin-clean-kit.php`（引导主文件）
+- `admin-kit-chan.php`（引导主文件）
 - `includes/`（autoload、核心函数库、CLI 函数桩、`ajax/`、`modules/`）
 - `assets/css/`、`assets/js/`
 - `languages/`（.po / .mo / .pot）
@@ -37,10 +37,10 @@
 
 ## 3. 项目概述
 
-Admin Clean Kit 是 WordPress 后台清理与优化插件，当前版本 **1.11.1**，最低 PHP 7.4 / WordPress 5.0，Text Domain `admin-clean-kit`。中文显示名为「后台优化」，英文品牌仍为 Admin Clean Kit；设置入口为「设置 > 后台优化」（英文界面 Settings > Clean Admin）。
+Admin Kit Chan 是 WordPress 后台清理与优化插件，当前版本 **1.11.1**，最低 PHP 7.4 / WordPress 5.0，Text Domain `admin-kit-chan`。中文显示名为「后台优化」，英文品牌仍为 Admin Kit Chan；设置入口为「设置 > 后台优化」（英文界面 Settings > Clean Admin）。
 
 - **运行期唯一权威体系**：`WPCleanAdmin\Modules\*`（`admin/` / `core/` / `utilities/`）
-- **入口**：`admin-clean-kit.php` → `plugins_loaded` → `WPCleanAdmin\Modules\Core\Classes\Core::init`；Core 直接实例化并注册 `Security_Headers`、`Security_Hardening`、`Diagnostics_Health`，另实例化 `Module_Loader` 加载 `includes/modules/`
+- **入口**：`admin-kit-chan.php` → `plugins_loaded` → `WPCleanAdmin\Modules\Core\Classes\Core::init`；Core 直接实例化并注册 `Security_Headers`、`Security_Hardening`、`Diagnostics_Health`，另实例化 `Module_Loader` 加载 `includes/modules/`
 - **归档层**：`includes/` 根下的 legacy 类（115 个文件）已于 1.9.12 归档至 `archive/legacy-includes-1.9.12/`，只读且运行期不加载、不引用
 - 目标：清理后台冗余菜单与功能、优化加载性能、增强安全性、提供菜单定制、提供只读数据库概览
 
@@ -161,4 +161,4 @@ docs/
 
 ## 10. 许可证
 
-Admin Clean Kit 遵循 GPLv2 或更高版本许可证（见 [`LICENSE`](LICENSE)）。
+Admin Kit Chan 遵循 GPLv2 或更高版本许可证（见 [`LICENSE`](LICENSE)）。

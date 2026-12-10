@@ -28,7 +28,7 @@ function wpca_sync_declarations( string $root, string $version, bool $write, arr
 	// The bootstrap file is covered by its plugin header `Version:` below, and
 	// PHPUnit test files are not shipped, so neither is required to carry @version.
 	foreach ( wpca_collect_files( $root . '/wpcleanadmin', array( 'php' ) ) as $path ) {
-		if ( 'admin-clean-kit.php' === basename( $path ) || preg_match( '~[\\\\/]tests[\\\\/]~', $path ) ) {
+		if ( 'admin-kit-chan.php' === basename( $path ) || preg_match( '~[\\\\/]tests[\\\\/]~', $path ) ) {
 			continue;
 		}
 
@@ -42,7 +42,7 @@ function wpca_sync_declarations( string $root, string $version, bool $write, arr
 
 	// Plugin identity declarations.
 	wpca_apply_patterns(
-		$root . '/wpcleanadmin/admin-clean-kit.php',
+		$root . '/wpcleanadmin/admin-kit-chan.php',
 		array(
 			array( '/(?<prefix>\* Version:\s*)(?<version>[0-9]+\.[0-9]+\.[0-9]+)/', -1 ),
 			array( "/(?<prefix>define\\(\\s*'WPCA_VERSION',\\s*')(?<version>[0-9]+\\.[0-9]+\\.[0-9]+)(?<suffix>'\\s*\\);)/", -1 ),
@@ -66,7 +66,7 @@ function wpca_sync_declarations( string $root, string $version, bool $write, arr
 	foreach ( array_merge( glob( $root . '/wpcleanadmin/languages/*.po' ) ?: array(), glob( $root . '/wpcleanadmin/languages/*.pot' ) ?: array() ) as $path ) {
 		wpca_apply_patterns(
 			$path,
-			array( array( '/(?<prefix>Project-Id-Version:\s*Admin Clean Kit\s+)(?<version>[0-9]+\.[0-9]+\.[0-9]+)/', -1 ) ),
+			array( array( '/(?<prefix>Project-Id-Version:\s*Admin Kit Chan\s+)(?<version>[0-9]+\.[0-9]+\.[0-9]+)/', -1 ) ),
 			$version,
 			$write,
 			$errors,

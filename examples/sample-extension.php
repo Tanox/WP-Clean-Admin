@@ -1,6 +1,6 @@
 <?php
 /**
- * Admin Clean Kit 扩展示例（T016）
+ * Admin Kit Chan 扩展示例（T016）
  *
  * 演示基于 Extension_API（规范阶段，见 ../docs/changes/规范改进与功能增强计划/specs/extension-api/spec.md）
  * 与现有公开接口的第三方扩展写法：

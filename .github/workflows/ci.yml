@@ -159,8 +159,8 @@ jobs:
         run: |
           mkdir -p build
           git archive --format=tar HEAD wpcleanadmin | tar -x -C build
-          mv build/wpcleanadmin build/admin-clean-kit
+          mv build/wpcleanadmin build/admin-kit-chan
       - name: Run Plugin Check
         uses: wordpress/plugin-check-action@v1
         with:
-          build-dir: build/admin-clean-kit
+          build-dir: build/admin-kit-chan

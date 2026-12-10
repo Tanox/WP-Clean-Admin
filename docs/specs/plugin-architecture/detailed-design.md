@@ -1,4 +1,4 @@
-# Admin Clean Kit 详细设计文档
+# Admin Kit Chan 详细设计文档
 
 > **状态**：历史/设计层规范（1.8.5 基线，2026-09 校正）　|　**适用基线**：1.10.7　|　**更新日期**：2026-12-09
 > **历史/设计层规格提示**：本文描述架构设计与历史方案，**不代表当前运行期实现**。当前实现以 `wpcleanadmin/includes/modules/` 为准，机器可读接口契约以 [`docs/openapi.yaml`](../../openapi.yaml) 为准；数据库备份、恢复、表优化、严格 CSP 与自定义 REST 路由均未实现或已移除。
@@ -7,7 +7,7 @@
 
 ## 1. 项目概述
 
-Admin Clean Kit 是一个 WordPress 插件，用于管理后台清理和优化；当前版本以根 `VERSION` 为准（版本历史见根 `CHANGELOG.md`；本文为历史设计基线，含已废弃结构描述）。运行期唯一权威实现为 `WPCleanAdmin\Modules\*`，遵循 WordPress 最佳实践，注重安全性、性能和用户体验。
+Admin Kit Chan 是一个 WordPress 插件，用于管理后台清理和优化；当前版本以根 `VERSION` 为准（版本历史见根 `CHANGELOG.md`；本文为历史设计基线，含已废弃结构描述）。运行期唯一权威实现为 `WPCleanAdmin\Modules\*`，遵循 WordPress 最佳实践，注重安全性、性能和用户体验。
 
 **项目特点**：
 - 模块化设计，便于扩展和维护
@@ -57,20 +57,20 @@ wpcleanadmin/
 │   ├── wpca-core-functions.php # 核心函数
 │   └── wpca-wordpress-stubs.php # WordPress 函数存根
 ├── languages/                 # 语言文件目录
-│   ├── admin-clean-kit-en_US.mo # 英文翻译文件
-│   ├── admin-clean-kit-en_US.po # 英文翻译源文件
-│   ├── admin-clean-kit-zh_CN.mo # 中文翻译文件
-│   ├── admin-clean-kit-zh_CN.po # 中文翻译源文件
-│   └── admin-clean-kit.pot     # 翻译模板文件
+│   ├── admin-kit-chan-en_US.mo # 英文翻译文件
+│   ├── admin-kit-chan-en_US.po # 英文翻译源文件
+│   ├── admin-kit-chan-zh_CN.mo # 中文翻译文件
+│   ├── admin-kit-chan-zh_CN.po # 中文翻译源文件
+│   └── admin-kit-chan.pot     # 翻译模板文件
 ├── CHANGELOG.md               # 版本更新记录
-└── admin-clean-kit.php         # 插件主文件
+└── admin-kit-chan.php         # 插件主文件
 ```
 
 ### 2.2 核心文件说明
 
 | 文件名 | 功能描述 | 位置 |
 |--------|----------|------|
-| admin-clean-kit.php | 插件主文件，负责初始化和设置 | 根目录 |
+| admin-kit-chan.php | 插件主文件，负责初始化和设置 | 根目录 |
 | autoload.php | 自动加载器，处理类的加载 | includes/ |
 | class-wpca-core.php | 核心类，负责模块初始化和协调 | includes/ |
 | wpca-core-functions.php | 核心函数，提供通用功能 | includes/ |
@@ -78,14 +78,14 @@ wpcleanadmin/
 
 ## 3. 核心功能模块
 
-### 3.1 插件主文件 (admin-clean-kit.php)
+### 3.1 插件主文件 (admin-kit-chan.php)
 
 #### 3.1.1 基本信息
 
 ```php
 <?php
 /**
- * Plugin Name: Admin Clean Kit
+ * Plugin Name: Admin Kit Chan
  * Plugin URI: https://github.com/sutchan/WP-Clean-Admin
  * Description: A comprehensive WordPress admin cleanup and optimization plugin
  * Version: 1.9.17
@@ -93,7 +93,7 @@ wpcleanadmin/
  * Author URI: https://github.com/Tanox
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: admin-clean-kit
+ * Text Domain: admin-kit-chan
  * Domain Path: /languages
  * Network: true
  * Requires at least: 5.0
@@ -177,7 +177,7 @@ if ( ! function_exists( 'plugin_basename' ) ) {
 define( 'WPCA_VERSION', '1.9.17' );
 define( 'WPCA_PLUGIN_DIR', ( function_exists( 'plugin_dir_path' ) ? plugin_dir_path( __FILE__ ) : dirname( __FILE__ ) . '/' ) );
 define( 'WPCA_PLUGIN_URL', ( function_exists( 'plugin_dir_url' ) ? plugin_dir_url( __FILE__ ) : '' ) );
-define( 'WPCA_TEXT_DOMAIN', 'admin-clean-kit' );
+define( 'WPCA_TEXT_DOMAIN', 'admin-kit-chan' );
 ```
 
 #### 3.1.5 自动加载器加载
@@ -190,7 +190,7 @@ if ( file_exists( $autoloader_path ) ) {
 } else {
     // Log error if autoloader not found
     if ( function_exists( 'error_log' ) ) {
-        error_log( 'Admin Clean Kit Error: Autoloader file not found at ' . $autoloader_path );
+        error_log( 'Admin Kit Chan Error: Autoloader file not found at ' . $autoloader_path );
     }
 }
 ```
@@ -226,7 +226,7 @@ spl_autoload_register( function( $class ) {
 
 ```php
 /**
- * Initialize the Admin Clean Kit plugin
+ * Initialize the Admin Kit Chan plugin
  *
  * This function loads the plugin text domain and initializes the core class.
  * It's hooked to the 'plugins_loaded' action.
@@ -253,15 +253,15 @@ function wpca_init() {
             } else {
                 // Log error if core class not found
                 if ( function_exists( 'error_log' ) ) {
-                    error_log( 'Admin Clean Kit Error: Core class not found' );
+                    error_log( 'Admin Kit Chan Error: Core class not found' );
                 }
             }
         }
     } catch ( \Exception $e ) {
         // Log any exceptions during initialization
         if ( function_exists( 'error_log' ) ) {
-            error_log( 'Admin Clean Kit Error during initialization: ' . $e->getMessage() );
-            error_log( 'Admin Clean Kit Error trace: ' . $e->getTraceAsString() );
+            error_log( 'Admin Kit Chan Error during initialization: ' . $e->getMessage() );
+            error_log( 'Admin Kit Chan Error trace: ' . $e->getTraceAsString() );
         }
     }
 }
@@ -300,8 +300,8 @@ function wpca_emergency_deactivate() {
             if ( isset( $_GET['action'] ) && $_GET['action'] === 'activate' && function_exists( 'wp_die' ) && function_exists( 'esc_html__' ) ) {
                 wp_die(
                     esc_html__(
-                        'Admin Clean Kit 插件因严重错误已被自动停用。请查看错误日志以获取更多信息。',
-                        'admin-clean-kit'
+                        'Admin Kit Chan 插件因严重错误已被自动停用。请查看错误日志以获取更多信息。',
+                        'admin-kit-chan'
                     )
                 );
             }
@@ -350,8 +350,8 @@ if ( function_exists( 'register_activation_hook' ) ) {
         } catch ( \Exception $e ) {
             // Log error if activation fails
             if ( function_exists( 'error_log' ) ) {
-                error_log( 'Admin Clean Kit Activation Error: ' . $e->getMessage() );
-                error_log( 'Admin Clean Kit Activation Error Trace: ' . $e->getTraceAsString() );
+                error_log( 'Admin Kit Chan Activation Error: ' . $e->getMessage() );
+                error_log( 'Admin Kit Chan Activation Error Trace: ' . $e->getTraceAsString() );
             }
         }
     });
@@ -372,8 +372,8 @@ if ( function_exists( 'register_deactivation_hook' ) ) {
         } catch ( \Exception $e ) {
             // Log error if deactivation fails
             if ( function_exists( 'error_log' ) ) {
-                error_log( 'Admin Clean Kit Deactivation Error: ' . $e->getMessage() );
-                error_log( 'Admin Clean Kit Deactivation Error Trace: ' . $e->getTraceAsString() );
+                error_log( 'Admin Kit Chan Deactivation Error: ' . $e->getMessage() );
+                error_log( 'Admin Kit Chan Deactivation Error Trace: ' . $e->getTraceAsString() );
             }
         }
     });
@@ -393,7 +393,7 @@ if ( function_exists( 'register_deactivation_hook' ) ) {
 function wpca_add_plugin_action_links( $links ) {
     if ( function_exists( '\admin_url' ) && function_exists( '\esc_url' ) && function_exists( '\esc_html' ) && function_exists( '\__' ) ) {
         $settings_link = array(
-            '<a href="' . \esc_url( \admin_url( 'admin.php?page=admin-clean-kit' ) ) . '">' . \esc_html( \__( 'Settings', WPCA_TEXT_DOMAIN ) ) . '</a>'
+            '<a href="' . \esc_url( \admin_url( 'admin.php?page=admin-kit-chan' ) ) . '">' . \esc_html( \__( 'Settings', WPCA_TEXT_DOMAIN ) ) . '</a>'
         );
         return array_merge( $settings_link, $links );
     }
@@ -1156,7 +1156,7 @@ wpca_restrict_specific_admin_pages();
 ### 10.1 文本域
 
 - **文本域常量**：`WPCA_TEXT_DOMAIN`
-- **文本域值**：`admin-clean-kit`
+- **文本域值**：`admin-kit-chan`
 
 ### 10.2 翻译函数
 
@@ -1165,7 +1165,7 @@ wpca_restrict_specific_admin_pages();
 
 ### 10.3 翻译文件
 
-- **POT 文件**：`admin-clean-kit.pot`
+- **POT 文件**：`admin-kit-chan.pot`
 - **翻译文件**：支持英文、中文等多语言
 - **定期更新**：定期更新翻译文件
 
@@ -1246,7 +1246,7 @@ wpca_restrict_specific_admin_pages();
 
 ## 13. 总结
 
-Admin Clean Kit 插件采用模块化设计，遵循 WordPress 最佳实践，提供了全面的后台清理和优化功能。通过深度集成 WordPress 钩子系统，插件实现了高度的可扩展性和灵活性。
+Admin Kit Chan 插件采用模块化设计，遵循 WordPress 最佳实践，提供了全面的后台清理和优化功能。通过深度集成 WordPress 钩子系统，插件实现了高度的可扩展性和灵活性。
 
 插件的核心功能包括：
 - 后台菜单和仪表盘清理
@@ -1259,4 +1259,4 @@ Admin Clean Kit 插件采用模块化设计，遵循 WordPress 最佳实践，�
 
 插件的设计注重安全性、性能和用户体验，通过严格的输入验证、输出转义、SQL 注入防护、CSRF 防护和权限检查，确保了插件的安全性。
 
-通过本详细设计文档，开发者可以全面了解 Admin Clean Kit 插件的架构、功能和实现细节，为插件的开发、维护和扩展提供了完整的指导。
+通过本详细设计文档，开发者可以全面了解 Admin Kit Chan 插件的架构、功能和实现细节，为插件的开发、维护和扩展提供了完整的指导。

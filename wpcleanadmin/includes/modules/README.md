@@ -1,4 +1,4 @@
-# Admin Clean Kit 模块结构
+# Admin Kit Chan 模块结构
 
 > **适用基线**：1.10.7　|　**更新日期**：2026-12-09
 > 本文描述 `includes/modules/` 的**运行期唯一权威体系**。完整目录组织、命名与拆分规范见 [`.github/CONTRIBUTING.md`](../../../.github/CONTRIBUTING.md)，环境命令见根 `DEVELOPMENT.md`。
@@ -20,7 +20,7 @@ includes/modules/
 
 ## 2. 加载机制
 
-- 入口：`admin-clean-kit.php` 在 `plugins_loaded` 钩子实例化 `WPCleanAdmin\Modules\Core\Classes\Core`。
+- 入口：`admin-kit-chan.php` 在 `plugins_loaded` 钩子实例化 `WPCleanAdmin\Modules\Core\Classes\Core`。
 - `Core::init()` 直接实例化并注册 `Security_Headers`、`Security_Hardening`、`Diagnostics_Health`；`includes/modules/core/classes/class-wpca-module-loader.php` 通过 `safe_init()` 按清单加载 `includes/modules/` 下的登记模块；**清单是 modules 运行期可达性的判定依据**。
 - 类文件由 `includes/autoload.php` 自动加载：类名 kebab-case 映射为 `class-wpca-<kebab>.php`，`Modules` 命名空间段映射到 `includes/modules/` 下对应目录。
 - 根 `includes/` 下的 legacy 旧类已于 1.9.12 归档至 `archive/legacy-includes-1.9.12/`，**只读、不加载、不得引用**。
@@ -43,7 +43,7 @@ includes/modules/
 | 命名空间 | `WPCleanAdmin\Modules\{Admin,Core,Utilities}\{Classes,Settings}` |
 | 函数 / 变量 | `wpca_` 前缀 / snake_case |
 | 常量 | `WPCA_` 全大写 |
-| 文本域 | 统一 `WPCA_TEXT_DOMAIN`，禁止硬编码 `'admin-clean-kit'` |
+| 文本域 | 统一 `WPCA_TEXT_DOMAIN`，禁止硬编码 `'admin-kit-chan'` |
 
 > 早期版本「类名使用 PascalCase，如 `Menu_Manager`」的示例已废弃，下划线类名是历史缺陷来源。
 

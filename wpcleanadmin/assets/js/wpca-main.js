@@ -1,5 +1,5 @@
 /**
- * Admin Clean Kit — 全局 AJAX 错误提示
+ * Admin Kit Chan — 全局 AJAX 错误提示
  *
  * 设置页 Tab / 表单 / 保存提示分别由 settings 目录下的脚本负责。
  * 本文件仅提供跨页面统一的 AJAX 失败提示，避免各模块重复 alert。

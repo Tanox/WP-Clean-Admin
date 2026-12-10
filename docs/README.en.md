@@ -105,7 +105,7 @@ The complete glossary lives in `.github/CONTRIBUTING.md` §10. Summary (left col
 | Archive layer (or `archive/`) | "legacy class files (backward compatible)", "traditional layer" |
 | Task trait / composed trait | "sub-modules", "trait inside trait" |
 | Governance split | the generic term "refactoring" |
-| Bootstrap main file | "Core class" (when referring to `admin-clean-kit.php`) |
+| Bootstrap main file | "Core class" (when referring to `admin-kit-chan.php`) |
 | Version source (root `VERSION`; derived: plugin header `Version:` + `WPCA_VERSION`) | each file maintaining its own version number |
 
 ---

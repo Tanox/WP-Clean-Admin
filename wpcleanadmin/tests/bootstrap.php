@@ -22,7 +22,7 @@ require_once dirname( __DIR__ ) . '/includes/wpca-default-settings.php';
 
 // 定义插件核心常量（主插件文件在测试环境中不加载，故在此补齐）
 if ( ! defined( 'WPCA_TEXT_DOMAIN' ) ) {
-    define( 'WPCA_TEXT_DOMAIN', 'admin-clean-kit' );
+    define( 'WPCA_TEXT_DOMAIN', 'admin-kit-chan' );
 }
 
 // 最小 WordPress 函数 polyfill（仅覆盖测试所需，行为等价于 WP 核心）

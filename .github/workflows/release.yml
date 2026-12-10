@@ -41,11 +41,11 @@ jobs:
             echo "::error::VERSION must be a plain MAJOR.MINOR.PATCH value"
             exit 1
           fi
-          grep -q "^ \* Version: $VERSION$" wpcleanadmin/admin-clean-kit.php || {
+          grep -q "^ \* Version: $VERSION$" wpcleanadmin/admin-kit-chan.php || {
             echo "::error::Plugin header Version does not match VERSION=$VERSION"
             exit 1
           }
-          grep -q "define( 'WPCA_VERSION', '$VERSION' );" wpcleanadmin/admin-clean-kit.php || {
+          grep -q "define( 'WPCA_VERSION', '$VERSION' );" wpcleanadmin/admin-kit-chan.php || {
             echo "::error::WPCA_VERSION does not match VERSION=$VERSION"
             exit 1
           }
@@ -69,9 +69,9 @@ jobs:
           # git archive 尊重 .gitattributes 的 export-ignore，
           # 自动排除 tests/.github/docs/prototype/archive/composer.* 等非运行时文件。
           git archive --format=tar "${{ github.event.workflow_run.head_sha }}" wpcleanadmin | tar -x -C build
-          mv build/wpcleanadmin build/admin-clean-kit
+          mv build/wpcleanadmin build/admin-kit-chan
           cd build
-          zip -r "../admin-clean-kit-v${{ steps.ver.outputs.version }}.zip" admin-clean-kit
+          zip -r "../admin-kit-chan-v${{ steps.ver.outputs.version }}.zip" admin-kit-chan
 
       - name: Generate structured release notes
         if: steps.gate.outputs.skip == 'false'
@@ -92,13 +92,13 @@ jobs:
 
           PREV=$(git describe --tags --abbrev=0 "${{ github.event.workflow_run.head_sha }}^" 2>/dev/null || true)
           {
-            echo "## Admin Clean Kit v$VER"
+            echo "## Admin Kit Chan v$VER"
             echo
             echo "WordPress 后台清理、菜单管理与安全加固插件。"
             echo
             echo "### 安装"
             echo
-            echo "1. 下载下方 \`admin-clean-kit-v$VER.zip\`。"
+            echo "1. 下载下方 \`admin-kit-chan-v$VER.zip\`。"
             echo "2. WordPress 后台进入「插件 > 安装插件 > 上传插件」，选择 ZIP 并安装。"
             echo "3. 启用后进入「设置 > Clean Admin」配置。"
             echo
@@ -121,9 +121,9 @@ jobs:
           VER="${{ steps.ver.outputs.version }}"
           gh release create "v$VER" \
             --target "${{ github.event.workflow_run.head_sha }}" \
-            --title "Admin Clean Kit v$VER — WordPress Admin Cleanup & Optimization" \
+            --title "Admin Kit Chan v$VER — WordPress Admin Cleanup & Optimization" \
             --notes-file release-body.md \
-            "admin-clean-kit-v$VER.zip"
+            "admin-kit-chan-v$VER.zip"
 
   wporg:
     name: Deploy to WordPress.org (opt-in)
@@ -143,22 +143,22 @@ jobs:
 
       - name: Build clean plugin tree
         # The action deploys the contents of BUILD_DIR into SVN trunk, so the
-        # top level must be the plugin files, not a nested admin-clean-kit/.
+        # top level must be the plugin files, not a nested admin-kit-chan/.
         run: |
           mkdir -p build
           git archive --format=tar "${{ github.event.workflow_run.head_sha }}" wpcleanadmin | tar -x -C build
-          mv build/wpcleanadmin build/admin-clean-kit
+          mv build/wpcleanadmin build/admin-kit-chan
 
       - name: Deploy to WordPress.org SVN
         uses: 10up/action-wordpress-plugin-deploy@stable
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
-          SLUG: admin-clean-kit
-          BUILD_DIR: build/admin-clean-kit
+          SLUG: admin-kit-chan
+          BUILD_DIR: build/admin-kit-chan
           VERSION: ${{ needs.release.outputs.version }}
 
       - name: Verify published package
         run: |
           VERSION="${{ needs.release.outputs.version }}"
-          curl -fsSI "https://downloads.wordpress.org/plugin/admin-clean-kit.$VERSION.zip"
+          curl -fsSI "https://downloads.wordpress.org/plugin/admin-kit-chan.$VERSION.zip"

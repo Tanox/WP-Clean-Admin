@@ -1,5 +1,5 @@
 /**
- * Admin Clean Kit Settings — 核心交互（Tab / 表单 / 折叠）
+ * Admin Kit Chan Settings — 核心交互（Tab / 表单 / 折叠）
  *
  * 保存提示与 AJAX 见 wpca-settings-save.js。
  *
@@ -55,7 +55,7 @@
                 }, 300);
             }
 
-            window.history.replaceState({ tab: tabId }, '', '?page=admin-clean-kit&tab=' + encodeURIComponent(tabId));
+            window.history.replaceState({ tab: tabId }, '', '?page=admin-kit-chan&tab=' + encodeURIComponent(tabId));
         });
 
         // Handle hash change

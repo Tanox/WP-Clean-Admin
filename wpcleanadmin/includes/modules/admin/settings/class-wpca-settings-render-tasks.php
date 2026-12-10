@@ -29,7 +29,7 @@ trait SettingsRenderTasks {
      * @return void
      */
     public function render_general_settings_section() {
-        $this->render_section_description( \__( 'Configure general settings for Admin Clean Kit plugin.', 'admin-clean-kit' ) );
+        $this->render_section_description( \__( 'Configure general settings for Admin Kit Chan plugin.', 'admin-kit-chan' ) );
     }
 
     /**
@@ -38,7 +38,7 @@ trait SettingsRenderTasks {
      * @return void
      */
     public function render_cleanup_settings_section() {
-        $this->render_section_description( \__( 'Configure cleanup settings for Admin Clean Kit plugin.', 'admin-clean-kit' ) );
+        $this->render_section_description( \__( 'Configure cleanup settings for Admin Kit Chan plugin.', 'admin-kit-chan' ) );
     }
 
     /**
@@ -47,7 +47,7 @@ trait SettingsRenderTasks {
      * @return void
      */
     public function render_performance_settings_section() {
-        $this->render_section_description( \__( 'Configure performance optimization settings for Admin Clean Kit plugin.', 'admin-clean-kit' ) );
+        $this->render_section_description( \__( 'Configure performance optimization settings for Admin Kit Chan plugin.', 'admin-kit-chan' ) );
     }
 
     /**
@@ -56,7 +56,7 @@ trait SettingsRenderTasks {
      * @return void
      */
     public function render_access_settings_section() {
-        $this->render_section_description( \__( 'Configure admin access and login attempt restrictions for Admin Clean Kit plugin.', 'admin-clean-kit' ) );
+        $this->render_section_description( \__( 'Configure admin access and login attempt restrictions for Admin Kit Chan plugin.', 'admin-kit-chan' ) );
     }
 
     /**
@@ -65,7 +65,7 @@ trait SettingsRenderTasks {
      * @return void
      */
     public function render_security_settings_section() {
-        $this->render_section_description( \__( 'Configure security hardening settings for Admin Clean Kit plugin.', 'admin-clean-kit' ) );
+        $this->render_section_description( \__( 'Configure security hardening settings for Admin Kit Chan plugin.', 'admin-kit-chan' ) );
     }
 
     /**
@@ -74,7 +74,7 @@ trait SettingsRenderTasks {
      * @return void
      */
     public function render_login_settings_section() {
-        $this->render_section_description( \__( 'Configure login page protection and appearance for Admin Clean Kit plugin.', 'admin-clean-kit' ) );
+        $this->render_section_description( \__( 'Configure login page protection and appearance for Admin Kit Chan plugin.', 'admin-kit-chan' ) );
     }
 
     /**
@@ -83,7 +83,7 @@ trait SettingsRenderTasks {
      * @return void
      */
     public function render_diagnostics_settings_section() {
-        $this->render_section_description( \__( 'Configure built-in site health diagnostics.', 'admin-clean-kit' ) );
+        $this->render_section_description( \__( 'Configure built-in site health diagnostics.', 'admin-kit-chan' ) );
     }
 
     /**

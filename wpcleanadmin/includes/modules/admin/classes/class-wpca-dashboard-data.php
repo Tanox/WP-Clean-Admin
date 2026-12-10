@@ -52,7 +52,7 @@ class Dashboard_Data {
             ? (float) $result['size']
             : null;
         $database_size          = ( null === $database_bytes )
-            ? \__( 'Not available', 'admin-clean-kit' )
+            ? \__( 'Not available', 'admin-kit-chan' )
             : ( function_exists( '\size_format' ) ? \size_format( $database_bytes, 2 ) : (string) $database_bytes );
         $stats['database_size'] = ( false === $database_size || '' === $database_size ) ? '0 B' : $database_size;
 
@@ -86,8 +86,8 @@ class Dashboard_Data {
         $info['wordpress'] = array(
             'version'      => $wp_version,
             'language'     => ( function_exists( '\get_locale' ) ? \get_locale() : 'en_US' ),
-            'multisite'    => ( function_exists( '\is_multisite' ) && \is_multisite() ) ? \__( 'Yes', 'admin-clean-kit' ) : \__( 'No', 'admin-clean-kit' ),
-            'debug_mode'   => defined( 'WP_DEBUG' ) && WP_DEBUG ? \__( 'Yes', 'admin-clean-kit' ) : \__( 'No', 'admin-clean-kit' ),
+            'multisite'    => ( function_exists( '\is_multisite' ) && \is_multisite() ) ? \__( 'Yes', 'admin-kit-chan' ) : \__( 'No', 'admin-kit-chan' ),
+            'debug_mode'   => defined( 'WP_DEBUG' ) && WP_DEBUG ? \__( 'Yes', 'admin-kit-chan' ) : \__( 'No', 'admin-kit-chan' ),
         );
 
         $server_software = '';
@@ -107,7 +107,7 @@ class Dashboard_Data {
         // Plugin information
         $info['plugin'] = array(
             'version' => WPCA_VERSION,
-            'active'  => ( function_exists( '\is_plugin_active' ) && function_exists( '\plugin_basename' ) && \is_plugin_active( \plugin_basename( WPCA_PLUGIN_DIR . 'admin-clean-kit.php' ) ) ) ? \__( 'Yes', 'admin-clean-kit' ) : \__( 'No', 'admin-clean-kit' ),
+            'active'  => ( function_exists( '\is_plugin_active' ) && function_exists( '\plugin_basename' ) && \is_plugin_active( \plugin_basename( WPCA_PLUGIN_DIR . 'admin-kit-chan.php' ) ) ) ? \__( 'Yes', 'admin-kit-chan' ) : \__( 'No', 'admin-kit-chan' ),
         );
 
         return $info;

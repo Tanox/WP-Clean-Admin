@@ -8,7 +8,7 @@
         引导主文件与卸载脚本此前不在扫描范围内，导致其格式与 SQL 拼写问题
         长期未被 PHPCS 门禁发现；此处显式纳入，使「PHPCS 0 违规」覆盖整个插件。
     -->
-    <file>admin-clean-kit.php</file>
+    <file>admin-kit-chan.php</file>
     <file>uninstall.php</file>
     <exclude-pattern>*/vendor/*</exclude-pattern>
 

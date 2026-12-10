@@ -64,7 +64,7 @@ trait HelpersValidationTasks {
             if ( ! isset( $params[ $param_name ] ) || empty( $params[ $param_name ] ) ) {
                 $errors[ $param_name ] = sprintf(
                     /* translators: %s: request parameter name. */
-                    \__( 'The %s parameter is required.', 'admin-clean-kit' ),
+                    \__( 'The %s parameter is required.', 'admin-kit-chan' ),
                     $param_name
                 );
             }
@@ -106,7 +106,7 @@ trait HelpersValidationTasks {
     public function validate_ajax_nonce( $nonce, $action = 'wpca_ajax_nonce' ) {
         if ( ! function_exists( '\wp_verify_nonce' ) || ! \wp_verify_nonce( $nonce, $action ) ) {
             $this->handle_ajax_error(
-                \__( 'Security verification failed. Please try again.', 'admin-clean-kit' ),
+                \__( 'Security verification failed. Please try again.', 'admin-kit-chan' ),
                 WPCA_Errors::ERROR_AUTH
             );
             return false;
@@ -149,7 +149,7 @@ trait HelpersValidationTasks {
      */
     public function handle_validation_errors( $errors = array(), $message = '' ) {
         if ( empty( $message ) ) {
-            $message = \__( 'Validation failed. Please check your entries.', 'admin-clean-kit' );
+            $message = \__( 'Validation failed. Please check your entries.', 'admin-kit-chan' );
         }
 
         return $this->create_error_response(

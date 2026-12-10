@@ -1,7 +1,7 @@
 # 安装
 
 > **适用基线**：1.10.7　|　**更新日期**：2026-12-09　|　**状态**：Wiki 安装页
-> 中文显示名为「后台优化」，英文品牌为 Admin Clean Kit；设置入口为 **设置 > Clean Admin / 后台优化**。
+> 中文显示名为「后台优化」，英文品牌为 Admin Kit Chan；设置入口为 **设置 > Clean Admin / 后台优化**。
 
 ## 环境要求
 
@@ -14,19 +14,19 @@
 
 ## 后台上传
 
-1. 从 [Releases](https://github.com/sutchan/WP-Clean-Admin/releases) 下载 `admin-clean-kit-v1.10.7.zip`。
+1. 从 [Releases](https://github.com/sutchan/WP-Clean-Admin/releases) 下载 `admin-kit-chan-v1.10.7.zip`。
 2. 进入 WordPress 后台「插件 > 安装插件 > 上传插件」。
 3. 选择 ZIP，点击「现在安装」，完成后点击「启用」。
 4. 进入「设置 > Clean Admin / 后台优化」。
 
 ## 手动上传
 
-将解压后的 `wpcleanadmin/` 放入 `wp-content/plugins/admin-clean-kit/`，然后在插件页面启用。
+将解压后的 `wpcleanadmin/` 放入 `wp-content/plugins/admin-kit-chan/`，然后在插件页面启用。
 
 ## WP-CLI
 
 ```bash
-wp plugin install admin-clean-kit.zip --activate
+wp plugin install admin-kit-chan.zip --activate
 ```
 
 WP-CLI 与后台上传、手动上传等价，仅安装入口不同。

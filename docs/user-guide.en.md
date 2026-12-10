@@ -1,7 +1,7 @@
-# Admin Clean Kit User Guide (English)
+# Admin Kit Chan User Guide (English)
 
 > **Applies to**: 1.11.1  |  **Last updated**: 2026-12-09  |  **Status**: User documentation
-> The Chinese display name is 「后台优化」; the English brand is Admin Clean Kit. Open the settings at **Settings > Clean Admin / 后台优化**. This document is aimed at site administrators and editors. See [`installation-guide.en.md`](installation-guide.en.md) for installation and [`faq-troubleshooting.en.md`](faq-troubleshooting.en.md) for common questions.
+> The Chinese display name is 「后台优化」; the English brand is Admin Kit Chan. Open the settings at **Settings > Clean Admin / 后台优化**. This document is aimed at site administrators and editors. See [`installation-guide.en.md`](installation-guide.en.md) for installation and [`faq-troubleshooting.en.md`](faq-troubleshooting.en.md) for common questions.
 > The Simplified Chinese original is [`user-guide.md`](user-guide.md); when the two diverge, the Chinese original wins.
 
 ## Table of Contents
@@ -40,7 +40,7 @@
 3. The seven settings tabs (`general`/`cleanup`/`performance`/`access`/`security`/`login`/`diagnostics`) contain **32 fields** in total. The `menu` tab is an independently rendered menu manager; it is not a settings section and is not counted in those 32 fields.
 4. Keep the defaults, enable features one by one, and verify the effect on both the front end and the admin area.
 5. For 2FA: complete the TOTP binding with a test account first, then enforce the policy on other accounts.
-6. For Chinese-language sites, use the bundled `admin-clean-kit-zh_CN.mo` translation file.
+6. For Chinese-language sites, use the bundled `admin-kit-chan-zh_CN.mo` translation file.
 
 ## 3. Operation Flow Diagrams
 
@@ -120,7 +120,7 @@ sequenceDiagram
 2. Drag the `⋮⋮` handle to reorder top-level menus, or use the `↑` / `↓` buttons for fine adjustment. The order is stored in `menu_order`. Expanded submenu rows also expose `↑` / `↓`; they reorder the item inside its own parent group and are stored in `submenu_order`. The parent's own entry (e.g. "All Pages" under Pages) has no `↑` / `↓` and always stays first.
 3. Untick "Show" to hide a menu. Expand a top-level row with `▸` to manage its submenus. Hiding only affects the admin menu display; registrations and capabilities are untouched.
 4. Click "Save menu settings" (AJAX action `wpca_save_menu_customizer`); the page reloads after success. "Reset menu settings" deletes all menu customization data.
-5. **Protected items**: the Settings top-level menu and the plugin's own `admin-clean-kit` page are marked Protected and cannot be hidden, preventing lock-out.
+5. **Protected items**: the Settings top-level menu and the plugin's own `admin-kit-chan` page are marked Protected and cannot be hidden, preventing lock-out.
 6. **Limitations**: top-level menus support dragging and `↑` / `↓` reordering; submenus can be reordered only inside their own parent group (no cross-group moves, no dragging). The parent's own entry is pinned first and never reorderable — WordPress derives a top-level menu's link target from the first submenu item, so moving it would send the top-level menu to the wrong page. All data uses the single `wpca_menu_customizer_settings` source, with legacy data migrated on first read.
 
 ## 6. Database, Cache and Security Operations
@@ -193,7 +193,7 @@ There are five AJAX actions. All require a logged-in user with `manage_options`;
 |------------------|---------------------------|------|------------|---------|
 | 1.5 | 1.10.7 | 2026-12-09 | Tanox | Aligned with 6 tabs / 32 fields, five AJAX actions, `permissions.*`, GD-absent hook behaviour, six diagnostics checks, read-only database statistics and the CSP boundary; corrected defaults and verification baseline |
 | 1.4 | 1.10.0 | 2026-12-07 | Tanox | Added the Menu tab: drag reorder, show/hide, submenu expansion, protected items and reset; settings page is now six tabs |
-| 1.3 | 1.9.19 | 2026-12-02 | Tanox | Five tabs / 23 fields; Diagnostics delivered as health checks plus notices; semantic ID list; settings URL corrected to `options-general.php?page=admin-clean-kit` |
+| 1.3 | 1.9.19 | 2026-12-02 | Tanox | Five tabs / 23 fields; Diagnostics delivered as health checks plus notices; semantic ID list; settings URL corrected to `options-general.php?page=admin-kit-chan` |
 | 1.2 | 1.9.18 | 2026-12-01 | Tanox | Four-tab wording; documented the login protection switches (captcha/attempt limit/2FA off by default), lockout thresholds and the profile-page 2FA binding flow; aligned with `user-guide.md` v1.3 |
 | 1.1 | 1.9.18 | 2026-11-25 | Tanox | Removed legacy database backup/restore wording, added cache backend and diagnostics sections; aligned with `user-guide.md` v1.2 |
 | 1.0 | 1.9.18 | 2026-11-25 | Tanox | English mirror of `user-guide.md`: roles and capabilities, operation flow diagrams, five-tab walkthrough, database/security operations and limitations |

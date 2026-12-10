@@ -1,4 +1,4 @@
-# Admin Clean Kit API 接口文档
+# Admin Kit Chan API 接口文档
 
 > **适用基线**：1.11.1　|　**更新日期**：2026-12-09　|　**状态**：现行文档
 > 机器可读契约：[`openapi.yaml`](openapi.yaml)（OpenAPI 3.1）。本文只登记**当前代码真实存在**的接口；规范阶段能力见文末与 [`优化建议.md`](优化建议.md)。开发规范以 [`../.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) 为唯一权威来源。

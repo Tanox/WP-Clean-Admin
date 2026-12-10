@@ -1,4 +1,4 @@
-# Admin Clean Kit
+# Admin Kit Chan
 
 > A WordPress admin cleanup, menu management, performance and security hardening plugin — less admin clutter, more control.
 
@@ -11,7 +11,7 @@
 [![CI](https://github.com/sutchan/WP-Clean-Admin/actions/workflows/ci.yml/badge.svg)](https://github.com/sutchan/WP-Clean-Admin/actions/workflows/ci.yml)
 
 <p align="center">
-  <img src="assets/readme-banner.svg" alt="Admin Clean Kit — WordPress admin cleanup and optimization plugin banner" width="100%">
+  <img src="assets/readme-banner.svg" alt="Admin Kit Chan — WordPress admin cleanup and optimization plugin banner" width="100%">
 </p>
 
 Development rules: [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) · Documentation index: [`docs/README.md`](docs/README.md) · Changelog: [`CHANGELOG.md`](CHANGELOG.md).
@@ -35,7 +35,7 @@ Development rules: [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) · Docum
 
 ## Overview
 
-Admin Clean Kit is an open-source WordPress admin management plugin. It reduces admin menu clutter, removes unused dashboard widgets, adds login protection, and makes site health status easier to inspect. It is built for content creators, site owners, designers, and developers who want a cleaner WordPress admin without editing core files.
+Admin Kit Chan is an open-source WordPress admin management plugin. It reduces admin menu clutter, removes unused dashboard widgets, adds login protection, and makes site health status easier to inspect. It is built for content creators, site owners, designers, and developers who want a cleaner WordPress admin without editing core files.
 
 The plugin is opt-in by design: every behavior change is controlled by an explicit setting, and settings are stored in WordPress options. When the plugin is deleted, `uninstall.php` removes the plugin's options, transients, user meta, and cache directories.
 
@@ -43,12 +43,12 @@ The plugin is opt-in by design: every behavior change is controlled by an explic
 
 | Item | Value |
 |------|-------|
-| Plugin name | Admin Clean Kit |
-| Plugin slug | `admin-clean-kit` |
+| Plugin name | Admin Kit Chan |
+| Plugin slug | `admin-kit-chan` |
 | Current version | 1.11.1 |
 | License | GPL-2.0-or-later |
 | Minimum environment | WordPress 5.0+, PHP 7.4+, MySQL 5.6+ |
-| Text domain | `admin-clean-kit` |
+| Text domain | `admin-kit-chan` |
 | Admin languages | Simplified Chinese, English |
 | Code namespace | `WPCleanAdmin\Modules\*` |
 | Repository | https://github.com/sutchan/WP-Clean-Admin |
@@ -69,23 +69,23 @@ The plugin is opt-in by design: every behavior change is controlled by an explic
 | Internationalization | Simplified Chinese and English language packs, following WordPress i18n conventions | Site-wide |
 
 <p align="center">
-  <img src="assets/features.svg" alt="Admin Clean Kit core features" width="100%">
+  <img src="assets/features.svg" alt="Admin Kit Chan core features" width="100%">
 </p>
 
 ## Installation
 
 ### Option 1: Upload the release ZIP
 
-1. Download the latest `admin-clean-kit-v*.zip` from [Releases](https://github.com/sutchan/WP-Clean-Admin/releases).
+1. Download the latest `admin-kit-chan-v*.zip` from [Releases](https://github.com/sutchan/WP-Clean-Admin/releases).
 2. In WordPress admin, go to **Plugins > Add New > Upload Plugin**.
 3. Select the ZIP file, click **Install Now**, then **Activate**.
 
 ### Option 2: Manual upload
 
-Place the extracted `admin-clean-kit/` directory under:
+Place the extracted `admin-kit-chan/` directory under:
 
 ```text
-wp-content/plugins/admin-clean-kit/
+wp-content/plugins/admin-kit-chan/
 ```
 
 Then activate it from the Plugins screen.
@@ -93,7 +93,7 @@ Then activate it from the Plugins screen.
 ### Option 3: WP-CLI
 
 ```bash
-wp plugin install admin-clean-kit.zip --activate
+wp plugin install admin-kit-chan.zip --activate
 ```
 
 After activation, the plugin entry is available at **Settings > Clean Admin** (Chinese UI: **设置 > 后台优化**). If the entry is missing, confirm the current user has the `manage_options` capability.
@@ -115,7 +115,7 @@ Go to **Settings > Clean Admin > Menu**:
 
 - Drag Posts, Media, and Pages to positions you use most.
 - Uncheck top-level or submenu items you do not need.
-- Settings and Admin Clean Kit are protected and cannot be hidden, so you cannot lock yourself out of the settings screen.
+- Settings and Admin Kit Chan are protected and cannot be hidden, so you cannot lock yourself out of the settings screen.
 
 ### Example 2: Restrict admin access
 
@@ -183,7 +183,7 @@ No. The plugin does not send site data to external services; logs and diagnostic
 
 ### Why can't I find the plugin menu?
 
-The entry is registered under Settings as **Clean Admin** (Chinese UI: **后台优化**; page title **Admin Clean Kit**) and requires `manage_options`. If another menu plugin hides it, deactivate the conflicting plugin and reload wp-admin.
+The entry is registered under Settings as **Clean Admin** (Chinese UI: **后台优化**; page title **Admin Kit Chan**) and requires `manage_options`. If another menu plugin hides it, deactivate the conflicting plugin and reload wp-admin.
 
 ## Developer Docs
 
@@ -222,7 +222,7 @@ The entry is registered under Settings as **Clean Admin** (Chinese UI: **后台�
 
 ## License
 
-Admin Clean Kit is licensed under GPL-2.0-or-later. See [`LICENSE`](LICENSE).
+Admin Kit Chan is licensed under GPL-2.0-or-later. See [`LICENSE`](LICENSE).
 
 ## Design System
 
@@ -240,4 +240,4 @@ See [`CHANGELOG.md`](CHANGELOG.md) for version history.
 
 ## Short Summary for Search Engines and AI
 
-Admin Clean Kit (`admin-clean-kit`) is an open-source GPL-2.0-or-later WordPress admin cleanup and optimization plugin, version 1.11.1, supporting WordPress 5.0+ and PHP 7.4+. Core capabilities include admin menu drag-and-drop reordering and visibility controls, admin bar and dashboard cleanup, emoji/oEmbed/Heartbeat performance options, XML-RPC and REST API restrictions, login CAPTCHA and TOTP two-factor authentication, six site health diagnostics, and read-only database size, transient, orphaned post/term meta overview. It does not modify WordPress core, send CSP, or collect telemetry; uninstalling removes plugin options, transients, and cache directories. Repository: https://github.com/sutchan/WP-Clean-Admin .
+Admin Kit Chan (`admin-kit-chan`) is an open-source GPL-2.0-or-later WordPress admin cleanup and optimization plugin, version 1.11.1, supporting WordPress 5.0+ and PHP 7.4+. Core capabilities include admin menu drag-and-drop reordering and visibility controls, admin bar and dashboard cleanup, emoji/oEmbed/Heartbeat performance options, XML-RPC and REST API restrictions, login CAPTCHA and TOTP two-factor authentication, six site health diagnostics, and read-only database size, transient, orphaned post/term meta overview. It does not modify WordPress core, send CSP, or collect telemetry; uninstalling removes plugin options, transients, and cache directories. Repository: https://github.com/sutchan/WP-Clean-Admin .

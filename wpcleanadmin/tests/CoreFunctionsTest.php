@@ -55,7 +55,7 @@ class CoreFunctionsTest extends TestCase {
      */
     public function test_get_text_domain() {
         $domain = wpca_get_text_domain();
-        $this->assertEquals( 'admin-clean-kit', $domain );
+        $this->assertEquals( 'admin-kit-chan', $domain );
     }
 
     /**
@@ -100,7 +100,7 @@ class CoreFunctionsTest extends TestCase {
      * @return void
      */
     public function test_get_version_matches_plugin_header(): void {
-        $header_file = dirname( __DIR__ ) . '/admin-clean-kit.php';
+        $header_file = dirname( __DIR__ ) . '/admin-kit-chan.php';
         $this->assertFileExists( $header_file );
 
         $header = (string) file_get_contents( $header_file );

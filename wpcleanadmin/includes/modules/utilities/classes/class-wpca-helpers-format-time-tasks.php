@@ -38,19 +38,19 @@ trait HelpersFormatTimeTasks {
 
         if ( $days > 0 ) {
             /* translators: %d: number of days. */
-            $result[] = sprintf( \_n( '%d day', '%d days', $days, 'admin-clean-kit' ), $days );
+            $result[] = sprintf( \_n( '%d day', '%d days', $days, 'admin-kit-chan' ), $days );
         }
         if ( $hours > 0 ) {
             /* translators: %d: number of hours. */
-            $result[] = sprintf( \_n( '%d hour', '%d hours', $hours, 'admin-clean-kit' ), $hours );
+            $result[] = sprintf( \_n( '%d hour', '%d hours', $hours, 'admin-kit-chan' ), $hours );
         }
         if ( $minutes > 0 ) {
             /* translators: %d: number of minutes. */
-            $result[] = sprintf( \_n( '%d minute', '%d minutes', $minutes, 'admin-clean-kit' ), $minutes );
+            $result[] = sprintf( \_n( '%d minute', '%d minutes', $minutes, 'admin-kit-chan' ), $minutes );
         }
         if ( $seconds > 0 ) {
             /* translators: %d: number of seconds. */
-            $result[] = sprintf( \_n( '%d second', '%d seconds', $seconds, 'admin-clean-kit' ), $seconds );
+            $result[] = sprintf( \_n( '%d second', '%d seconds', $seconds, 'admin-kit-chan' ), $seconds );
         }
 
         return implode( ', ', $result );

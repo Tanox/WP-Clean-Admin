@@ -95,15 +95,15 @@ trait HelpersErrorTasks {
      */
     public function get_error_message( $error_code ) {
         $messages = array(
-            WPCA_Errors::ERROR_NONE => \__( 'No error occurred.', 'admin-clean-kit' ),
-            WPCA_Errors::ERROR_DATABASE => \__( 'A database error occurred. Please check the logs for more details.', 'admin-clean-kit' ),
-            WPCA_Errors::ERROR_PERMISSION => \__( 'You do not have permission to perform this action.', 'admin-clean-kit' ),
-            WPCA_Errors::ERROR_INVALID_INPUT => \__( 'Invalid input provided. Please check your entries and try again.', 'admin-clean-kit' ),
-            WPCA_Errors::ERROR_FILE_OPERATION => \__( 'A file operation failed. Please check file permissions and try again.', 'admin-clean-kit' ),
-            WPCA_Errors::ERROR_AJAX => \__( 'An AJAX request failed. Please try again.', 'admin-clean-kit' ),
-            WPCA_Errors::ERROR_VALIDATION => \__( 'Settings validation failed. Please check your entries.', 'admin-clean-kit' ),
-            WPCA_Errors::ERROR_AUTH => \__( 'Authentication failed. Please log in again.', 'admin-clean-kit' ),
-            WPCA_Errors::ERROR_UNKNOWN => \__( 'An unknown error occurred. Please try again.', 'admin-clean-kit' ),
+            WPCA_Errors::ERROR_NONE => \__( 'No error occurred.', 'admin-kit-chan' ),
+            WPCA_Errors::ERROR_DATABASE => \__( 'A database error occurred. Please check the logs for more details.', 'admin-kit-chan' ),
+            WPCA_Errors::ERROR_PERMISSION => \__( 'You do not have permission to perform this action.', 'admin-kit-chan' ),
+            WPCA_Errors::ERROR_INVALID_INPUT => \__( 'Invalid input provided. Please check your entries and try again.', 'admin-kit-chan' ),
+            WPCA_Errors::ERROR_FILE_OPERATION => \__( 'A file operation failed. Please check file permissions and try again.', 'admin-kit-chan' ),
+            WPCA_Errors::ERROR_AJAX => \__( 'An AJAX request failed. Please try again.', 'admin-kit-chan' ),
+            WPCA_Errors::ERROR_VALIDATION => \__( 'Settings validation failed. Please check your entries.', 'admin-kit-chan' ),
+            WPCA_Errors::ERROR_AUTH => \__( 'Authentication failed. Please log in again.', 'admin-kit-chan' ),
+            WPCA_Errors::ERROR_UNKNOWN => \__( 'An unknown error occurred. Please try again.', 'admin-kit-chan' ),
         );
 
         return isset( $messages[ $error_code ] ) ? $messages[ $error_code ] : $messages[ WPCA_Errors::ERROR_UNKNOWN ];
