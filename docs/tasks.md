@@ -16,8 +16,8 @@
 | 代码治理（>200 行拆分） | **已清零**：PHP/JS/CSS 均无超限文件、0 个登记排除项；设置页两份样式为 118 / 47 行 |
 | 文档与规范 | 中文权威 + 8 份英文镜像；`prototype/` 已删除，设置页八 Tab/语义化 ID 已复验 |
 | 状态字段筛选 | 1.10.3 真机批次归档 VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001；2026-12-09 归档 VERIFY-009 / VERIFY-010 与 FIX-I18N-001；当前保留 **6 项**未完成项（含 WPORG-001）；2026-12-10 13:31 复核已完成 0 项、迁移 0 项 |
-| CI / 本地门禁 | 真实 WordPress 7.1.5 + SQLite：插件列表已显示「后台优化（Admin Kit Chan）/ 一个全面的 WordPress 后台清理与优化插件 / 2.0.0 版本」；设置页原生风格在 1.10.7 已完成 1440px / 390px 视口复验；1.11.0 八 Tab / 7 section / 32 字段已逐项保存回显并完成 1440px / 390px 视口复验（VERIFY-010 已归档）；PHPUnit **109 tests / 435 assertions**、PHPCS **151 文件 0 违规（0 error / 0 warning）**、PHP lint **155 文件 0 失败**（`AdminKitChan/` + `tools/`，排除 `vendor/`）、JS 语法 **6 文件 0 失败**、覆盖率 **29.78%（1201/4033，阈值 70%）**、版本一致性通过；Plugin Check 本地实测 **318 → 0 条**（P1+P2+P0 与更名全部清零，CI job 为阻断门禁），远端复验待下推 |
-| 客观阻塞 | 本机已具备 PHP / Composer / PHPCS / Xdebug 与 WordPress 7.1.5 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境，覆盖率距 70% 仍差 **1623 statements**（1201/4033 → 需 2824）；WordPress.org 插件未收录且 SVN 未开通，WPORG-001 阻塞；相关项不作虚假完成标记 |
+| CI / 本地门禁 | 真实 WordPress 7.1.5 / 7.2 + SQLite：插件列表已显示「后台优化（Admin Kit Chan）/ 一个全面的 WordPress 后台清理与优化插件 / 2.0.0 版本」；WP 7.2 上完成安装、启用、设置读取与设置页渲染冒烟；设置页八 Tab / 7 section / 32 字段已逐项保存回显并完成 1440px / 390px 视口复验（VERIFY-010 已归档）；PHPUnit **109 tests / 435 assertions**、PHPCS **151 文件 0 违规（0 error / 0 warning）**、PHP lint **155 文件 0 失败**（`AdminKitChan/` + `tools/`，排除 `vendor/`）、JS 语法 **6 文件 0 失败**、覆盖率 **29.78%（1201/4033，阈值 70%）**、版本一致性通过；Plugin Check 干净包最新实测 **0 ERROR / 0 WARNING**（125 文件 / 884 KB，WP 7.1.5 + Plugin Check 2.2.0；CI job 为阻断门禁），远端复验待下推 |
+| 客观阻塞 | 本机已具备 PHP / Composer / PHPCS / Xdebug 与 WordPress 7.1.5 / 7.2 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境，覆盖率距 70% 仍差 **1623 statements**（1201/4033 → 需 2824）；WordPress.org 插件未收录且 SVN 未开通，WPORG-001 阻塞；相关项不作虚假完成标记 |
 
 ---
 
@@ -39,10 +39,10 @@
 ### 2.1 当前口径说明（2026-12-10 13:31，2.0.0 基线复核）
 
 - **状态来源**：当前验证数字以 `CHANGELOG.md` 的 `2.0.0` 段为准；归档文档 `docs/tasks-done.md` 的进度日志中的数字均为**历史**口径，不代表当前状态。
-- **2.0.0 验证基线**：PHPUnit **109 tests / 435 assertions**、PHPCS **151 文件 0 违规**、PHP lint **155 文件 0 失败**、JS 语法 **6 文件 0 失败**；覆盖率 **29.78%（1201/4033）** 低于 70%，为非阻塞基线；Plugin Check **0 发现**。
+- **2.0.0 验证基线**：PHPUnit **109 tests / 435 assertions**、PHPCS **151 文件 0 违规**、PHP lint **155 文件 0 失败**、JS 语法 **6 文件 0 失败**；覆盖率 **29.78%（1201/4033）** 低于 70%，为非阻塞基线；Plugin Check **0 ERROR / 0 WARNING**。
 - **已完成归档**：VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001 已移入 `tasks-done.md §十六`；VERIFY-009 / VERIFY-010 与本轮修复 FIX-I18N-001 已移入 `tasks-done.md §十七`；WPORG-001 为 1.10.4 新增的发布阻塞项；2026-12-10 13:31 复核已完成 0 项、迁移 0 项。
 - **未完成项**：共 **6 项**（VERIFY-005、TASK-DOC-012A、WPORG-001、VERIFY-006、VERIFY-008、B-T015）；覆盖率 29.78% 低于 70%，VERIFY-005 与 TASK-DOC-012A 继续保持未完成；其余项受环境或外部审核约束，不作虚假完成标记。
-- **环境边界**：本机已具备 WordPress 7.1.5 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境；覆盖率距 70% 阈值仍缺 1623 statements，相关项不作虚假完成标记。
+- **环境边界**：本机已具备 WordPress 7.1.5 / 7.2 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境；覆盖率距 70% 阈值仍缺 1623 statements，相关项不作虚假完成标记。
 
 ---
 
@@ -61,9 +61,9 @@
 ## 四、统计摘要（2026-12-10 13:31，2.0.0 基线）
 
 - 当前未完成 **6 项**（P0×0 / P1×3 / P2×3）：VERIFY-005、TASK-DOC-012A、WPORG-001、VERIFY-006、VERIFY-008、B-T015；VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001 的归档记录见 `tasks-done.md §十六`，VERIFY-009 / VERIFY-010 与 FIX-I18N-001 见 `§十七`。
-- 2.0.0 验证基线：PHPUnit **109 tests / 435 assertions**、PHPCS **151 文件 0 违规**、PHP lint **155 文件 0 失败**、JS 语法 **6 文件 0 失败**、Plugin Check **0 发现**、版本一致性通过；远端 CI 复验待下推。
+- 2.0.0 验证基线：PHPUnit **109 tests / 435 assertions**、PHPCS **151 文件 0 违规**、PHP lint **155 文件 0 失败**、JS 语法 **6 文件 0 失败**、Plugin Check **0 ERROR / 0 WARNING**、版本一致性通过；远端 CI 复验待下推。
 - 未通过项：`Coverage Gate (>= 70%)` 为 **29.78%（1201/4033 statements）**，仍为非阻塞基线；多站点与大表压测项仍未完成；Plugin Check 干净包 0 error / 0 warning（job 为阻断门禁）。
-- 环境边界：本机已具备 PHP / Composer / PHPCS / Xdebug 与 WordPress 7.1.5 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境；本轮不声称完成任何需要上述环境实跑的任务。
+- 环境边界：本机已具备 PHP / Composer / PHPCS / Xdebug 与 WordPress 7.1.5 / 7.2 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境；本轮不声称完成任何需要上述环境实跑的任务。
 - `>200` 行源文件：**0 个**，登记排除项 **0**。
 - 英文镜像：**8 份已交付**，全部登记于 `docs/README.md`。
 
