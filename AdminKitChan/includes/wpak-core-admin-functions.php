@@ -6,7 +6,7 @@
  * 从 wpak-core-functions.php 按职责抽取。
  *
  * @package WPCleanAdmin
- * @version 2.0.0
+ * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.10
@@ -102,6 +102,26 @@ function wpak_is_settings_page() {
  */
 function wpak_get_menu_slug() {
     return 'admin-kit-chan';
+}
+
+/**
+ * Whether the dashboard overview widget should be registered
+ *
+ * 默认显示；在「常规」取消勾选后不再注册，满足 WordPress.org 指南对
+ * 后台小部件可移除的要求。旧版本升级后无该键时按显示处理。
+ *
+ * @return bool
+ */
+function wpak_is_dashboard_widget_enabled() {
+    $general = function_exists( 'wpak_get_settings' ) ? \wpak_get_settings( 'general' ) : array();
+
+    if ( ! is_array( $general ) || ! array_key_exists( 'dashboard_widget', $general ) ) {
+        return true;
+    }
+
+    $enabled = (bool) $general['dashboard_widget'];
+
+    return function_exists( 'apply_filters' ) ? (bool) \apply_filters( 'wpak_show_dashboard_widget', $enabled ) : $enabled;
 }
 
 /**

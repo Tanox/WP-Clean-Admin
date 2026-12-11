@@ -12,7 +12,7 @@
 | 唯一权威体系 | `WPCleanAdmin\Modules\*`（`admin/` / `core/` / `utilities/`）；任务类普遍采用「主类 `require_once` + `use` 任务 trait」组合范式 | `includes/modules/` 实测 |
 | 归档层 | `archive/legacy-includes-1.9.12/` 含 115 个 legacy 类，只读、不加载、不 `require`、不复制回插件目录 | E-1 决策 / `AGENTS.md` §2 |
 | 目录边界 | 插件运行文件仅放 `AdminKitChan/`；文档、规范、CI 与社区模板放仓库根对应目录；`prototype/` 已于 1.11.1 删除；唯一开发规范为 `.github/CONTRIBUTING.md`（根副本已删除，不恢复） | `AGENTS.md` §2 / 1.11.1 变更记录 |
-| 设置数据源 | `wpak_settings`（按 group 嵌套）；设置页 8 Tab：`general` / `menu` / `cleanup` / `performance` / `access` / `security` / `login` / `diagnostics`，其中 7 个 settings section、Menu 独立渲染，共 32 字段；菜单定制唯一键 `wpak_menu_customizer_settings` | 1.11.0 字段分布 / `docs/tasks.md` |
+| 设置数据源 | `wpak_settings`（按 group 嵌套）；设置页 8 Tab：`general` / `menu` / `cleanup` / `performance` / `access` / `security` / `login` / `diagnostics`，其中 7 个 settings section、Menu 独立渲染，共 33 字段；菜单定制唯一键 `wpak_menu_customizer_settings` | 1.11.0 字段分布 / `docs/tasks.md` |
 | 设置读取 | `wpak_get_settings()` 请求级记忆化（`$GLOBALS['wpak_settings_cache']`），`wpak_update_settings()` 写后失效；测试改选项后须显式 `wpak_flush_settings_cache()` | OPT-008 |
 | 缓存与日志 | 文件缓存默认 `uploads/wpak-cache/`，错误日志写 `uploads/wpak-logs/`，不再写插件目录或 `WP_CONTENT_DIR`；过期项由 hourly cron 回收 | 1.11.1 整改 |
 | 对外接口 | 仅 5 个 AJAX action（4 个菜单定制 + `wpak_dashboard_stats`）；nonce 字段 `_wpnonce`、动作 `wpak_ajax_nonce`、能力 `manage_options`；**无 `wpak/v1` REST 路由** | OPT-001 / OPT-002 |

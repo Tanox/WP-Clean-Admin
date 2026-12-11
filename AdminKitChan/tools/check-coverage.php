@@ -7,7 +7,7 @@
  * 用法：php tools/check-coverage.php /tmp/clover.xml 70
  *
  * @package WPCleanAdmin
- * @version 2.0.0
+ * @version 2.0.1
  */
 
 if ( 'cli' !== PHP_SAPI ) {

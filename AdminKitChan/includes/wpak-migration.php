@@ -6,7 +6,7 @@
  * 避免升级后设置归零、2FA 绑定丢失或旧缓存/日志成为孤儿。
  *
  * @package WPCleanAdmin
- * @version 2.0.0
+ * @version 2.0.1
  * @author Tanox
  */
 

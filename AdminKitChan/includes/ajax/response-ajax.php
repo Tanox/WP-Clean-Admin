@@ -5,7 +5,7 @@
  * 统一 AJAX JSON 响应契约：{success, message, data} / {success, error_code, message, data}
  *
  * @package WPCleanAdmin
- * @version 2.0.0
+ * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.17

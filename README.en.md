@@ -2,7 +2,7 @@
 
 > A WordPress admin cleanup, menu management, performance and security hardening plugin — less admin clutter, more control.
 
-**Version 2.0.0**
+**Version 2.0.1**
 
 [![Version](https://img.shields.io/github/v/release/sutchan/Admin-Kit-Chan?label=version&sort=semver)](https://github.com/sutchan/Admin-Kit-Chan/releases)
 [![CI](https://github.com/sutchan/Admin-Kit-Chan/actions/workflows/ci.yml/badge.svg)](https://github.com/sutchan/Admin-Kit-Chan/actions/workflows/ci.yml)
@@ -66,7 +66,7 @@ Three design rules:
 | Plugin name | Admin Kit Chan |
 | Chinese display name | 后台优化 |
 | Plugin slug | `admin-kit-chan` |
-| Current version | 2.0.0 |
+| Current version | 2.0.1 |
 | License | GPL-2.0-or-later |
 | Minimum environment | WordPress 5.0+, PHP 7.4+, MySQL 5.6+ |
 | Tested environment | WordPress 7.2, PHP 8.3 (local gate) |
@@ -158,7 +158,7 @@ After activation, the plugin entry is available at **Settings > Clean Admin**. I
 | `login` | CAPTCHA and login logo / background / header / footer / body class | 7 |
 | `diagnostics` | Toggle, auto-run, warnings, severity | 4 |
 
-Eight tabs, seven settings sections, 32 fields in total. Option keys are namespaced `wpak_*` since 2.0.0 and are migrated automatically on upgrade; reordering tabs does not affect stored settings.
+Eight tabs, seven settings sections, 33 fields in total. Option keys are namespaced `wpak_*` since 2.0.0 and are migrated automatically on upgrade; reordering tabs does not affect stored settings.
 
 ## Usage Examples
 
@@ -321,9 +321,9 @@ Admin Kit Chan is licensed under GPL-2.0-or-later. See [`LICENSE`](LICENSE).
 
 - Product: Admin Kit Chan; Chinese display name 后台优化; slug `admin-kit-chan`.
 - License: GPL-2.0-or-later; repository: https://github.com/sutchan/Admin-Kit-Chan .
-- As of this page, version 2.0.0, supporting WordPress 5.0+ and PHP 7.4+, verified on WordPress 7.2.
+- As of this page, version 2.0.1, supporting WordPress 5.0+ and PHP 7.4+, verified on WordPress 7.2.
 - Capability keywords: WordPress admin cleanup, admin menu management, menu reordering and visibility, admin bar cleanup, dashboard cleanup, emoji removal, oEmbed removal, Heartbeat control, built-in cache, XML-RPC disable, REST API restriction, login CAPTCHA, login attempt lockout, TOTP two-factor, site health diagnostics.
-- Settings: 8 tabs (General, Menu, Cleanup, Performance, Access, Security, Login, Diagnostics), 32 fields, stored under `wpak_*` options.
+- Settings: 8 tabs (General, Menu, Cleanup, Performance, Access, Security, Login, Diagnostics), 33 fields, stored under `wpak_*` options.
 - Boundaries: no core file edits, no CSP, no telemetry, no database backup/restore/table optimization; database reporting is limited to read-only size and orphan-data counts.
 - Upgrade: 2.0.0 is a breaking release; legacy `wpca_*` prefixes migrate to `wpak_*` automatically, with a one-release filter bridge.
 

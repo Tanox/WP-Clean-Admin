@@ -5,7 +5,7 @@
  * 承载版本、调试与日志等通用工具，从 wpak-core-functions.php 按职责抽取。
  *
  * @package WPCleanAdmin
- * @version 2.0.0
+ * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.10

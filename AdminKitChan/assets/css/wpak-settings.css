@@ -4,7 +4,7 @@
  * 继承 WordPress 后台原生视觉：核心配色变量、原生表单表格与按钮样式。
  * 保留全部语义 ID 与 DOM 结构，仅重排信息层级。
  *
- * @version 2.0.0
+ * @version 2.0.1
  */
 
 .wpak-settings-wrap {

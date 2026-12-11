@@ -1,6 +1,6 @@
 # Admin Kit Chan — Functional Module Reference
 
-> **Applies to baseline**: 2.0.0 | **Updated**: 2026-12-10 | **Status**: current
+> **Applies to baseline**: 2.0.1 | **Updated**: 2026-12-10 | **Status**: current
 > Authoritative implementation: `AdminKitChan/includes/modules/**` (legacy root classes are archived under `archive/`, read-only and not an implementation reference). Terminology: `.github/CONTRIBUTING.md` §10. Optimizations: [`optimizations.en.md`](optimizations.en.md). The Chinese display name is 「后台优化」 and the English brand is Admin Kit Chan; the version comes solely from the root `VERSION` (currently 2.0.0) and documentation-only changes go to `CHANGELOG.md [Unreleased]` without a version bump.
 
 ## Contents
@@ -30,7 +30,7 @@
 | Performance resources | `Utilities\Classes\Resources` | Emoji/embed/heartbeat/toolbar optimization, REST restriction | `performance.*`, `resources.*` |
 | Cache | `Utilities\Classes\Cache` | Memory/database/file three-tier cache facade | `performance.cache_enabled/cache_expiration` |
 | Diagnostics | `Core\Classes\Diagnostics_Health`, `Admin\Classes\Dashboard_Data` | 6 health checks (php_version / wp_version / debug_display / rest_api_open / captcha_gd_missing / xmlrpc_open), system info, warning filtering; report cached in transient `wpak_health_report` for 12h | `diagnostics.*` |
-| Settings center | `Admin\Settings\Settings` | Eight-tab settings page (general/menu/cleanup/performance/access/security/login/diagnostics), **32 declaration-driven fields**, 7 settings sections (Menu rendered independently), asset injection | `wpak_settings` / `wpak_menu_customizer_settings` |
+| Settings center | `Admin\Settings\Settings` | Eight-tab settings page (general/menu/cleanup/performance/access/security/login/diagnostics), **33 declaration-driven fields**, 7 settings sections (Menu rendered independently), asset injection | `wpak_settings` / `wpak_menu_customizer_settings` |
 
 > Class names and line-number evidence: `docs/specs/plugin-architecture/detailed-design.md` and repository code. This document describes only user-observable behavior.
 
@@ -111,5 +111,6 @@
 
 | Doc version | Plugin version | Date | Maintainer | Change summary |
 |-------------|----------------|------|------------|----------------|
+| 1.2 | 2.0.1 | 2026-12-11 | Tanox | Synced to 2.0.1: 33 settings fields (new dashboard widget toggle under General) and the `wpak_client_ip` filter for lockout IP resolution (documentation only) |
 | 1.1 | 1.10.7 | 2026-12-09 | Tanox | Point the standard to `.github/CONTRIBUTING.md`; sync 6 tabs / 32 fields / 5 sections, 5 AJAX / 6 diagnostics and the 12h report, no DB backup and no CSP, GD behavior and 2FA meta, Core::init direct assembly and the 1.10.7 verification baseline (documentation-only, no bump) |
 | 1.0 | 1.9.19 | 2026-12-03 | Tanox | First English mirror; covers five-tab settings, TASK-FEAT-007/008 closure, DOC-010A lazy skeleton |

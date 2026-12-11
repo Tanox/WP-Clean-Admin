@@ -7,7 +7,7 @@
  * 与模块实际读取的 `resources.disable_emojis` 不一致）。
  *
  * @package WPCleanAdmin
- * @version 2.0.0
+ * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18
@@ -29,10 +29,11 @@ if ( ! function_exists( 'wpak_default_settings' ) ) {
     function wpak_default_settings(): array {
         return array(
             'general'     => array(
-                'clean_admin_bar' => 1,
-                'clean_dashboard' => 1,
-                'remove_wp_logo'  => 1,
-                'log_level'       => 'notice',
+                'clean_admin_bar'  => 1,
+                'clean_dashboard'  => 1,
+                'remove_wp_logo'   => 1,
+                'dashboard_widget' => 1,
+                'log_level'        => 'notice',
             ),
             'resources'   => array(
                 'disable_emojis'       => 1,

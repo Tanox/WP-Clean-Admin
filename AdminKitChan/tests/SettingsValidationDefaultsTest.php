@@ -135,7 +135,7 @@ class SettingsValidationDefaultsTest extends TestCase {
 
         $this->assertSame(
             array(
-                'general'     => 1,
+                'general'     => 2,
                 'cleanup'     => 4,
                 'performance' => 5,
                 'access'      => 7,
@@ -145,7 +145,7 @@ class SettingsValidationDefaultsTest extends TestCase {
             ),
             $counts
         );
-        $this->assertSame( 32, array_sum( $counts ) );
+        $this->assertSame( 33, array_sum( $counts ) );
         $this->assertSame( 'access', $tabs_by_id['restrict_admin_access'] );
         $this->assertSame( 'access', $tabs_by_id['restrict_login_attempts'] );
         $this->assertSame( 'access', $tabs_by_id['max_login_attempts'] );

@@ -3,7 +3,7 @@
 > Admin Kit Chan 是一个开源的 WordPress 后台清理、菜单管理、性能优化、安全加固与站点诊断插件。
 
 - Canonical repository: https://github.com/sutchan/Admin-Kit-Chan
-- Current version: 2.0.0
+- Current version: 2.0.1
 - License: GPL-2.0-or-later
 - Minimum requirements: WordPress 5.0+, PHP 7.4+, MySQL 5.6+
 - Plugin slug: `admin-kit-chan`
@@ -49,7 +49,7 @@ wp plugin install admin-kit-chan.zip --activate
 
 ## Settings and upgrade
 
-- Settings screen: 8 tabs (General, Menu, Cleanup, Performance, Access, Security, Login, Diagnostics) and 32 fields, all under `wpak_*` options; Menu is rendered by the menu customizer.
+- Settings screen: 8 tabs (General, Menu, Cleanup, Performance, Access, Security, Login, Diagnostics) and 33 fields, all under `wpak_*` options; Menu is rendered by the menu customizer.
 - Login CAPTCHA and login-page branding live on the Login tab; failed-login lockout lives on the Access tab; the two-factor toggle lives on the Security tab.
 - 2.0.0 is a breaking release: a one-time migration moves legacy `wpca_*` options, user meta, transients, cache/log directories, and cron hooks to `wpak_*`; the old `wpca_update_settings` filter is bridged for one release.
 

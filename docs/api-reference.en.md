@@ -1,6 +1,6 @@
 # Admin Kit Chan API Quick Reference (English)
 
-> **Applies to**: 2.0.0  |  **Last updated**: 2026-12-10  |  **Status**: Quick reference
+> **Applies to**: 2.0.1  |  **Last updated**: 2026-12-10  |  **Status**: Quick reference
 > The **authoritative HTTP contract** is [`API接口文档.md`](API接口文档.md) and [`openapi.yaml`](openapi.yaml); this document is a quick reference for global functions, options and core classes, aligned with the authoritative document. The extension capability spec lives in [`extension-api/spec.md`](changes/规范改进与功能增强计划/specs/extension-api/spec.md) — no forward-looking promises are made here. Development standards live solely in [`../.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md).
 > The Simplified Chinese original is [`api-reference.md`](api-reference.md); when the two diverge, the Chinese original wins.
 
@@ -26,7 +26,7 @@ Defined in `includes/wpak-core-functions.php` and its split libraries (`-setting
 
 | Key | Structure |
 |-----|-----------|
-| `wpak_settings` | Main settings: `general` / `resources` / `performance` / `menu` / `permissions` / `security` / `login` / `diagnostics` / `user_roles`; the seven settings tabs hold 32 fields, and `menu` is rendered independently |
+| `wpak_settings` | Main settings: `general` / `resources` / `performance` / `menu` / `permissions` / `security` / `login` / `diagnostics` / `user_roles`; the seven settings tabs hold 33 fields, and `menu` is rendered independently |
 | `wpak_menu_items` | Menu manager item configuration |
 | `wpak_menu_customizer_settings` | Menu customizer configuration (`menu_items` / `submenu_items` / `submenu_order` / `admin_bar_items` / `menu_order` / `menu_groups`) — the single data source |
 | `wpak_cache_{key}` | Cache entries of the database backend (`clear( 'database' )` purges them by prefix in batches) |

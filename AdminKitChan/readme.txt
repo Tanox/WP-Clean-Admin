@@ -1,10 +1,10 @@
 === Admin Kit Chan ===
-Contributors: tanox
+Contributors: sutchan
 Tags: admin, cleanup, performance, security, menu
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,6 +63,12 @@ plugin is uninstalled.
 
 == Changelog ==
 
+= 2.0.1 =
+* Added: "Show Dashboard Widget" toggle under General, so the dashboard widget can be removed instead of always being registered.
+* Added: `wpak_client_ip` filter, so sites behind a reverse proxy or CDN can report the real visitor IP to the login lockout counter.
+* Fix: login lockout accepts only valid IP addresses; malformed `REMOTE_ADDR` values no longer create lockout entries.
+* Docs: installation entry corrected to Settings > Clean Admin.
+
 = 2.0.0 =
 * Refactor: internal prefixes changed from `wpca_*` / `WPCA_*` to `wpak_*` / `WPAK_*` across functions, constants, file names, handles, DOM ids, AJAX actions, cron hooks and filters.
 * Compatibility: existing options, user meta, transients, cache/log directories and cron hooks are migrated automatically on upgrade; the legacy `wpca_update_settings` filter is bridged for one release.
@@ -86,6 +92,9 @@ For older releases and the full changelog, see CHANGELOG.md in the plugin reposi
 https://github.com/sutchan/Admin-Kit-Chan/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 2.0.1 =
+Dashboard widget can now be turned off, and CDN sites can report the real visitor IP to the login lockout.
 
 = 2.0.0 =
 Internal prefixes migrated to wpak; settings and 2FA bindings are preserved automatically.

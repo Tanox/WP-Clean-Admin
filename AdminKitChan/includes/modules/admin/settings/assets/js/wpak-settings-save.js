@@ -2,7 +2,7 @@
  * Admin Kit Chan Settings — 保存提示与 AJAX
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
- * @version 2.0.0
+ * @version 2.0.1
  * @author Tanox
  * @since 1.9.19
  */

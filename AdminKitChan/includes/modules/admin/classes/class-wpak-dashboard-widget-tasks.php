@@ -6,7 +6,7 @@
  * 主类 `Dashboard` 通过 `use DashboardWidgetTasks;` 组合。
  *
  * @package WPCleanAdmin
- * @version 2.0.0
+ * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -29,6 +29,11 @@ trait DashboardWidgetTasks {
      * @return void
      */
     public function register_dashboard_widgets() {
+        // 用户可在「常规」关闭该小部件；未注册即等于移除，符合 WP.org 指南要求。
+        if ( function_exists( '\wpak_is_dashboard_widget_enabled' ) && ! \wpak_is_dashboard_widget_enabled() ) {
+            return;
+        }
+
         // Add WPAK dashboard widget
         if ( function_exists( '\wp_add_dashboard_widget' ) ) {
             \wp_add_dashboard_widget(

@@ -3,7 +3,7 @@
  * Plugin Name: Admin Kit Chan
  * Plugin URI: https://github.com/sutchan/Admin-Kit-Chan
  * Description: A comprehensive WordPress admin cleanup and optimization plugin
- * Version: 2.0.0
+ * Version: 2.0.1
  * Author: Tanox
  * Author URI: https://github.com/Tanox
  * License: GPL v2 or later
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants
-define( 'WPAK_VERSION', '2.0.0' );
+define( 'WPAK_VERSION', '2.0.1' );
 define( 'WPAK_PLUGIN_DIR', ( \function_exists( '\plugin_dir_path' ) ? \plugin_dir_path( __FILE__ ) : __DIR__ . '/' ) );
 define( 'WPAK_PLUGIN_URL', ( \function_exists( '\plugin_dir_url' ) ? \plugin_dir_url( __FILE__ ) : '' ) );
 define( 'WPAK_TEXT_DOMAIN', 'admin-kit-chan' );

@@ -1,6 +1,6 @@
 # Admin Kit Chan User Guide (English)
 
-> **Applies to**: 2.0.0  |  **Last updated**: 2026-12-10  |  **Status**: User documentation
+> **Applies to**: 2.0.1  |  **Last updated**: 2026-12-10  |  **Status**: User documentation
 > The Chinese display name is 「后台优化」; the English brand is Admin Kit Chan. Open the settings at **Settings > Clean Admin / 后台优化**. This document is aimed at site administrators and editors. See [`installation-guide.en.md`](installation-guide.en.md) for installation and [`faq-troubleshooting.en.md`](faq-troubleshooting.en.md) for common questions.
 > The Simplified Chinese original is [`user-guide.md`](user-guide.md); when the two diverge, the Chinese original wins.
 
@@ -37,7 +37,7 @@
 
 1. Install and activate the plugin (see [`installation-guide.en.md`](installation-guide.en.md) §3).
 2. Go to **Settings > Clean Admin / 后台优化** in the admin area. The page has eight tabs: General `general`, Menu `menu`, Cleanup `cleanup`, Performance `performance`, Access `access`, Security `security`, Login `login` and Diagnostics `diagnostics`.
-3. The seven settings tabs (`general`/`cleanup`/`performance`/`access`/`security`/`login`/`diagnostics`) contain **32 fields** in total. The `menu` tab is an independently rendered menu manager; it is not a settings section and is not counted in those 32 fields.
+3. The seven settings tabs (`general`/`cleanup`/`performance`/`access`/`security`/`login`/`diagnostics`) contain **33 fields** in total. The `menu` tab is an independently rendered menu manager; it is not a settings section and is not counted in those 33 fields.
 4. Keep the defaults, enable features one by one, and verify the effect on both the front end and the admin area.
 5. For 2FA: complete the TOTP binding with a test account first, then enforce the policy on other accounts.
 6. For Chinese-language sites, use the bundled `admin-kit-chan-zh_CN.mo` translation file.
@@ -109,7 +109,7 @@ sequenceDiagram
 | Login | Configure login CAPTCHA and login-page appearance → Save | `login.login_captcha`; `login.login_logo_url` / `login_background_url` / `login_header_url` / `login_header_title` / `login_footer_content` / `login_body_class` | Login page presentation and CAPTCHA (requires GD) |
 | Diagnostics | Enable diagnostics → optionally enable auto-run/warnings → pick a severity → Save | `diagnostics.enable_diagnostics` / `auto_run_diagnostics` / `show_warnings` / `severity_filter` | Admin notices and health report |
 
-- Of the eight tabs, `menu` is rendered independently and is not a settings section; the other seven contain 32 fields (General 1 / Cleanup 4 / Performance 5 / Access 7 / Security 4 / Login 7 / Diagnostics 4). Option keys are unchanged; only the presentation moved.
+- Of the eight tabs, `menu` is rendered independently and is not a settings section; the other seven contain 33 fields (General 2 / Cleanup 4 / Performance 5 / Access 7 / Security 4 / Login 7 / Diagnostics 4). Option keys are unchanged; only the presentation moved.
 - Diagnostics runs six checks: `php_version`, `wp_version`, `debug_display`, `rest_api_open`, `captcha_gd_missing` and `xmlrpc_open`. The report is cached for 12 hours (`wpak_health_report` transient), and `#wpak-health-notice` respects `show_warnings` / `severity_filter`.
 - Container IDs: `wpak-settings-wrap`, `wpak-settings-tabs`, `wpak-tabs-nav`, `wpak-tabs-content`; tab button IDs `wpak-tab-btn-general` / `-menu` / `-cleanup` / `-performance` / `-access` / `-security` / `-login` / `-diagnostics` (panels use `wpak-tab-{tab}`); save area `wpak-settings-submit` / `wpak-save-button` / `wpak-save-message`. The menu manager also exposes `wpak-menu-manager`, `wpak-menu-list`, `wpak-menu-save`, `wpak-menu-reset` and `wpak-menu-message`.
 - Note: settings are read on the next request through `wpak_get_settings()`. If you use an object-cache plugin, flush its cache so the updated option becomes visible.
@@ -191,6 +191,7 @@ There are five AJAX actions. All require a logged-in user with `manage_options`;
 
 | Document version | Applies to plugin version | Date | Maintainer | Summary |
 |------------------|---------------------------|------|------------|---------|
+| 1.7 | 2.0.1 | 2026-12-11 | Tanox | Synced to 2.0.1: 33 settings fields (new dashboard widget toggle under General) and the `wpak_client_ip` filter for lockout IP resolution (documentation only) |
 | 1.6 | 1.11.2 | 2026-12-10 | Tanox | Synced to the 1.11.2 baseline (Admin Kit Chan / admin-kit-chan, 108/431, 147/0, 151/0, Plugin Check 0 findings); documentation-only, no version bump |
 | 1.5 | 1.10.7 | 2026-12-09 | Tanox | Aligned with 6 tabs / 32 fields, five AJAX actions, `permissions.*`, GD-absent hook behaviour, six diagnostics checks, read-only database statistics and the CSP boundary; corrected defaults and verification baseline |
 | 1.4 | 1.10.0 | 2026-12-07 | Tanox | Added the Menu tab: drag reorder, show/hide, submenu expansion, protected items and reset; settings page is now six tabs |

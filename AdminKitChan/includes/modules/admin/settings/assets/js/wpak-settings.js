@@ -4,7 +4,7 @@
  * 保存提示与 AJAX 见 wpak-settings-save.js。
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
- * @version 2.0.0
+ * @version 2.0.1
  * @author Tanox
  * @since 1.8.0
  */

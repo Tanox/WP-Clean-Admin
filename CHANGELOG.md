@@ -14,6 +14,22 @@
 - docs: 同步 2.0.0 最新验证事实至 `docs/tasks.md`——本机 WordPress 7.1.5 / 7.2 + SQLite 运行时，WP 7.2 上完成安装、启用、设置读取与设置页渲染冒烟，Plugin Check 干净包 0 ERROR / 0 WARNING（125 文件 / 884 KB，WP 7.1.5 + Plugin Check 2.2.0）；`docs/SEO-GEO.md` 首部更新日期同步至 2026-12-11；纯文档变更不提升插件版本
 - docs: 统一 `AGENTS.md`、`docs/README.md` / `README.en.md`、`docs/project.md`、`docs/项目概述.md` / `overview.en.md` 的任务归档口径——`tasks-done.md` 同时收录已完成任务与历史进度日志，`tasks.md` 只保留未完成项；同步中英文文档版本控制表，纯文档变更不提升插件版本
 
+## [2.0.1] - 2026-12-11
+
+### 新增（Added）
+
+- feat(settings): 常规新增「显示仪表盘小部件」开关（`general.dashboard_widget`，默认开启），关闭后不再注册 `wpak_dashboard_widget`；满足 WordPress.org 指南「后台小部件必须可移除或仅出现在插件自身页面」的要求，字段总数为 **33**（general 2）
+- feat(security): 新增 `wpak_client_ip` 过滤器，反向代理 / CDN 站点可返回真实访客 IP；返回值仍须通过 `FILTER_VALIDATE_IP`，非法值回退到 `REMOTE_ADDR`
+
+### 修复（Fixed）
+
+- fix(login): 登录锁定不再用任意字符串做 transient 键——`REMOTE_ADDR` 非法（缺省、非 IP）时按空 IP 处理、不参与计数，避免脏键与越权绕过
+- docs(wporg): `Contributors` 更正为 `sutchan`；`Stable tag` 随发布升至 2.0.1
+
+### 测试（Tests）
+
+- test(login): 新增 `DashboardWidgetAndClientIpTest`（6 项）覆盖小部件默认开启 / 可关闭 / 显式开启，以及 IP 解析的缺省、合法、非法三种输入；`SettingsValidationDefaultsTest` 字段分布断言同步为 33（general 2）
+
 ## [2.0.0] - 2026-12-10
 
 ### 破坏性变更（Breaking）

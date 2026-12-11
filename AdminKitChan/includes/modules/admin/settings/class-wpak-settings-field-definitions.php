@@ -6,7 +6,7 @@
  * 设置页渲染（`Settings_Fields`）与保存校验（`Settings_Validation`）均以此为准。
  *
  * @package WPCleanAdmin\Modules\Admin\Settings
- * @version 2.0.0
+ * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18
@@ -63,6 +63,7 @@ class Settings_Field_Definitions {
     public static function fields(): array {
         return array(
             'general'     => array(
+                self::field( 'dashboard_widget', \__( 'Show Dashboard Widget', 'admin-kit-chan' ), 'checkbox', \__( 'Show the Admin Kit Chan overview widget on the dashboard. Uncheck it to remove the widget entirely.', 'admin-kit-chan' ) ),
                 self::field(
                     'log_level',
                     \__( 'Log Level', 'admin-kit-chan' ),

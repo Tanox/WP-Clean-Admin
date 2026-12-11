@@ -1,6 +1,6 @@
 # Admin Kit Chan FAQ 与故障排除指南
 
-> **适用基线**：2.0.0　|　**更新日期**：2026-12-10　|　**状态**：用户文档
+> **适用基线**：2.0.1　|　**更新日期**：2026-12-10　|　**状态**：用户文档
 > 中文显示名为「后台优化」，设置入口为 **设置 > Clean Admin / 后台优化**。前置阅读：[`安装部署指南.md`](安装部署指南.md)、[`user-guide.md`](user-guide.md)。本文列出**当前版本已知现象**；缺陷跟踪见 [`优化建议.md`](优化建议.md) 与 [`tasks.md`](tasks.md)。
 
 ## 目录
@@ -17,7 +17,7 @@
 ## 1. 常见问题（FAQ）
 
 **Q1：插件激活后在哪里配置？**
-后台 → **设置 > Clean Admin / 后台优化**，包含 General / Menu / Cleanup / Performance / Access / Security / Login / Diagnostics 八个选项卡。七个设置 Tab 合计 32 个字段，Menu 为独立渲染的菜单管理界面。插件列表也有 Settings 快捷链接（`admin-kit-chan.php`）。
+后台 → **设置 > Clean Admin / 后台优化**，包含 General / Menu / Cleanup / Performance / Access / Security / Login / Diagnostics 八个选项卡。七个设置 Tab 合计 33 个字段，Menu 为独立渲染的菜单管理界面。插件列表也有 Settings 快捷链接（`admin-kit-chan.php`）。
 
 **Q2：为什么开启菜单定制后看不到变化？**
 先在「设置 > Clean Admin / 后台优化 → Menu」确认目标菜单的「显示」已勾选、排序已保存；「设置」顶级菜单与插件设置页是受保护项，无法隐藏。当前 5 个 AJAX action 中，菜单定制器 4 个（`wpak_save_menu_customizer`、`wpak_reset_menu_customizer`、`wpak_export_menu_customizer`、`wpak_import_menu_customizer`）无条件注册，仪表盘统计 `wpak_dashboard_stats` 为第 5 个。菜单数据统一以 `wpak_menu_customizer_settings` 为**唯一数据源**，旧版 `wpak_settings.menu_customizer` 数据首次读取时幂等迁移。若仍无变化，请确认浏览器 Network 中 `admin-ajax.php` 返回 `success:true`，并清空对象缓存后重试。
@@ -106,6 +106,7 @@
 
 | 文档版本 | 适用插件版本 | 日期 | 维护人 | 变更摘要 |
 |----------|--------------|------|--------|----------|
+| 1.8 | 2.0.1 | 2026-12-11 | Tanox | 同步 2.0.1：设置字段 33 个（常规新增「显示仪表盘小部件」开关），登录锁定 IP 支持 `wpak_client_ip` 过滤器（纯文档变更） |
 | 1.7 | 1.11.2 | 2026-12-10 | Tanox | 同步 1.11.2 现行基线（Admin Kit Chan / admin-kit-chan、108/431、147/0、151/0、Plugin Check 0 发现），修正过期事实（纯文档变更，不 bump 插件版本） |
 | 1.6 | 1.10.7 | 2026-12-09 | Tanox | 修正 GD 缺失行为、CSP 边界、2FA meta、卸载清理、多站点、只读数据库统计与 5 个 AJAX action 口径 |
 | 1.5 | 1.10.0 | 2026-12-07 | Tanox | 补充 Menu 菜单管理 Tab、隐藏后恢复与受保护菜单说明 |

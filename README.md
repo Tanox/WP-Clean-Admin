@@ -2,7 +2,7 @@
 
 > WordPress 后台清理、菜单管理与安全加固插件。用更少的后台干扰，换更清晰、更快、更可控的 WordPress 管理体验。
 
-**版本 2.0.0**
+**版本 2.0.1**
 
 [![Version](https://img.shields.io/github/v/release/sutchan/Admin-Kit-Chan?label=version&sort=semver)](https://github.com/sutchan/Admin-Kit-Chan/releases)
 [![CI](https://github.com/sutchan/Admin-Kit-Chan/actions/workflows/ci.yml/badge.svg)](https://github.com/sutchan/Admin-Kit-Chan/actions/workflows/ci.yml)
@@ -65,7 +65,7 @@ Admin Kit Chan（中文名「后台优化」，slug `admin-kit-chan`）是一个
 |------|------|
 | 插件名称 | 后台优化（Admin Kit Chan） |
 | 插件 Slug | `admin-kit-chan` |
-| 当前版本 | 2.0.0 |
+| 当前版本 | 2.0.1 |
 | 许可证 | GPL-2.0-or-later |
 | 最低环境 | WordPress 5.0+、PHP 7.4+、MySQL 5.6+ |
 | 测试环境 | WordPress 7.2、PHP 8.3（本地门禁） |
@@ -320,9 +320,9 @@ Admin Kit Chan 使用 GPL-2.0-or-later 许可证，详见 [`LICENSE`](LICENSE)�
 
 - 产品名：Admin Kit Chan；中文显示名：后台优化；插件 slug：`admin-kit-chan`。
 - 许可证：GPL-2.0-or-later；仓库：https://github.com/sutchan/Admin-Kit-Chan 。
-- 截至本页更新，当前版本 2.0.0，支持 WordPress 5.0+ 与 PHP 7.4+，已在 WordPress 7.2 验证。
+- 截至本页更新，当前版本 2.0.1，支持 WordPress 5.0+ 与 PHP 7.4+，已在 WordPress 7.2 验证。
 - 能力关键词：WordPress 后台清理、后台菜单管理、菜单排序与显示隐藏、管理工具栏清理、仪表盘清理、表情符号禁用、oEmbed 禁用、Heartbeat 限制、内置缓存、XML-RPC 禁用、REST API 限制、登录验证码、登录失败锁定、TOTP 两步验证、站点健康诊断。
-- 设置结构：8 个页签（常规、菜单、清理、性能、访问控制、安全、登录、诊断），32 个字段，存储在 `wpak_*` 选项下。
+- 设置结构：8 个页签（常规、菜单、清理、性能、访问控制、安全、登录、诊断），33 个字段，存储在 `wpak_*` 选项下。
 - 边界：不修改 WordPress 核心；不发送 CSP；不收集遥测；不提供数据库备份、恢复或表优化；数据库能力仅限体积与孤立数据只读统计。
 - 升级：2.0.0 为破坏性版本，旧 `wpca_*` 前缀自动迁移为 `wpak_*`，旧过滤器保留一版桥接。
 

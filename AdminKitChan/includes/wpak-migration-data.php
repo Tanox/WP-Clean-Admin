@@ -6,7 +6,7 @@
  * 由 wpak-migration.php 在升级时 require_once，公开函数签名保持不变。
  *
  * @package WPCleanAdmin
- * @version 2.0.0
+ * @version 2.0.1
  * @author Tanox
  */
 

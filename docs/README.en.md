@@ -1,6 +1,6 @@
 # Documentation Index and Writing Conventions (English)
 
-> **Applies to**: 2.0.0  |  **Last updated**: 2026-12-11  |  **Status**: Meta standard
+> **Applies to**: 2.0.1  |  **Last updated**: 2026-12-11  |  **Status**: Meta standard
 > This is the English mirror of [`README.md`](README.md), the index and metadata standard for the `docs/` directory. Development standards (coding, naming, commits, branching, review) live **solely** in [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md); this document does not duplicate them. The former root `CONTRIBUTING.md` has been removed and must not be restored or referenced.
 > Every current document carries a table of contents, an applicable baseline, a status label and a version-control table at the end; historical snapshots are the only exception. The version comes solely from the root `VERSION`; documentation-only changes go to the root `CHANGELOG.md [Unreleased]` and never bump the plugin version.
 > The Simplified Chinese originals remain the **authoritative** source. When the two diverge, the Chinese version wins; English mirrors must be updated in the same change that touches the Chinese original.

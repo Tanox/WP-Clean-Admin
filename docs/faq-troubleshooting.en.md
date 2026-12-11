@@ -1,6 +1,6 @@
 # Admin Kit Chan FAQ and Troubleshooting Guide (English)
 
-> **Applies to**: 2.0.0  |  **Last updated**: 2026-12-09  |  **Status**: User documentation
+> **Applies to**: 2.0.1  |  **Last updated**: 2026-12-09  |  **Status**: User documentation
 > The Chinese display name is 「后台优化」 and the settings entry is **Settings > Clean Admin / 后台优化**. Read first: [`installation-guide.en.md`](installation-guide.en.md), [`user-guide.en.md`](user-guide.en.md). This document lists **known behaviours of the current version**; defect tracking lives in [`优化建议.md`](优化建议.md) and [`tasks.md`](tasks.md).
 > The Simplified Chinese original is [`FAQ与故障排除.md`](FAQ与故障排除.md); when the two diverge, the Chinese original wins.
 
@@ -18,7 +18,7 @@
 ## 1. Frequently Asked Questions
 
 **Q1: Where do I configure the plugin after activation?**
-Admin → **Settings > Clean Admin / 后台优化**, with eight tabs: General / Menu / Cleanup / Performance / Access / Security / Login / Diagnostics. The seven settings tabs contain 32 fields; Menu is an independently rendered menu manager. The plugin list also shows a Settings shortcut link (`admin-kit-chan.php`).
+Admin → **Settings > Clean Admin / 后台优化**, with eight tabs: General / Menu / Cleanup / Performance / Access / Security / Login / Diagnostics. The seven settings tabs contain 33 fields; Menu is an independently rendered menu manager. The plugin list also shows a Settings shortcut link (`admin-kit-chan.php`).
 
 **Q2: Why do I see no change after enabling menu customization?**
 First open **Settings > Clean Admin / 后台优化 → Menu** and confirm the target menu's "Show" checkbox is ticked and the order was saved. The Settings top-level menu and the plugin's own page are protected and cannot be hidden. Of the five AJAX actions, the four menu customizer actions (`wpak_save_menu_customizer`, `wpak_reset_menu_customizer`, `wpak_export_menu_customizer`, `wpak_import_menu_customizer`) are registered unconditionally; `wpak_dashboard_stats` is the fifth. Menu data uses `wpak_menu_customizer_settings` as its **single data source**, and legacy `wpak_settings.menu_customizer` data is migrated idempotently on first read. If nothing changes, confirm that the `admin-ajax.php` request in your browser's Network panel returns `success:true`, then flush your object cache and retry.
@@ -107,6 +107,7 @@ No. The runtime does not emit Content-Security-Policy. Do not treat CSP as an im
 
 | Document version | Applies to plugin version | Date | Maintainer | Summary |
 |------------------|---------------------------|------|------------|---------|
+| 1.7 | 2.0.1 | 2026-12-11 | Tanox | Synced to 2.0.1: 33 settings fields (new dashboard widget toggle under General) and the `wpak_client_ip` filter for lockout IP resolution (documentation only) |
 | 1.6 | 1.11.2 | 2026-12-10 | Tanox | Synced to the 1.11.2 baseline (Admin Kit Chan / admin-kit-chan, 108/431, 147/0, 151/0, Plugin Check 0 findings); documentation-only, no version bump |
 | 1.5 | 1.10.7 | 2026-12-09 | Tanox | Corrected GD-absent behaviour, CSP boundary, 2FA meta, uninstall cleanup, multisite, read-only database statistics and the five AJAX actions |
 | 1.4 | 1.10.0 | 2026-12-07 | Tanox | Documented the Menu tab, hidden-item recovery and protected menus; aligned with `FAQ与故障排除.md` v1.5 |

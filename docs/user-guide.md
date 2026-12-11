@@ -1,6 +1,6 @@
 # Admin Kit Chan 用户操作指南
 
-> **适用基线**：2.0.0　|　**更新日期**：2026-12-10　|　**状态**：用户文档
+> **适用基线**：2.0.1　|　**更新日期**：2026-12-10　|　**状态**：用户文档
 > 中文显示名为「后台优化」，英文品牌为 Admin Kit Chan；设置入口为 **设置 > Clean Admin / 后台优化**。本文面向站点管理员与编辑用户。安装部署见 [`安装部署指南.md`](安装部署指南.md)；常见问题见 [`FAQ与故障排除.md`](FAQ与故障排除.md)；功能背景见 [`功能模块说明.md`](功能模块说明.md)。
 
 ## 目录
@@ -36,7 +36,7 @@
 
 1. 安装并启用插件（见 [`安装部署指南.md`](安装部署指南.md) §3）。
 2. 进入后台 **设置 > Clean Admin / 后台优化**；页面有八个 Tab：常规 `general`、菜单 `menu`、清理 `cleanup`、性能 `performance`、访问控制 `access`、安全 `security`、登录 `login`、诊断 `diagnostics`。
-3. 七个设置 Tab（`general`/`cleanup`/`performance`/`access`/`security`/`login`/`diagnostics`）合计 **32 个设置字段**；`menu` Tab 为独立渲染的菜单管理界面，不属于 settings section，也不计入这 32 个字段。
+3. 七个设置 Tab（`general`/`cleanup`/`performance`/`access`/`security`/`login`/`diagnostics`）合计 **33 个设置字段**；`menu` Tab 为独立渲染的菜单管理界面，不属于 settings section，也不计入这 33 个字段。
 4. 保持默认开关，逐项启用功能并在前台/后台验证效果。
 5. 需要 2FA 时：先用测试账号完成 TOTP 绑定，再对其他账号启用强制策略。
 6. 亚洲语言环境（如中文）建议使用 `admin-kit-chan-zh_CN.mo` 翻译文件（已随包提供）。
@@ -107,7 +107,7 @@ sequenceDiagram
 | Login（登录） | 设置登录验证码与登录页外观 → 保存 | `login.login_captcha`；`login.login_logo_url` / `login_background_url` / `login_header_url` / `login_header_title` / `login_footer_content` / `login_body_class` | 登录页展示与验证码（验证码需 GD 扩展） |
 | Diagnostics（诊断） | 启用诊断 → 按需开启自动运行/告警 → 选择严重程度 → 保存 | `diagnostics.enable_diagnostics` / `auto_run_diagnostics` / `show_warnings` / `severity_filter` | 后台通知与健康报告 |
 
-- 八个 Tab 中，`menu` 独立渲染，不属于 settings section；其余七个 Tab 合计 32 个字段（General 1 / Cleanup 4 / Performance 5 / Access 7 / Security 4 / Login 7 / Diagnostics 4）。字段存储键不变，重排只影响展示位置。
+- 八个 Tab 中，`menu` 独立渲染，不属于 settings section；其余七个 Tab 合计 33 个字段（General 2 / Cleanup 4 / Performance 5 / Access 7 / Security 4 / Login 7 / Diagnostics 4）。字段存储键不变，重排只影响展示位置。
 - 诊断共 6 项检查：`php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open`；报告缓存 12 小时（transient `wpak_health_report`），按 `show_warnings` / `severity_filter` 输出 `#wpak-health-notice` 通知。
 - 页面容器 ID：`wpak-settings-wrap`、`wpak-settings-tabs`、`wpak-tabs-nav`、`wpak-tabs-content`；Tab 按钮 ID：`wpak-tab-btn-general` / `-menu` / `-cleanup` / `-performance` / `-access` / `-security` / `-login` / `-diagnostics`（面板 ID 对应 `wpak-tab-{tab}`）；保存区 `wpak-settings-submit` / `wpak-save-button` / `wpak-save-message`。菜单管理额外提供 `wpak-menu-manager`、`wpak-menu-list`、`wpak-menu-save`、`wpak-menu-reset`、`wpak-menu-message`。
 - 设置保存后由下一次请求通过 `wpak_get_settings()` 读取；若使用对象缓存插件，请刷新其缓存以确保选项更新可见。
@@ -189,6 +189,7 @@ sequenceDiagram
 
 | 文档版本 | 适用插件版本 | 日期 | 维护人 | 变更摘要 |
 |----------|--------------|------|--------|----------|
+| 1.8 | 2.0.1 | 2026-12-11 | Tanox | 同步 2.0.1：设置字段 33 个（常规新增「显示仪表盘小部件」开关），登录锁定 IP 支持 `wpak_client_ip` 过滤器（纯文档变更） |
 | 1.7 | 1.11.2 | 2026-12-10 | Tanox | 同步 1.11.2 现行基线（Admin Kit Chan / admin-kit-chan、108/431、147/0、151/0、Plugin Check 0 发现），修正过期事实（纯文档变更，不 bump 插件版本） |
 | 1.6 | 1.10.7 | 2026-12-09 | Tanox | 统一 6 Tab / 32 字段、5 个 AJAX action、`permissions.*`、GD 缺失不注册钩子、诊断 6 项、只读数据库统计与 CSP 边界；修正默认设置与验证基线 |
 | 1.5 | 1.10.0 | 2026-12-07 | Tanox | 新增 Menu 菜单管理 Tab：拖拽排序、显示/隐藏、子菜单展开、受保护菜单与重置；设置页口径更新为六 Tab |

@@ -5,7 +5,7 @@
  * 承载登录尝试限制与失败记录逻辑，从 Login 主类抽取。
  *
  * @package WPCleanAdmin
- * @version  2.0.0
+ * @version  2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -166,13 +166,29 @@ class Login_Attempts {
      * @return string
      */
     private function get_client_ip(): string {
-        if ( empty( $_SERVER['REMOTE_ADDR'] ) ) {
+        if ( empty( $_SERVER['REMOTE_ADDR'] ) || ! is_string( $_SERVER['REMOTE_ADDR'] ) ) {
             return '';
         }
 
         $raw = function_exists( '\wp_unslash' ) ? \wp_unslash( $_SERVER['REMOTE_ADDR'] ) : $_SERVER['REMOTE_ADDR']; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- 已 wp_unslash 并按类型 sanitize/absint/filter_var 校验
+        $ip  = filter_var( $raw, FILTER_VALIDATE_IP );
 
-        return function_exists( '\sanitize_text_field' ) ? \sanitize_text_field( $raw ) : (string) $raw;
+        // 非法 IP 不参与计数，避免任意字符串污染 transient 键
+        if ( false === $ip ) {
+            return '';
+        }
+
+        // 站点位于反向代理 / CDN 之后时 REMOTE_ADDR 是代理地址，所有访客会被计入同一 IP；
+        // 由过滤器返回真实访客 IP，返回值仍须通过 IP 校验，防止伪造值绕过锁定。
+        if ( function_exists( '\apply_filters' ) ) {
+            $filtered = \apply_filters( 'wpak_client_ip', $ip );
+
+            if ( is_string( $filtered ) && false !== filter_var( $filtered, FILTER_VALIDATE_IP ) ) {
+                $ip = $filtered;
+            }
+        }
+
+        return $ip;
     }
 
     /**

@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Admin Kit Chan 2.0.0\n"
+"Project-Id-Version: Admin Kit Chan 2.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/sutchan/Admin-Kit-Chan\n"
 "POT-Creation-Date: 2026-12-07 22:00+0800\n"
 "PO-Revision-Date: 2026-12-07 22:00+0800\n"
@@ -913,3 +913,15 @@ msgid ""
 msgstr ""
 "Remove plugin, theme and import/export capabilities from users who cannot "
 "manage options."
+
+#: includes/modules/admin/settings/class-wpak-settings-field-definitions.php:66
+msgid "Show Dashboard Widget"
+msgstr "Show Dashboard Widget"
+
+#: includes/modules/admin/settings/class-wpak-settings-field-definitions.php:66
+msgid ""
+"Show the Admin Kit Chan overview widget on the dashboard. Uncheck it to "
+"remove the widget entirely."
+msgstr ""
+"Show the Admin Kit Chan overview widget on the dashboard. Uncheck it to "
+"remove the widget entirely."

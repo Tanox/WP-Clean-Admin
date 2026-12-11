@@ -3,7 +3,7 @@
  * WPCleanAdmin Error Handler
  *
  * @package WPCleanAdmin\Modules\Core\Classes
- * @version 2.0.0
+ * @version 2.0.1
  * @author Tanox
  * @since 1.8.0
  */

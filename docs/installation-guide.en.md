@@ -1,6 +1,6 @@
 # Admin Kit Chan Installation and Deployment Guide (English)
 
-> **Applies to**: 2.0.0  |  **Last updated**: 2026-12-10  |  **Status**: Current document
+> **Applies to**: 2.0.1  |  **Last updated**: 2026-12-10  |  **Status**: Current document
 > The Chinese display name is 「后台优化」; the English brand is Admin Kit Chan. Open the settings at **Settings > Clean Admin / 后台优化**. Audience: site administrators, operations staff and developers. Read [§1 Environment Requirements](#1-environment-requirements) before installing; feature details live in [`功能模块说明.md`](功能模块说明.md).
 > The Simplified Chinese original is [`安装部署指南.md`](安装部署指南.md); when the two diverge, the Chinese original wins.
 
@@ -72,7 +72,7 @@ Afterwards open **Settings > Clean Admin / 后台优化** and configure the plug
 
 ### 4.1 Entry point and tabs
 
-Admin → **Settings > Clean Admin / 后台优化**. The page has eight tabs: General `general`, Menu `menu`, Cleanup `cleanup`, Performance `performance`, Access `access`, Security `security`, Login `login` and Diagnostics `diagnostics`. The seven settings tabs contain 32 fields; the `menu` tab is an independently rendered menu manager, not a settings section, and is not counted in those 32 fields. Containers and buttons carry semantic IDs (`wpak-settings-wrap`, `wpak-settings-tabs`, `wpak-menu-manager`, `wpak-tab-access`, `wpak-tab-login`, `wpak-tab-diagnostics`, and so on) for automation and troubleshooting.
+Admin → **Settings > Clean Admin / 后台优化**. The page has eight tabs: General `general`, Menu `menu`, Cleanup `cleanup`, Performance `performance`, Access `access`, Security `security`, Login `login` and Diagnostics `diagnostics`. The seven settings tabs contain 33 fields; the `menu` tab is an independently rendered menu manager, not a settings section, and is not counted in those 33 fields. Containers and buttons carry semantic IDs (`wpak-settings-wrap`, `wpak-settings-tabs`, `wpak-menu-manager`, `wpak-tab-access`, `wpak-tab-login`, `wpak-tab-diagnostics`, and so on) for automation and troubleshooting.
 
 ### 4.2 Defaults written on activation
 
@@ -89,7 +89,7 @@ Defaults come from `includes/wpak-default-settings.php`; existing settings are n
 | `login` | `login_captcha=0`, `restrict_login_attempts=0`, `max_login_attempts=5`, `lockout_duration=300`, `login_logo_url=''`, `login_background_url=''`, `login_header_url=''`, `login_header_title=''`, `login_footer_content=''`, `login_body_class=''` |
 | `diagnostics` | `enable_diagnostics=1`, `auto_run_diagnostics=0`, `show_warnings=1`, `severity_filter='all'` |
 
-> Eight groups and 32 fields in total. Menu customization data is written to `wpak_menu_customizer_settings` and has no default; the `user_roles` group has no default keys. Legacy names such as `optimize_database`, `clean_transients`, `simplify_admin_menu` and `security.restrict_admin_access` do not exist.
+> Eight groups and 33 fields in total. Menu customization data is written to `wpak_menu_customizer_settings` and has no default; the `user_roles` group has no default keys. Legacy names such as `optimize_database`, `clean_transients`, `simplify_admin_menu` and `security.restrict_admin_access` do not exist.
 
 ### 4.3 Save and activation paths
 
@@ -158,6 +158,7 @@ sequenceDiagram
 
 | Document version | Applies to plugin version | Date | Maintainer | Summary |
 |------------------|---------------------------|------|------------|---------|
+| 1.7 | 2.0.1 | 2026-12-11 | Tanox | Synced to 2.0.1: 33 settings fields (new dashboard widget toggle under General) and the `wpak_client_ip` filter for lockout IP resolution (documentation only) |
 | 1.6 | 1.11.2 | 2026-12-10 | Tanox | Synced to the 1.11.2 baseline (Admin Kit Chan / admin-kit-chan, 108/431, 147/0, 151/0, Plugin Check 0 findings); documentation-only, no version bump |
 | 1.5 | 1.10.7 | 2026-12-09 | Tanox | Version example updated to 1.10.7; added WP-CLI installation and 32-field defaults; corrected GD behaviour, permission keys, cache TTL, uninstall cleanup and verification baseline; removed database backup promises |
 | 1.4 | 1.10.0 | 2026-12-07 | Tanox | Settings page updated to six tabs including the Menu manager; semantic ID list extended |
