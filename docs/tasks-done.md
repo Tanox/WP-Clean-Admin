@@ -1,7 +1,7 @@
 # WP Clean Admin 已完成任务归档
 
-> **适用基线**：2.0.1　|　**更新日期**：2026-12-10　|　**状态**：历史归档
-> 归档日期：2026-11-05 · 最近补充：2026-12-10 · 维护：Tanox
+> **适用基线**：2.0.1　|　**更新日期**：2026-12-11　|　**状态**：历史归档
+> 归档日期：2026-11-05 · 最近补充：2026-12-11 · 维护：Tanox
 > 本文件收录已从 `docs/tasks.md` 移出的**已完成**任务，保持主清单精简。
 > 版本号变更见根 `CHANGELOG.md`；开发规范见 `.github/CONTRIBUTING.md`（原根 `CONTRIBUTING.md` 已删除）；文档索引见 `docs/README.md`。
 
@@ -505,6 +505,7 @@
 
 | 时间 | 版本 | 内容 |
 |------|------|------|
+| 2026-12-11 17:40 +0800 | 2.0.1 | WordPress.org 审核口径收尾：后台小部件新增「显示仪表盘小部件」开关（`general.dashboard_widget`，默认开启，关闭后不再注册，字段总数 32 → **33**，general 2）；登录锁定 IP 改为只接受 `FILTER_VALIDATE_IP` 结果并新增 `wpak_client_ip` 过滤器供反代/CDN 取真实 IP；`Contributors` 由 `tanox` 改为 `sutchan`（profiles / support 仍 404，账号未注册前校验器警告不会消失）。新增 `DashboardWidgetAndClientIpTest`（6 项），PHPUnit **115 tests / 447 assertions**、PHPCS **153 文件 0 违规**、PHP lint 121 文件 0 失败、JS 4 文件 0 失败；WP 7.1.5 + SQLite 实测开关切换生效、zh_CN 文案命中；干净包（125 文件 / 592,329 字节）Plugin Check **0 ERROR / 0 WARNING**；中英文档与语言包、`CHANGELOG`、`readme.txt` 同步至 2.0.1 |
 | 2026-12-11 09:32 +0800 | 2.0.0 | README 重构：`README.md` / `README.en.md` 改为「问题 → 能力 → 验证」结构，新增「为什么选择」对照表、8 页签字段数速览、升级与迁移、本地校验命令与结构化 AI 事实块；修正登录能力入口归属（验证码/登录页定制 → 登录，失败锁定 → 访问控制，两步验证开关 → 安全），徽章补 WordPress 5.0–7.2 与 Stars；`llms.txt` 补设置页签与 2.0.0 迁移事实，`docs/SEO-GEO.md` 同步 README 章节清单与准确性说明；`php tools/version-sync.php` 只读校验通过，纯文档变更不提升插件版本，未完成项维持 **6 项** |
 | 2026-12-10 13:40 +0800 | 2.0.0 | WordPress.org 合规复检与修复：2.0.0 干净包实测 **1 ERROR / 1 WARNING**（迁移层 `rename()` 丢失就地忽略、`wpca_update_settings` 兼容桥缺忽略注释），补回带理由的 `phpcs:ignore` 后 `wp plugin check` 回到 **0 ERROR / 0 WARNING**（125 文件 / 884 KB 包，WP 7.1.5 + Plugin Check 2.2.0）；`Tested up to` 由 7.1 升至 **7.2**（新建 WP 7.2 + SQLite 站点实测安装、启用、设置读取 8 组与设置页渲染 10.9 KB，无插件自身告警）；同步 `docs/插件提交规范.md` §3/§5.1/§5.2/§5.3 与 `.github/workflows/ci.yml` 注释；`Contributors` 仍为无账号的 `tanox`，继续挂在 WPORG-001 前置；未完成项维持 **6 项** |
 | 2026-12-10 13:31 +0800 | 2.0.0 | 任务清单状态复核：按状态字段筛出已完成 0 项并迁移 0 项；对 6 项未完成任务逐项重评，优先级 P1×3 / P2×3 不变，VERIFY-005 / TASK-DOC-012A 覆盖率缺口实测 **1623 statements**（1201/4033 → 需 2824），WPORG-001 / VERIFY-006 / VERIFY-008 / B-T015 维持外部阻塞；本次更新时间同步至 13:31，纯文档复核不提升版本 |

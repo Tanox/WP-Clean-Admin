@@ -1,6 +1,6 @@
 # MEMORY.md — WPCleanAdmin 项目长期记忆
 
-> **整理日期**：2026-12-10　|　**适用基线**：2.0.0
+> **整理日期**：2026-12-11　|　**适用基线**：2.0.1
 > **用途**：跨会话快速检索架构、决策、限制与待办。标注「已证实」的条目均有代码 / 提交 / CI 旁证；历史日期文件仅作过程记录，不作为当前事实依据。
 > **权威来源**：开发规范 [`.github/CONTRIBUTING.md`](../../.github/CONTRIBUTING.md)；版本唯一源根 [`VERSION`](../../VERSION)；版本历史 [`CHANGELOG.md`](../../CHANGELOG.md)；未完成任务唯一来源 [`docs/tasks.md`](../../docs/tasks.md)。
 
@@ -31,17 +31,18 @@
 | 默认设置单一来源 | `wpak_default_settings()` + `wpak_merge_settings()` 递归深合并 | 2026-12-02 / 1.9.19 | 已证实（代码 + 单测） |
 | OPT-001 单一数据源 | 菜单定制读写统一到 `wpak_menu_customizer_settings`，5 个 AJAX action，旧键幂等迁移 | 2026-11-25 → 1.10.3 | 已证实（CI 全绿） |
 | OPT-002 响应契约 | 统一 `Response` DTO，`wp_json_encode()` 降级兜底 | 2026-11-25 / 1.9.18 | 已证实（代码 + CI） |
-| 质量门禁策略 | PHPCS 与 Plugin Check 转阻塞；2.0.0 实测 PHPCS 151 文件 0 违规、Plugin Check 0 发现；覆盖率 29.78% 低于 70%、非阻塞 | 2026-12-10 / 2.0.0 | 已证实（本地 + CI 口径） |
+| 质量门禁策略 | PHPCS 与 Plugin Check 转阻塞；2.0.1 实测 PHPCS 153 文件 0 违规、PHPUnit 115 tests、Plugin Check 干净包 0 发现；覆盖率上次 29.78%，2.0.1 未复跑 | 2026-12-11 / 2.0.1 | 已证实（本地 + CI 口径） |
 | 1.11.0 八 Tab 重排 | 新增 Access / Login，32 字段存储键不变；VERIFY-010 完成 1440px / 390px 复验 | 2026-12-09 / 1.11.0 | 已证实（真机） |
 | 1.11.1 合规整改 | 更名 `Admin Clean Kit` / `admin-clean-kit`；删除外部二维码 URL、健康通知收敛、Plugin Check 清零；删除 `prototype/` | 2026-12-09 / 1.11.1 | 已证实（变更记录） |
 | 1.11.2 再次更名 | 更名 `Admin Kit Chan` / `admin-kit-chan`，语言包重编译，真实 WP 冒烟通过 | 2026-12-10 / 1.11.2 | 已证实（变更记录） |
+| 2.0.1 审核口径修复 | 后台小部件新增「显示仪表盘小部件」开关（关闭后不再注册）、登录锁定新增 `wpak_client_ip` 过滤器且只接受合法 IP、`Contributors` 改为 `sutchan`（账号仍未注册） | 2026-12-11 / 2.0.1 | 已证实（真机 + Plugin Check 0/0） |
 | 版本源 | 根 `VERSION` 唯一人工编辑入口；插件头 `Version:`、`WPAK_VERSION`、`readme.txt`、`@version`、文档基线均为派生声明；`php tools/version-sync.php --write` 同步，只读校验阻断 CI | 2026-12-03 → 2.0.0 | 权威规范 |
 
 ## 3. 关键事实速查（时效敏感）
 
 | 事实 | 当前值 | 核实时效 | 来源 |
 |------|--------|----------|------|
-| 插件版本 | **2.0.0** | 2026-12-10 | 根 `VERSION` |
+| 插件版本 | **2.0.1** | 2026-12-11 | 根 `VERSION` |
 | 最新已知提交 | `4ac0cc5`（docs: 同步文档中的验证基线至 2.0.0） | 2026-12-10 | `git rev-parse --short HEAD` |
 | 验证基线 | PHPUnit **109 tests / 435 assertions**；PHPCS **151 文件 0 违规**；PHP lint **155 文件 0 失败**；JS **6 文件 0 失败**；Plugin Check **0 发现** | 2026-12-10 | `CHANGELOG.md` 2.0.0 / `docs/tasks.md` |
 | 覆盖率 | **29.78%（1201/4033 statements）**，非阻塞，阈值 70% | 2026-12-10 | `docs/tasks.md` |
