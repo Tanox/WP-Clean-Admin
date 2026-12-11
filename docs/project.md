@@ -1,6 +1,6 @@
 # 项目上下文
 
-> **适用基线**：2.0.0　|　**更新日期**：2026-12-10
+> **适用基线**：2.0.0　|　**更新日期**：2026-12-11
 > 本文为原 OpenSpec 需求/设计层的项目上下文（已并入 docs）。**开发规范（编码风格、命名、目录、提交、分支、审查）以 `.github/CONTRIBUTING.md` 为唯一权威来源（原根 `CONTRIBUTING.md` 已删除）；版本变更历史以根 `CHANGELOG.md` 为准**；两者与本文冲突时以权威来源为准。
 > 架构定论：`WPCleanAdmin\Modules\*` 为运行期唯一权威体系，根 `includes/` legacy 类已归档至 `archive/`（只读）。
 
@@ -96,6 +96,8 @@ AdminKitChan/
 ```
 docs/
 ├── project.md              # 项目约定
+├── tasks.md                # 当前未完成任务
+├── tasks-done.md           # 已完成任务与历史进度日志归档
 ├── specs/                  # 当前规范 - 已构建的内容
 │   └── [capability]/       # 单个聚焦功能
 │       ├── spec.md         # 需求和场景

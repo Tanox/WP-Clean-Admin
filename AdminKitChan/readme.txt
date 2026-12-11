@@ -14,10 +14,10 @@ A comprehensive WordPress admin cleanup and optimization plugin.
 
 Admin Kit Chan helps you keep your WordPress dashboard fast, clean and secure:
 
-* Clean up redundant admin menus and features.
-* Optimize admin loading performance (scripts, styles, embeds, REST restrictions).
-* Enhance backend security (login hardening, captcha, two-factor authentication).
-* Flexible menu customization and user role/permission management.
+* Clean up redundant admin menu items, admin bar nodes and dashboard widgets.
+* Reduce front-end script overhead (emoji, oEmbed, Heartbeat) with opt-in toggles.
+* Harden the backend: login CAPTCHA, failed-attempt lockout, TOTP two-factor, XML-RPC and REST API restrictions.
+* Reorder or hide admin menus, and restrict admin pages and privileged capabilities by role.
 * Read-only dashboard statistics for database size, transients and orphaned metadata.
 * Diagnostics panel with six site-health checks and severity filtering.
 * Developer-friendly extension API.
@@ -31,7 +31,7 @@ https://github.com/sutchan/Admin-Kit-Chan
 
 1. Upload the `admin-kit-chan` folder to the `/wp-content/plugins/` directory.
 2. Activate "Admin Kit Chan" through the "Plugins" menu in WordPress.
-3. Configure the plugin from the "Admin Kit Chan" settings page.
+3. Open Settings > Clean Admin (Chinese UI: 设置 > 后台优化) and enable the options you need.
 
 == Frequently Asked Questions ==
 

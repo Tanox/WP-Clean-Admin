@@ -1,6 +1,6 @@
 # Admin Kit Chan AI 助手指令
 
-> **适用基线**：2.0.0　|　**更新日期**：2026-12-10
+> **适用基线**：2.0.0　|　**更新日期**：2026-12-11
 > 本文档为 AI 助手提供工作指南与目录边界。**编码风格、命名约定、提交格式、分支管理、代码审查、测试与版本管理的完整规范以 [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) 为唯一权威来源**；本文不重复其条文。
 
 ## 1. 何时参考本文件
@@ -51,7 +51,7 @@ Admin Kit Chan 是 WordPress 后台清理与优化插件，当前版本 **2.0.0*
 ```
 docs/
 ├── README.md              # 文档入口与编写元规范（§6 为规范/提案流程）
-├── tasks.md / tasks-done.md # 当前任务 / 已归档任务
+├── tasks.md / tasks-done.md # 当前任务 / 已完成任务与历史进度日志归档
 ├── project.md             # 原 OpenSpec 项目上下文（1.9.17 历史快照）
 ├── spec-config.yaml       # 原 OpenSpec 工具配置
 ├── spec-changelog.md      # 规范文档自身变更记录（已停更）

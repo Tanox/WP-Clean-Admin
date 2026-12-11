@@ -1,6 +1,6 @@
 # Admin Kit Chan 开发任务清单（进行中）
 
-> **适用基线**：2.0.0　|　**本次更新时间**：2026-12-10 13:31 +08:00　|　**维护**：Tanox
+> **适用基线**：2.0.0　|　**本次更新时间**：2026-12-11 17:18 +08:00　|　**维护**：Tanox
 > 本文仅保留**进行中 / 待办 / 阻塞**任务；已完成任务归档至 [`tasks-done.md`](tasks-done.md)。
 > 代码治理拆分规则、文档格式与版本同步流程见 [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) §4.5 / §9 与 [`版本管理规范.md`](版本管理规范.md)，术语见 §10，文档索引见 [`docs/README.md`](README.md)。
 
@@ -29,7 +29,7 @@
 |------|------|-------------------|--------|------|--------|--------------|
 | VERIFY-005 | 验证 | 工具链实跑：2.0.0 基线 JS 语法 **6 文件 0 失败**、PHP lint **155 文件 0 失败**、PHPUnit **109 tests / 435 assertions**、PHPCS **151 文件 0 违规**均已实证通过；**剩余仅覆盖率**：29.78%（1201/4033 statements）低于 70% 阈值、为非阻塞基线，须补测并重新出具覆盖率报告后转阻塞门禁（重评：原 P0 降为 P1，工具链部分已闭环，与 TASK-DOC-012A 同源；本次重评 2026-12-10 13:31：缺口 **1623 statements**，P1 维持） | P1 | 进行中（仅余覆盖率；待补测 1623 statements） | Tanox / CI | 2026-12-28 |
 | TASK-DOC-012A | 优化 | 覆盖率门禁转阻塞：本地 Xdebug 实证 **29.78%（1201/4033 statements）**，阈值 70%；须新增测试覆盖后再移除 `continue-on-error`（重评：覆盖率较 1.10.7 基线 22.79% 提升 6.74 个百分点；本次重评 2026-12-10 13:31：距阈值仍缺 **1623 statements**，P1 维持） | P1 | 阻塞（覆盖率不足；缺口 1623 statements） | Tanox / CI | 2026-12-21 |
-| WPORG-001 | 发布 | WordPress.org 首次提交与审核：Plugin Check 已于 2026-12-09 清零至 **0 发现**，插件已更名为 `Admin Kit Chan` / `admin-kit-chan`（见 [`插件提交规范.md`](插件提交规范.md) §4 / §5.2）；**剩余前置**：注册 WordPress.org 账号并把 `Contributors` 改为该账号（现填 `tanox` 无对应账号）、准备 banner/icon/screenshot 素材、提交 zip 并通过审核；审核通过后配置 secrets `SVN_USERNAME` / `SVN_PASSWORD` 与仓库变量 `WPORG_ENABLED=true`（当前 API 未收录、SVN 404）（本次重评 2026-12-10 13:31：三项前置均未在本次复核中解除，P1 维持） | P1 | 阻塞（待账号/素材/官方审核） | Tanox | 2026-12-31 |
+| WPORG-001 | 发布 | WordPress.org 首次提交与审核：Plugin Check 已于 2026-12-09 清零至 **0 发现**，插件已更名为 `Admin Kit Chan` / `admin-kit-chan`（见 [`插件提交规范.md`](插件提交规范.md) §4 / §5.2）；**剩余前置**：注册 WordPress.org 账号并把 `Contributors` 改为该账号（现填 `tanox` 无对应账号）、准备 banner/icon/screenshot 素材、提交 zip 并通过审核；审核通过后配置 secrets `SVN_USERNAME` / `SVN_PASSWORD` 与仓库变量 `WPORG_ENABLED=true`（当前 API 未收录、SVN 404）（本次重评 2026-12-10 13:31：三项前置均未在本次复核中解除，P1 维持；2026-12-11 官方 Readme Validator 实测 **0 error / 1 warning / 2 notes**：`tanox` 账号 404、无截图、无 donate 链接） | P1 | 阻塞（待账号/素材/官方审核） | Tanox | 2026-12-31 |
 | VERIFY-006 | 验证 | 多站点逐站配置与卸载残留复核；需 WordPress 多站点环境（本次重评 2026-12-10 13:31：环境仍不具备，维持 P2） | P2 | 阻塞（缺 WP 多站点） | Tanox | 2027-01-15 |
 | VERIFY-008 | 验证 | 大表站点压测：缓存清理耗时、仪表盘首屏时间实测基线；需大表 WordPress 环境（本次重评 2026-12-10 13:31：环境仍不具备，维持 P2） | P2 | 阻塞（缺 WP 大表环境） | Tanox | 2027-01-15 |
 | B-T015 | 文档 | 视频教程 EP1–EP5 录制与剪辑（脚本与分镜已交付，见 [`video-tutorial.md`](video-tutorial.md)；本次重评 2026-12-10 13:31：录制资源未就位，维持 P2） | P2 | 阻塞（待录制资源） | 待指派 | 2027-01-31 |

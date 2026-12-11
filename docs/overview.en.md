@@ -1,6 +1,6 @@
 # Admin Kit Chan Project Overview (English)
 
-> **Applies to**: 2.0.0  |  **Last updated**: 2026-12-10  |  **Status**: Current document
+> **Applies to**: 2.0.0  |  **Last updated**: 2026-12-11  |  **Status**: Current document
 > Authoritative standards: [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) (the former root `CONTRIBUTING.md` has been removed); version history: [`CHANGELOG.md`](../CHANGELOG.md); documentation index: [`docs/README.md`](README.md). This document describes only what the current code actually implements; forward-looking material lives in [`优化建议.md`](优化建议.md). The version comes solely from the root `VERSION`; documentation-only changes go to `CHANGELOG.md [Unreleased]` without a version bump.
 > The Simplified Chinese original is [`项目概述.md`](项目概述.md); when the two diverge, the Chinese original wins.
 
@@ -144,9 +144,11 @@ AdminKitChan/
 | [`faq-troubleshooting.en.md`](faq-troubleshooting.en.md) | FAQ and troubleshooting matrix |
 | [`优化建议.md`](优化建议.md) | Evaluation conclusions, implementation plans and priorities |
 | [`tasks.md`](tasks.md) | Unfinished items, pending verifications and planned work |
+| [`tasks-done.md`](tasks-done.md) | Archive of completed tasks and historical progress logs |
 
 | Document version | Applies to plugin version | Date | Maintainer | Summary |
 |------------------|---------------------------|------|------------|---------|
+| 1.3 | 2.0.0 | 2026-12-11 | Tanox | Registered `tasks-done.md` as the archive for completed tasks and historical progress logs (documentation-only, no version bump) |
 | 1.2 | 1.11.2 | 2026-12-10 | Tanox | Synced to the 1.11.2 baseline (Admin Kit Chan / admin-kit-chan, 108/431, 147/0, 151/0, Plugin Check 0 findings); documentation-only, no version bump |
 | 1.1 | 1.10.7 | 2026-12-09 | Tanox | Point the standard to `.github/CONTRIBUTING.md`; sync Core::init direct assembly, 6 tabs / 32 fields / 5 AJAX / 6 diagnostics, no DB backup and no CSP, GD/2FA meta behavior and the 1.10.7 verification baseline (documentation-only, no bump) |
 | 1.0 | 1.9.18 | 2026-11-25 | Tanox | English mirror of `项目概述.md`: background, goals, technology stack, architecture and directory tour |

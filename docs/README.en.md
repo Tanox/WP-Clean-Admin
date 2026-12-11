@@ -1,6 +1,6 @@
 # Documentation Index and Writing Conventions (English)
 
-> **Applies to**: 2.0.0  |  **Last updated**: 2026-12-10  |  **Status**: Meta standard
+> **Applies to**: 2.0.0  |  **Last updated**: 2026-12-11  |  **Status**: Meta standard
 > This is the English mirror of [`README.md`](README.md), the index and metadata standard for the `docs/` directory. Development standards (coding, naming, commits, branching, review) live **solely** in [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md); this document does not duplicate them. The former root `CONTRIBUTING.md` has been removed and must not be restored or referenced.
 > Every current document carries a table of contents, an applicable baseline, a status label and a version-control table at the end; historical snapshots are the only exception. The version comes solely from the root `VERSION`; documentation-only changes go to the root `CHANGELOG.md [Unreleased]` and never bump the plugin version.
 > The Simplified Chinese originals remain the **authoritative** source. When the two diverge, the Chinese version wins; English mirrors must be updated in the same change that touches the Chinese original.
@@ -30,7 +30,7 @@
 | `README.md` (this file's Chinese original) | Documentation index, writing format, terminology and status-labeling rules | Meta standard |
 | `README.en.md` (this file) | English mirror of the documentation index | Meta standard (EN, 1 of 8) |
 | `tasks.md` | Active / backlog task list (6 open items) | Unfinished items only |
-| `tasks-done.md` | Archive of completed tasks | Append-only; keeps the main list compact |
+| `tasks-done.md` | Archive of completed tasks and historical progress logs | Append-only; keeps the main list compact |
 | [`项目概述.md`](项目概述.md) / [`overview.en.md`](overview.en.md) | Background, goals, technology stack, architecture design, directory tour | Current (ZH / EN) |
 | [`安装部署指南.md`](安装部署指南.md) / [`installation-guide.en.md`](installation-guide.en.md) | Environment requirements, installation and configuration, multi-environment setups, verification | Current (ZH / EN) |
 | [`功能模块说明.md`](功能模块说明.md) / [`overview-modules.en.md`](overview-modules.en.md) | Per-module core features, business flow diagrams and key logic | Current (ZH / EN) |
@@ -78,7 +78,7 @@
 2. **Language**: Simplified Chinese is primary. English documents use the `<original-name>.en.md` naming convention (e.g. `user-guide.en.md`) and mirror the Chinese original section by section. Technical identifiers (class names, function names, paths, commands) use inline code backticks.
 3. **Path references**: use repository-root-relative paths written as `` `AdminKitChan/includes/autoload.php:46` `` (path:line). Never reference paths that no longer exist.
 4. **Tables**: used for lists, mappings and status comparisons; headers and separator rows must be complete; status values are standardized to `待办` / `进行中` / `已完成` / `阻塞` (todo / in progress / done / blocked).
-5. **Task lists**: use `- [ ]` / `- [x]`; `docs/tasks.md` holds unfinished items only, completed items move to `docs/tasks-done.md`.
+5. **Task lists**: use `- [ ]` / `- [x]`; `docs/tasks.md` holds unfinished items only. Completed items and historical progress logs move to `docs/tasks-done.md`; the main list must not retain a historical progress-log section.
 6. **Code blocks**: must declare a language (`php`, `bash`, `json`, `text`); commands run at the repository root by default, and must state `cd AdminKitChan` explicitly when they need to run inside `AdminKitChan/`.
 7. **OPENSPEC markers are retired**: the former `openspec/` directory has been merged into `docs/`; all documents follow this format section and **must not** use `<!-- OPENSPEC:START -->` / `<!-- OPENSPEC:END -->`.
 8. **File naming**: dated snapshots use `name_YYYYMMDD.md`; stable documents use fixed names. Historical files keep their original names and are never renamed.
@@ -120,7 +120,7 @@ After changing code, check whether documentation needs syncing using the table b
 | Version bump | Edit only the root `VERSION`, then run `php tools/version-sync.php --write`; derived plugin header / `WPAK_VERSION`, `readme.txt`, `README.md`/`README.en.md`, language file headers, `@version` and governance-document baselines are synced automatically. Add a version section to `CHANGELOG.md` manually. Documentation-only changes do not bump the version. See [`版本管理规范.md`](版本管理规范.md) |
 | Directory layout change | `.github/CONTRIBUTING.md` §2, `DEVELOPMENT.md`, `AGENTS.md` §2, this file §1, `AdminKitChan/includes/modules/README.md` |
 | New or changed public API | `CHANGELOG.md`, the matching `docs/specs/<feature>/spec.md` |
-| Completed governance split | `docs/tasks.md` (move out) → `docs/tasks-done.md` (archive), `CHANGELOG.md` |
+| Completed governance split | `docs/tasks.md` (move out) → `docs/tasks-done.md` (archive). Completed tasks and historical progress logs follow the same path; update `CHANGELOG.md` |
 | CI / branching policy change | `.github/workflows/ci.yml`, `.github/CONTRIBUTING.md` §6/§7, `docs/tasks.md` |
 | New or changed English mirror | The matching `.en.md` file of the Chinese original (including the "applicable baseline" header and the trailing version-control table); when adding a Chinese document, register the English mirror status in this file §1.2 |
 
@@ -181,6 +181,7 @@ After changing code, check whether documentation needs syncing using the table b
 
 | Document version | Applies to plugin version | Date | Maintainer | Summary |
 |------------------|---------------------------|------|------------|---------|
+| 1.6 | 2.0.0 | 2026-12-11 | Tanox | Clarified that `tasks-done.md` archives both completed tasks and historical progress logs, and that the main list must not retain a historical progress-log section (documentation-only, no version bump) |
 | 1.5 | 2.0.0 | 2026-12-10 | Tanox | `插件提交规范.md`（Plugin Submission Guidelines）raised to 1.5: restored the inline ignores for the migration-layer `rename()` and the `wpca_update_settings` compatibility bridge, bringing the packaged plugin back to 0 ERROR / 0 WARNING; `Tested up to` raised to 7.2 after testing; documentation-only, no version bump |
 | 1.4 | 1.11.2 | 2026-12-10 | Tanox | Synced to the 2.0.0 baseline (Admin Kit Chan / admin-kit-chan, 108/431, 147/0, 151/0, Plugin Check 0 findings); documentation-only, no version bump |
 | 1.3 | 1.10.7 | 2026-12-09 | Tanox | Authoritative standard changed to `.github/CONTRIBUTING.md` (root copy deleted); de-duplicated the document map, registered all 8 English mirrors and the version/temporary-file spec rows, and synced the 1.10.7 verification baseline (documentation-only, no version bump) |
