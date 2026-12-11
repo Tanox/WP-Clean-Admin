@@ -51,6 +51,8 @@
 | Wiki 内容源 | `docs/wiki/` 提供 Home、Installation、Configuration、FAQ、Troubleshooting 与发布说明 | 本地文件 |
 | 社区健康文件 | 历史快照：2026-12-07 同步到 1.10.1；当前已同步到 2.0.0，`.github/SECURITY.md` 支持表为 1.11.x | `git diff` / `.github/` 文件头 |
 
+> **2026-12-11 复核**：README 重构后仍为 16 个二级章节（目录、项目简介、为什么选择 Admin Kit Chan、项目速览、核心功能、安装、快速上手、使用示例、升级与迁移、兼容性与边界、FAQ、开发者文档、安全与隐私、链接、许可证、AI 摘要）。本次修正登录能力入口归属（验证码与登录页定制在「登录」，失败锁定在「访问控制」，两步验证开关在「安全」），补充设置页签字段表、2.0.0 升级迁移说明与本地校验命令，并把单段 AI 摘要改为结构化事实块；`README_SECTIONS` 与 `README_KEYWORDS` 检查项全部保留。
+
 ## 4. 仓库名称决策
 
 2026-12-10 前，仓库名称为 `WP-Clean-Admin`（旧插件 brand 的遗留），本方案当时选择不改名。插件更名为 Admin Kit Chan（slug `admin-kit-chan`）后，仓库名与品牌、slug、Composer 包名、CI 打包目录不一致的问题必须收口，因此执行了改名：
@@ -205,3 +207,4 @@ GitHub 没有公开 social preview 上传 API。需打开 `https://github.com/su
 | `docs/SEO-GEO.md` | 1.10.7 | 复核当前版本基线、中文显示名与社区规范入口；1.10.1 行为历史快照 |
 | `docs/SEO-GEO.md` | 1.11.2 | 同步 Admin Kit Chan / admin-kit-chan 与 1.11.2 验证基线；1.10.7 及更早为历史快照 |
 | `docs/SEO-GEO.md` | 1.11.2 | 记录 GitHub 仓库改名 `Admin-Kit-Chan`、About/Homepage/Topics 更新与仓库内链接同步 |
+| `README.md` / `README.en.md` | 2.0.0 | 2026-12-11 重构为「问题 → 能力 → 验证」结构：新增「为什么选择」、设置页签字段表、升级与迁移、可复制的本地校验命令与结构化 AI 事实块；修正登录能力入口归属 |

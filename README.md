@@ -5,39 +5,59 @@
 **版本 2.0.0**
 
 [![Version](https://img.shields.io/github/v/release/sutchan/Admin-Kit-Chan?label=version&sort=semver)](https://github.com/sutchan/Admin-Kit-Chan/releases)
-[![License](https://img.shields.io/github/license/sutchan/Admin-Kit-Chan)](LICENSE)
-[![WordPress](https://img.shields.io/badge/WordPress-5.0%2B-21759b)](https://wordpress.org/)
-[![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4)](https://www.php.net/)
 [![CI](https://github.com/sutchan/Admin-Kit-Chan/actions/workflows/ci.yml/badge.svg)](https://github.com/sutchan/Admin-Kit-Chan/actions/workflows/ci.yml)
+[![WordPress](https://img.shields.io/badge/WordPress-5.0%E2%80%937.2-21759b)](https://wordpress.org/)
+[![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4)](https://www.php.net/)
+[![License](https://img.shields.io/github/license/sutchan/Admin-Kit-Chan)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/sutchan/Admin-Kit-Chan?label=stars)](https://github.com/sutchan/Admin-Kit-Chan/stargazers)
 
 <p align="center">
   <img src="assets/readme-banner.svg" alt="Admin Kit Chan — WordPress 后台清理与优化插件横幅" width="100%">
 </p>
 
-开发规范见 [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md)，文档索引见 [`docs/README.md`](docs/README.md)，变更记录见 [`CHANGELOG.md`](CHANGELOG.md)。
+[文档索引](docs/README.md) ｜ [开发规范](.github/CONTRIBUTING.md) ｜ [变更记录](CHANGELOG.md) ｜ [问题反馈](https://github.com/sutchan/Admin-Kit-Chan/issues)
 
 ## 目录
 
 - [项目简介](#项目简介)
+- [为什么选择 Admin Kit Chan](#为什么选择-admin-kit-chan)
 - [项目速览](#项目速览)
 - [核心功能](#核心功能)
 - [安装](#安装)
 - [快速上手](#快速上手)
 - [使用示例](#使用示例)
+- [升级与迁移](#升级与迁移)
 - [兼容性与边界](#兼容性与边界)
 - [常见问题](#常见问题)
 - [开发者文档](#开发者文档)
 - [安全与隐私](#安全与隐私)
 - [相关链接](#相关链接)
 - [许可证](#许可证)
-- [设计系统](#设计系统)
-- [更新日志](#更新日志)
+- [给搜索引擎与 AI 的摘要](#给搜索引擎与-ai-的摘要)
 
 ## 项目简介
 
-后台优化（Admin Kit Chan）是一个开源的 WordPress 后台管理插件，主要解决后台菜单杂乱、默认组件过多、登录入口缺乏防护、站点健康状态不透明等问题。它面向内容创作者、站长、设计师和开发者，在不修改 WordPress 核心文件的前提下，通过插件设置和 WordPress 钩子完成后台清理、菜单管理、性能选项、安全加固与站点诊断。
+Admin Kit Chan（中文名「后台优化」，slug `admin-kit-chan`）是一个 GPL-2.0-or-later 开源的 WordPress 后台治理插件。它把站长每天都要面对的几件事收进同一个设置页：后台菜单太杂、默认组件太多、登录入口缺少防护、站点健康状态不透明。
 
-插件采用「按需开启」的设计：所有功能默认保持保守，只有明确勾选的选项才会改变后台或前台行为。设置保存在 WordPress 选项中，卸载插件时会按 `uninstall.php` 的清单清理插件数据。
+插件不修改 WordPress 核心文件，全部通过设置和官方钩子实现；所有能力默认保守，只有明确开启的选项才会改变后台或前台行为。
+
+适合需要给客户交付干净后台的开发者与建站服务商、希望减少后台干扰的内容团队，以及需要基础安全与诊断能力的单站点站长。
+
+## 为什么选择 Admin Kit Chan
+
+| 常见问题 | 插件做法 |
+|----------|----------|
+| 后台菜单被插件塞满，客户找不到常用入口 | 菜单页签支持顶级菜单与子菜单排序、按需显示隐藏；「设置」和插件入口受保护，不会把自己藏起来 |
+| 交付站点后仍看到大量默认组件 | 一次清理管理工具栏节点、仪表盘小工具与欢迎面板、WordPress 标志、前台工具栏 |
+| 想关掉表情符号 / oEmbed / Heartbeat 却要写代码 | 三个开关加内置缓存层，全部在设置页完成 |
+| 登录入口没有验证码、失败锁定或两步验证 | 图形验证码、失败尝试锁定（IP + 用户名）、TOTP 两步验证 |
+| 环境出问题才发现版本或配置不达标 | 六项健康规则、严重级别过滤、12 小时缓存的诊断报告 |
+
+三条设计原则：
+
+- **按需开启**：默认值保守，不替站点做决定。
+- **可撤销**：不写核心文件，卸载时按 `uninstall.php` 清单清理插件数据。
+- **不打扰**：运行期不发送 CSP、不收集遥测、不加载外部资源。
 
 ## 项目速览
 
@@ -48,6 +68,7 @@
 | 当前版本 | 2.0.0 |
 | 许可证 | GPL-2.0-or-later |
 | 最低环境 | WordPress 5.0+、PHP 7.4+、MySQL 5.6+ |
+| 测试环境 | WordPress 7.2、PHP 8.3（本地门禁） |
 | 文本域 | `admin-kit-chan` |
 | 界面语言 | 简体中文、English |
 | 代码命名空间 | `WPCleanAdmin\Modules\*` |
@@ -57,22 +78,45 @@
 
 ## 核心功能
 
+八项能力分四组，入口统一在 **设置 > 后台优化**（英文 Settings > Clean Admin），需要 `manage_options` 权限。
+
+### 后台与菜单
+
 | 能力 | 具体内容 | 入口 |
 |------|----------|------|
-| 后台菜单管理 | 拖拽排序顶级菜单、调整上下顺序、显示或隐藏顶级菜单与子菜单；设置页和插件自身入口受保护，避免把自己隐藏 | 设置 > 后台优化 > 菜单 |
-| 后台清理 | 清理管理工具栏节点、移除默认仪表盘小工具与欢迎面板、隐藏 WordPress 标志、隐藏前台管理工具栏 | 设置 > 后台优化 > 清理 |
-| 性能选项 | 禁用 WordPress 表情符号脚本、oEmbed 前端脚本与发现链接、Heartbeat API 轮询；提供内置 API/文件缓存层与缓存时长 | 设置 > 后台优化 > 性能 |
-| 安全加固 | 隐藏 WordPress 版本号、禁用 XML-RPC、限制匿名 REST API 请求、按权限限制后台访问、限制指定后台页面 | 设置 > 后台优化 > 安全 |
-| 登录防护 | 登录页图形验证码、失败尝试锁定、TOTP 两步验证、登录 Logo/背景/页脚/标题与 body class 定制 | 设置 > 后台优化 > 安全 |
-| 站点诊断 | 检查 `php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open` 六项健康规则；报告以 `wpak_health_report` transient 缓存 12 小时，支持严重级别过滤与后台提示 | 设置 > 后台优化 > 诊断 |
+| 后台菜单管理 | 拖拽调整顶级菜单顺序与子菜单位置，按需显示或隐藏顶级菜单与子菜单；设置页和插件自身入口受保护 | 菜单 |
+| 后台清理 | 清理管理工具栏节点、移除默认仪表盘小工具与欢迎面板、隐藏 WordPress 标志、隐藏前台管理工具栏 | 清理 |
 | 仪表盘概览 | 只读展示数据库体积、transients 数量、孤立 postmeta 与孤立 termmeta 数量 | WordPress 仪表盘 |
-| 多语言 | 提供简体中文与英文语言包，遵循 WordPress i18n 规范 | 全站 |
+
+### 性能
+
+| 能力 | 具体内容 | 入口 |
+|------|----------|------|
+| 前端脚本精简 | 禁用表情符号脚本、oEmbed 前端脚本与发现链接、Heartbeat API 轮询 | 性能 |
+| 内置缓存 | API 与文件缓存层，缓存时长可设 60–86400 秒（默认 3600） | 性能 |
+
+### 安全、访问与登录
+
+| 能力 | 具体内容 | 入口 |
+|------|----------|------|
+| 访问控制 | 无 `manage_options` 用户跳离后台、按 slug 限制指定后台页面、回收插件/主题/导入导出能力、登录失败锁定（默认 5 次，窗口 300 秒） | 访问控制 |
+| 安全加固 | 隐藏 WordPress 版本号、禁用 XML-RPC、匿名 REST 请求返回 403、TOTP 两步验证开关 | 安全 |
+| 登录页定制与验证码 | 图形验证码（依赖 GD）、Logo / 背景 / 页头链接与标题 / 页脚内容 / body class | 登录 |
+
+### 诊断与本地化
+
+| 能力 | 具体内容 | 入口 |
+|------|----------|------|
+| 站点诊断 | 检查 `php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open` 六项规则；报告以 `wpak_health_report` transient 缓存 12 小时，支持严重级别过滤与后台提示 | 诊断 |
+| 多语言 | 简体中文与英文语言包，遵循 WordPress i18n 规范 | 全站 |
 
 <p align="center">
   <img src="assets/features.svg" alt="Admin Kit Chan 核心功能" width="100%">
 </p>
 
 ## 安装
+
+环境要求：WordPress 5.0+、PHP 7.4+、MySQL 5.6+；已在 WordPress 7.2 上完成安装、启用与设置页渲染验证。
 
 ### 方式一：后台上传安装包
 
@@ -82,13 +126,7 @@
 
 ### 方式二：手动上传
 
-将解压后的 `admin-kit-chan/` 目录放入：
-
-```text
-wp-content/plugins/admin-kit-chan/
-```
-
-然后在「插件」页面启用。
+将解压后的 `admin-kit-chan/` 目录放入 `wp-content/plugins/admin-kit-chan/`，然后在「插件」页面启用。
 
 ### 方式三：WP-CLI
 
@@ -100,12 +138,26 @@ wp plugin install admin-kit-chan.zip --activate
 
 ## 快速上手
 
-1. 进入 **设置 > 后台优化**，先浏览「常规」页签确认日志级别。
+1. 进入 **设置 > 后台优化**，先在「常规」页签确认日志级别。
 2. 打开「菜单」页签，拖拽调整后台菜单顺序，取消勾选需要隐藏的菜单。
 3. 按需开启「清理」「性能」「访问控制」「安全」「登录」「诊断」页签中的选项，点击「保存更改」。
 4. 打开 WordPress 仪表盘，查看数据库体积、transients 与孤立元数据概览。
+5. 如需验证码或两步验证，先在配置页开启，再到用户资料页确认两步验证状态。
 
-设置页共 8 个页签：`general`（常规）、`menu`（菜单）、`cleanup`（清理）、`performance`（性能）、`access`（访问控制）、`security`（安全）、`login`（登录）、`diagnostics`（诊断）。其中 `general`、`cleanup`、`performance`、`access`、`security`、`login`、`diagnostics` 对应 7 个 settings section，Menu 由菜单定制器独立渲染；当前共 32 个设置字段。字段存储键未变，Tab 重排不影响已有配置。
+### 设置页签一览
+
+| 页签 | 主要设置 | 字段数 |
+|------|----------|--------|
+| `general` 常规 | 日志级别 | 1 |
+| `menu` 菜单 | 菜单排序与显示隐藏（独立渲染，不走 settings section） | — |
+| `cleanup` 清理 | 管理工具栏、仪表盘、WP 标志、前台工具栏 | 4 |
+| `performance` 性能 | 表情符号、oEmbed、Heartbeat、缓存开关与时长 | 5 |
+| `access` 访问控制 | 后台访问、指定页面、特权功能、登录失败锁定 | 7 |
+| `security` 安全 | 版本号、XML-RPC、REST API、两步验证 | 4 |
+| `login` 登录 | 验证码与登录页 Logo / 背景 / 页头 / 页脚 / body class | 7 |
+| `diagnostics` 诊断 | 开关、自动运行、警告提示、严重级别 | 4 |
+
+共 8 个页签、7 个 settings section、32 个设置字段。字段存储键在 2.0.0 中统一为 `wpak_*`，升级时自动迁移，页签重排不影响已有配置。
 
 ## 使用示例
 
@@ -113,13 +165,21 @@ wp plugin install admin-kit-chan.zip --activate
 
 进入 **设置 > 后台优化 > 菜单**：
 
-- 将「文章」「媒体」「页面」拖到常用位置。
+- 将「文章」「媒体」「页面」拖到常用位置，子菜单可单独调整顺序。
 - 取消勾选不需要的顶级菜单或子菜单。
 - 「设置」和「后台优化」为受保护项，无法被隐藏，避免误操作后无法进入配置页。
 
-### 示例 2：限制后台访问
+### 示例 2：登录防护
 
-进入 **设置 > 后台优化 > 安全**：
+登录相关能力分布在两个页签，按需组合：
+
+- **登录** 页签：开启「登录验证码」；填写 Logo、背景、页头链接、页脚内容与 body class 定制登录页。服务器缺少 GD 扩展时验证码不会显示，也不会强制校验。
+- **访问控制** 页签：开启「限制登录尝试」，设置最大尝试次数（默认 5，范围 1–20）与锁定时长（默认 300 秒，范围 60–86400）。
+- **安全** 页签：开启「两步验证」，再到用户资料页完成 TOTP 绑定。
+
+### 示例 3：限制后台访问
+
+进入 **设置 > 后台优化 > 访问控制**：
 
 - 开启「限制后台访问」，将没有 `manage_options` 权限的用户重定向到前台。
 - 如需只限制部分页面，开启「限制指定页面」，并按行填写页面 slug，例如：
@@ -129,7 +189,7 @@ tools.php
 options-general.php
 ```
 
-### 示例 3：通过过滤器调整设置
+### 示例 4：通过过滤器调整设置
 
 第三方扩展可以在设置入库前干预配置：
 
@@ -145,6 +205,13 @@ add_filter( 'wpak_update_settings', function ( array $settings ): array {
 ```
 
 完整扩展示例见 [`examples/sample-extension.php`](examples/sample-extension.php)。
+
+## 升级与迁移
+
+- **从 1.11.x 升级到 2.0.0**：插件已更名为 Admin Kit Chan，slug 改为 `admin-kit-chan`。升级后会自动执行一次性迁移，把旧 `wpca_*` 选项、用户 meta、transient、缓存与日志目录、cron hook 迁移到 `wpak_*`，旧 `wpca_update_settings` 过滤器保留一版桥接。
+- **升级前请备份数据库**。迁移只执行一次；若站点曾手动改过旧前缀数据，请在测试环境先验证。
+- **自定义代码需要同步**：直接引用 `wpca_*` 函数、常量、钩子或 AJAX action 的代码属于 2.0.0 的破坏性变更范围，需改为 `wpak_*`。
+- 卸载时会同时清理新旧两套前缀的数据与目录，避免迁移未执行时留下孤儿数据。
 
 ## 兼容性与边界
 
@@ -173,9 +240,13 @@ add_filter( 'wpak_update_settings', function ( array $settings ): array {
 
 当前未将多站点网络列为官方测试矩阵。单站点可正常使用；网络启用前请在测试环境验证菜单、权限与登录相关功能。
 
+### 升级到 2.0.0 需要做什么？
+
+正常升级即可，插件会自动迁移旧前缀数据。升级前备份数据库；自定义代码若引用 `wpca_*` 前缀需同步改为 `wpak_*`。详见[升级与迁移](#升级与迁移)。
+
 ### 卸载会删除数据吗？
 
-会。`uninstall.php` 会删除插件选项、临时数据、用户 meta 与插件缓存目录。卸载前请备份数据库。
+会。`uninstall.php` 会删除插件选项、临时数据、用户 meta 与插件缓存目录（新旧前缀同时清理）。卸载前请备份数据库。
 
 ### 是否收集遥测数据？
 
@@ -197,7 +268,22 @@ add_filter( 'wpak_update_settings', function ( array $settings ): array {
 - AI 检索摘要：[`llms.txt`](llms.txt)
 - 引用元数据：[`CITATION.cff`](CITATION.cff)
 
-**2.0.0 验证基线**：PHPUnit **109 tests / 435 assertions**、PHPCS **151 文件 0 违规**、PHP lint **155 文件 0 失败**、JS 语法 **6 文件 0 失败**、Plugin Check **0 发现**；覆盖率 **29.78%（1201/4033，非阻塞）**。版本同步校验路径为 `.github/CONTRIBUTING.md`，`php tools/version-sync.php` 只读校验通过。
+代码结构：`AdminKitChan/includes/modules/` 为运行期唯一权威体系（`core/`、`admin/`、`utilities/`），`includes/ajax/` 放 AJAX 处理器，`archive/` 为只读历史归档、运行期不加载。
+
+本地校验命令（需 PHP 7.4+ 与 Composer）：
+
+```bash
+cd AdminKitChan
+composer install
+composer test     # PHPUnit
+composer phpcs    # WordPress Coding Standards
+
+cd ..
+php tools/version-sync.php          # 只读校验版本一致性
+php tools/version-sync.php --write  # 从 VERSION 写入派生声明
+```
+
+**2.0.0 验证基线**：PHPUnit **109 tests / 435 assertions**、PHPCS **151 文件 0 违规**、PHP lint **155 文件 0 失败**、JS 语法 **6 文件 0 失败**、Plugin Check **0 发现**；覆盖率 **29.78%（1201/4033，非阻塞）**。版本号唯一来源为根目录 `VERSION`，派生声明由 `php tools/version-sync.php` 同步。
 
 ## 安全与隐私
 
@@ -206,7 +292,7 @@ add_filter( 'wpak_update_settings', function ( array $settings ): array {
 - 插件不收集、上传或转售站点数据；诊断与日志均在本地生成。
 - 运行期不发送 Content-Security-Policy（CSP），避免破坏 WordPress 后台内联脚本。
 - 登录验证码依赖 GD；GD 缺失时不注册 `login_form` / `authenticate` 钩子，既不显示也不强制校验。验证码 transient 按 IP + 浏览器指纹隔离；登录失败计数按 IP + 用户名并使用固定窗口 TTL，不因后续失败续期。
-- 两步验证用户 meta 为 `wpak_two_factor_enabled` / `wpak_two_factor_secret`。
+- 两步验证用户 meta 为 `wpak_two_factor_enabled` / `wpak_two_factor_secret`，密钥只保存在本地，不拼入任何外部二维码 URL。
 
 ## 相关链接
 
@@ -224,20 +310,20 @@ add_filter( 'wpak_update_settings', function ( array $settings ): array {
 
 Admin Kit Chan 使用 GPL-2.0-or-later 许可证，详见 [`LICENSE`](LICENSE)。
 
-## 设计系统
-
-设计令牌与组件样式以插件运行时文件为准：
-
-- **设计系统**（`AdminKitChan/assets/css/wpak-components.css`）：shadcn/ui 风格单一令牌来源，含色彩、字体、间距、圆角、阴影、动效令牌与组件库；`wpak-admin.css` 等样式复用同源同名类。
-- **开发规范**：[`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) ｜ **文档索引**：[`docs/README.md`](docs/README.md) ｜ **英文索引**：[`docs/README.en.md`](docs/README.en.md)
-- **规范与提案**：[`docs/specs/`](docs/specs/) — 已并入 docs 的功能规范、变更提案与归档
-
-## 更新日志
-
-查看 [`CHANGELOG.md`](CHANGELOG.md) 了解版本更新历史。
-
 ---
 
-## 给搜索引擎与 AI 的简短摘要
+## 给搜索引擎与 AI 的摘要
 
-Admin Kit Chan（`admin-kit-chan`）是一个 GPL-2.0-or-later 开源的 WordPress 后台清理与优化插件，当前版本 2.0.0，支持 WordPress 5.0+ 与 PHP 7.4+。核心能力包括后台菜单拖拽排序与显示隐藏、管理工具栏与仪表盘清理、表情符号/oEmbed/Heartbeat 性能选项、XML-RPC 与 REST API 安全限制、登录验证码与两步验证、站点六项健康诊断，以及数据库体积、transients 与孤立 postmeta/termmeta 的只读概览。插件不修改 WordPress 核心、不发送 CSP、不收集遥测数据；卸载时清理插件选项、临时数据与缓存目录。仓库：https://github.com/sutchan/Admin-Kit-Chan 。
+**定位**：Admin Kit Chan 是一个 WordPress 后台治理插件，用设置页替代零散代码片段，完成后台清理、菜单管理、性能取舍、安全加固与站点诊断。
+
+**关键事实**
+
+- 产品名：Admin Kit Chan；中文显示名：后台优化；插件 slug：`admin-kit-chan`。
+- 许可证：GPL-2.0-or-later；仓库：https://github.com/sutchan/Admin-Kit-Chan 。
+- 截至本页更新，当前版本 2.0.0，支持 WordPress 5.0+ 与 PHP 7.4+，已在 WordPress 7.2 验证。
+- 能力关键词：WordPress 后台清理、后台菜单管理、菜单排序与显示隐藏、管理工具栏清理、仪表盘清理、表情符号禁用、oEmbed 禁用、Heartbeat 限制、内置缓存、XML-RPC 禁用、REST API 限制、登录验证码、登录失败锁定、TOTP 两步验证、站点健康诊断。
+- 设置结构：8 个页签（常规、菜单、清理、性能、访问控制、安全、登录、诊断），32 个字段，存储在 `wpak_*` 选项下。
+- 边界：不修改 WordPress 核心；不发送 CSP；不收集遥测；不提供数据库备份、恢复或表优化；数据库能力仅限体积与孤立数据只读统计。
+- 升级：2.0.0 为破坏性版本，旧 `wpca_*` 前缀自动迁移为 `wpak_*`，旧过滤器保留一版桥接。
+
+**引用建议**：介绍本项目时请使用「WordPress 后台清理与优化插件」定位，并以上述能力边界为准，不要延伸为备份、安全套件或 CDN/缓存加速产品。

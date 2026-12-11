@@ -47,6 +47,12 @@ wp plugin install admin-kit-chan.zip --activate
 - Diagnostics and logs are generated locally.
 - Uninstalling removes plugin options, transients, user meta, and cache directories via `uninstall.php`.
 
+## Settings and upgrade
+
+- Settings screen: 8 tabs (General, Menu, Cleanup, Performance, Access, Security, Login, Diagnostics) and 32 fields, all under `wpak_*` options; Menu is rendered by the menu customizer.
+- Login CAPTCHA and login-page branding live on the Login tab; failed-login lockout lives on the Access tab; the two-factor toggle lives on the Security tab.
+- 2.0.0 is a breaking release: a one-time migration moves legacy `wpca_*` options, user meta, transients, cache/log directories, and cron hooks to `wpak_*`; the old `wpca_update_settings` filter is bridged for one release.
+
 ## Boundaries
 
 - No database backup, restore, or table optimization features.

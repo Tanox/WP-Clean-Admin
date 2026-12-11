@@ -5,49 +5,71 @@
 **Version 2.0.0**
 
 [![Version](https://img.shields.io/github/v/release/sutchan/Admin-Kit-Chan?label=version&sort=semver)](https://github.com/sutchan/Admin-Kit-Chan/releases)
-[![License](https://img.shields.io/github/license/sutchan/Admin-Kit-Chan)](LICENSE)
-[![WordPress](https://img.shields.io/badge/WordPress-5.0%2B-21759b)](https://wordpress.org/)
-[![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4)](https://www.php.net/)
 [![CI](https://github.com/sutchan/Admin-Kit-Chan/actions/workflows/ci.yml/badge.svg)](https://github.com/sutchan/Admin-Kit-Chan/actions/workflows/ci.yml)
+[![WordPress](https://img.shields.io/badge/WordPress-5.0%E2%80%937.2-21759b)](https://wordpress.org/)
+[![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4)](https://www.php.net/)
+[![License](https://img.shields.io/github/license/sutchan/Admin-Kit-Chan)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/sutchan/Admin-Kit-Chan?label=stars)](https://github.com/sutchan/Admin-Kit-Chan/stargazers)
 
 <p align="center">
   <img src="assets/readme-banner.svg" alt="Admin Kit Chan — WordPress admin cleanup and optimization plugin banner" width="100%">
 </p>
 
-Development rules: [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) · Documentation index: [`docs/README.md`](docs/README.md) · Changelog: [`CHANGELOG.md`](CHANGELOG.md).
+[Docs index](docs/README.md) ｜ [Contribution rules](.github/CONTRIBUTING.md) ｜ [Changelog](CHANGELOG.md) ｜ [Issues](https://github.com/sutchan/Admin-Kit-Chan/issues)
 
 ## Table of Contents
 
 - [Overview](#overview)
+- [Why Admin Kit Chan](#why-admin-kit-chan)
 - [At a Glance](#at-a-glance)
 - [Core Features](#core-features)
 - [Installation](#installation)
 - [Quick Start](#quick-start)
 - [Usage Examples](#usage-examples)
+- [Upgrade and Migration](#upgrade-and-migration)
 - [Compatibility and Boundaries](#compatibility-and-boundaries)
 - [FAQ](#faq)
 - [Developer Docs](#developer-docs)
 - [Security and Privacy](#security-and-privacy)
 - [Links](#links)
 - [License](#license)
-- [Design System](#design-system)
-- [Changelog](#changelog)
+- [Short Summary for Search Engines and AI](#short-summary-for-search-engines-and-ai)
 
 ## Overview
 
-Admin Kit Chan is an open-source WordPress admin management plugin. It reduces admin menu clutter, removes unused dashboard widgets, adds login protection, and makes site health status easier to inspect. It is built for content creators, site owners, designers, and developers who want a cleaner WordPress admin without editing core files.
+Admin Kit Chan (Chinese display name 后台优化, slug `admin-kit-chan`) is an open-source WordPress admin governance plugin under GPL-2.0-or-later. It brings the everyday admin chores into one settings screen: cluttered menus, default widgets nobody uses, an unprotected login form, and an opaque site health status.
 
-The plugin is opt-in by design: every behavior change is controlled by an explicit setting, and settings are stored in WordPress options. When the plugin is deleted, `uninstall.php` removes the plugin's options, transients, user meta, and cache directories.
+The plugin never edits WordPress core files; everything runs through settings and official hooks. Every capability is conservative by default — only options you explicitly enable change admin or front-end behavior.
+
+It fits developers and agencies delivering a clean admin to clients, content teams that want fewer distractions, and single-site owners who need baseline security and diagnostics.
+
+## Why Admin Kit Chan
+
+| Common problem | What the plugin does |
+|----------------|----------------------|
+| Plugin menus pile up and clients cannot find the pages they use | Menu tab reorders top-level and submenu items and hides what you do not need; Settings and the plugin page are protected |
+| Delivered sites still show every default widget | One pass cleans admin bar nodes, dashboard widgets and the welcome panel, the WordPress logo, and the front-end toolbar |
+| Disabling emoji, oEmbed, or Heartbeat normally needs code | Three switches plus a built-in cache layer, all on the settings screen |
+| The login form has no CAPTCHA, lockout, or two-factor | Image CAPTCHA, failed-attempt lockout keyed by IP and username, TOTP two-factor |
+| Environment problems surface only after something breaks | Six health rules, severity filtering, and a 12-hour cached diagnostic report |
+
+Three design rules:
+
+- **Opt-in**: conservative defaults; the plugin does not decide for the site.
+- **Reversible**: no core edits, and `uninstall.php` removes plugin data by an explicit list.
+- **Non-intrusive**: no runtime CSP, no telemetry, no external assets.
 
 ## At a Glance
 
 | Item | Value |
 |------|-------|
 | Plugin name | Admin Kit Chan |
+| Chinese display name | 后台优化 |
 | Plugin slug | `admin-kit-chan` |
 | Current version | 2.0.0 |
 | License | GPL-2.0-or-later |
 | Minimum environment | WordPress 5.0+, PHP 7.4+, MySQL 5.6+ |
+| Tested environment | WordPress 7.2, PHP 8.3 (local gate) |
 | Text domain | `admin-kit-chan` |
 | Admin languages | Simplified Chinese, English |
 | Code namespace | `WPCleanAdmin\Modules\*` |
@@ -57,22 +79,45 @@ The plugin is opt-in by design: every behavior change is controlled by an explic
 
 ## Core Features
 
+Eight capabilities in four groups. Everything lives under **Settings > Clean Admin** (Chinese UI: **设置 > 后台优化**) and requires `manage_options`.
+
+### Admin and menus
+
 | Capability | What it does | Where |
 |------------|--------------|-------|
-| Admin menu manager | Drag to reorder top-level menus, move items up/down, show or hide top-level and submenu items; Settings and the plugin page are protected from being hidden | Settings > Clean Admin > Menu |
-| Admin cleanup | Clean admin bar nodes, remove default dashboard widgets and the welcome panel, hide the WordPress logo, hide the front-end admin toolbar | Settings > Clean Admin > Cleanup |
-| Performance options | Disable WordPress emoji scripts, front-end oEmbed scripts and discovery links, and Heartbeat API polling; built-in API/file cache layer with configurable lifetime | Settings > Clean Admin > Performance |
-| Security hardening | Hide WordPress version, disable XML-RPC, restrict anonymous REST API requests, restrict admin access by capability, restrict specific admin pages | Settings > Clean Admin > Security |
-| Login protection | Login CAPTCHA, failed-attempt lockout, TOTP two-factor authentication, login logo/background/footer/title/body class customization | Settings > Clean Admin > Security |
-| Site diagnostics | Six health rules: `php_version`, `wp_version`, `debug_display`, `rest_api_open`, `captcha_gd_missing`, `xmlrpc_open`; report cached in the `wpak_health_report` transient for 12 hours, with severity filter and admin notices | Settings > Clean Admin > Diagnostics |
+| Admin menu manager | Drag to reorder top-level menus and submenu items, show or hide top-level and submenu entries; the settings screen and plugin page cannot be hidden | Menu |
+| Admin cleanup | Clean admin bar nodes, remove default dashboard widgets and the welcome panel, hide the WordPress logo, hide the front-end admin toolbar | Cleanup |
 | Dashboard overview | Read-only database size, transient count, orphaned post meta and orphaned term meta counts | WordPress Dashboard |
-| Internationalization | Simplified Chinese and English language packs, following WordPress i18n conventions | Site-wide |
+
+### Performance
+
+| Capability | What it does | Where |
+|------------|--------------|-------|
+| Front-end script trimming | Disable emoji scripts, front-end oEmbed scripts and discovery links, and Heartbeat API polling | Performance |
+| Built-in cache | API and file cache layer with a configurable lifetime of 60–86400 seconds (default 3600) | Performance |
+
+### Security, access, and login
+
+| Capability | What it does | Where |
+|------------|--------------|-------|
+| Access control | Redirect users without `manage_options` away from wp-admin, restrict admin pages by slug, remove plugin/theme/import-export capabilities, lock out after failed logins (default 5 attempts, 300-second window) | Access |
+| Security hardening | Hide the WordPress version, disable XML-RPC, return 403 to anonymous REST requests, toggle TOTP two-factor authentication | Security |
+| Login screen and CAPTCHA | Image CAPTCHA (requires GD), logo, background, header link and title, footer content, and body class customization | Login |
+
+### Diagnostics and localization
+
+| Capability | What it does | Where |
+|------------|--------------|-------|
+| Site diagnostics | Six rules: `php_version`, `wp_version`, `debug_display`, `rest_api_open`, `captcha_gd_missing`, `xmlrpc_open`; report cached in the `wpak_health_report` transient for 12 hours, with severity filter and admin notice | Diagnostics |
+| Internationalization | Simplified Chinese and English language packs following WordPress i18n conventions | Site-wide |
 
 <p align="center">
   <img src="assets/features.svg" alt="Admin Kit Chan core features" width="100%">
 </p>
 
 ## Installation
+
+Requirements: WordPress 5.0+, PHP 7.4+, MySQL 5.6+. Installation, activation, and settings rendering were verified on WordPress 7.2.
 
 ### Option 1: Upload the release ZIP
 
@@ -82,13 +127,7 @@ The plugin is opt-in by design: every behavior change is controlled by an explic
 
 ### Option 2: Manual upload
 
-Place the extracted `admin-kit-chan/` directory under:
-
-```text
-wp-content/plugins/admin-kit-chan/
-```
-
-Then activate it from the Plugins screen.
+Place the extracted `admin-kit-chan/` directory under `wp-content/plugins/admin-kit-chan/`, then activate it from the Plugins screen.
 
 ### Option 3: WP-CLI
 
@@ -96,16 +135,30 @@ Then activate it from the Plugins screen.
 wp plugin install admin-kit-chan.zip --activate
 ```
 
-After activation, the plugin entry is available at **Settings > Clean Admin** (Chinese UI: **设置 > 后台优化**). If the entry is missing, confirm the current user has the `manage_options` capability.
+After activation, the plugin entry is available at **Settings > Clean Admin**. If the entry is missing, confirm the current user has the `manage_options` capability.
 
 ## Quick Start
 
-1. Go to **Settings > Clean Admin** and review the General tab.
+1. Go to **Settings > Clean Admin** and review the log level on the General tab.
 2. Open the Menu tab, drag admin menus into your preferred order, and uncheck items you want to hide.
 3. Enable the Cleanup, Performance, Access, Security, Login, and Diagnostics options you need, then click **Save Changes**.
 4. Open the WordPress Dashboard to see database size, transients, and orphaned metadata counts.
+5. For CAPTCHA or two-factor authentication, enable the option first, then check the two-factor state on the user profile screen.
 
-The settings screen has 8 tabs: `general`, `menu`, `cleanup`, `performance`, `access`, `security`, `login`, and `diagnostics`. Seven of them (`general`, `cleanup`, `performance`, `access`, `security`, `login`, `diagnostics`) are settings sections; Menu is rendered independently by the menu customizer. There are 32 settings fields in total. The tab layout changed but option keys did not, so existing settings are preserved.
+### Settings tabs
+
+| Tab | Main settings | Fields |
+|-----|---------------|--------|
+| `general` | Log level | 1 |
+| `menu` | Menu ordering and visibility (rendered by the menu customizer, not a settings section) | — |
+| `cleanup` | Admin bar, dashboard, WP logo, front-end toolbar | 4 |
+| `performance` | Emoji, oEmbed, Heartbeat, cache toggle and lifetime | 5 |
+| `access` | Admin access, specific pages, privileged features, failed-login lockout | 7 |
+| `security` | Version number, XML-RPC, REST API, two-factor | 4 |
+| `login` | CAPTCHA and login logo / background / header / footer / body class | 7 |
+| `diagnostics` | Toggle, auto-run, warnings, severity | 4 |
+
+Eight tabs, seven settings sections, 32 fields in total. Option keys are namespaced `wpak_*` since 2.0.0 and are migrated automatically on upgrade; reordering tabs does not affect stored settings.
 
 ## Usage Examples
 
@@ -113,13 +166,21 @@ The settings screen has 8 tabs: `general`, `menu`, `cleanup`, `performance`, `ac
 
 Go to **Settings > Clean Admin > Menu**:
 
-- Drag Posts, Media, and Pages to positions you use most.
+- Drag Posts, Media, and Pages to the positions you use most; submenu order can be adjusted separately.
 - Uncheck top-level or submenu items you do not need.
-- Settings and Admin Kit Chan are protected and cannot be hidden, so you cannot lock yourself out of the settings screen.
+- Settings and Admin Kit Chan are protected and cannot be hidden, so you cannot lock yourself out.
 
-### Example 2: Restrict admin access
+### Example 2: Login protection
 
-Go to **Settings > Clean Admin > Security**:
+Login-related controls are split across two tabs; combine them as needed:
+
+- **Login** tab: enable the login CAPTCHA; set the logo, background, header link, footer content, and body class. Without the GD extension the CAPTCHA is neither displayed nor enforced.
+- **Access** tab: enable **Limit Login Attempts** and set the maximum attempts (default 5, range 1–20) and lockout window (default 300 seconds, range 60–86400).
+- **Security** tab: enable **Two-Factor Auth**, then complete TOTP enrollment on the user profile screen.
+
+### Example 3: Restrict admin access
+
+Go to **Settings > Clean Admin > Access**:
 
 - Enable **Restrict Admin Access** to redirect users without `manage_options` away from wp-admin.
 - To restrict only specific pages, enable **Restrict Specific Pages** and list one slug per line:
@@ -129,7 +190,7 @@ tools.php
 options-general.php
 ```
 
-### Example 3: Adjust settings with a filter
+### Example 4: Adjust settings with a filter
 
 Third-party extensions can modify settings before they are saved:
 
@@ -146,13 +207,20 @@ add_filter( 'wpak_update_settings', function ( array $settings ): array {
 
 See [`examples/sample-extension.php`](examples/sample-extension.php) for a complete example.
 
+## Upgrade and Migration
+
+- **From 1.11.x to 2.0.0**: the plugin is now Admin Kit Chan with the `admin-kit-chan` slug. A one-time migration moves legacy `wpca_*` options, user meta, transients, cache/log directories, and cron hooks to `wpak_*`; the old `wpca_update_settings` filter remains bridged for one release.
+- **Back up the database before upgrading.** The migration runs once; if the site previously modified legacy-prefixed data by hand, validate on staging first.
+- **Custom code must follow**: any code referencing `wpca_*` functions, constants, hooks, or AJAX actions is affected by the 2.0.0 breaking change and must switch to `wpak_*`.
+- Uninstalling removes both legacy and current prefixed data and directories, so no orphan data is left behind when the migration did not run.
+
 ## Compatibility and Boundaries
 
 - Supports WordPress 5.0+, PHP 7.4+, MySQL 5.6+; does not modify WordPress core files.
 - Admin cleanup, menu management, and login customization affect wp-admin or the login screen. Emoji, oEmbed, front-end toolbar, version hiding, and REST restrictions can affect the front end or APIs.
 - The plugin includes a built-in cache layer. If the site already uses page cache or object cache, disable the built-in cache first to avoid duplicate caching.
 - Multisite network activation is not part of the official test matrix; validate menu management and access restrictions on a staging network first.
-- The plugin does not provide database backup, restore, or table optimization. The dashboard only provides read-only statistics for database size, transients, and orphaned post/term meta; use your hosting or database tooling for cleanup.
+- The plugin does not provide database backup, restore, or table optimization. The dashboard only reports database size, transients, and orphaned post/term meta; use your hosting or database tooling for cleanup.
 - No site data is sent to external services. Diagnostics run locally and are cached.
 
 ## FAQ
@@ -173,9 +241,13 @@ Go to **Settings > Clean Admin > Menu**, re-check the hidden item, and save. Set
 
 Multisite network activation is not officially tested. Single-site installs are supported; test menu, permission, and login behavior on a staging network before network activation.
 
+### What is required to upgrade to 2.0.0?
+
+Upgrade normally; legacy prefixed data is migrated automatically. Back up the database first, and update custom code that references `wpca_*` to `wpak_*`. See [Upgrade and Migration](#upgrade-and-migration).
+
 ### Does uninstalling delete data?
 
-Yes. `uninstall.php` removes plugin options, transients, user meta, and cache directories. Back up the database before uninstalling.
+Yes. `uninstall.php` removes plugin options, transients, user meta, and cache directories for both legacy and current prefixes. Back up the database before uninstalling.
 
 ### Does it collect telemetry?
 
@@ -183,7 +255,7 @@ No. The plugin does not send site data to external services; logs and diagnostic
 
 ### Why can't I find the plugin menu?
 
-The entry is registered under Settings as **Clean Admin** (Chinese UI: **后台优化**; page title **Admin Kit Chan**) and requires `manage_options`. If another menu plugin hides it, deactivate the conflicting plugin and reload wp-admin.
+The entry is registered under Settings as **Clean Admin** (Chinese UI: **后台优化**; page title 后台优化) and requires `manage_options`. If another menu plugin hides it, deactivate the conflicting plugin and reload wp-admin.
 
 ## Developer Docs
 
@@ -197,7 +269,22 @@ The entry is registered under Settings as **Clean Admin** (Chinese UI: **后台�
 - AI-readable summary: [`llms.txt`](llms.txt)
 - Citation metadata: [`CITATION.cff`](CITATION.cff)
 
-**2.0.0 verification baseline**: PHPUnit **109 tests / 435 assertions**, PHPCS **151 files / 0 violations**, PHP lint **155 files / 0 failures**, JS syntax **6 files / 0 failures**, Plugin Check **0 findings**; coverage **29.78% (non-blocking)**. The version-sync check lives in `.github/CONTRIBUTING.md`, and `php tools/version-sync.php` read-only validation passes.
+Code layout: `AdminKitChan/includes/modules/` is the only runtime authority (`core/`, `admin/`, `utilities/`), AJAX handlers live in `includes/ajax/`, and `archive/` is a read-only historical archive that is never loaded at runtime.
+
+Local checks (PHP 7.4+ and Composer required):
+
+```bash
+cd AdminKitChan
+composer install
+composer test     # PHPUnit
+composer phpcs    # WordPress Coding Standards
+
+cd ..
+php tools/version-sync.php          # read-only consistency check
+php tools/version-sync.php --write  # write derived declarations from VERSION
+```
+
+**2.0.0 verification baseline**: PHPUnit **109 tests / 435 assertions**, PHPCS **151 files / 0 violations**, PHP lint **155 files / 0 failures**, JS syntax **6 files / 0 failures**, Plugin Check **0 findings**; coverage **29.78% (1201/4033, non-blocking)**. The root `VERSION` file is the single version source, and `php tools/version-sync.php` keeps derived declarations aligned.
 
 ## Security and Privacy
 
@@ -206,7 +293,7 @@ The entry is registered under Settings as **Clean Admin** (Chinese UI: **后台�
 - The plugin does not collect, upload, or sell site data; diagnostics and logs are generated locally.
 - Runtime sends no Content-Security-Policy (CSP), avoiding broken inline scripts in wp-admin.
 - Login CAPTCHA depends on GD; when GD is missing, the `login_form` / `authenticate` hooks are not registered, so no CAPTCHA is displayed or enforced. CAPTCHA transients are keyed by IP plus browser fingerprint; failed-login counters are keyed by IP plus username with a fixed TTL window and are not extended by later failures.
-- Two-factor user meta keys are `wpak_two_factor_enabled` / `wpak_two_factor_secret`.
+- Two-factor user meta keys are `wpak_two_factor_enabled` / `wpak_two_factor_secret`; secrets stay local and are never embedded in an external QR URL.
 
 ## Links
 
@@ -224,20 +311,20 @@ The entry is registered under Settings as **Clean Admin** (Chinese UI: **后台�
 
 Admin Kit Chan is licensed under GPL-2.0-or-later. See [`LICENSE`](LICENSE).
 
-## Design System
-
-Design tokens and component styles are defined by the plugin runtime assets:
-
-- **Design system** (`AdminKitChan/assets/css/wpak-components.css`): the single source of shadcn/ui-style tokens covering color, typography, spacing, radius, shadow, motion, component library, and responsive rules. `wpak-admin.css` and other styles reuse the same token classes.
-- **Contribution rules**: [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) ｜ **Docs index**: [`docs/README.md`](docs/README.md) ｜ **Docs index (EN)**: [`docs/README.en.md`](docs/README.en.md)
-- **Specs and proposals**: [`docs/specs/`](docs/specs/) — feature specs, change proposals and archive merged into docs
-
-## Changelog
-
-See [`CHANGELOG.md`](CHANGELOG.md) for version history.
-
 ---
 
 ## Short Summary for Search Engines and AI
 
-Admin Kit Chan (`admin-kit-chan`) is an open-source GPL-2.0-or-later WordPress admin cleanup and optimization plugin, version 2.0.0, supporting WordPress 5.0+ and PHP 7.4+. Core capabilities include admin menu drag-and-drop reordering and visibility controls, admin bar and dashboard cleanup, emoji/oEmbed/Heartbeat performance options, XML-RPC and REST API restrictions, login CAPTCHA and TOTP two-factor authentication, six site health diagnostics, and read-only database size, transient, orphaned post/term meta overview. It does not modify WordPress core, send CSP, or collect telemetry; uninstalling removes plugin options, transients, and cache directories. Repository: https://github.com/sutchan/Admin-Kit-Chan .
+**Positioning**: Admin Kit Chan is a WordPress admin governance plugin that replaces scattered snippets with a single settings screen for admin cleanup, menu management, performance trade-offs, security hardening, and site diagnostics.
+
+**Canonical facts**
+
+- Product: Admin Kit Chan; Chinese display name 后台优化; slug `admin-kit-chan`.
+- License: GPL-2.0-or-later; repository: https://github.com/sutchan/Admin-Kit-Chan .
+- As of this page, version 2.0.0, supporting WordPress 5.0+ and PHP 7.4+, verified on WordPress 7.2.
+- Capability keywords: WordPress admin cleanup, admin menu management, menu reordering and visibility, admin bar cleanup, dashboard cleanup, emoji removal, oEmbed removal, Heartbeat control, built-in cache, XML-RPC disable, REST API restriction, login CAPTCHA, login attempt lockout, TOTP two-factor, site health diagnostics.
+- Settings: 8 tabs (General, Menu, Cleanup, Performance, Access, Security, Login, Diagnostics), 32 fields, stored under `wpak_*` options.
+- Boundaries: no core file edits, no CSP, no telemetry, no database backup/restore/table optimization; database reporting is limited to read-only size and orphan-data counts.
+- Upgrade: 2.0.0 is a breaking release; legacy `wpca_*` prefixes migrate to `wpak_*` automatically, with a one-release filter bridge.
+
+**Citation guidance**: describe the project as a "WordPress admin cleanup and optimization plugin" and stay within the boundaries above; do not extend it into a backup tool, a full security suite, or a CDN/caching product.
