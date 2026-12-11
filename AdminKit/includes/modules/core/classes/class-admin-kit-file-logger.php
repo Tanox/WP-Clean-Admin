@@ -1,17 +1,17 @@
 <?php
 /**
- * WPCleanAdmin File Logger
+ * AdminKit File Logger
  *
  * 负责将错误记录写入插件自定义日志文件，
  * 从 Error_Handler 中抽取，保持单一职责。
  *
- * @package WPCleanAdmin\Modules\Core\Classes
+ * @package AdminKit\Modules\Core\Classes
  * @version  2.0.1
  * @author Tanox
  * @since 1.8.0
  */
 
-namespace WPCleanAdmin\Modules\Core\Classes;
+namespace AdminKit\Modules\Core\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -38,7 +38,7 @@ class File_Logger {
             return;
         }
 
-        $log_dir = \rtrim( $upload_dir['basedir'], '/\\' ) . '/wpak-logs';
+        $log_dir = \rtrim( $upload_dir['basedir'], '/\\' ) . '/admin-kit-logs';
 
         // 创建日志目录（wp_mkdir_p 为 WordPress 提供的递归建目录实现）
         if ( ! \is_dir( $log_dir ) ) {
@@ -48,7 +48,7 @@ class File_Logger {
         // 日志目录禁止 Web 直接访问，并放置 index.php 防止目录列表。
         $this->protect_log_dir( $log_dir );
 
-        $log_file = $log_dir . '/wpak-' . \gmdate( 'Y-m-d' ) . '.log';
+        $log_file = $log_dir . '/admin-kit-' . \gmdate( 'Y-m-d' ) . '.log';
         $message  = sprintf(
             "[%s] [%s] %s: %s in %s:%d\n",
             \gmdate( 'Y-m-d H:i:s' ),

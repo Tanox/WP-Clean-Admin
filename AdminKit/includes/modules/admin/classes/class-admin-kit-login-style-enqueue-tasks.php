@@ -1,18 +1,18 @@
 <?php
 /**
- * WPCleanAdmin Login Style Enqueue Tasks
+ * AdminKit Login Style Enqueue Tasks
  *
  * 登录页头部 URL/标题、页脚与 Body class 过滤器，公开 API 不变。
  * 主类 `Login_Style` 通过 `use LoginStyleEnqueueTasks;` 组合。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -31,7 +31,7 @@ trait LoginStyleEnqueueTasks {
      */
     public function filter_login_header_url( $url ): string {
         // Load settings
-        $settings = \wpak_get_settings();
+        $settings = \admin_kit_get_settings();
 
         // Change login header URL if custom URL is set
         if ( isset( $settings['login'] ) && isset( $settings['login']['login_header_url'] ) && ! empty( $settings['login']['login_header_url'] ) ) {
@@ -49,7 +49,7 @@ trait LoginStyleEnqueueTasks {
      */
     public function filter_login_header_title( string $title ): string {
         // Load settings
-        $settings = \wpak_get_settings();
+        $settings = \admin_kit_get_settings();
 
         // Change login header title if custom title is set
         if ( isset( $settings['login'] ) && isset( $settings['login']['login_header_title'] ) && ! empty( $settings['login']['login_header_title'] ) ) {
@@ -66,7 +66,7 @@ trait LoginStyleEnqueueTasks {
      */
     public function add_login_footer_content(): void {
         // Load settings
-        $settings = \wpak_get_settings();
+        $settings = \admin_kit_get_settings();
 
         // Add custom footer content if set
         if ( isset( $settings['login'] ) && isset( $settings['login']['login_footer_content'] ) && ! empty( $settings['login']['login_footer_content'] ) ) {
@@ -82,7 +82,7 @@ trait LoginStyleEnqueueTasks {
      */
     public function filter_login_body_class( $classes ): array {
         // Load settings
-        $settings = \wpak_get_settings();
+        $settings = \admin_kit_get_settings();
 
         // Add custom body class if set
         if ( isset( $settings['login'] ) && isset( $settings['login']['login_body_class'] ) && ! empty( $settings['login']['login_body_class'] ) ) {

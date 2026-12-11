@@ -1,8 +1,8 @@
 <?php
 /**
- * WPCleanAdmin PSR-4 Autoloader
+ * AdminKit PSR-4 Autoloader
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
@@ -13,7 +13,7 @@
 // 用于让 autoloader 在缺少 WP 函数时仍能完成类文件加载。
 // 真实 WP 环境下 ABSPATH 已定义，整段逻辑被跳过，不会污染全局函数表。
 if ( ! defined( 'ABSPATH' ) ) {
-    require_once __DIR__ . '/wpak-wordpress-stubs.php';
+    require_once __DIR__ . '/admin-kit-wordpress-stubs.php';
 
     if ( file_exists( __DIR__ . '/composer-stub.php' ) ) {
         require_once __DIR__ . '/composer-stub.php';
@@ -28,24 +28,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Register autoloader for WPCleanAdmin classes
+ * Register autoloader for AdminKit classes
  */
 spl_autoload_register(
     function ( $class ) {
         // Check if the class belongs to our namespace
-        if ( strpos( $class, 'WPCleanAdmin\\' ) !== 0 ) {
+        if ( strpos( $class, 'AdminKit\\' ) !== 0 ) {
                 return;
         }
 
         // Remove namespace prefix
-        $class_name = str_replace( 'WPCleanAdmin\\', '', $class );
+        $class_name = str_replace( 'AdminKit\\', '', $class );
 
         // Split namespace parts
         $namespace_parts = explode( '\\', $class_name );
         $class_basename  = array_pop( $namespace_parts );
 
         // 历史类名含下划线（如 Security_Headers）时，先去除下划线再转 kebab-case，
-        // 避免生成双连字符文件名（class-wpak-security--headers.php）导致类不可加载。
+        // 避免生成双连字符文件名（class-admin-kit-security--headers.php）导致类不可加载。
         // 新增类按 .github/CONTRIBUTING.md §3 使用 PascalCase，禁止下划线。
         $class_basename = str_replace( '_', '', $class_basename );
         $class_file     = strtolower( preg_replace( '/(?<!^)[A-Z]/', '-$0', $class_basename ) );
@@ -59,7 +59,7 @@ spl_autoload_register(
         }
 
         // Build full file path
-        $plugin_dir = defined( 'WPAK_PLUGIN_DIR' ) ? WPAK_PLUGIN_DIR : dirname( __DIR__ ) . '/';
+        $plugin_dir = defined( 'ADMIN_KIT_PLUGIN_DIR' ) ? ADMIN_KIT_PLUGIN_DIR : dirname( __DIR__ ) . '/';
 
         // Check for files in different locations
         $file_locations = array();
@@ -76,7 +76,7 @@ spl_autoload_register(
             }
 
             // For modular structure
-            $file_locations[] = $plugin_dir . 'includes/modules/' . $modular_dir_path . 'class-wpak-' . $class_file . '.php';
+            $file_locations[] = $plugin_dir . 'includes/modules/' . $modular_dir_path . 'class-admin-kit-' . $class_file . '.php';
             $file_locations[] = $plugin_dir . 'includes/modules/' . $modular_dir_path . $class_file . '.php';
 
             // For modular classes without prefix
@@ -94,7 +94,7 @@ spl_autoload_register(
         }
         // For main classes
         else {
-                $file_locations[] = $plugin_dir . 'includes/class-wpak-' . $class_file . '.php';
+                $file_locations[] = $plugin_dir . 'includes/class-admin-kit-' . $class_file . '.php';
         }
 
         // Check if any of the file locations exist

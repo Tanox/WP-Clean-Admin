@@ -1,16 +1,16 @@
 <?php
 /**
- * WPCleanAdmin Cache File Cleanup Tasks
+ * AdminKit Cache File Cleanup Tasks
  *
  * 承载文件缓存的过期回收与临时文件清理逻辑，从 CacheFileTasks 抽取。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version  2.0.1
  * @author Tanox
  * @since 1.9.18
  */
 
-namespace WPCleanAdmin\Modules\Utilities\Classes;
+namespace AdminKit\Modules\Utilities\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

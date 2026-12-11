@@ -1,18 +1,18 @@
 <?php
 /**
- * WPCleanAdmin User Roles Data Capabilities Tasks
+ * AdminKit User Roles Data Capabilities Tasks
  *
  * 角色默认能力清单数据方法，公开 API 不变。
  * 主类 `User_Roles_Data` 通过 `use UserRolesDataCapabilitiesTasks;` 组合。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

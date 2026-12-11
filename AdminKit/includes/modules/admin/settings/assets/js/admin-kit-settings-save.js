@@ -1,7 +1,7 @@
 /**
- * Admin Kit Chan Settings — 保存提示与 AJAX
+ * Admin Kit Settings — 保存提示与 AJAX
  *
- * @package WPCleanAdmin\Modules\Admin\Settings
+ * @package AdminKit\Modules\Admin\Settings
  * @version 2.0.1
  * @author Tanox
  * @since 1.9.19
@@ -10,9 +10,9 @@
 (function ($) {
     'use strict';
 
-    var Settings = window.WPCleanAdmin && window.WPCleanAdmin.Settings ? window.WPCleanAdmin.Settings : {};
+    var Settings = window.AdminKit && window.AdminKit.Settings ? window.AdminKit.Settings : {};
 
-    var l10n = window.wpakSettingsLocalize || {
+    var l10n = window.adminKitSettingsLocalize || {
         savingText: 'Saving...',
         successText: 'Settings saved successfully.',
         errorText: 'Error saving settings.'
@@ -22,14 +22,14 @@
      * Show saving message
      */
     Settings.showSaving = function () {
-        $('#wpak-save-message').empty().append($('<span>').addClass('wpak-saving').text(l10n.savingText)).show();
+        $('#admin-kit-save-message').empty().append($('<span>').addClass('admin-kit-saving').text(l10n.savingText)).show();
     };
 
     /**
      * Show success message
      */
     Settings.showSuccess = function () {
-        $('#wpak-save-message').empty().append($('<span>').addClass('wpak-success').text(l10n.successText));
+        $('#admin-kit-save-message').empty().append($('<span>').addClass('admin-kit-success').text(l10n.successText));
 
         setTimeout(function () {
             Settings.hideSaveMessage();
@@ -40,18 +40,18 @@
      * Show error message
      */
     Settings.showError = function () {
-        $('#wpak-save-message').empty().append($('<span>').addClass('wpak-error').text(l10n.errorText));
+        $('#admin-kit-save-message').empty().append($('<span>').addClass('admin-kit-error').text(l10n.errorText));
     };
 
     /**
      * Hide save message
      */
     Settings.hideSaveMessage = function () {
-        $('#wpak-save-message').hide().empty();
+        $('#admin-kit-save-message').hide().empty();
     };
 
-    window.WPCleanAdmin = window.WPCleanAdmin || {};
-    window.WPCleanAdmin.Settings = Settings;
-    window.WPCleanAdminSettings = Settings;
+    window.AdminKit = window.AdminKit || {};
+    window.AdminKit.Settings = Settings;
+    window.AdminKitSettings = Settings;
 
 })(jQuery);

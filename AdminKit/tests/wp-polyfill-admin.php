@@ -2,7 +2,7 @@
 /**
  * Wp-polyfill-admin.php —— 自动按声明块拆分的 WordPress 函数桩/测试填充（第 1 部分）。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.10.2
  */
 
@@ -51,7 +51,7 @@ if ( ! function_exists( 'wp_deregister_script' ) ) {
      * @return bool
      */
     function wp_deregister_script( $handle ) {
-        $GLOBALS['wpak_test_deregistered_scripts'][] = $handle;
+        $GLOBALS['admin_kit_test_deregistered_scripts'][] = $handle;
         return true;
     }
 }
@@ -64,7 +64,7 @@ if ( ! function_exists( 'wp_dequeue_script' ) ) {
      * @return void
      */
     function wp_dequeue_script( $handle ) {
-        $GLOBALS['wpak_test_dequeued_scripts'][] = $handle;
+        $GLOBALS['admin_kit_test_dequeued_scripts'][] = $handle;
     }
 }
 
@@ -103,7 +103,7 @@ if ( ! function_exists( 'wp_send_json' ) ) {
      * @return mixed
      */
     function wp_send_json( $response, $status_code = null ) {
-        $GLOBALS['wpak_test_json'] = $response;
+        $GLOBALS['admin_kit_test_json'] = $response;
         return;
     }
 }
@@ -115,7 +115,7 @@ if ( ! function_exists( 'is_user_logged_in' ) ) {
      * @return mixed
      */
     function is_user_logged_in() {
-        return ! empty( $GLOBALS['wpak_test_logged_in'] );
+        return ! empty( $GLOBALS['admin_kit_test_logged_in'] );
     }
 }
 

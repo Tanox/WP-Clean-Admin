@@ -1,17 +1,17 @@
 <?php
 /**
- * WPCleanAdmin Menu Manager Restrict
+ * AdminKit Menu Manager Restrict
  *
  * 承载后台菜单的移除/清理/角色限制逻辑，从 Menu_Manager 主类抽取。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version  2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -44,7 +44,7 @@ class Menu_Manager_Restrict {
         $user_roles = $current_user->roles;
 
         // Load settings
-        $settings = \wpak_get_settings();
+        $settings = \admin_kit_get_settings();
 
         // Check if role-based menu restrictions are enabled
         if ( ! isset( $settings['menu']['role_based_restrictions'] ) || ! $settings['menu']['role_based_restrictions'] ) {

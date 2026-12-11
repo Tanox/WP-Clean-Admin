@@ -1,18 +1,18 @@
 <?php
 /**
- * WPCleanAdmin Security Hardening
+ * AdminKit Security Hardening
  *
  * 承载版本号隐藏与 XML-RPC 关闭等「安全」分组开关的运行期实现。
  * 设置未开启时不注册任何钩子，保持 WordPress 默认行为。
  *
- * @package WPCleanAdmin\Modules\Core\Classes
+ * @package AdminKit\Modules\Core\Classes
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18
  */
 
-namespace WPCleanAdmin\Modules\Core\Classes;
+namespace AdminKit\Modules\Core\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -33,7 +33,7 @@ class Security_Hardening {
             return;
         }
 
-        $settings = function_exists( '\wpak_get_settings' ) ? \wpak_get_settings() : array();
+        $settings = function_exists( '\admin_kit_get_settings' ) ? \admin_kit_get_settings() : array();
 
         if ( ! empty( $settings['security']['hide_wp_version'] ) ) {
             // 移除 wp_head 中的 generator 标签，并清空 feed / 其它位置的生成器信息
@@ -52,7 +52,7 @@ class Security_Hardening {
 
                 if ( function_exists( '\wp_die' ) ) {
                     \wp_die(
-                        \esc_html__( 'XML-RPC services are disabled.', 'admin-kit-chan' ),
+                        \esc_html__( 'XML-RPC services are disabled.', 'admin-kit' ),
                         '',
                         array( 'response' => 403 )
                     );

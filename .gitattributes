@@ -35,16 +35,16 @@ archive/** linguist-vendored
 docs/               export-ignore
 archive/            export-ignore
 .wordpress-org/      export-ignore
-AdminKitChan/tests/ export-ignore
-AdminKitChan/composer.json       export-ignore
-AdminKitChan/composer.lock       export-ignore
-AdminKitChan/phpunit.xml.dist    export-ignore
-AdminKitChan/phpcs.xml.dist      export-ignore
-AdminKitChan/phpstan.neon.dist   export-ignore
-AdminKitChan/.gitignore          export-ignore
-AdminKitChan/tools/              export-ignore
+AdminKit/tests/ export-ignore
+AdminKit/composer.json       export-ignore
+AdminKit/composer.lock       export-ignore
+AdminKit/phpunit.xml.dist    export-ignore
+AdminKit/phpcs.xml.dist      export-ignore
+AdminKit/phpstan.neon.dist   export-ignore
+AdminKit/.gitignore          export-ignore
+AdminKit/tools/              export-ignore
 # 函数桩仅在 CLI/PHPUnit（ABSPATH 未定义）时由 autoload.php 加载，不随包发布
-AdminKitChan/includes/wpak-wordpress-stubs*.php export-ignore
+AdminKit/includes/admin-kit-wordpress-stubs*.php export-ignore
 CONTRIBUTING.md     export-ignore
 DEVELOPMENT.md      export-ignore
 AGENTS.md           export-ignore

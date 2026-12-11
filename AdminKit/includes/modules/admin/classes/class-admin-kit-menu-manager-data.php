@@ -1,17 +1,17 @@
 <?php
 /**
- * WPCleanAdmin Menu Manager Data
+ * AdminKit Menu Manager Data
  *
  * 承载菜单项的读取/保存/排序等纯数据逻辑，从 Menu_Manager 主类抽取。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version  2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -74,12 +74,12 @@ class Menu_Manager_Data {
     public function save_menu_items( $menu_items ): array {
         $results = array(
             'success' => true,
-            'message' => \__( 'Menu items saved successfully', 'admin-kit-chan' ),
+            'message' => \__( 'Menu items saved successfully', 'admin-kit' ),
         );
 
         // Save menu items to options
         if ( function_exists( '\update_option' ) ) {
-            \update_option( 'wpak_menu_items', $menu_items );
+            \update_option( 'admin_kit_menu_items', $menu_items );
         }
 
         return $results;

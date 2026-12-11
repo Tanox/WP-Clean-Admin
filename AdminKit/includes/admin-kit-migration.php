@@ -1,11 +1,11 @@
 <?php
 /**
- * Admin Kit Chan legacy data migration
+ * Admin Kit legacy data migration
  *
  * 将 1.11.2 及更早版本的 wpca_* 数据一次性迁移到 wpak_*，
  * 避免升级后设置归零、2FA 绑定丢失或旧缓存/日志成为孤儿。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  */

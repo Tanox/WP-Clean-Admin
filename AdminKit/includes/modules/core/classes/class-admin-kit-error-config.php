@@ -1,16 +1,16 @@
 <?php
 /**
- * WPCleanAdmin Error Config
+ * AdminKit Error Config
  *
  * 承载错误日志级别的管理与判定，从 Error_Handler 主类抽取。
  *
- * @package WPCleanAdmin\Modules\Core\Classes
+ * @package AdminKit\Modules\Core\Classes
  * @version 2.0.1
  * @author Tanox
  * @since 1.8.0
  */
 
-namespace WPCleanAdmin\Modules\Core\Classes;
+namespace AdminKit\Modules\Core\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -36,7 +36,7 @@ class Error_Config {
      * @return void
      */
     public function load_log_level(): void {
-        $settings = ( function_exists( 'get_option' ) ? \get_option( 'wpak_settings', array() ) : array() );
+        $settings = ( function_exists( 'get_option' ) ? \get_option( 'admin_kit_settings', array() ) : array() );
         if ( isset( $settings['general'] ) && isset( $settings['general']['log_level'] ) ) {
             $log_level = $settings['general']['log_level'];
             if ( isset( self::$LOG_LEVELS[ $log_level ] ) ) {

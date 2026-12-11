@@ -1,18 +1,18 @@
 <?php
 /**
- * WPCleanAdmin Menu Manager Delegation Tasks
+ * AdminKit Menu Manager Delegation Tasks
  *
  * 菜单数据/限制相关委托方法（转发至 `Menu_Manager_Data` / `Menu_Manager_Restrict`），
  * 公开 API 不变。主类 `Menu_Manager` 通过 `use MenuManagerDelegationTasks;` 组合。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

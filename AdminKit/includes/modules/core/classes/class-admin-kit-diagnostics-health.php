@@ -1,26 +1,26 @@
 <?php
 /**
- * WPCleanAdmin Diagnostics Health
+ * AdminKit Diagnostics Health
  *
  * 内置站点健康自检：按 `diagnostics.*` 设置运行检查并在后台显示通知。
  * `enable_diagnostics` 关闭时不注册任何钩子；`auto_run_diagnostics` 决定是否
  * 在后台加载时刷新报告（结果缓存 12 小时）；`show_warnings` 控制是否显示通知；
  * `severity_filter` 决定通知中呈现的最低严重级别。
  *
- * @package WPCleanAdmin\Modules\Core\Classes
+ * @package AdminKit\Modules\Core\Classes
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18
  */
 
-namespace WPCleanAdmin\Modules\Core\Classes;
+namespace AdminKit\Modules\Core\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-require_once __DIR__ . '/class-wpak-diagnostics-health-checks-tasks.php';
+require_once __DIR__ . '/class-admin-kit-diagnostics-health-checks-tasks.php';
 
 /**
  * 站点健康诊断
@@ -32,7 +32,7 @@ class Diagnostics_Health {
     /**
      * 报告缓存键
      */
-    private const REPORT_KEY = 'wpak_health_report';
+    private const REPORT_KEY = 'admin_kit_health_report';
 
     /**
      * 缓存时长（12 小时）
@@ -75,7 +75,7 @@ class Diagnostics_Health {
      * @return array
      */
     private function get_settings(): array {
-        $settings = function_exists( '\wpak_get_settings' ) ? \wpak_get_settings( 'diagnostics', array() ) : array();
+        $settings = function_exists( '\admin_kit_get_settings' ) ? \admin_kit_get_settings( 'diagnostics', array() ) : array();
 
         if ( ! is_array( $settings ) ) {
             $settings = array();
@@ -119,7 +119,7 @@ class Diagnostics_Health {
         }
 
         // 仅在插件设置页展示：健康告警属「按情境」通知，避免全站常驻（Guideline 11）。
-        if ( function_exists( '\wpak_is_settings_page' ) && ! \wpak_is_settings_page() ) {
+        if ( function_exists( '\admin_kit_is_settings_page' ) && ! \admin_kit_is_settings_page() ) {
             return;
         }
 
@@ -133,8 +133,8 @@ class Diagnostics_Health {
         $severity = isset( $issues[0]['severity'] ) ? (string) $issues[0]['severity'] : 'medium';
         $class    = ( 'critical' === $severity ) ? 'notice-error' : 'notice-warning';
 
-        echo '<div class="notice ' . \esc_attr( $class ) . ' is-dismissible wpak-health-notice" id="wpak-health-notice">';
-        echo '<p><strong>' . \esc_html( \__( 'Admin Kit Chan health check', 'admin-kit-chan' ) ) . '</strong></p><ul>';
+        echo '<div class="notice ' . \esc_attr( $class ) . ' is-dismissible admin-kit-health-notice" id="admin-kit-health-notice">';
+        echo '<p><strong>' . \esc_html( \__( 'Admin Kit health check', 'admin-kit' ) ) . '</strong></p><ul>';
 
         foreach ( $issues as $issue ) {
             echo '<li>' . \esc_html( isset( $issue['message'] ) ? (string) $issue['message'] : '' ) . '</li>';
@@ -143,9 +143,9 @@ class Diagnostics_Health {
         echo '</ul>';
 
         // 给出解决入口，避免只报问题不给操作路径。
-        $url = function_exists( '\wpak_get_settings_url' ) ? \wpak_get_settings_url( 'diagnostics' ) : '';
+        $url = function_exists( '\admin_kit_get_settings_url' ) ? \admin_kit_get_settings_url( 'diagnostics' ) : '';
         if ( '' !== $url ) {
-            echo '<p><a class="button" href="' . \esc_url( $url ) . '">' . \esc_html( \__( 'Diagnostics', 'admin-kit-chan' ) ) . '</a></p>';
+            echo '<p><a class="button" href="' . \esc_url( $url ) . '">' . \esc_html( \__( 'Diagnostics', 'admin-kit' ) ) . '</a></p>';
         }
 
         echo '</div>';

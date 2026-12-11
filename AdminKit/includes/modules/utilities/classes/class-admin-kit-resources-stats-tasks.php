@@ -1,18 +1,18 @@
 <?php
 /**
- * WPCleanAdmin Resources Stats Tasks
+ * AdminKit Resources Stats Tasks
  *
  * 资源用量/优化状态/明细统计任务。主类 `Resources` 通过 `use ResourcesStatsTasks;`
  * 组合，公开 API 不变。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Utilities\Classes;
+namespace AdminKit\Modules\Utilities\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -61,7 +61,7 @@ trait ResourcesStatsTasks {
      * @return array Resource optimization status
      */
     public function get_optimization_status(): array {
-        $settings = \wpak_get_settings();
+        $settings = \admin_kit_get_settings();
 
         return array(
             'emojis_disabled' => isset( $settings['resources']['disable_emojis'] ) ? $settings['resources']['disable_emojis'] : false,

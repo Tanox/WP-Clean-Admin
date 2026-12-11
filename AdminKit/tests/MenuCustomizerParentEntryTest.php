@@ -5,16 +5,16 @@
  * WordPress 以 `$submenu[父级][0]` 作为顶级菜单的链接目标，父级自身条目
  * 排序后必须仍在首位，否则点击顶级菜单会跳到其它页面。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.11.0
  */
 
-namespace WPCleanAdmin\Tests;
+namespace AdminKit\Tests;
 
 use PHPUnit\Framework\TestCase;
-use WPCleanAdmin\Modules\Admin\Classes\Menu_Customizer_Options;
-use WPCleanAdmin\Modules\Admin\Classes\Menu_Customizer_Render;
-use WPCleanAdmin\Modules\Admin\Classes\Menu_Customizer_Tree;
+use AdminKit\Modules\Admin\Classes\Menu_Customizer_Options;
+use AdminKit\Modules\Admin\Classes\Menu_Customizer_Render;
+use AdminKit\Modules\Admin\Classes\Menu_Customizer_Tree;
 
 require_once __DIR__ . '/bootstrap.php';
 
@@ -29,7 +29,7 @@ class MenuCustomizerParentEntryTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpak_test_options'] = array();
+        $GLOBALS['admin_kit_test_options'] = array();
         $GLOBALS['menu']              = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具
         $GLOBALS['submenu']           = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具
     }
@@ -41,7 +41,7 @@ class MenuCustomizerParentEntryTest extends TestCase {
      */
     protected function tearDown(): void {
         unset( $GLOBALS['menu'], $GLOBALS['submenu'] );
-        $GLOBALS['wpak_test_options'] = array();
+        $GLOBALS['admin_kit_test_options'] = array();
     }
 
     /**

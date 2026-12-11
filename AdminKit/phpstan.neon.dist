@@ -4,7 +4,7 @@ parameters:
         - includes
     excludePaths:
         # IDE 函数桩不参与静态分析；legacy 归档位于仓库根 archive/，天然不在分析路径内
-        - includes/wpak-wordpress-stubs.php
+        - includes/admin-kit-wordpress-stubs.php
     tmpDir: ../tmp/phpstan
 
     # WordPress 全局函数/类由运行环境提供，动态加载不视为未定义

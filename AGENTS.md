@@ -1,4 +1,4 @@
-# Admin Kit Chan AI 助手指令
+# Admin Kit AI 助手指令
 
 > **适用基线**：2.0.1　|　**更新日期**：2026-12-11
 > 本文档为 AI 助手提供工作指南与目录边界。**编码风格、命名约定、提交格式、分支管理、代码审查、测试与版本管理的完整规范以 [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) 为唯一权威来源**；本文不重复其条文。
@@ -9,22 +9,22 @@
 - 引入新功能、破坏性变更、架构调整或重大性能/安全工作
 - 需求模糊，需要权威规范作为参考
 - 需要检查和整理规范与提案文档
-- 需要确认目录边界（哪些文件可以写进 `/AdminKitChan`）
+- 需要确认目录边界（哪些文件可以写进 `/AdminKit`）
 
 > 涉及编码与提交流程时，优先查阅 `.github/CONTRIBUTING.md`；本文件与 `DEVELOPMENT.md` 仅提供流程与快速参考。
 
 ## 2. 目录边界约定（重要）
 
-**`/AdminKitChan` 为插件目录，只用于存放插件运行所需的代码文件**：
+**`/AdminKit` 为插件目录，只用于存放插件运行所需的代码文件**：
 
-- `admin-kit-chan.php`（引导主文件）
+- `admin-kit.php`（引导主文件）
 - `includes/`（autoload、核心函数库、CLI 函数桩、`ajax/`、`modules/`）
 - `assets/css/`、`assets/js/`
 - `languages/`（.po / .mo / .pot）
 - `tests/`、`composer.json`、`phpunit.xml.dist`、`phpcs.xml.dist`
 - `readme.txt`、`uninstall.php`
 
-**以下项目级文件禁止放入 `/AdminKitChan`，统一放仓库根目录对应位置**：
+**以下项目级文件禁止放入 `/AdminKit`，统一放仓库根目录对应位置**：
 
 | 内容 | 位置 |
 |------|------|
@@ -33,18 +33,18 @@
 | 项目级文档 | `README.md`、`README.en.md`、`CHANGELOG.md`、`DEVELOPMENT.md`、`AGENTS.md`、`LICENSE`；唯一开发规范为 `.github/CONTRIBUTING.md` |
 | CI 与社区模板 | `.github/` |
 
-> **规则**：非插件运行时必需文件一律不得写入 `/AdminKitChan`；`archive/` 为只读归档，禁止 `require`、`use` 或复制回插件目录。
+> **规则**：非插件运行时必需文件一律不得写入 `/AdminKit`；`archive/` 为只读归档，禁止 `require`、`use` 或复制回插件目录。
 
 ## 3. 项目概述
 
-Admin Kit Chan 是 WordPress 后台清理与优化插件，当前版本 **2.0.1**，最低 PHP 7.4 / WordPress 5.0，Text Domain `admin-kit-chan`。中文显示名为「后台优化」，英文品牌仍为 Admin Kit Chan；设置入口为「设置 > 后台优化」（英文界面 Settings > Clean Admin）。
+Admin Kit 是 WordPress 后台清理与优化插件，当前版本 **2.0.1**，最低 PHP 7.4 / WordPress 5.0，Text Domain `admin-kit`。中文显示名为「后台优化」，英文品牌仍为 Admin Kit；设置入口为「设置 > 后台优化」（英文界面 Settings > Clean Admin）。
 
-- **运行期唯一权威体系**：`WPCleanAdmin\Modules\*`（`admin/` / `core/` / `utilities/`）
-- **入口**：`admin-kit-chan.php` → `plugins_loaded` → `WPCleanAdmin\Modules\Core\Classes\Core::init`；Core 直接实例化并注册 `Security_Headers`、`Security_Hardening`、`Diagnostics_Health`，另实例化 `Module_Loader` 加载 `includes/modules/`
+- **运行期唯一权威体系**：`AdminKit\Modules\*`（`admin/` / `core/` / `utilities/`）
+- **入口**：`admin-kit.php` → `plugins_loaded` → `AdminKit\Modules\Core\Classes\Core::init`；Core 直接实例化并注册 `Security_Headers`、`Security_Hardening`、`Diagnostics_Health`，另实例化 `Module_Loader` 加载 `includes/modules/`
 - **归档层**：`includes/` 根下的 legacy 类（115 个文件）已于 1.9.12 归档至 `archive/legacy-includes-1.9.12/`，只读且运行期不加载、不引用
 - 目标：清理后台冗余菜单与功能、优化加载性能、增强安全性、提供菜单定制、提供只读数据库概览
 
-**关键边界**：运行期不发送 CSP；GD 缺失时登录验证码钩子不注册，既不显示也不强制校验。2FA user meta 为 `wpak_two_factor_enabled` / `wpak_two_factor_secret`；登录失败计数按 IP + 用户名并使用固定窗口 TTL，验证码 transient 按 IP + 浏览器指纹。数据库管理仅提供数据库体积、transients、孤立 postmeta/termmeta 的只读统计，不含备份、恢复或表优化。
+**关键边界**：运行期不发送 CSP；GD 缺失时登录验证码钩子不注册，既不显示也不强制校验。2FA user meta 为 `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret`；登录失败计数按 IP + 用户名并使用固定窗口 TTL，验证码 transient 按 IP + 浏览器指纹。数据库管理仅提供数据库体积、transients、孤立 postmeta/termmeta 的只读统计，不含备份、恢复或表优化。
 
 ## 4. docs 文档结构（规范与提案已并入）
 
@@ -84,7 +84,7 @@ docs/
 
 ### 5.3 修复 Bug 流程
 
-1. 定位模块（优先 `AdminKitChan/includes/modules/`）
+1. 定位模块（优先 `AdminKit/includes/modules/`）
 2. 查看对应规范
 3. 修复并补充回归测试
 4. 更新 `CHANGELOG.md`
@@ -103,7 +103,7 @@ docs/
 ### 6.2 版本管理
 
 - MAJOR：不兼容的公开 API 变更；MINOR：向后兼容的新功能；PATCH：向后兼容的修复、重构拆分
-- 版本号唯一来源：仓库根 `VERSION`（单行 `MAJOR.MINOR.PATCH`）；插件头 `Version:` 与 `WPAK_VERSION` 为派生声明
+- 版本号唯一来源：仓库根 `VERSION`（单行 `MAJOR.MINOR.PATCH`）；插件头 `Version:` 与 `ADMIN_KIT_VERSION` 为派生声明
 - 只改 `VERSION`，运行 `php tools/version-sync.php --write` 同步；`php tools/version-sync.php` 校验，CI `version-consistency` 阻断漂移
 - **纯文档/规范变更不提升插件版本**，仅写入 `CHANGELOG.md` 的 `[Unreleased]` 段
 - 完整规范见 [`docs/版本管理规范.md`](docs/版本管理规范.md)；同步清单与发布步骤见 `.github/CONTRIBUTING.md` §9
@@ -129,7 +129,7 @@ docs/
 
 **AI 助手执行要点**：
 
-1. 拆分超 200 行文件用「主类 `require_once` + `use` 任务 trait」或「组合 trait」范式，公开 API 保持不变；函数桩已按分区拆为 `wpak-wordpress-stubs-*.php`（loader 仅 require），引导主文件已降至 200 行以内；2.0.0 新增迁移层与测试桩亦已拆分，**当前 0 个超限文件、0 个登记排除项**。
+1. 拆分超 200 行文件用「主类 `require_once` + `use` 任务 trait」或「组合 trait」范式，公开 API 保持不变；函数桩已按分区拆为 `admin-kit-wordpress-stubs-*.php`（loader 仅 require），引导主文件已降至 200 行以内；2.0.0 新增迁移层与测试桩亦已拆分，**当前 0 个超限文件、0 个登记排除项**。
 2. 类名禁止下划线（autoload 会产生双连字符文件名导致加载失败）。
 3. 本机无全局 PHP 时不得声称测试通过；临时便携运行时位于 `.tmp/php/php.exe`（不入库），可用于本地只读校验，仍以 CI 全绿为最终门禁，提交信息须标注「待 CI/PHP 环境验证」。
 4. 提交后按项目约定执行 `git push origin main` 同步远端。
@@ -137,28 +137,28 @@ docs/
 
 ## 8. 核心功能域
 
-下表按**权威体系的功能域**列出，具体类与状态以 `AdminKitChan/includes/modules/core/classes/class-wpak-module-loader.php` 的实例化清单和 `docs/tasks.md` 为准。
+下表按**权威体系的功能域**列出，具体类与状态以 `AdminKit/includes/modules/core/classes/class-admin-kit-module-loader.php` 的实例化清单和 `docs/tasks.md` 为准。
 
 | 功能域 | 位置 | 说明 |
 |--------|------|------|
 | 核心引导 / 错误处理 | `modules/core/classes/` | `Core`、`Module_Loader`、`Error_Handler`；Core 直接注册 `Security_Headers`、`Security_Hardening`、`Diagnostics_Health` |
 | 设置管理 | `modules/admin/settings/` | 8 Tab：`general` / `menu` / `cleanup` / `performance` / `access` / `security` / `login` / `diagnostics`；其中 7 个 settings section，`menu` 独立渲染；共 33 个字段（Access 7 / Login 7，Security 4） |
-| 诊断 | `modules/core/classes/` | `Diagnostics_Health` 六项规则：`php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open`；报告 transient `wpak_health_report` 缓存 12 小时 |
+| 诊断 | `modules/core/classes/` | `Diagnostics_Health` 六项规则：`php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open`；报告 transient `admin_kit_health_report` 缓存 12 小时 |
 | 后台功能 | `modules/admin/classes/` | 仪表盘、菜单管理、菜单定制、用户角色、登录相关 |
 | 工具 | `modules/utilities/classes/` | 缓存、助手、资源、i18n |
-| AJAX 处理器 | `includes/ajax/` | 5 个 action：`wpak_save_menu_customizer`、`wpak_reset_menu_customizer`、`wpak_export_menu_customizer`、`wpak_import_menu_customizer`、`wpak_dashboard_stats`；nonce 字段 `_wpnonce`、nonce action `wpak_ajax_nonce`、能力 `manage_options` |
-| 核心函数库 | `includes/wpak-core*-functions.php` | `wpak_get_settings()` 等全局函数 |
+| AJAX 处理器 | `includes/ajax/` | 5 个 action：`admin_kit_save_menu_customizer`、`admin_kit_reset_menu_customizer`、`admin_kit_export_menu_customizer`、`admin_kit_import_menu_customizer`、`admin_kit_dashboard_stats`；nonce 字段 `_wpnonce`、nonce action `admin_kit_ajax_nonce`、能力 `manage_options` |
+| 核心函数库 | `includes/admin-kit-core*-functions.php` | `admin_kit_get_settings()` 等全局函数 |
 
 ## 9. 重要链接
 
-- GitHub: https://github.com/sutchan/Admin-Kit-Chan
+- GitHub: https://github.com/sutchan/Admin-Kit
 - 开发规范: [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md)
 - 文档索引: [`docs/README.md`](docs/README.md)
 - 任务清单: [`docs/tasks.md`](docs/tasks.md)
-- 规范与提案: https://github.com/sutchan/Admin-Kit-Chan/tree/main/docs/specs
+- 规范与提案: https://github.com/sutchan/Admin-Kit/tree/main/docs/specs
 - 提交规范: [`docs/插件提交规范.md`](docs/插件提交规范.md)（提交包、`readme.txt` 元数据、命名政策、Plugin Check 处置口径）
 - WordPress.org: 自动发布流水线已就绪（opt-in，待首次人工提交/审核与 SVN 凭据）
 
 ## 10. 许可证
 
-Admin Kit Chan 遵循 GPLv2 或更高版本许可证（见 [`LICENSE`](LICENSE)）。
+Admin Kit 遵循 GPLv2 或更高版本许可证（见 [`LICENSE`](LICENSE)）。

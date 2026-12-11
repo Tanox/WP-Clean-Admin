@@ -1,18 +1,18 @@
 <?php
 /**
- * WPCleanAdmin User Roles Delegation Tasks
+ * AdminKit User Roles Delegation Tasks
  *
  * 角色 CRUD 委托方法（转发至 `User_Roles_Data`），公开 API 不变。
  * 主类 `User_Roles` 通过 `use UserRolesDelegationTasks;` 组合。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

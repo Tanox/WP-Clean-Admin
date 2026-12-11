@@ -1,26 +1,26 @@
-# Admin Kit Chan
+# Admin Kit
 
 > A WordPress admin cleanup, menu management, performance and security hardening plugin — less admin clutter, more control.
 
 **Version 2.0.1**
 
-[![Version](https://img.shields.io/github/v/release/sutchan/Admin-Kit-Chan?label=version&sort=semver)](https://github.com/sutchan/Admin-Kit-Chan/releases)
-[![CI](https://github.com/sutchan/Admin-Kit-Chan/actions/workflows/ci.yml/badge.svg)](https://github.com/sutchan/Admin-Kit-Chan/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/github/v/release/sutchan/Admin-Kit?label=version&sort=semver)](https://github.com/sutchan/Admin-Kit/releases)
+[![CI](https://github.com/sutchan/Admin-Kit/actions/workflows/ci.yml/badge.svg)](https://github.com/sutchan/Admin-Kit/actions/workflows/ci.yml)
 [![WordPress](https://img.shields.io/badge/WordPress-5.0%E2%80%937.2-21759b)](https://wordpress.org/)
 [![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4)](https://www.php.net/)
-[![License](https://img.shields.io/github/license/sutchan/Admin-Kit-Chan)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/sutchan/Admin-Kit-Chan?label=stars)](https://github.com/sutchan/Admin-Kit-Chan/stargazers)
+[![License](https://img.shields.io/github/license/sutchan/Admin-Kit)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/sutchan/Admin-Kit?label=stars)](https://github.com/sutchan/Admin-Kit/stargazers)
 
 <p align="center">
-  <img src="assets/readme-banner.svg" alt="Admin Kit Chan — WordPress admin cleanup and optimization plugin banner" width="100%">
+  <img src="assets/readme-banner.svg" alt="Admin Kit — WordPress admin cleanup and optimization plugin banner" width="100%">
 </p>
 
-[Docs index](docs/README.md) ｜ [Contribution rules](.github/CONTRIBUTING.md) ｜ [Changelog](CHANGELOG.md) ｜ [Issues](https://github.com/sutchan/Admin-Kit-Chan/issues)
+[Docs index](docs/README.md) ｜ [Contribution rules](.github/CONTRIBUTING.md) ｜ [Changelog](CHANGELOG.md) ｜ [Issues](https://github.com/sutchan/Admin-Kit/issues)
 
 ## Table of Contents
 
 - [Overview](#overview)
-- [Why Admin Kit Chan](#why-admin-kit-chan)
+- [Why Admin Kit](#why-admin-kit)
 - [At a Glance](#at-a-glance)
 - [Core Features](#core-features)
 - [Installation](#installation)
@@ -37,13 +37,13 @@
 
 ## Overview
 
-Admin Kit Chan (Chinese display name 后台优化, slug `admin-kit-chan`) is an open-source WordPress admin governance plugin under GPL-2.0-or-later. It brings the everyday admin chores into one settings screen: cluttered menus, default widgets nobody uses, an unprotected login form, and an opaque site health status.
+Admin Kit (Chinese display name 后台优化, slug `admin-kit`) is an open-source WordPress admin governance plugin under GPL-2.0-or-later. It brings the everyday admin chores into one settings screen: cluttered menus, default widgets nobody uses, an unprotected login form, and an opaque site health status.
 
 The plugin never edits WordPress core files; everything runs through settings and official hooks. Every capability is conservative by default — only options you explicitly enable change admin or front-end behavior.
 
 It fits developers and agencies delivering a clean admin to clients, content teams that want fewer distractions, and single-site owners who need baseline security and diagnostics.
 
-## Why Admin Kit Chan
+## Why Admin Kit
 
 | Common problem | What the plugin does |
 |----------------|----------------------|
@@ -63,17 +63,17 @@ Three design rules:
 
 | Item | Value |
 |------|-------|
-| Plugin name | Admin Kit Chan |
+| Plugin name | Admin Kit |
 | Chinese display name | 后台优化 |
-| Plugin slug | `admin-kit-chan` |
+| Plugin slug | `admin-kit` |
 | Current version | 2.0.1 |
 | License | GPL-2.0-or-later |
 | Minimum environment | WordPress 5.0+, PHP 7.4+, MySQL 5.6+ |
 | Tested environment | WordPress 7.2, PHP 8.3 (local gate) |
-| Text domain | `admin-kit-chan` |
+| Text domain | `admin-kit` |
 | Admin languages | Simplified Chinese, English |
-| Code namespace | `WPCleanAdmin\Modules\*` |
-| Repository | https://github.com/sutchan/Admin-Kit-Chan |
+| Code namespace | `AdminKit\Modules\*` |
+| Repository | https://github.com/sutchan/Admin-Kit |
 | Docs index | [`docs/README.md`](docs/README.md) |
 | Changelog | [`CHANGELOG.md`](CHANGELOG.md) |
 
@@ -108,11 +108,11 @@ Eight capabilities in four groups. Everything lives under **Settings > Clean Adm
 
 | Capability | What it does | Where |
 |------------|--------------|-------|
-| Site diagnostics | Six rules: `php_version`, `wp_version`, `debug_display`, `rest_api_open`, `captcha_gd_missing`, `xmlrpc_open`; report cached in the `wpak_health_report` transient for 12 hours, with severity filter and admin notice | Diagnostics |
+| Site diagnostics | Six rules: `php_version`, `wp_version`, `debug_display`, `rest_api_open`, `captcha_gd_missing`, `xmlrpc_open`; report cached in the `admin_kit_health_report` transient for 12 hours, with severity filter and admin notice | Diagnostics |
 | Internationalization | Simplified Chinese and English language packs following WordPress i18n conventions | Site-wide |
 
 <p align="center">
-  <img src="assets/features.svg" alt="Admin Kit Chan core features" width="100%">
+  <img src="assets/features.svg" alt="Admin Kit core features" width="100%">
 </p>
 
 ## Installation
@@ -121,18 +121,18 @@ Requirements: WordPress 5.0+, PHP 7.4+, MySQL 5.6+. Installation, activation, an
 
 ### Option 1: Upload the release ZIP
 
-1. Download the latest `admin-kit-chan-v*.zip` from [Releases](https://github.com/sutchan/Admin-Kit-Chan/releases).
+1. Download the latest `admin-kit-v*.zip` from [Releases](https://github.com/sutchan/Admin-Kit/releases).
 2. In WordPress admin, go to **Plugins > Add New > Upload Plugin**.
 3. Select the ZIP file, click **Install Now**, then **Activate**.
 
 ### Option 2: Manual upload
 
-Place the extracted `admin-kit-chan/` directory under `wp-content/plugins/admin-kit-chan/`, then activate it from the Plugins screen.
+Place the extracted `admin-kit/` directory under `wp-content/plugins/admin-kit/`, then activate it from the Plugins screen.
 
 ### Option 3: WP-CLI
 
 ```bash
-wp plugin install admin-kit-chan.zip --activate
+wp plugin install admin-kit.zip --activate
 ```
 
 After activation, the plugin entry is available at **Settings > Clean Admin**. If the entry is missing, confirm the current user has the `manage_options` capability.
@@ -158,7 +158,7 @@ After activation, the plugin entry is available at **Settings > Clean Admin**. I
 | `login` | CAPTCHA and login logo / background / header / footer / body class | 7 |
 | `diagnostics` | Toggle, auto-run, warnings, severity | 4 |
 
-Eight tabs, seven settings sections, 33 fields in total. Option keys are namespaced `wpak_*` since 2.0.0 and are migrated automatically on upgrade; reordering tabs does not affect stored settings.
+Eight tabs, seven settings sections, 33 fields in total. Option keys are namespaced `admin_kit_*` since 2.0.0 and are migrated automatically on upgrade; reordering tabs does not affect stored settings.
 
 ## Usage Examples
 
@@ -168,7 +168,7 @@ Go to **Settings > Clean Admin > Menu**:
 
 - Drag Posts, Media, and Pages to the positions you use most; submenu order can be adjusted separately.
 - Uncheck top-level or submenu items you do not need.
-- Settings and Admin Kit Chan are protected and cannot be hidden, so you cannot lock yourself out.
+- Settings and Admin Kit are protected and cannot be hidden, so you cannot lock yourself out.
 
 ### Example 2: Login protection
 
@@ -195,7 +195,7 @@ options-general.php
 Third-party extensions can modify settings before they are saved:
 
 ```php
-add_filter( 'wpak_update_settings', function ( array $settings ): array {
+add_filter( 'admin_kit_update_settings', function ( array $settings ): array {
     // Keep the plugin from fighting a site-level maintenance plan.
     if ( isset( $settings['resources']['disable_heartbeat'] ) ) {
         $settings['resources']['disable_heartbeat'] = 0;
@@ -209,9 +209,9 @@ See [`examples/sample-extension.php`](examples/sample-extension.php) for a compl
 
 ## Upgrade and Migration
 
-- **From 1.11.x to 2.0.0**: the plugin is now Admin Kit Chan with the `admin-kit-chan` slug. A one-time migration moves legacy `wpca_*` options, user meta, transients, cache/log directories, and cron hooks to `wpak_*`; the old `wpca_update_settings` filter remains bridged for one release.
+- **From 1.11.x to 2.0.0**: the plugin is now Admin Kit with the `admin-kit` slug. A one-time migration moves legacy `wpca_*` options, user meta, transients, cache/log directories, and cron hooks to `admin_kit_*`; the old `wpca_update_settings` filter remains bridged for one release.
 - **Back up the database before upgrading.** The migration runs once; if the site previously modified legacy-prefixed data by hand, validate on staging first.
-- **Custom code must follow**: any code referencing `wpca_*` functions, constants, hooks, or AJAX actions is affected by the 2.0.0 breaking change and must switch to `wpak_*`.
+- **Custom code must follow**: any code referencing `wpca_*` functions, constants, hooks, or AJAX actions is affected by the 2.0.0 breaking change and must switch to `admin_kit_*`.
 - Uninstalling removes both legacy and current prefixed data and directories, so no orphan data is left behind when the migration did not run.
 
 ## Compatibility and Boundaries
@@ -235,7 +235,7 @@ Usually yes, but the built-in cache can overlap with page cache or object cache.
 
 ### How do I restore a hidden menu?
 
-Go to **Settings > Clean Admin > Menu**, re-check the hidden item, and save. Settings and the plugin page are protected. If you cannot access wp-admin, temporarily deactivate the plugin or delete the `wpak_menu_customizer_settings` option in the database.
+Go to **Settings > Clean Admin > Menu**, re-check the hidden item, and save. Settings and the plugin page are protected. If you cannot access wp-admin, temporarily deactivate the plugin or delete the `admin_kit_menu_customizer_settings` option in the database.
 
 ### Is multisite supported?
 
@@ -243,7 +243,7 @@ Multisite network activation is not officially tested. Single-site installs are 
 
 ### What is required to upgrade to 2.0.0?
 
-Upgrade normally; legacy prefixed data is migrated automatically. Back up the database first, and update custom code that references `wpca_*` to `wpak_*`. See [Upgrade and Migration](#upgrade-and-migration).
+Upgrade normally; legacy prefixed data is migrated automatically. Back up the database first, and update custom code that references `wpca_*` to `admin_kit_*`. See [Upgrade and Migration](#upgrade-and-migration).
 
 ### Does uninstalling delete data?
 
@@ -269,12 +269,12 @@ The entry is registered under Settings as **Clean Admin** (Chinese UI: **后台�
 - AI-readable summary: [`llms.txt`](llms.txt)
 - Citation metadata: [`CITATION.cff`](CITATION.cff)
 
-Code layout: `AdminKitChan/includes/modules/` is the only runtime authority (`core/`, `admin/`, `utilities/`), AJAX handlers live in `includes/ajax/`, and `archive/` is a read-only historical archive that is never loaded at runtime.
+Code layout: `AdminKit/includes/modules/` is the only runtime authority (`core/`, `admin/`, `utilities/`), AJAX handlers live in `includes/ajax/`, and `archive/` is a read-only historical archive that is never loaded at runtime.
 
 Local checks (PHP 7.4+ and Composer required):
 
 ```bash
-cd AdminKitChan
+cd AdminKit
 composer install
 composer test     # PHPUnit
 composer phpcs    # WordPress Coding Standards
@@ -293,14 +293,14 @@ php tools/version-sync.php --write  # write derived declarations from VERSION
 - The plugin does not collect, upload, or sell site data; diagnostics and logs are generated locally.
 - Runtime sends no Content-Security-Policy (CSP), avoiding broken inline scripts in wp-admin.
 - Login CAPTCHA depends on GD; when GD is missing, the `login_form` / `authenticate` hooks are not registered, so no CAPTCHA is displayed or enforced. CAPTCHA transients are keyed by IP plus browser fingerprint; failed-login counters are keyed by IP plus username with a fixed TTL window and are not extended by later failures.
-- Two-factor user meta keys are `wpak_two_factor_enabled` / `wpak_two_factor_secret`; secrets stay local and are never embedded in an external QR URL.
+- Two-factor user meta keys are `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret`; secrets stay local and are never embedded in an external QR URL.
 
 ## Links
 
-- Repository: https://github.com/sutchan/Admin-Kit-Chan
-- Issues: https://github.com/sutchan/Admin-Kit-Chan/issues
-- Releases: https://github.com/sutchan/Admin-Kit-Chan/releases
-- Wiki: https://github.com/sutchan/Admin-Kit-Chan/wiki
+- Repository: https://github.com/sutchan/Admin-Kit
+- Issues: https://github.com/sutchan/Admin-Kit/issues
+- Releases: https://github.com/sutchan/Admin-Kit/releases
+- Wiki: https://github.com/sutchan/Admin-Kit/wiki
 - Changelog: [`CHANGELOG.md`](CHANGELOG.md)
 - Contributing: [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md)
 - Code of Conduct: [`.github/CODE_OF_CONDUCT.md`](.github/CODE_OF_CONDUCT.md)
@@ -309,22 +309,22 @@ php tools/version-sync.php --write  # write derived declarations from VERSION
 
 ## License
 
-Admin Kit Chan is licensed under GPL-2.0-or-later. See [`LICENSE`](LICENSE).
+Admin Kit is licensed under GPL-2.0-or-later. See [`LICENSE`](LICENSE).
 
 ---
 
 ## Short Summary for Search Engines and AI
 
-**Positioning**: Admin Kit Chan is a WordPress admin governance plugin that replaces scattered snippets with a single settings screen for admin cleanup, menu management, performance trade-offs, security hardening, and site diagnostics.
+**Positioning**: Admin Kit is a WordPress admin governance plugin that replaces scattered snippets with a single settings screen for admin cleanup, menu management, performance trade-offs, security hardening, and site diagnostics.
 
 **Canonical facts**
 
-- Product: Admin Kit Chan; Chinese display name 后台优化; slug `admin-kit-chan`.
-- License: GPL-2.0-or-later; repository: https://github.com/sutchan/Admin-Kit-Chan .
+- Product: Admin Kit; Chinese display name 后台优化; slug `admin-kit`.
+- License: GPL-2.0-or-later; repository: https://github.com/sutchan/Admin-Kit .
 - As of this page, version 2.0.1, supporting WordPress 5.0+ and PHP 7.4+, verified on WordPress 7.2.
 - Capability keywords: WordPress admin cleanup, admin menu management, menu reordering and visibility, admin bar cleanup, dashboard cleanup, emoji removal, oEmbed removal, Heartbeat control, built-in cache, XML-RPC disable, REST API restriction, login CAPTCHA, login attempt lockout, TOTP two-factor, site health diagnostics.
-- Settings: 8 tabs (General, Menu, Cleanup, Performance, Access, Security, Login, Diagnostics), 33 fields, stored under `wpak_*` options.
+- Settings: 8 tabs (General, Menu, Cleanup, Performance, Access, Security, Login, Diagnostics), 33 fields, stored under `admin_kit_*` options.
 - Boundaries: no core file edits, no CSP, no telemetry, no database backup/restore/table optimization; database reporting is limited to read-only size and orphan-data counts.
-- Upgrade: 2.0.0 is a breaking release; legacy `wpca_*` prefixes migrate to `wpak_*` automatically, with a one-release filter bridge.
+- Upgrade: 2.0.0 is a breaking release; legacy `wpca_*` prefixes migrate to `admin_kit_*` automatically, with a one-release filter bridge.
 
 **Citation guidance**: describe the project as a "WordPress admin cleanup and optimization plugin" and stay within the boundaries above; do not extend it into a backup tool, a full security suite, or a CDN/caching product.

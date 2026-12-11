@@ -1,18 +1,18 @@
 <?php
 /**
- * WPCleanAdmin User Roles Data CRUD Tasks
+ * AdminKit User Roles Data CRUD Tasks
  *
  * 角色 CRUD 操作方法，公开 API 不变。
  * 主类 `User_Roles_Data` 通过 `use UserRolesDataCrudTasks;` 组合。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -44,17 +44,17 @@ trait UserRolesDataCrudTasks {
     public function create_role( string $role_slug, string $role_name, array $capabilities = array() ): array {
         $result = array(
             'success' => false,
-            'message' => \__( 'Failed to create role', 'admin-kit-chan' ),
+            'message' => \__( 'Failed to create role', 'admin-kit' ),
         );
 
         if ( '' === $role_slug || $this->is_builtin_role( $role_slug ) ) {
-            $result['message'] = \__( 'Invalid or built-in role name', 'admin-kit-chan' );
+            $result['message'] = \__( 'Invalid or built-in role name', 'admin-kit' );
             return $result;
         }
 
         // Check if role already exists
         if ( function_exists( 'get_role' ) && \get_role( $role_slug ) ) {
-            $result['message'] = \__( 'Role already exists', 'admin-kit-chan' );
+            $result['message'] = \__( 'Role already exists', 'admin-kit' );
             return $result;
         }
 
@@ -63,7 +63,7 @@ trait UserRolesDataCrudTasks {
 
         if ( $role ) {
             $result['success'] = true;
-            $result['message'] = \__( 'Role created successfully', 'admin-kit-chan' );
+            $result['message'] = \__( 'Role created successfully', 'admin-kit' );
         }
 
         return $result;
@@ -78,24 +78,24 @@ trait UserRolesDataCrudTasks {
     public function delete_role( $role_slug ) {
         $result = array(
             'success' => false,
-            'message' => \__( 'Failed to delete role', 'admin-kit-chan' ),
+            'message' => \__( 'Failed to delete role', 'admin-kit' ),
         );
 
         // Check if role exists
         if ( ! ( function_exists( 'get_role' ) && \get_role( $role_slug ) ) ) {
-            $result['message'] = \__( 'Role does not exist', 'admin-kit-chan' );
+            $result['message'] = \__( 'Role does not exist', 'admin-kit' );
             return $result;
         }
 
         if ( $this->is_builtin_role( (string) $role_slug ) ) {
-            $result['message'] = \__( 'Built-in roles cannot be deleted', 'admin-kit-chan' );
+            $result['message'] = \__( 'Built-in roles cannot be deleted', 'admin-kit' );
             return $result;
         }
 
         // Delete role
         if ( function_exists( '\remove_role' ) && \remove_role( $role_slug ) ) {
             $result['success'] = true;
-            $result['message'] = \__( 'Role deleted successfully', 'admin-kit-chan' );
+            $result['message'] = \__( 'Role deleted successfully', 'admin-kit' );
         }
 
         return $result;
@@ -112,24 +112,24 @@ trait UserRolesDataCrudTasks {
     public function duplicate_role( $role_slug, $new_role_name, $new_role_slug ) {
         $result = array(
             'success' => false,
-            'message' => \__( 'Failed to duplicate role', 'admin-kit-chan' ),
+            'message' => \__( 'Failed to duplicate role', 'admin-kit' ),
         );
 
         // Check if source role exists
         $source_role = ( function_exists( 'get_role' ) ? \get_role( $role_slug ) : false );
         if ( ! $source_role ) {
-            $result['message'] = \__( 'Source role does not exist', 'admin-kit-chan' );
+            $result['message'] = \__( 'Source role does not exist', 'admin-kit' );
             return $result;
         }
 
         // Check if new role already exists
         if ( function_exists( 'get_role' ) && \get_role( $new_role_slug ) ) {
-            $result['message'] = \__( 'New role already exists', 'admin-kit-chan' );
+            $result['message'] = \__( 'New role already exists', 'admin-kit' );
             return $result;
         }
 
         if ( '' === (string) $new_role_slug || $this->is_builtin_role( (string) $new_role_slug ) ) {
-            $result['message'] = \__( 'Invalid or built-in role name', 'admin-kit-chan' );
+            $result['message'] = \__( 'Invalid or built-in role name', 'admin-kit' );
             return $result;
         }
 
@@ -138,7 +138,7 @@ trait UserRolesDataCrudTasks {
 
         if ( $new_role ) {
             $result['success'] = true;
-            $result['message'] = \__( 'Role duplicated successfully', 'admin-kit-chan' );
+            $result['message'] = \__( 'Role duplicated successfully', 'admin-kit' );
         }
 
         return $result;

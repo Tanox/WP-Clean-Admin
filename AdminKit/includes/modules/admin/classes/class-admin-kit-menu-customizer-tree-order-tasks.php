@@ -1,18 +1,18 @@
 <?php
 /**
- * WPCleanAdmin Menu Customizer Tree Order Tasks
+ * AdminKit Menu Customizer Tree Order Tasks
  *
  * 后台菜单排序与分组逻辑，公开 API 不变。
  * 主类 `Menu_Customizer_Tree` 通过 `use MenuCustomizerTreeOrderTasks;` 组合。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -67,19 +67,19 @@ trait MenuCustomizerTreeOrderTasks {
             }
 
             // 使用独立排序键，避免覆盖 WordPress 菜单项 hookname（索引 5）。
-            $menu[ $index ]['_wpak_order'] = $rank;
-            $menu[ $index ]['_wpak_index'] = (int) $index;
+            $menu[ $index ]['_admin_kit_order'] = $rank;
+            $menu[ $index ]['_admin_kit_index'] = (int) $index;
         }
 
         \usort(
             $menu,
             static function ( $left, $right ) {
-                $left_position  = isset( $left['_wpak_order'] ) ? (int) $left['_wpak_order'] : PHP_INT_MAX;
-                $right_position = isset( $right['_wpak_order'] ) ? (int) $right['_wpak_order'] : PHP_INT_MAX;
+                $left_position  = isset( $left['_admin_kit_order'] ) ? (int) $left['_admin_kit_order'] : PHP_INT_MAX;
+                $right_position = isset( $right['_admin_kit_order'] ) ? (int) $right['_admin_kit_order'] : PHP_INT_MAX;
 
                 if ( $left_position === $right_position ) {
-                    $left_index  = isset( $left['_wpak_index'] ) ? (int) $left['_wpak_index'] : PHP_INT_MAX;
-                    $right_index = isset( $right['_wpak_index'] ) ? (int) $right['_wpak_index'] : PHP_INT_MAX;
+                    $left_index  = isset( $left['_admin_kit_index'] ) ? (int) $left['_admin_kit_index'] : PHP_INT_MAX;
+                    $right_index = isset( $right['_admin_kit_index'] ) ? (int) $right['_admin_kit_index'] : PHP_INT_MAX;
 
                     return $left_index <=> $right_index;
                 }
@@ -90,7 +90,7 @@ trait MenuCustomizerTreeOrderTasks {
 
         // 排序完成后移除内部键，保持 WordPress 菜单项原始结构。
         foreach ( $menu as &$sorted_item ) {
-            unset( $sorted_item['_wpak_order'], $sorted_item['_wpak_index'] );
+            unset( $sorted_item['_admin_kit_order'], $sorted_item['_admin_kit_index'] );
         }
         unset( $sorted_item );
     }
@@ -150,7 +150,7 @@ trait MenuCustomizerTreeOrderTasks {
                     'read',
                     'separator-' . $group_slug,
                     '',
-                    'wpak-menu-group wpak-menu-group-' . $group_slug,
+                    'admin-kit-menu-group admin-kit-menu-group-' . $group_slug,
                     '',
                     '',
                 );

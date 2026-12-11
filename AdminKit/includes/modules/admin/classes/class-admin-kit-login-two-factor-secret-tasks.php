@@ -1,18 +1,18 @@
 <?php
 /**
- * WPCleanAdmin Login Two-Factor Secret Tasks
+ * AdminKit Login Two-Factor Secret Tasks
  *
  * 双因素认证密钥生成、QR 码地址与随机数工具，公开 API 不变。
  * 主类 `Login_TwoFactor` 通过 `use LoginTwoFactorSecretTasks;` 组合。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -27,7 +27,7 @@ trait LoginTwoFactorSecretTasks {
      * Generate two-factor authentication secret for user
      *
      * 仅写入密钥，不自动启用两步验证：用户在个人资料页确认验证码后才置
-     * `wpak_two_factor_enabled`，避免“有密钥但用户从未扫码”导致登录锁死。
+     * `admin_kit_two_factor_enabled`，避免“有密钥但用户从未扫码”导致登录锁死。
      *
      * @param int $user_id 参数说明.
      * @return void
@@ -36,7 +36,7 @@ trait LoginTwoFactorSecretTasks {
         $secret = $this->create_random_secret();
 
         if ( function_exists( '\update_user_meta' ) ) {
-            \update_user_meta( $user_id, 'wpak_two_factor_secret', $secret );
+            \update_user_meta( $user_id, 'admin_kit_two_factor_secret', $secret );
         }
     }
 
@@ -49,7 +49,7 @@ trait LoginTwoFactorSecretTasks {
      */
     public function set_two_factor_enabled( $user_id, bool $enabled ): void {
         if ( function_exists( '\update_user_meta' ) ) {
-            \update_user_meta( $user_id, 'wpak_two_factor_enabled', $enabled ? 1 : 0 );
+            \update_user_meta( $user_id, 'admin_kit_two_factor_enabled', $enabled ? 1 : 0 );
         }
     }
 
@@ -64,7 +64,7 @@ trait LoginTwoFactorSecretTasks {
             return '';
         }
 
-        $secret = \get_user_meta( $user_id, 'wpak_two_factor_secret', true );
+        $secret = \get_user_meta( $user_id, 'admin_kit_two_factor_secret', true );
 
         return is_string( $secret ) ? $secret : '';
     }

@@ -1,8 +1,8 @@
 <?php
 /**
- * WPCleanAdmin I18n Class
+ * AdminKit I18n Class
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version  2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
@@ -12,7 +12,7 @@
  * @function is_rtl() WordPress core function to check if current language is RTL
  */
 
-namespace WPCleanAdmin\Modules\Utilities\Classes;
+namespace AdminKit\Modules\Utilities\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -71,11 +71,11 @@ class i18n {
      */
     public function load_textdomain() {
         if ( function_exists( 'load_plugin_textdomain' ) ) {
-            $plugin_dir = defined( 'WPAK_PLUGIN_DIR' ) ? \WPAK_PLUGIN_DIR : \dirname( __DIR__, 4 );
+            $plugin_dir = defined( 'ADMIN_KIT_PLUGIN_DIR' ) ? \ADMIN_KIT_PLUGIN_DIR : \dirname( __DIR__, 4 );
             // GitHub 分发的站点不会由 WP.org 平台自动加载翻译，需保留手动加载。
             // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound
             \load_plugin_textdomain(
-                \WPAK_TEXT_DOMAIN,
+                \ADMIN_KIT_TEXT_DOMAIN,
                 false,
                 \basename( $plugin_dir ) . '/languages/'
             );
@@ -92,10 +92,10 @@ class i18n {
     public function translate( $string, $context = '' ) {
         if ( ! empty( $context ) ) {
             // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText, WordPress.WP.I18n.NonSingularStringLiteralContext -- 通用翻译包装，字符串与上下文由调用方以字面量传入
-            return ( function_exists( '_x' ) ? \_x( $string, $context, 'admin-kit-chan' ) : $string );
+            return ( function_exists( '_x' ) ? \_x( $string, $context, 'admin-kit' ) : $string );
         }
         // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- 通用翻译包装，字符串由调用方以字面量传入
-        return ( function_exists( '__' ) ? \__( $string, 'admin-kit-chan' ) : $string );
+        return ( function_exists( '__' ) ? \__( $string, 'admin-kit' ) : $string );
     }
 
     /**
@@ -108,7 +108,7 @@ class i18n {
      */
     public function translate_plural( string $single, string $plural, int $number ): string {
         // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralSingle, WordPress.WP.I18n.NonSingularStringLiteralPlural -- 通用翻译包装，单复数由调用方以字面量传入
-        return ( function_exists( '_n' ) ? \_n( $single, $plural, $number, 'admin-kit-chan' ) : ( $number === 1 ? $single : $plural ) );
+        return ( function_exists( '_n' ) ? \_n( $single, $plural, $number, 'admin-kit' ) : ( $number === 1 ? $single : $plural ) );
     }
 
     /**
@@ -122,7 +122,7 @@ class i18n {
      */
     public function translate_plural_with_context( $single, $plural, $number, $context ) {
         // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralSingle, WordPress.WP.I18n.NonSingularStringLiteralPlural, WordPress.WP.I18n.NonSingularStringLiteralContext -- 通用翻译包装，参数由调用方以字面量传入
-        return ( function_exists( '_nx' ) ? \_nx( $single, $plural, $number, $context, 'admin-kit-chan' ) : ( $number === 1 ? $single : $plural ) );
+        return ( function_exists( '_nx' ) ? \_nx( $single, $plural, $number, $context, 'admin-kit' ) : ( $number === 1 ? $single : $plural ) );
     }
 
     /**
@@ -142,7 +142,7 @@ class i18n {
      */
     public function get_available_languages() {
         $func = 'get_available_languages';
-        return ( function_exists( $func ) ? $func( \WPAK_PLUGIN_DIR . 'languages/' ) : array() );
+        return ( function_exists( $func ) ? $func( \ADMIN_KIT_PLUGIN_DIR . 'languages/' ) : array() );
     }
 
     /**

@@ -2,7 +2,7 @@
 /**
  * Wp-polyfill-core.php —— 自动按声明块拆分的 WordPress 函数桩/测试填充（第 1 部分）。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.9.19
  */
 
@@ -25,7 +25,7 @@ if ( ! function_exists( 'add_action' ) ) {
      * @return mixed
      */
     function add_action( $tag, $cb = null, $priority = 10, $accepted_args = 1 ) {
-        $GLOBALS['wpak_test_actions'][ $tag ][] = $cb;
+        $GLOBALS['admin_kit_test_actions'][ $tag ][] = $cb;
         return true;
     }
 }
@@ -40,15 +40,15 @@ if ( ! function_exists( 'add_filter' ) ) {
      * @return mixed
      */
     function add_filter( $tag, $cb = null, $priority = 10, $accepted_args = 1 ) {
-        $GLOBALS['wpak_test_filters'][ $tag ][] = $cb;
+        $GLOBALS['admin_kit_test_filters'][ $tag ][] = $cb;
         return true;
     }
 }
-if ( ! isset( $GLOBALS['wpak_test_actions'] ) ) {
-    $GLOBALS['wpak_test_actions'] = array();
+if ( ! isset( $GLOBALS['admin_kit_test_actions'] ) ) {
+    $GLOBALS['admin_kit_test_actions'] = array();
 }
-if ( ! isset( $GLOBALS['wpak_test_filters'] ) ) {
-    $GLOBALS['wpak_test_filters'] = array();
+if ( ! isset( $GLOBALS['admin_kit_test_filters'] ) ) {
+    $GLOBALS['admin_kit_test_filters'] = array();
 }
 if ( ! function_exists( 'remove_action' ) ) {
     /**
@@ -86,7 +86,7 @@ if ( ! function_exists( 'remove_meta_box' ) ) {
      * @return mixed
      */
     function remove_meta_box( $id, $screen, $context ) {
-        $GLOBALS['wpak_test_removed_meta_boxes'][] = array( $id, $screen, $context );
+        $GLOBALS['admin_kit_test_removed_meta_boxes'][] = array( $id, $screen, $context );
         return;
     }
 }
@@ -98,7 +98,7 @@ if ( ! function_exists( 'delete_option' ) ) {
      * @return mixed
      */
     function delete_option( $option ) {
-        unset( $GLOBALS['wpak_test_options'][ $option ] );
+        unset( $GLOBALS['admin_kit_test_options'][ $option ] );
         return true;
     }
 }

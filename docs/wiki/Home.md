@@ -1,9 +1,9 @@
-# Admin Kit Chan Wiki
+# Admin Kit Wiki
 
 > **适用基线**：2.0.0　|　**更新日期**：2026-12-10　|　**状态**：Wiki 首页
-> 中文显示名为「后台优化」，英文品牌为 Admin Kit Chan；设置入口为 **设置 > Clean Admin / 后台优化**。
+> 中文显示名为「后台优化」，英文品牌为 Admin Kit；设置入口为 **设置 > Clean Admin / 后台优化**。
 
-Admin Kit Chan 是一个开源的 WordPress 后台清理、菜单管理与安全加固插件。当前版本 **2.0.0**，支持 WordPress 5.0+ 与 PHP 7.4+，许可证为 GPL-2.0-or-later。
+Admin Kit 是一个开源的 WordPress 后台清理、菜单管理与安全加固插件。当前版本 **2.0.0**，支持 WordPress 5.0+ 与 PHP 7.4+，许可证为 GPL-2.0-or-later。
 
 ## 快速导航
 
@@ -11,12 +11,12 @@ Admin Kit Chan 是一个开源的 WordPress 后台清理、菜单管理与安全
 - [配置说明](Configuration)
 - [常见问题](FAQ)
 - [故障排除](Troubleshooting)
-- [GitHub 仓库](https://github.com/sutchan/Admin-Kit-Chan)
-- [Releases](https://github.com/sutchan/Admin-Kit-Chan/releases)
+- [GitHub 仓库](https://github.com/sutchan/Admin-Kit)
+- [Releases](https://github.com/sutchan/Admin-Kit/releases)
 
 ## 项目定位
 
-Admin Kit Chan 解决 WordPress 后台菜单杂乱、默认组件过多、登录入口缺乏防护、站点健康状态不透明等问题。插件不修改 WordPress 核心文件，所有功能由明确开启的设置控制。
+Admin Kit 解决 WordPress 后台菜单杂乱、默认组件过多、登录入口缺乏防护、站点健康状态不透明等问题。插件不修改 WordPress 核心文件，所有功能由明确开启的设置控制。
 
 ## 核心能力
 
@@ -27,7 +27,7 @@ Admin Kit Chan 解决 WordPress 后台菜单杂乱、默认组件过多、登录
 - 登录验证码、失败尝试锁定、TOTP 两步验证、登录页外观定制。
 - 六项诊断检查：`php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open`；报告缓存 12 小时。
 - 仪表盘异步读取数据库体积、transients、孤立 postmeta/termmeta 的**只读**统计。
-- 5 个 AJAX action：`wpak_save_menu_customizer`、`wpak_reset_menu_customizer`、`wpak_export_menu_customizer`、`wpak_import_menu_customizer`、`wpak_dashboard_stats`。
+- 5 个 AJAX action：`admin_kit_save_menu_customizer`、`admin_kit_reset_menu_customizer`、`admin_kit_export_menu_customizer`、`admin_kit_import_menu_customizer`、`admin_kit_dashboard_stats`。
 
 ## 重要边界
 

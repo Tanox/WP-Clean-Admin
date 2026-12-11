@@ -1,8 +1,8 @@
 <?php
 /**
- * WPCleanAdmin 文件说明。
+ * AdminKit 文件说明。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.10.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
@@ -21,12 +21,12 @@ if ( ! defined( 'ABSPATH' ) ) {
  * - validate_ajax_nonce（nonce 校验，对应 AJAX 字段名统一修复）
  * - format_bytes（纯函数，无依赖）
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.9.19
  */
 
 use PHPUnit\Framework\TestCase;
-use WPCleanAdmin\Modules\Utilities\Classes\Helpers;
+use AdminKit\Modules\Utilities\Classes\Helpers;
 
 /**
  * HelpersTest 类。

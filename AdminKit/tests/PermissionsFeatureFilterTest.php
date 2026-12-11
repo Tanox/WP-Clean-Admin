@@ -5,16 +5,16 @@
  * 覆盖本轮修复的 `permissions.restrict_features` 死设置键问题：
  * 该键此前只有读取方、没有字段声明与默认值，导致设置永远不可达。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.10.6
  */
 
-namespace WPCleanAdmin\Tests;
+namespace AdminKit\Tests;
 
 use PHPUnit\Framework\TestCase;
-use WPCleanAdmin\Modules\Admin\Classes\Permissions;
-use WPCleanAdmin\Modules\Admin\Classes\Permissions_Restrict;
-use WPCleanAdmin\Modules\Admin\Settings\Settings_Field_Definitions;
+use AdminKit\Modules\Admin\Classes\Permissions;
+use AdminKit\Modules\Admin\Classes\Permissions_Restrict;
+use AdminKit\Modules\Admin\Settings\Settings_Field_Definitions;
 
 require_once __DIR__ . '/bootstrap.php';
 
@@ -29,10 +29,10 @@ class PermissionsFeatureFilterTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpak_test_options'] = array();
-        $GLOBALS['wpak_test_actions'] = array();
-        $GLOBALS['wpak_test_filters'] = array();
-        wpak_flush_settings_cache();
+        $GLOBALS['admin_kit_test_options'] = array();
+        $GLOBALS['admin_kit_test_actions'] = array();
+        $GLOBALS['admin_kit_test_filters'] = array();
+        admin_kit_flush_settings_cache();
     }
 
     /**
@@ -41,10 +41,10 @@ class PermissionsFeatureFilterTest extends TestCase {
      * @return void
      */
     protected function tearDown(): void {
-        $GLOBALS['wpak_test_options'] = array();
-        $GLOBALS['wpak_test_actions'] = array();
-        $GLOBALS['wpak_test_filters'] = array();
-        wpak_flush_settings_cache();
+        $GLOBALS['admin_kit_test_options'] = array();
+        $GLOBALS['admin_kit_test_actions'] = array();
+        $GLOBALS['admin_kit_test_filters'] = array();
+        admin_kit_flush_settings_cache();
     }
 
     /**
@@ -68,7 +68,7 @@ class PermissionsFeatureFilterTest extends TestCase {
      * @return void
      */
     public function test_restrict_features_defaults_are_registered(): void {
-        $defaults = wpak_default_settings();
+        $defaults = admin_kit_default_settings();
 
         $this->assertArrayHasKey( 'restrict_features', $defaults['permissions'] );
         $this->assertSame( 0, $defaults['permissions']['restrict_features'] );
@@ -80,14 +80,14 @@ class PermissionsFeatureFilterTest extends TestCase {
      * @return void
      */
     public function test_restrict_features_registers_no_filter_when_disabled(): void {
-        $GLOBALS['wpak_test_options']['wpak_settings'] = array(
+        $GLOBALS['admin_kit_test_options']['admin_kit_settings'] = array(
             'permissions' => array( 'restrict_features' => 0 ),
         );
-        wpak_flush_settings_cache();
+        admin_kit_flush_settings_cache();
 
         Permissions::getInstance()->init();
 
-        $this->assertArrayNotHasKey( 'user_has_cap', $GLOBALS['wpak_test_filters'] );
+        $this->assertArrayNotHasKey( 'user_has_cap', $GLOBALS['admin_kit_test_filters'] );
     }
 
     /**
@@ -96,14 +96,14 @@ class PermissionsFeatureFilterTest extends TestCase {
      * @return void
      */
     public function test_restrict_features_registers_filter_when_enabled(): void {
-        $GLOBALS['wpak_test_options']['wpak_settings'] = array(
+        $GLOBALS['admin_kit_test_options']['admin_kit_settings'] = array(
             'permissions' => array( 'restrict_features' => 1 ),
         );
-        wpak_flush_settings_cache();
+        admin_kit_flush_settings_cache();
 
         Permissions::getInstance()->init();
 
-        $this->assertArrayHasKey( 'user_has_cap', $GLOBALS['wpak_test_filters'] );
+        $this->assertArrayHasKey( 'user_has_cap', $GLOBALS['admin_kit_test_filters'] );
     }
 
     /**
@@ -112,10 +112,10 @@ class PermissionsFeatureFilterTest extends TestCase {
      * @return void
      */
     public function test_filter_user_capabilities_removes_privileged_caps_for_non_admin(): void {
-        $GLOBALS['wpak_test_options']['wpak_settings'] = array(
+        $GLOBALS['admin_kit_test_options']['admin_kit_settings'] = array(
             'permissions' => array( 'restrict_features' => 1 ),
         );
-        wpak_flush_settings_cache();
+        admin_kit_flush_settings_cache();
 
         $permissions = Permissions::getInstance();
 

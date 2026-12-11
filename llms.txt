@@ -1,19 +1,19 @@
-# Admin Kit Chan
+# Admin Kit
 
-> Admin Kit Chan 是一个开源的 WordPress 后台清理、菜单管理、性能优化、安全加固与站点诊断插件。
+> Admin Kit 是一个开源的 WordPress 后台清理、菜单管理、性能优化、安全加固与站点诊断插件。
 
-- Canonical repository: https://github.com/sutchan/Admin-Kit-Chan
+- Canonical repository: https://github.com/sutchan/Admin-Kit
 - Current version: 2.0.1
 - License: GPL-2.0-or-later
 - Minimum requirements: WordPress 5.0+, PHP 7.4+, MySQL 5.6+
-- Plugin slug: `admin-kit-chan`
-- Chinese display name: 后台优化; English brand: Admin Kit Chan; settings entry: 设置 > 后台优化 / Settings > Clean Admin
-- Text domain: `admin-kit-chan`
+- Plugin slug: `admin-kit`
+- Chinese display name: 后台优化; English brand: Admin Kit; settings entry: 设置 > 后台优化 / Settings > Clean Admin
+- Text domain: `admin-kit`
 - Languages: Simplified Chinese (`zh_CN`), English (`en_US`)
 
 ## What it does
 
-Admin Kit Chan reduces WordPress admin clutter and adds opt-in protection controls. It does not modify WordPress core files. Every behavior change is controlled by an explicit setting stored in WordPress options.
+Admin Kit reduces WordPress admin clutter and adds opt-in protection controls. It does not modify WordPress core files. Every behavior change is controlled by an explicit setting stored in WordPress options.
 
 ## Core capabilities
 
@@ -21,15 +21,15 @@ Admin Kit Chan reduces WordPress admin clutter and adds opt-in protection contro
 - Admin cleanup: admin bar node cleanup, default dashboard widgets and welcome panel removal, WordPress logo hiding, front-end admin toolbar hiding.
 - Performance options: disable WordPress emoji scripts, disable front-end oEmbed scripts and discovery links, deregister Heartbeat API polling, built-in API/file cache layer with configurable lifetime.
 - Security hardening: hide WordPress generator version, disable XML-RPC authentication, restrict anonymous REST API requests, restrict wp-admin access by capability, restrict specific admin page slugs.
-- Login protection: image CAPTCHA, failed login attempt lockout, TOTP two-factor authentication, login logo/background/header/footer/body class customization. Runtime sends no CSP; when GD is missing, CAPTCHA hooks are not registered, so no CAPTCHA is displayed or enforced. Two-factor user meta: `wpak_two_factor_enabled` / `wpak_two_factor_secret`.
-- Diagnostics: six health rules (`php_version`, `wp_version`, `debug_display`, `rest_api_open`, `captcha_gd_missing`, `xmlrpc_open`), severity filter, admin notices; report cached in `wpak_health_report` transient for 12 hours.
+- Login protection: image CAPTCHA, failed login attempt lockout, TOTP two-factor authentication, login logo/background/header/footer/body class customization. Runtime sends no CSP; when GD is missing, CAPTCHA hooks are not registered, so no CAPTCHA is displayed or enforced. Two-factor user meta: `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret`.
+- Diagnostics: six health rules (`php_version`, `wp_version`, `debug_display`, `rest_api_open`, `captcha_gd_missing`, `xmlrpc_open`), severity filter, admin notices; report cached in `admin_kit_health_report` transient for 12 hours.
 - Dashboard overview: database size, transient count, orphaned post meta count, orphaned term meta count.
 - Internationalization: Simplified Chinese and English language packs.
-- AJAX surface: five actions (`wpak_save_menu_customizer`, `wpak_reset_menu_customizer`, `wpak_export_menu_customizer`, `wpak_import_menu_customizer`, `wpak_dashboard_stats`), nonce field `_wpnonce`, nonce action `wpak_ajax_nonce`, capability `manage_options`.
+- AJAX surface: five actions (`admin_kit_save_menu_customizer`, `admin_kit_reset_menu_customizer`, `admin_kit_export_menu_customizer`, `admin_kit_import_menu_customizer`, `admin_kit_dashboard_stats`), nonce field `_wpnonce`, nonce action `admin_kit_ajax_nonce`, capability `manage_options`.
 
 ## Installation
 
-1. Download the latest release ZIP from https://github.com/sutchan/Admin-Kit-Chan/releases
+1. Download the latest release ZIP from https://github.com/sutchan/Admin-Kit/releases
 2. In WordPress admin, go to Plugins > Add New > Upload Plugin.
 3. Upload the ZIP, install, and activate.
 4. Open Settings > 后台优化 (Clean Admin in the English UI).
@@ -37,7 +37,7 @@ Admin Kit Chan reduces WordPress admin clutter and adds opt-in protection contro
 WP-CLI:
 
 ```bash
-wp plugin install admin-kit-chan.zip --activate
+wp plugin install admin-kit.zip --activate
 ```
 
 ## Data and privacy
@@ -49,9 +49,9 @@ wp plugin install admin-kit-chan.zip --activate
 
 ## Settings and upgrade
 
-- Settings screen: 8 tabs (General, Menu, Cleanup, Performance, Access, Security, Login, Diagnostics) and 33 fields, all under `wpak_*` options; Menu is rendered by the menu customizer.
+- Settings screen: 8 tabs (General, Menu, Cleanup, Performance, Access, Security, Login, Diagnostics) and 33 fields, all under `admin_kit_*` options; Menu is rendered by the menu customizer.
 - Login CAPTCHA and login-page branding live on the Login tab; failed-login lockout lives on the Access tab; the two-factor toggle lives on the Security tab.
-- 2.0.0 is a breaking release: a one-time migration moves legacy `wpca_*` options, user meta, transients, cache/log directories, and cron hooks to `wpak_*`; the old `wpca_update_settings` filter is bridged for one release.
+- 2.0.0 is a breaking release: a one-time migration moves legacy `wpca_*` options, user meta, transients, cache/log directories, and cron hooks to `admin_kit_*`; the old `wpca_update_settings` filter is bridged for one release.
 
 ## Boundaries
 
@@ -62,12 +62,12 @@ wp plugin install admin-kit-chan.zip --activate
 
 ## Canonical links
 
-- README (Chinese): https://github.com/sutchan/Admin-Kit-Chan/blob/main/README.md
-- README (English): https://github.com/sutchan/Admin-Kit-Chan/blob/main/README.en.md
-- Changelog: https://github.com/sutchan/Admin-Kit-Chan/blob/main/CHANGELOG.md
-- Contributing: https://github.com/sutchan/Admin-Kit-Chan/blob/main/.github/CONTRIBUTING.md
-- Security policy: https://github.com/sutchan/Admin-Kit-Chan/blob/main/.github/SECURITY.md
-- Issues: https://github.com/sutchan/Admin-Kit-Chan/issues
-- Releases: https://github.com/sutchan/Admin-Kit-Chan/releases
-- Wiki: https://github.com/sutchan/Admin-Kit-Chan/wiki
-- SEO/GEO notes: https://github.com/sutchan/Admin-Kit-Chan/blob/main/docs/SEO-GEO.md
+- README (Chinese): https://github.com/sutchan/Admin-Kit/blob/main/README.md
+- README (English): https://github.com/sutchan/Admin-Kit/blob/main/README.en.md
+- Changelog: https://github.com/sutchan/Admin-Kit/blob/main/CHANGELOG.md
+- Contributing: https://github.com/sutchan/Admin-Kit/blob/main/.github/CONTRIBUTING.md
+- Security policy: https://github.com/sutchan/Admin-Kit/blob/main/.github/SECURITY.md
+- Issues: https://github.com/sutchan/Admin-Kit/issues
+- Releases: https://github.com/sutchan/Admin-Kit/releases
+- Wiki: https://github.com/sutchan/Admin-Kit/wiki
+- SEO/GEO notes: https://github.com/sutchan/Admin-Kit/blob/main/docs/SEO-GEO.md

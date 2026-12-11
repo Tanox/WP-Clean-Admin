@@ -1,18 +1,18 @@
 <?php
 /**
- * WPCleanAdmin Settings Menu Tab
+ * AdminKit Settings Menu Tab
  *
  * 设置页「菜单管理」Tab：展示后台顶级菜单与子菜单，支持拖拽排序、
  * 显示/隐藏与受保护菜单提示。数据读写统一走 Menu_Customizer。
  *
- * @package WPCleanAdmin\Modules\Admin\Settings
+ * @package AdminKit\Modules\Admin\Settings
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.10.0
  */
 
-namespace WPCleanAdmin\Modules\Admin\Settings;
+namespace AdminKit\Modules\Admin\Settings;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -29,10 +29,10 @@ class Settings_Menu_Tab {
      * @return void
      */
     public function render(): void {
-        $customizer = '\WPCleanAdmin\Modules\Admin\Classes\Menu_Customizer';
+        $customizer = '\AdminKit\Modules\Admin\Classes\Menu_Customizer';
 
         if ( ! class_exists( $customizer ) || ! method_exists( $customizer, 'getInstance' ) ) {
-            echo '<p class="wpak-menu-empty">' . \esc_html__( 'Menu customizer is not available.', 'admin-kit-chan' ) . '</p>';
+            echo '<p class="admin-kit-menu-empty">' . \esc_html__( 'Menu customizer is not available.', 'admin-kit' ) . '</p>';
             return;
         }
 
@@ -43,24 +43,24 @@ class Settings_Menu_Tab {
         $sub_items  = isset( $settings['submenu_items'] ) && is_array( $settings['submenu_items'] ) ? $settings['submenu_items'] : array();
         $protected  = $this->get_protected_slugs();
         ?>
-        <div class="wpak-menu-manager" id="wpak-menu-manager">
-            <div class="wpak-menu-manager-header">
+        <div class="admin-kit-menu-manager" id="admin-kit-menu-manager">
+            <div class="admin-kit-menu-manager-header">
                 <div>
-                    <h2><?php echo \esc_html__( 'Admin Menu Manager', 'admin-kit-chan' ); ?></h2>
+                    <h2><?php echo \esc_html__( 'Admin Menu Manager', 'admin-kit' ); ?></h2>
                     <p class="description">
-                        <?php echo \esc_html__( 'Drag to reorder top-level menus, then uncheck items to hide them. Settings and this plugin page are protected from being hidden.', 'admin-kit-chan' ); ?>
+                        <?php echo \esc_html__( 'Drag to reorder top-level menus, then uncheck items to hide them. Settings and this plugin page are protected from being hidden.', 'admin-kit' ); ?>
                     </p>
                 </div>
-                <div class="wpak-menu-manager-tools">
-                    <button type="button" class="button" id="wpak-menu-expand-all"><?php echo \esc_html__( 'Expand all', 'admin-kit-chan' ); ?></button>
-                    <button type="button" class="button" id="wpak-menu-collapse-all"><?php echo \esc_html__( 'Collapse all', 'admin-kit-chan' ); ?></button>
+                <div class="admin-kit-menu-manager-tools">
+                    <button type="button" class="button" id="admin-kit-menu-expand-all"><?php echo \esc_html__( 'Expand all', 'admin-kit' ); ?></button>
+                    <button type="button" class="button" id="admin-kit-menu-collapse-all"><?php echo \esc_html__( 'Collapse all', 'admin-kit' ); ?></button>
                 </div>
             </div>
 
             <?php if ( empty( $structure ) ) : ?>
-                <p class="wpak-menu-empty" id="wpak-menu-empty"><?php echo \esc_html__( 'No admin menu items were found. Open this page after the admin menu is initialized.', 'admin-kit-chan' ); ?></p>
+                <p class="admin-kit-menu-empty" id="admin-kit-menu-empty"><?php echo \esc_html__( 'No admin menu items were found. Open this page after the admin menu is initialized.', 'admin-kit' ); ?></p>
             <?php else : ?>
-                <ul class="wpak-menu-list" id="wpak-menu-list">
+                <ul class="admin-kit-menu-list" id="admin-kit-menu-list">
                     <?php foreach ( $structure as $index => $item ) : ?>
                         <?php
                         $slug          = isset( $item['slug'] ) ? (string) $item['slug'] : '';
@@ -68,48 +68,48 @@ class Settings_Menu_Tab {
                         $children      = isset( $item['submenu'] ) && is_array( $item['submenu'] ) ? $item['submenu'] : array();
                         $is_protected  = in_array( $slug, $protected['menu'], true );
                         $is_hidden     = ! $is_protected && ! empty( $menu_items[ $slug ]['hidden'] );
-                        $item_id       = $this->dom_id( 'wpak-menu-item', $slug, $index );
+                        $item_id       = $this->dom_id( 'admin-kit-menu-item', $slug, $index );
                         $sub_id        = $item_id . '-submenu';
                         $display_title = \wp_strip_all_tags( $title );
                         /* translators: %s: admin menu item title. */
-                        $show_label = sprintf( __( 'Show %s', 'admin-kit-chan' ), $display_title );
+                        $show_label = sprintf( __( 'Show %s', 'admin-kit' ), $display_title );
                         /* translators: %d: number of submenu items. */
-                        $submenu_label = sprintf( __( '%d submenus', 'admin-kit-chan' ), count( $children ) );
+                        $submenu_label = sprintf( __( '%d submenus', 'admin-kit' ), count( $children ) );
                         ?>
-                        <li class="wpak-menu-item<?php echo $is_hidden ? ' is-hidden' : ''; ?>"
+                        <li class="admin-kit-menu-item<?php echo $is_hidden ? ' is-hidden' : ''; ?>"
                             id="<?php echo \esc_attr( $item_id ); ?>"
                             data-slug="<?php echo \esc_attr( $slug ); ?>"
                             draggable="true">
-                            <div class="wpak-menu-item-main">
-                                <span class="wpak-menu-drag" aria-hidden="true" title="<?php echo \esc_attr__( 'Drag to reorder', 'admin-kit-chan' ); ?>">⋮⋮</span>
+                            <div class="admin-kit-menu-item-main">
+                                <span class="admin-kit-menu-drag" aria-hidden="true" title="<?php echo \esc_attr__( 'Drag to reorder', 'admin-kit' ); ?>">⋮⋮</span>
                                 <?php if ( ! empty( $children ) ) : ?>
-                                    <button type="button" class="wpak-menu-toggle-submenu" aria-expanded="false" aria-controls="<?php echo \esc_attr( $sub_id ); ?>" aria-label="<?php echo \esc_attr__( 'Toggle submenu', 'admin-kit-chan' ); ?>">▸</button>
+                                    <button type="button" class="admin-kit-menu-toggle-submenu" aria-expanded="false" aria-controls="<?php echo \esc_attr( $sub_id ); ?>" aria-label="<?php echo \esc_attr__( 'Toggle submenu', 'admin-kit' ); ?>">▸</button>
                                 <?php else : ?>
-                                    <span class="wpak-menu-toggle-placeholder" aria-hidden="true"></span>
+                                    <span class="admin-kit-menu-toggle-placeholder" aria-hidden="true"></span>
                                 <?php endif; ?>
-                                <label class="wpak-menu-visibility">
-                                    <input type="checkbox" class="wpak-menu-visible"
+                                <label class="admin-kit-menu-visibility">
+                                    <input type="checkbox" class="admin-kit-menu-visible"
                                         <?php echo \checked( ! $is_hidden, true, false ); ?>
                                         <?php echo $is_protected ? \disabled( true, true, false ) : ''; ?>
                                         aria-label="<?php echo \esc_attr( $show_label ); ?>">
-                                    <span><?php echo \esc_html__( 'Show', 'admin-kit-chan' ); ?></span>
+                                    <span><?php echo \esc_html__( 'Show', 'admin-kit' ); ?></span>
                                 </label>
-                                <span class="wpak-menu-title"><?php echo \esc_html( $display_title ); ?></span>
-                                <code class="wpak-menu-slug"><?php echo \esc_html( $slug ); ?></code>
+                                <span class="admin-kit-menu-title"><?php echo \esc_html( $display_title ); ?></span>
+                                <code class="admin-kit-menu-slug"><?php echo \esc_html( $slug ); ?></code>
                                 <?php if ( $is_protected ) : ?>
-                                    <span class="wpak-menu-protected"><?php echo \esc_html__( 'Protected', 'admin-kit-chan' ); ?></span>
+                                    <span class="admin-kit-menu-protected"><?php echo \esc_html__( 'Protected', 'admin-kit' ); ?></span>
                                 <?php endif; ?>
                                 <?php if ( ! empty( $children ) ) : ?>
-                                    <span class="wpak-menu-count"><?php echo \esc_html( $submenu_label ); ?></span>
+                                    <span class="admin-kit-menu-count"><?php echo \esc_html( $submenu_label ); ?></span>
                                 <?php endif; ?>
-                                <span class="wpak-menu-move">
-                                    <button type="button" class="button-link wpak-menu-move-up" aria-label="<?php echo \esc_attr__( 'Move up', 'admin-kit-chan' ); ?>">↑</button>
-                                    <button type="button" class="button-link wpak-menu-move-down" aria-label="<?php echo \esc_attr__( 'Move down', 'admin-kit-chan' ); ?>">↓</button>
+                                <span class="admin-kit-menu-move">
+                                    <button type="button" class="button-link admin-kit-menu-move-up" aria-label="<?php echo \esc_attr__( 'Move up', 'admin-kit' ); ?>">↑</button>
+                                    <button type="button" class="button-link admin-kit-menu-move-down" aria-label="<?php echo \esc_attr__( 'Move down', 'admin-kit' ); ?>">↓</button>
                                 </span>
                             </div>
 
                             <?php if ( ! empty( $children ) ) : ?>
-                                <ul class="wpak-menu-sublist" id="<?php echo \esc_attr( $sub_id ); ?>" hidden>
+                                <ul class="admin-kit-menu-sublist" id="<?php echo \esc_attr( $sub_id ); ?>" hidden>
                                     <?php foreach ( $children as $child_index => $child ) : ?>
                                         <?php
                                         $child_slug      = isset( $child['slug'] ) ? (string) $child['slug'] : '';
@@ -120,28 +120,28 @@ class Settings_Menu_Tab {
                                         $child_display   = \wp_strip_all_tags( $child_title );
                                         $is_parent_entry = ( $child_slug === $slug ); // 父项自身条目恒定置顶，不提供移动按钮。
                                         /* translators: %s: admin submenu item title. */
-                                        $child_label = sprintf( __( 'Show %s', 'admin-kit-chan' ), $child_display );
+                                        $child_label = sprintf( __( 'Show %s', 'admin-kit' ), $child_display );
                                         ?>
-                                        <li class="wpak-menu-subitem<?php echo $child_hidden ? ' is-hidden' : ''; ?>"
+                                        <li class="admin-kit-menu-subitem<?php echo $child_hidden ? ' is-hidden' : ''; ?>"
                                             id="<?php echo \esc_attr( $child_id ); ?>"
                                             data-parent="<?php echo \esc_attr( $slug ); ?>"
                                             data-slug="<?php echo \esc_attr( $child_slug ); ?>">
-                                            <label class="wpak-menu-visibility">
-                                                <input type="checkbox" class="wpak-menu-sub-visible"
+                                            <label class="admin-kit-menu-visibility">
+                                                <input type="checkbox" class="admin-kit-menu-sub-visible"
                                                     <?php echo \checked( ! $child_hidden, true, false ); ?>
                                                     <?php echo $child_protected ? \disabled( true, true, false ) : ''; ?>
                                                     aria-label="<?php echo \esc_attr( $child_label ); ?>">
-                                                <span><?php echo \esc_html__( 'Show', 'admin-kit-chan' ); ?></span>
+                                                <span><?php echo \esc_html__( 'Show', 'admin-kit' ); ?></span>
                                             </label>
-                                            <span class="wpak-menu-title"><?php echo \esc_html( $child_display ); ?></span>
-                                            <code class="wpak-menu-slug"><?php echo \esc_html( $child_slug ); ?></code>
+                                            <span class="admin-kit-menu-title"><?php echo \esc_html( $child_display ); ?></span>
+                                            <code class="admin-kit-menu-slug"><?php echo \esc_html( $child_slug ); ?></code>
                                             <?php if ( $child_protected ) : ?>
-                                                <span class="wpak-menu-protected"><?php echo \esc_html__( 'Protected', 'admin-kit-chan' ); ?></span>
+                                                <span class="admin-kit-menu-protected"><?php echo \esc_html__( 'Protected', 'admin-kit' ); ?></span>
                                             <?php endif; ?>
                                             <?php if ( ! $is_parent_entry ) : ?>
-                                                <span class="wpak-menu-move">
-                                                    <button type="button" class="button-link wpak-menu-sub-move-up" aria-label="<?php echo \esc_attr__( 'Move up', 'admin-kit-chan' ); ?>">↑</button>
-                                                    <button type="button" class="button-link wpak-menu-sub-move-down" aria-label="<?php echo \esc_attr__( 'Move down', 'admin-kit-chan' ); ?>">↓</button>
+                                                <span class="admin-kit-menu-move">
+                                                    <button type="button" class="button-link admin-kit-menu-sub-move-up" aria-label="<?php echo \esc_attr__( 'Move up', 'admin-kit' ); ?>">↑</button>
+                                                    <button type="button" class="button-link admin-kit-menu-sub-move-down" aria-label="<?php echo \esc_attr__( 'Move down', 'admin-kit' ); ?>">↓</button>
                                                 </span>
                                             <?php endif; ?>
                                         </li>
@@ -153,10 +153,10 @@ class Settings_Menu_Tab {
                 </ul>
             <?php endif; ?>
 
-            <div class="wpak-menu-manager-actions">
-                <button type="button" class="button button-primary" id="wpak-menu-save"><?php echo \esc_html__( 'Save menu settings', 'admin-kit-chan' ); ?></button>
-                <button type="button" class="button" id="wpak-menu-reset"><?php echo \esc_html__( 'Reset menu settings', 'admin-kit-chan' ); ?></button>
-                <span class="wpak-menu-message" id="wpak-menu-message" role="status" aria-live="polite"></span>
+            <div class="admin-kit-menu-manager-actions">
+                <button type="button" class="button button-primary" id="admin-kit-menu-save"><?php echo \esc_html__( 'Save menu settings', 'admin-kit' ); ?></button>
+                <button type="button" class="button" id="admin-kit-menu-reset"><?php echo \esc_html__( 'Reset menu settings', 'admin-kit' ); ?></button>
+                <span class="admin-kit-menu-message" id="admin-kit-menu-message" role="status" aria-live="polite"></span>
             </div>
         </div>
         <?php
@@ -168,11 +168,11 @@ class Settings_Menu_Tab {
      * @return array{menu:array,submenu:array}
      */
     private function get_protected_slugs(): array {
-        $tree = '\WPCleanAdmin\Modules\Admin\Classes\Menu_Customizer_Tree';
+        $tree = '\AdminKit\Modules\Admin\Classes\Menu_Customizer_Tree';
 
         return array(
             'menu'    => class_exists( $tree ) ? $tree::PROTECTED_MENU_SLUGS : array( 'options-general.php' ),
-            'submenu' => class_exists( $tree ) ? $tree::PROTECTED_SUBMENU_SLUGS : array( 'admin-kit-chan' ),
+            'submenu' => class_exists( $tree ) ? $tree::PROTECTED_SUBMENU_SLUGS : array( 'admin-kit' ),
         );
     }
 

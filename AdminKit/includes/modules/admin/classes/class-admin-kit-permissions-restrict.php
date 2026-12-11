@@ -1,17 +1,17 @@
 <?php
 /**
- * WPCleanAdmin Permissions Restrict
+ * AdminKit Permissions Restrict
  *
  * 承载后台访问与特定页面的限制/重定向逻辑，从 Permissions 主类抽取。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version  2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -34,7 +34,7 @@ class Permissions_Restrict {
         }
 
         // Load settings
-        $settings = \wpak_get_settings();
+        $settings = \admin_kit_get_settings();
 
         // Check if admin access restriction is enabled
         if ( isset( $settings['permissions']['restrict_admin_access'] ) && $settings['permissions']['restrict_admin_access'] ) {
@@ -61,7 +61,7 @@ class Permissions_Restrict {
         }
 
         // Load settings
-        $settings = \wpak_get_settings();
+        $settings = \admin_kit_get_settings();
 
         // Check if specific admin page restriction is enabled
         if ( ! empty( $settings['permissions']['restrict_specific_pages'] ) ) {

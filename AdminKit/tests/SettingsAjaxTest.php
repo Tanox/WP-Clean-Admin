@@ -1,8 +1,8 @@
 <?php
 /**
- * WPCleanAdmin 文件说明。
+ * AdminKit 文件说明。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.10.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
@@ -19,11 +19,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  * 通过反射调用 private static Settings::sanitize_settings，
  * 验证递归清理防止存储型 XSS（对应 P1 修复）。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  */
 
 use PHPUnit\Framework\TestCase;
-use WPCleanAdmin\AJAX\Settings;
+use AdminKit\AJAX\Settings;
 
 /**
  * SettingsAjaxTest 类。

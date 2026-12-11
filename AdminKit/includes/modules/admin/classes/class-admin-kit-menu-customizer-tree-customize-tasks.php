@@ -1,18 +1,18 @@
 <?php
 /**
- * WPCleanAdmin Menu Customizer Tree Customize Tasks
+ * AdminKit Menu Customizer Tree Customize Tasks
  *
  * 后台菜单/子菜单项的隐藏、标题、图标与位置定制，公开 API 不变。
  * 主类 `Menu_Customizer_Tree` 通过 `use MenuCustomizerTreeCustomizeTasks;` 组合。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

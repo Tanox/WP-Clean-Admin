@@ -1,18 +1,18 @@
 <?php
 /**
- * WPCleanAdmin Menu Customizer Options Groups Tasks
+ * AdminKit Menu Customizer Options Groups Tasks
  *
  * 菜单分组 CRUD 操作，从 Options 主类按 §4.5 拆分；公开 API 不变。
  * 主类 `Menu_Customizer_Options` 通过 `use MenuCustomizerOptionsGroupsTasks;` 组合。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.10.2
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

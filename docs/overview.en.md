@@ -1,4 +1,4 @@
-# Admin Kit Chan Project Overview (English)
+# Admin Kit Project Overview (English)
 
 > **Applies to**: 2.0.1  |  **Last updated**: 2026-12-11  |  **Status**: Current document
 > Authoritative standards: [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) (the former root `CONTRIBUTING.md` has been removed); version history: [`CHANGELOG.md`](../CHANGELOG.md); documentation index: [`docs/README.md`](README.md). This document describes only what the current code actually implements; forward-looking material lives in [`优化建议.md`](优化建议.md). The version comes solely from the root `VERSION`; documentation-only changes go to `CHANGELOG.md [Unreleased]` without a version bump.
@@ -17,9 +17,9 @@
 
 ## 1. Background
 
-A default WordPress admin area contains a large number of low-adaptability elements (dashboard widgets, admin bar links, emoji, heartbeats, an open REST surface), and site administrators usually have to clean them up one by one using several plugins or scattered code snippets. Admin Kit Chan (WPAK) consolidates **admin cleanup, performance optimization, login security, roles and permissions, and diagnostics** into a single plugin, avoiding the maintenance cost and conflict risk of stacking multiple plugins.
+A default WordPress admin area contains a large number of low-adaptability elements (dashboard widgets, admin bar links, emoji, heartbeats, an open REST surface), and site administrators usually have to clean them up one by one using several plugins or scattered code snippets. Admin Kit (Admin Kit) consolidates **admin cleanup, performance optimization, login security, roles and permissions, and diagnostics** into a single plugin, avoiding the maintenance cost and conflict risk of stacking multiple plugins.
 
-The project introduced the modular `modules/` structure in 1.8.0; 1.9.12–1.9.13 settled the architecture (E-1): `WPCleanAdmin\Modules\*` is the single authoritative runtime system, and the dead legacy classes under the root `includes/class-wpak-*.php` were archived into `archive/legacy-includes-1.9.12/` (read-only); 1.9.17 completed the settings-page asset extraction (E-2) and the >200-line file governance (A-3). The current version is **2.0.0** (root `VERSION` is the single source); the Chinese display name is 「后台优化」 and the English brand is Admin Kit Chan.
+The project introduced the modular `modules/` structure in 1.8.0; 1.9.12–1.9.13 settled the architecture (E-1): `AdminKit\Modules\*` is the single authoritative runtime system, and the dead legacy classes under the root `includes/class-admin-kit-*.php` were archived into `archive/legacy-includes-1.9.12/` (read-only); 1.9.17 completed the settings-page asset extraction (E-2) and the >200-line file governance (A-3). The current version is **2.0.0** (root `VERSION` is the single source); the Chinese display name is 「后台优化」 and the English brand is Admin Kit.
 
 ## 2. Goals and Non-Goals
 
@@ -37,7 +37,7 @@ The project introduced the modular `modules/` structure in 1.8.0; 1.9.12–1.9.1
 
 - It does not replace a dedicated object-cache or page-cache plugin; the `Cache` here is a lightweight TIER facade (memory/database/file).
 - It does not modify front-end post content and provides no SEO, form or e-commerce features.
-- It currently provides **no REST API endpoints** (no `register_rest_route` in the runtime code); the external interface consists of **5 AJAX actions** on WordPress `admin-ajax.php` (save/reset/export/import for the menu customizer plus `wpak_dashboard_stats`), using the nonce field `_wpnonce`, action `wpak_ajax_nonce` and capability `manage_options`; see [`API接口文档.md`](API接口文档.md).
+- It currently provides **no REST API endpoints** (no `register_rest_route` in the runtime code); the external interface consists of **5 AJAX actions** on WordPress `admin-ajax.php` (save/reset/export/import for the menu customizer plus `admin_kit_dashboard_stats`), using the nonce field `_wpnonce`, action `admin_kit_ajax_nonce` and capability `manage_options`; see [`API接口文档.md`](API接口文档.md).
 - **No database backup, restore or table optimization** is provided: the dashboard offers read-only statistics only (database size, transients, orphaned postmeta/termmeta); older descriptions of backup/restore/table optimization are obsolete.
 - The runtime **does not send Content-Security-Policy**; the CAPTCHA registers no hooks and is not enforced when GD is unavailable, so users are never locked out.
 - The archive layer `archive/` is read-only, does not participate in the runtime and is never ported back into the plugin.
@@ -47,10 +47,10 @@ The project introduced the modular `modules/` structure in 1.8.0; 1.9.12–1.9.1
 | Layer | Choice | Constraints and rationale |
 |-------|--------|---------------------------|
 | Runtime | PHP ≥ 7.4, WordPress ≥ 5.0, MySQL ≥ 5.6 | Declared in the plugin header; PHP 7.4 is the minimum syntax baseline |
-| Autoloading | `includes/autoload.php` (kebab-case → file name) | `WPCleanAdmin\Modules\*` → `includes/modules/{admin,core,utilities}/...`; `WPCleanAdmin\AJAX\Response` → `includes/ajax/response-ajax.php`; the bootstrap only requires this loader, with no fallback |
+| Autoloading | `includes/autoload.php` (kebab-case → file name) | `AdminKit\Modules\*` → `includes/modules/{admin,core,utilities}/...`; `AdminKit\AJAX\Response` → `includes/ajax/response-ajax.php`; the bootstrap only requires this loader, with no fallback |
 | Code organization | Namespaces + task traits + composed traits | No source file exceeds 200 lines (except registered exemptions); public APIs stay stable; see `.github/CONTRIBUTING.md` §4.5 |
 | Front end | Native admin jQuery and plain CSS, no build step | Assets are injected through `wp_enqueue_script`/`wp_enqueue_style`; settings page assets live in `modules/admin/settings/assets/` |
-| Internationalization | `WPAK_TEXT_DOMAIN = 'admin-kit-chan'`, POT/PO/MO | Translation files live in `AdminKitChan/languages/` |
+| Internationalization | `ADMIN_KIT_TEXT_DOMAIN = 'admin-kit'`, POT/PO/MO | Translation files live in `AdminKit/languages/` |
 | Tooling | Composer + PHPUnit + PHPCS | Configuration files are ready (`phpunit.xml.dist`, `phpcs.xml.dist`); 2.0.0 verified: PHPUnit 109/435, PHPCS 151/0, lint 155/0, JS 6/0, coverage 29.78% (non-blocking) |
 | Release | GitHub Actions CI green → automatic Release via `release.yml` | Single long-lived branch `main`; see `.github/CONTRIBUTING.md` §9.4 |
 | License | GPLv2 or later | See [`LICENSE`](../LICENSE) |
@@ -61,14 +61,14 @@ The project introduced the modular `modules/` structure in 1.8.0; 1.9.12–1.9.1
 
 ```mermaid
 flowchart TD
-    A[admin-kit-chan.php<br/>bootstrap main file] --> B[includes/autoload.php<br/>PSR-4 autoloading]
-    A --> C[wpak_init @ plugins_loaded]
+    A[admin-kit.php<br/>bootstrap main file] --> B[includes/autoload.php<br/>PSR-4 autoloading]
+    A --> C[admin_kit_init @ plugins_loaded]
     C --> D[Modules\\Core\\Classes\\Core]
     D --> E[Security_Headers / Security_Hardening / Diagnostics_Health<br/>directly instantiated and registered by Core::init]
     D --> F[Module_Loader<br/>safe_init loads modules/]
     F --> G[Admin modules<br/>Settings / Dashboard / Menu / Permissions / User_Roles / Login]
     F --> H[Utilities modules<br/>Cache / Helpers / i18n / Resources]
-    G --> I[(wpak_settings and related options)]
+    G --> I[(admin_kit_settings and related options)]
     H --> I
 ```
 
@@ -76,13 +76,13 @@ flowchart TD
 
 | Step | Location | Behaviour |
 |------|----------|-----------|
-| Constant definitions | `AdminKitChan/admin-kit-chan.php:23-26` | `WPAK_VERSION`, `WPAK_PLUGIN_DIR`, `WPAK_PLUGIN_URL`, `WPAK_TEXT_DOMAIN` |
-| Autoload registration | `admin-kit-chan.php:29-31`, `includes/autoload.php:32-105` | PSR-4 mapping for the module classes and `WPCleanAdmin\AJAX\Settings`; fallback loader at `:40-60` |
-| Initialization hook | `admin-kit-chan.php:70-101` | `plugins_loaded` → `wpak_init()`: loads the textdomain (`:76`) and instantiates `Core::getInstance()` (`:81-83`); exceptions are logged |
-| Core assembly | `modules/core/classes/class-wpak-core.php:97-112` | Includes core functions and default settings; `Core::init()` **directly instantiates and registers** `Security_Headers`, `Security_Hardening`, `Diagnostics_Health` (each gated by its settings), then `Module_Loader` loads `modules/`; never loads `archive/` legacy code |
-| Module loading | `modules/core/classes/class-wpak-module-loader.php:90-120` | `safe_init()` catches `Throwable`; order: `Settings` → `Error_Handler` → `Dashboard/Menu_Manager/Menu_Customizer/Permissions/User_Roles/Login` → `Cache/Helpers/i18n/Resources` |
-| Activation / deactivation | `admin-kit-chan.php` | Activation merges the default settings and calls `flush_rewrite_rules()`; deactivation only flushes; no data is deleted |
-| Uninstall | `uninstall.php` | Deletes `wpak_*` options/transients/usermeta; clears WP-Cron events and the file cache directory (`uploads/wpak-cache`); since 1.10.7 all DELETE statements use `$wpdb->prepare()` |
+| Constant definitions | `AdminKit/admin-kit.php:23-26` | `ADMIN_KIT_VERSION`, `ADMIN_KIT_PLUGIN_DIR`, `ADMIN_KIT_PLUGIN_URL`, `ADMIN_KIT_TEXT_DOMAIN` |
+| Autoload registration | `admin-kit.php:29-31`, `includes/autoload.php:32-105` | PSR-4 mapping for the module classes and `AdminKit\AJAX\Settings`; fallback loader at `:40-60` |
+| Initialization hook | `admin-kit.php:70-101` | `plugins_loaded` → `admin_kit_init()`: loads the textdomain (`:76`) and instantiates `Core::getInstance()` (`:81-83`); exceptions are logged |
+| Core assembly | `modules/core/classes/class-admin-kit-core.php:97-112` | Includes core functions and default settings; `Core::init()` **directly instantiates and registers** `Security_Headers`, `Security_Hardening`, `Diagnostics_Health` (each gated by its settings), then `Module_Loader` loads `modules/`; never loads `archive/` legacy code |
+| Module loading | `modules/core/classes/class-admin-kit-module-loader.php:90-120` | `safe_init()` catches `Throwable`; order: `Settings` → `Error_Handler` → `Dashboard/Menu_Manager/Menu_Customizer/Permissions/User_Roles/Login` → `Cache/Helpers/i18n/Resources` |
+| Activation / deactivation | `admin-kit.php` | Activation merges the default settings and calls `flush_rewrite_rules()`; deactivation only flushes; no data is deleted |
+| Uninstall | `uninstall.php` | Deletes `admin_kit_*` options/transients/usermeta; clears WP-Cron events and the file cache directory (`uploads/admin-kit-cache`); since 1.10.7 all DELETE statements use `$wpdb->prepare()` |
 
 ### 4.3 Configuration and data flow
 
@@ -90,22 +90,22 @@ flowchart TD
 flowchart LR
     UI[Settings page / AJAX request] --> V[nonce check + manage_options]
     V --> S[Recursive sanitization]
-    S --> O[(wpak_settings)]
-    O --> R[wpak_get_settings()]
+    S --> O[(admin_kit_settings)]
+    O --> R[admin_kit_get_settings()]
     R --> M[Modules read their switches]
     M --> H[admin_menu / wp_dashboard_setup / authenticate / init hooks]
     H --> W[Admin interface / login page / database and cache behaviour]
 ```
 
-- **Write path**: the settings page uses `register_setting('admin-kit-chan', 'wpak_settings')` and the menu customizer AJAX writes `wpak_menu_customizer_settings`; both go through recursive sanitization. The `wpak_update_settings` filter allows third-party intervention before the write (`includes/wpak-core-settings-functions.php`). The three handler methods in `includes/ajax/settings-ajax.php` that were never registered were removed in 1.9.18; only the backward-compatible `Settings::sanitize_settings()` proxy remains (the single sanitization implementation is `Helpers::sanitize_settings()`).
-- **Read path**: `wpak_get_settings()` (`wpak-core-settings-functions.php`) reads the option; since 1.9.18 it is memoized per request (`$GLOBALS['wpak_settings_cache']`), and the write path `wpak_update_settings()` invalidates that cache automatically (OPT-008).
+- **Write path**: the settings page uses `register_setting('admin-kit', 'admin_kit_settings')` and the menu customizer AJAX writes `admin_kit_menu_customizer_settings`; both go through recursive sanitization. The `admin_kit_update_settings` filter allows third-party intervention before the write (`includes/admin-kit-core-settings-functions.php`). The three handler methods in `includes/ajax/settings-ajax.php` that were never registered were removed in 1.9.18; only the backward-compatible `Settings::sanitize_settings()` proxy remains (the single sanitization implementation is `Helpers::sanitize_settings()`).
+- **Read path**: `admin_kit_get_settings()` (`admin-kit-core-settings-functions.php`) reads the option; since 1.9.18 it is memoized per request (`$GLOBALS['admin_kit_settings_cache']`), and the write path `admin_kit_update_settings()` invalidates that cache automatically (OPT-008).
 - **Cache**: `Utilities\Classes\Cache` provides `get/set/delete/clear` and dispatches to the `memory` / `database` / `file` backends; the file backend uses JSON (PHP `serialize` is no longer used).
 
 ### 4.4 Key architecture decisions
 
 | Decision | Version | Outcome |
 |----------|---------|---------|
-| E-1 architecture verdict | 1.9.12–1.9.13 | `modules/` is the single authoritative system; 115 legacy root classes archived; `WPAK_DISABLE_LEGACY` disables the old system by default |
+| E-1 architecture verdict | 1.9.12–1.9.13 | `modules/` is the single authoritative system; 115 legacy root classes archived; `ADMIN_KIT_DISABLE_LEGACY` disables the old system by default |
 | E-2 asset extraction | 1.9.17 | Inline CSS/JS on the live settings page extracted to `assets/` and injected by `Settings_Styles` / `Settings_Scripts` |
 | A-3 governance split | 1.9.16 | Every live file above 200 lines split by task trait / composed trait; 0 files above 200 lines and 0 registered exemptions |
 | Security baseline | from 1.9.2 | Nonce + `manage_options` on AJAX writes; recursive input sanitization; SQL `prepare`; no CSP; CAPTCHA enforcement skipped when GD is unavailable |
@@ -113,14 +113,14 @@ flowchart LR
 ## 5. Source Tree Tour
 
 ```text
-AdminKitChan/
-├── admin-kit-chan.php              # Bootstrap main file: constants, autoload, init, activation/deactivation
+AdminKit/
+├── admin-kit.php              # Bootstrap main file: constants, autoload, init, activation/deactivation
 ├── uninstall.php                   # Uninstall cleanup
 ├── includes/
 │   ├── autoload.php                # kebab-case class → file name autoloading
-│   ├── ajax/response-ajax.php       # Unified AJAX response DTO factory (WPCleanAdmin\AJAX\Response)
-│   ├── wpak-core-*-functions.php   # Global wpak_* functions (settings/path/admin/utilities)
-│   ├── wpak-default-settings.php   # Single source of default settings
+│   ├── ajax/response-ajax.php       # Unified AJAX response DTO factory (AdminKit\AJAX\Response)
+│   ├── admin-kit-core-*-functions.php   # Global admin_kit_* functions (settings/path/admin/utilities)
+│   ├── admin-kit-default-settings.php   # Single source of default settings
 │   └── modules/
 │       ├── core/classes/           # Core, Module_Loader, Error_Handler, Security_Headers, Security_Hardening, Diagnostics_Health
 │       ├── admin/classes/          # Dashboard, menus, permissions, roles, login and 2FA
@@ -149,6 +149,6 @@ AdminKitChan/
 | Document version | Applies to plugin version | Date | Maintainer | Summary |
 |------------------|---------------------------|------|------------|---------|
 | 1.3 | 2.0.0 | 2026-12-11 | Tanox | Registered `tasks-done.md` as the archive for completed tasks and historical progress logs (documentation-only, no version bump) |
-| 1.2 | 1.11.2 | 2026-12-10 | Tanox | Synced to the 1.11.2 baseline (Admin Kit Chan / admin-kit-chan, 108/431, 147/0, 151/0, Plugin Check 0 findings); documentation-only, no version bump |
+| 1.2 | 1.11.2 | 2026-12-10 | Tanox | Synced to the 1.11.2 baseline (Admin Kit / admin-kit, 108/431, 147/0, 151/0, Plugin Check 0 findings); documentation-only, no version bump |
 | 1.1 | 1.10.7 | 2026-12-09 | Tanox | Point the standard to `.github/CONTRIBUTING.md`; sync Core::init direct assembly, 6 tabs / 32 fields / 5 AJAX / 6 diagnostics, no DB backup and no CSP, GD/2FA meta behavior and the 1.10.7 verification baseline (documentation-only, no bump) |
 | 1.0 | 1.9.18 | 2026-11-25 | Tanox | English mirror of `项目概述.md`: background, goals, technology stack, architecture and directory tour |

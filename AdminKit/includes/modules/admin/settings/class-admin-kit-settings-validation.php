@@ -1,24 +1,24 @@
 <?php
 /**
- * WPCleanAdmin Settings Validation Class
+ * AdminKit Settings Validation Class
  *
  * 按 `Settings_Field_Definitions` 的声明校验并规范化设置值；
  * 未在声明中的既有键（菜单定制、权限、自定义角色等）原样保留，避免保存设置时被清空。
  *
- * @package WPCleanAdmin\Modules\Admin\Settings
+ * @package AdminKit\Modules\Admin\Settings
  * @version  2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Settings;
+namespace AdminKit\Modules\Admin\Settings;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-require_once __DIR__ . '/class-wpak-settings-field-definitions.php';
+require_once __DIR__ . '/class-admin-kit-settings-field-definitions.php';
 
 /**
  * Settings_Validation 类。
@@ -59,7 +59,7 @@ class Settings_Validation {
      * @return array
      */
     public function validate( $input ) {
-        $existing  = function_exists( '\wpak_get_settings' ) ? \wpak_get_settings() : \get_option( 'wpak_settings', array() );
+        $existing  = function_exists( '\admin_kit_get_settings' ) ? \admin_kit_get_settings() : \get_option( 'admin_kit_settings', array() );
         $validated = is_array( $existing ) ? $existing : array();
 
         if ( ! is_array( $input ) ) {

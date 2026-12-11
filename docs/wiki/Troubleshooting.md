@@ -1,11 +1,11 @@
 # 故障排除
 
 > **适用基线**：2.0.0　|　**更新日期**：2026-12-10　|　**状态**：Wiki 排障页
-> 中文显示名为「后台优化」，英文品牌为 Admin Kit Chan；设置入口为 **设置 > Clean Admin / 后台优化**。
+> 中文显示名为「后台优化」，英文品牌为 Admin Kit；设置入口为 **设置 > Clean Admin / 后台优化**。
 
 ## 插件列表名称为空
 
-确认 `AdminKitChan/languages/admin-kit-chan-zh_CN.mo` 未把英文品牌名 `Admin Kit Chan` 翻译为空字符串。中文显示名「后台优化」可翻译，品牌名按约定保留原文。
+确认 `AdminKit/languages/admin-kit-zh_CN.mo` 未把英文品牌名 `Admin Kit` 翻译为空字符串。中文显示名「后台优化」可翻译，品牌名按约定保留原文。
 
 ## 设置页空白或页签不切换
 
@@ -17,9 +17,9 @@
 
 ## 菜单隐藏后无法恢复
 
-1. 直接访问 `wp-admin/options-general.php?page=admin-kit-chan`。
+1. 直接访问 `wp-admin/options-general.php?page=admin-kit`。
 2. 进入「菜单」页签重新勾选并保存。
-3. 如仍无法进入，停用插件，或删除数据库选项 `wpak_menu_customizer_settings`。
+3. 如仍无法进入，停用插件，或删除数据库选项 `admin_kit_menu_customizer_settings`。
 
 ## 登录验证码不显示
 
@@ -31,7 +31,7 @@
 
 - 确认服务器时间同步，TOTP 对时间敏感。
 - 输入验证器 App 当前的 6 位动态码。
-- 如丢失验证器，可通过数据库删除对应用户的 `wpak_two_factor_enabled` / `wpak_two_factor_secret` user meta 后重新登录。当前版本不提供恢复码。
+- 如丢失验证器，可通过数据库删除对应用户的 `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret` user meta 后重新登录。当前版本不提供恢复码。
 
 ## 匿名 REST API 返回 403
 
@@ -49,7 +49,7 @@ define( 'WP_DEBUG_DISPLAY', false );
 
 ## AJAX 请求失败
 
-检查 `admin-ajax.php` 是否可访问，请求字段 `action` 是否为 5 个 action 之一，nonce 字段名是否为 `_wpnonce`，nonce 动作串是否为 `wpak_ajax_nonce`，账号是否具备 `manage_options`。
+检查 `admin-ajax.php` 是否可访问，请求字段 `action` 是否为 5 个 action 之一，nonce 字段名是否为 `_wpnonce`，nonce 动作串是否为 `admin_kit_ajax_nonce`，账号是否具备 `manage_options`。
 
 ## 数据库统计与备份
 

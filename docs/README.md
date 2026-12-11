@@ -52,7 +52,7 @@
 
 | 目录 | 内容 | 规则 |
 |------|------|------|
-| [`specs/`](specs/) | 功能规范（原 `openspec/specs/`，历史设计层，已统一标注 2.0.0 现行边界） | 规范/需求基线；现行实现以 `AdminKitChan/includes/modules/` 与 `docs/openapi.yaml` 为准 |
+| [`specs/`](specs/) | 功能规范（原 `openspec/specs/`，历史设计层，已统一标注 2.0.0 现行边界） | 规范/需求基线；现行实现以 `AdminKit/includes/modules/` 与 `docs/openapi.yaml` 为准 |
 | [`changes/`](changes/) | 变更提案（原 `openspec/changes/`） | 提案记录，完成后移入 `archive/` |
 | [`docs/archive/`](archive/) | 归档的规范文档与旧提案（原 `openspec/archive/`） | **只读历史归档**，不作为当前事实依据 |
 | [`project.md`](project.md) / [`spec-config.yaml`](spec-config.yaml) / [`spec-changelog.md`](spec-changelog.md) | 原 OpenSpec 项目上下文、工具配置、规范文档变更记录 | 历史快照/配置，规范文档变更记录已停更 |
@@ -76,10 +76,10 @@
 
 1. **标题**：ATX（`#`），章节连续编号，**同一文档内不得重复编号**；`##` 为一级章节，`###` 为子节。
 2. **语言**：简体中文为主；英文文档采用 `<原文件名>.en.md` 命名（如 `user-guide.en.md`），与中文原文逐节对应。技术标识符（类名、函数名、路径、命令）使用行内代码反引号。
-3. **路径引用**：使用仓库根相对路径，写成 `` `AdminKitChan/includes/autoload.php:46` `` 形式（路径:行号）。禁止引用已不存在的路径。
+3. **路径引用**：使用仓库根相对路径，写成 `` `AdminKit/includes/autoload.php:46` `` 形式（路径:行号）。禁止引用已不存在的路径。
 4. **表格**：用于清单、映射、状态对照；表头与分隔行齐全，状态值统一为 `待办` / `进行中` / `已完成` / `阻塞`。
 5. **任务清单**：使用 `- [ ]` / `- [x]`；`docs/tasks.md` 只放未完成项，完成项与历史进度日志一并移入 `docs/tasks-done.md`，不得在主清单保留历史进度段。
-6. **代码块**：必须标注语言（`php`、`bash`、`json`、`text`）；命令默认在仓库根执行，若需在 `AdminKitChan/` 执行须显式写出 `cd AdminKitChan`。
+6. **代码块**：必须标注语言（`php`、`bash`、`json`、`text`）；命令默认在仓库根执行，若需在 `AdminKit/` 执行须显式写出 `cd AdminKit`。
 7. **OPENSPEC 标记已废止**：原 `openspec/` 已并入 `docs/`，所有文档统一遵循本节格式，**不得**再使用 `<!-- OPENSPEC:START -->` / `<!-- OPENSPEC:END -->`。
 8. **文件命名**：带日期的快照用 `名称_YYYYMMDD.md`；稳定文档用固定名。历史文件保留原名不重命名。
 9. **编码**：UTF-8 无 BOM，行尾 LF，末尾保留换行。
@@ -89,7 +89,7 @@
 ## 3. 版本与状态标注（必须）
 
 - 每份文档首部用引用块（`>`）标注：`适用基线`（当前插件版本）、`更新日期`、必要时加 `状态`（权威 / 历史快照 / 进行中）。
-- 版本号必须与根 `VERSION` 一致（插件头 `Version:` 与 `WPAK_VERSION` 为派生声明）；**禁止**在文档中写死旧版本作为「当前版本」。
+- 版本号必须与根 `VERSION` 一致（插件头 `Version:` 与 `ADMIN_KIT_VERSION` 为派生声明）；**禁止**在文档中写死旧版本作为「当前版本」。
 - 历史文档中出现旧版本号（如 1.8.3）时，必须同时标注「历史基线快照，不代表当前状态」，并在 §1 索引中被标为历史快照。
 - 提及具体提交时写短哈希（如 `5fd486d`）；版本变更历史只写入 `CHANGELOG.md`，其它文档引用而不复制。
 - 状态术语统一：权威、快速参考、用户文档、助手指令、历史快照、进行中、待办、已完成、阻塞、只读。
@@ -106,8 +106,8 @@
 | 归档层（或 `archive/`） | 旧架构类文件（向后兼容）、传统层 |
 | 任务 trait / 组合 trait | 子模块、trait 套 trait |
 | 治理拆分 | 泛指的「重构」 |
-| 引导主文件 | 核心类 `Core`（指 `admin-kit-chan.php` 时） |
-| 版本源（根 `VERSION`；派生：插件头 `Version:` + `WPAK_VERSION`） | 各文件各自维护版本号 |
+| 引导主文件 | 核心类 `Core`（指 `admin-kit.php` 时） |
+| 版本源（根 `VERSION`；派生：插件头 `Version:` + `ADMIN_KIT_VERSION`） | 各文件各自维护版本号 |
 
 ---
 
@@ -119,7 +119,7 @@
 |----------|----------------|
 | 版本号变化 | 只改根 `VERSION`，运行 `php tools/version-sync.php --write`；派生插件头/常量、`readme.txt`、`README.md`/`README.en.md`、语言文件头、`@version`、治理文档适用基线；`CHANGELOG.md` 人工补版本小节；详见 [`版本管理规范.md`](版本管理规范.md) |
 | 新增/变更英文镜像 | 对应中文原文的 `.en.md` 文件（含「适用基线」头与文末版本控制表）；新增中文文档时同步登记英文镜像状态（未翻译须在本文 §1.2 明确标注） |
-| 目录结构变化 | `.github/CONTRIBUTING.md` §2、`DEVELOPMENT.md`、`AGENTS.md` §2、本文 §1、`AdminKitChan/includes/modules/README.md` |
+| 目录结构变化 | `.github/CONTRIBUTING.md` §2、`DEVELOPMENT.md`、`AGENTS.md` §2、本文 §1、`AdminKit/includes/modules/README.md` |
 | 新增/修改公开 API | `CHANGELOG.md`、对应 `docs/specs/<功能>/spec.md` |
 | 治理拆分完成 | `docs/tasks.md`（移出）→ `docs/tasks-done.md`（归档）；完成项与历史进度日志按同一路径归档，并同步 `CHANGELOG.md` |
 | CI / 分支策略变化 | `.github/workflows/ci.yml`、`.github/CONTRIBUTING.md` §6/§7、`docs/tasks.md` |
@@ -172,7 +172,7 @@
 | `AGENTS.md` | 两个 `## 3.`、§5.2 声称所有文档须带 OPENSPEC 标记、§7 模块表为已归档 legacy 类名 | 已修正 |
 | `.github/PULL_REQUEST_TEMPLATE.md` | 引用当时不存在的 `CONTRIBUTING.md` | 已补建；最新提交将规范迁至 `.github/CONTRIBUTING.md` 并删除根目录副本，模板引用已同步 |
 | `README.md` / `README.en.md` / `SECURITY.md` / 原 `openspec/AGENTS.md`（已删除，内容并入本文 §6） | 历史版本标注不一致（1.9.13 / 1.9.10 / 1.8.x / 1.8.5） | 2026-11-07 治理节点统一至 1.9.14，此后随根 `VERSION` 继续同步 |
-| `AdminKitChan/includes/modules/README.md` | 描述不存在的 `frontend/`、`admin/ajax/` 与 `Core::init_modules()` | 已按实际目录重写 |
+| `AdminKit/includes/modules/README.md` | 描述不存在的 `frontend/`、`admin/ajax/` 与 `Core::init_modules()` | 已按实际目录重写 |
 | `.github/workflows/ci.yml` | 触发不存在的 `develop` 分支 | 已对齐为 `main` + PR |
 | `docs/设计规范_20260808.md`、`docs/审计报告_20260808.md` | 基于 1.8.3 基线，描述已废弃的原型目录结构 | 已于 2026-11-25 删除（内容已失效且与现行代码不符），本索引同步移除引用 |
 
@@ -184,7 +184,7 @@
 |----------|--------------|------|--------|----------|
 | 1.12 | 2.0.0 | 2026-12-11 | Tanox | 明确 `tasks-done.md` 同时归档已完成任务与历史进度日志，主清单不得保留历史进度段（纯文档变更，不 bump 插件版本） |
 | 1.11 | 2.0.0 | 2026-12-10 | Tanox | `插件提交规范.md` 升至 1.5：2.0.0 干净包补回迁移层 `rename()` 与 `wpca_update_settings` 兼容桥的就地忽略后回到 0 ERROR / 0 WARNING，`Tested up to` 实测升至 7.2；§8 补齐 2.0.0 的文档版本行 |
-| 1.10 | 1.11.2 | 2026-12-10 | Tanox | 插件再次更名 `Admin Kit Chan` / `admin-kit-chan`；现行文档、版本声明与语言包全面同步，Plugin Check 干净包 0 发现 |
+| 1.10 | 1.11.2 | 2026-12-10 | Tanox | 插件再次更名 `Admin Kit` / `admin-kit`；现行文档、版本声明与语言包全面同步，Plugin Check 干净包 0 发现 |
 | 1.9 | 1.11.1 | 2026-12-09 | Tanox | 插件更名 `Admin Clean Kit` / `admin-clean-kit`：`插件提交规范.md` 升至 1.3（命名政策改为已完成、Plugin Check 0 发现），现行文档同步新名称与基线（108/431、147/0、151/0） |
 | 1.8 | 1.11.0 | 2026-12-09 | Tanox | `插件提交规范.md` 升至 1.2：Plugin Check 基线 126 → 2 条（0 ERROR），`plugin-check` 转阻断门禁；同步 `CONTRIBUTING.md` §7.1 文本域字面量要求与 §9.4 门禁口径（纯文档变更，不 bump 版本） |
 | 1.7 | 1.11.0 | 2026-12-09 | Tanox | 登记 `插件提交规范.md`（§1.2 文档地图 + §5 同步清单新增「提交包内容 / Plugin Check 基线变化」行）（纯文档变更，不 bump 版本） |

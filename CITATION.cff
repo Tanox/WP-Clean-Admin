@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata below."
-title: "Admin Kit Chan"
+title: "Admin Kit"
 abstract: >-
-  Admin Kit Chan is an open-source WordPress admin cleanup, menu management,
+  Admin Kit is an open-source WordPress admin cleanup, menu management,
   performance, security hardening, and diagnostics plugin. It provides
   drag-and-drop admin menu reordering and visibility controls, admin bar and
   dashboard cleanup, emoji/oEmbed/Heartbeat performance options, XML-RPC and
@@ -12,8 +12,8 @@ abstract: >-
 type: software
 authors:
   - name: "Tanox"
-repository-code: "https://github.com/sutchan/Admin-Kit-Chan"
-url: "https://github.com/sutchan/Admin-Kit-Chan"
+repository-code: "https://github.com/sutchan/Admin-Kit"
+url: "https://github.com/sutchan/Admin-Kit"
 license: "GPL-2.0-or-later"
 version: "2.0.1"
 date-released: "2026-12-10"

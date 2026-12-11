@@ -4,14 +4,14 @@
  *
  * 覆盖：非法 nonce 拒绝、统计响应契约。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.9.19
  */
 
-namespace WPCleanAdmin\Tests;
+namespace AdminKit\Tests;
 
 use PHPUnit\Framework\TestCase;
-use WPCleanAdmin\Modules\Admin\Classes\DashboardAjaxTasks;
+use AdminKit\Modules\Admin\Classes\DashboardAjaxTasks;
 
 require_once __DIR__ . '/bootstrap.php';
 
@@ -26,7 +26,7 @@ class DashboardAjaxTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpak_test_json'] = null;
+        $GLOBALS['admin_kit_test_json'] = null;
         $_POST                     = array();
     }
 
@@ -36,7 +36,7 @@ class DashboardAjaxTest extends TestCase {
      * @return void
      */
     protected function tearDown(): void {
-        $GLOBALS['wpak_test_json'] = null;
+        $GLOBALS['admin_kit_test_json'] = null;
         $_POST                     = array();
     }
 
@@ -75,7 +75,7 @@ class DashboardAjaxTest extends TestCase {
 
         $this->make_handler()->ajax_get_stats();
 
-        $this->assertSame( 1007, $GLOBALS['wpak_test_json']['error_code'] );
-        $this->assertFalse( $GLOBALS['wpak_test_json']['success'] );
+        $this->assertSame( 1007, $GLOBALS['admin_kit_test_json']['error_code'] );
+        $this->assertFalse( $GLOBALS['admin_kit_test_json']['success'] );
     }
 }

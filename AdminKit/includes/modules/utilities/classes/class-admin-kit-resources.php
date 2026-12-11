@@ -1,22 +1,22 @@
 <?php
 /**
- * WPCleanAdmin Resources Class
+ * AdminKit Resources Class
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Utilities\Classes;
+namespace AdminKit\Modules\Utilities\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-require_once __DIR__ . '/class-wpak-resources-optimization-tasks.php';
-require_once __DIR__ . '/class-wpak-resources-stats-tasks.php';
+require_once __DIR__ . '/class-admin-kit-resources-optimization-tasks.php';
+require_once __DIR__ . '/class-admin-kit-resources-stats-tasks.php';
 
 /**
  * Resources class
@@ -67,7 +67,7 @@ class Resources {
 
             // 前台工具栏过滤必须在 wp / 模板加载前注册；admin_enqueue_scripts 仅后台触发，
             // 不能用于隐藏前台工具栏。
-            $settings = function_exists( '\wpak_get_settings' ) ? \wpak_get_settings() : array();
+            $settings = function_exists( '\admin_kit_get_settings' ) ? \admin_kit_get_settings() : array();
             if ( ! empty( $settings['resources']['remove_admin_toolbar'] ) && function_exists( 'add_filter' ) && function_exists( 'is_admin' ) && ! \is_admin() ) {
                 // 仅前台隐藏工具栏；后台工具栏必须保留，否则管理员会丢失快捷导航。
                 \add_filter( 'show_admin_bar', '__return_false' );

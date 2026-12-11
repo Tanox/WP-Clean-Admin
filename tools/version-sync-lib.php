@@ -2,7 +2,7 @@
 /**
  * Shared file and pattern helpers for the version consistency tool.
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  */
 
 declare(strict_types=1);
@@ -21,7 +21,7 @@ declare(strict_types=1);
  * @param bool   $required Whether at least one pattern must match.
  * @return void
  */
-function wpak_apply_patterns( string $path, array $patterns, string $version, bool $write, array &$errors, array &$updated, bool $required = false ): void {
+function admin_kit_apply_patterns( string $path, array $patterns, string $version, bool $write, array &$errors, array &$updated, bool $required = false ): void {
 	if ( ! is_file( $path ) ) {
 		$errors[] = "missing file: {$path}";
 		return;
@@ -102,7 +102,7 @@ function wpak_apply_patterns( string $path, array $patterns, string $version, bo
  * @param array  $extensions File extensions without dot.
  * @return string[]
  */
-function wpak_collect_files( string $directory, array $extensions ): array {
+function admin_kit_collect_files( string $directory, array $extensions ): array {
 	$files = array();
 
 	if ( ! is_dir( $directory ) ) {

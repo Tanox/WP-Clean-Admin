@@ -1,17 +1,17 @@
 <?php
 /**
- * WPCleanAdmin Security Headers
+ * AdminKit Security Headers
  *
  * 承载安全 HTTP 头发送逻辑，从 Core 主类抽取。
  *
- * @package WPCleanAdmin\Modules\Core\Classes
+ * @package AdminKit\Modules\Core\Classes
  * @version  2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Core\Classes;
+namespace AdminKit\Modules\Core\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

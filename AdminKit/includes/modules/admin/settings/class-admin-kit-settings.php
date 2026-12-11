@@ -1,24 +1,24 @@
 <?php
 /**
- * WPCleanAdmin Settings Class
+ * AdminKit Settings Class
  *
- * @package WPCleanAdmin\Modules\Admin\Settings
+ * @package AdminKit\Modules\Admin\Settings
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Settings;
+namespace AdminKit\Modules\Admin\Settings;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-require_once __DIR__ . '/class-wpak-settings-page.php';
-require_once __DIR__ . '/class-wpak-settings-registration-tasks.php';
-require_once __DIR__ . '/class-wpak-settings-render-tasks.php';
-require_once __DIR__ . '/class-wpak-settings-enqueue-tasks.php';
+require_once __DIR__ . '/class-admin-kit-settings-page.php';
+require_once __DIR__ . '/class-admin-kit-settings-registration-tasks.php';
+require_once __DIR__ . '/class-admin-kit-settings-render-tasks.php';
+require_once __DIR__ . '/class-admin-kit-settings-enqueue-tasks.php';
 
 /**
  * Settings 类。

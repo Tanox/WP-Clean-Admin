@@ -1,18 +1,18 @@
 <?php
 /**
- * WPCleanAdmin Diagnostics Health Checks Tasks
+ * AdminKit Diagnostics Health Checks Tasks
  *
  * 站点健康检查项与严重级别筛选，从 `Diagnostics_Health` 主类抽取（§4.5 行数治理）。
  * 主类通过 `use DiagnosticsHealthChecksTasks;` 组合。
  *
- * @package WPCleanAdmin\Modules\Core\Classes
+ * @package AdminKit\Modules\Core\Classes
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18
  */
 
-namespace WPCleanAdmin\Modules\Core\Classes;
+namespace AdminKit\Modules\Core\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -32,32 +32,32 @@ trait DiagnosticsHealthChecksTasks {
         $checks = array();
 
         if ( version_compare( PHP_VERSION, '7.4', '<' ) ) {
-            $checks[] = $this->issue( 'php_version', 'critical', \__( 'PHP version is below the required 7.4.', 'admin-kit-chan' ) );
+            $checks[] = $this->issue( 'php_version', 'critical', \__( 'PHP version is below the required 7.4.', 'admin-kit' ) );
         }
 
         if ( function_exists( '\get_bloginfo' ) ) {
             $wp_version = (string) \get_bloginfo( 'version' );
             if ( '' !== $wp_version && version_compare( $wp_version, '5.0', '<' ) ) {
-                $checks[] = $this->issue( 'wp_version', 'high', \__( 'WordPress version is below the supported 5.0.', 'admin-kit-chan' ) );
+                $checks[] = $this->issue( 'wp_version', 'high', \__( 'WordPress version is below the supported 5.0.', 'admin-kit' ) );
             }
         }
 
         if ( defined( 'WP_DEBUG' ) && WP_DEBUG && defined( 'WP_DEBUG_DISPLAY' ) && WP_DEBUG_DISPLAY ) {
-            $checks[] = $this->issue( 'debug_display', 'medium', \__( 'Debug mode is displaying errors on screen; disable WP_DEBUG_DISPLAY in production.', 'admin-kit-chan' ) );
+            $checks[] = $this->issue( 'debug_display', 'medium', \__( 'Debug mode is displaying errors on screen; disable WP_DEBUG_DISPLAY in production.', 'admin-kit' ) );
         }
 
-        $security = function_exists( '\wpak_get_settings' ) ? \wpak_get_settings( 'security', array() ) : array();
+        $security = function_exists( '\admin_kit_get_settings' ) ? \admin_kit_get_settings( 'security', array() ) : array();
         if ( is_array( $security ) && empty( $security['restrict_rest_api'] ) ) {
-            $checks[] = $this->issue( 'rest_api_open', 'medium', \__( 'Anonymous REST API requests are allowed; enable the REST restriction in Security settings.', 'admin-kit-chan' ) );
+            $checks[] = $this->issue( 'rest_api_open', 'medium', \__( 'Anonymous REST API requests are allowed; enable the REST restriction in Security settings.', 'admin-kit' ) );
         }
 
-        $login = function_exists( '\wpak_get_settings' ) ? \wpak_get_settings( 'login', array() ) : array();
+        $login = function_exists( '\admin_kit_get_settings' ) ? \admin_kit_get_settings( 'login', array() ) : array();
         if ( is_array( $login ) && ! empty( $login['login_captcha'] ) && ! function_exists( 'imagecreatetruecolor' ) ) {
-            $checks[] = $this->issue( 'captcha_gd_missing', 'medium', \__( 'Login CAPTCHA is enabled but the GD extension is unavailable; CAPTCHA enforcement is skipped to avoid locking users out.', 'admin-kit-chan' ) );
+            $checks[] = $this->issue( 'captcha_gd_missing', 'medium', \__( 'Login CAPTCHA is enabled but the GD extension is unavailable; CAPTCHA enforcement is skipped to avoid locking users out.', 'admin-kit' ) );
         }
 
         if ( $this->is_xmlrpc_enabled() ) {
-            $checks[] = $this->issue( 'xmlrpc_open', 'medium', \__( 'XML-RPC is enabled; disable it in Security settings unless a client depends on it.', 'admin-kit-chan' ) );
+            $checks[] = $this->issue( 'xmlrpc_open', 'medium', \__( 'XML-RPC is enabled; disable it in Security settings unless a client depends on it.', 'admin-kit' ) );
         }
 
         return $checks;

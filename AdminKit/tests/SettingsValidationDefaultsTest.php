@@ -4,15 +4,15 @@
  *
  * 覆盖：默认值完整性、深层合并与字段声明一致性。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.10.2
  */
 
-namespace WPCleanAdmin\Tests;
+namespace AdminKit\Tests;
 
 use PHPUnit\Framework\TestCase;
-use WPCleanAdmin\Modules\Admin\Settings\Settings_Field_Definitions;
-use WPCleanAdmin\Modules\Admin\Settings\Settings_Validation;
+use AdminKit\Modules\Admin\Settings\Settings_Field_Definitions;
+use AdminKit\Modules\Admin\Settings\Settings_Validation;
 
 require_once __DIR__ . '/bootstrap.php';
 
@@ -27,8 +27,8 @@ class SettingsValidationDefaultsTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpak_test_options'] = array();
-        wpak_flush_settings_cache();
+        $GLOBALS['admin_kit_test_options'] = array();
+        admin_kit_flush_settings_cache();
     }
 
     /**
@@ -37,8 +37,8 @@ class SettingsValidationDefaultsTest extends TestCase {
      * @return void
      */
     protected function tearDown(): void {
-        $GLOBALS['wpak_test_options'] = array();
-        wpak_flush_settings_cache();
+        $GLOBALS['admin_kit_test_options'] = array();
+        admin_kit_flush_settings_cache();
     }
 
     /**
@@ -47,7 +47,7 @@ class SettingsValidationDefaultsTest extends TestCase {
      * @return void
      */
     public function test_defaults_cover_every_declared_field(): void {
-        $defaults = wpak_default_settings();
+        $defaults = admin_kit_default_settings();
 
         foreach ( Settings_Field_Definitions::fields() as $group => $fields ) {
             $this->assertArrayHasKey( $group, $defaults, 'Default settings missing group: ' . $group );
@@ -67,7 +67,7 @@ class SettingsValidationDefaultsTest extends TestCase {
      * @return void
      */
     public function test_deep_merge_keeps_defaults_for_missing_nested_keys(): void {
-        $merged = wpak_merge_settings(
+        $merged = admin_kit_merge_settings(
             array(
             'general' => array(
             'a' => 1,

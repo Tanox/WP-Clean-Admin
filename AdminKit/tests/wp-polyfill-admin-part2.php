@@ -2,7 +2,7 @@
 /**
  * Wp-polyfill-admin-part2.php —— 自动按声明块拆分的 WordPress 函数桩/测试填充（第 2 部分）。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.10.2
  */
 
@@ -78,8 +78,8 @@ if ( ! class_exists( 'WP_Error' ) ) {
     }
 }
 
-if ( ! isset( $GLOBALS['wpak_test_json'] ) ) {
-    $GLOBALS['wpak_test_json'] = null;
+if ( ! isset( $GLOBALS['admin_kit_test_json'] ) ) {
+    $GLOBALS['admin_kit_test_json'] = null;
 }
 
 if ( ! function_exists( 'wp_send_json_error' ) ) {

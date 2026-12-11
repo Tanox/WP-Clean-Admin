@@ -1,17 +1,17 @@
 <?php
 /**
- * WPCleanAdmin Helpers Format Tasks
+ * AdminKit Helpers Format Tasks
  *
  * 承载格式化与环境信息读取逻辑，从 Helpers 主类抽取。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version  2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.14
  */
 
-namespace WPCleanAdmin\Modules\Utilities\Classes;
+namespace AdminKit\Modules\Utilities\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -54,7 +54,7 @@ trait HelpersFormatTasks {
             return '';
         }
 
-        $plugin_data = \get_plugin_data( \WPAK_PLUGIN_DIR . 'admin-kit-chan.php' );
+        $plugin_data = \get_plugin_data( \ADMIN_KIT_PLUGIN_DIR . 'admin-kit.php' );
 
         if ( empty( $field ) ) {
             return $plugin_data;
@@ -122,7 +122,7 @@ trait HelpersFormatTasks {
         }
 
         if ( function_exists( 'plugin_basename' ) ) {
-            return \is_plugin_active_for_network( \plugin_basename( \WPAK_PLUGIN_DIR . 'admin-kit-chan.php' ) );
+            return \is_plugin_active_for_network( \plugin_basename( \ADMIN_KIT_PLUGIN_DIR . 'admin-kit.php' ) );
         }
 
         return false;
@@ -155,11 +155,11 @@ trait HelpersFormatTasks {
      * @return string Settings page URL
      */
     public function get_settings_url( $tab = '' ) {
-        if ( function_exists( '\wpak_get_settings_url' ) ) {
-            return \wpak_get_settings_url( $tab );
+        if ( function_exists( '\admin_kit_get_settings_url' ) ) {
+            return \admin_kit_get_settings_url( $tab );
         }
 
-        $url = \admin_url( 'options-general.php?page=admin-kit-chan' );
+        $url = \admin_url( 'options-general.php?page=admin-kit' );
 
         if ( ! empty( $tab ) ) {
             $url = \add_query_arg( 'tab', $tab, $url );

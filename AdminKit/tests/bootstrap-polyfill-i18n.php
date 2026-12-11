@@ -5,7 +5,7 @@
  * 与 bootstrap-polyfill.php 分离，保持单文件不超过 200 行；
  * 由 tests/bootstrap.php 在 bootstrap-polyfill.php 之后加载。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.11.0
  * @author Tanox
  * @author URI: https://github.com/Tanox

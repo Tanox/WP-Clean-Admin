@@ -1,17 +1,17 @@
 <?php
 /**
- * WPCleanAdmin Helpers Logging Tasks
+ * AdminKit Helpers Logging Tasks
  *
  * 承载日志写入、统计与导出逻辑，从 Helpers 主类抽取。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version  2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.14
  */
 
-namespace WPCleanAdmin\Modules\Utilities\Classes;
+namespace AdminKit\Modules\Utilities\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -34,11 +34,11 @@ trait HelpersLoggingTasks {
             return;
         }
 
-        $log_message = sprintf( '[WPCleanAdmin] [%s] %s', $context, $message );
+        $log_message = sprintf( '[AdminKit] [%s] %s', $context, $message );
 
         if ( is_array( $message ) || is_object( $message ) ) {
             // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r -- 仅 WP_DEBUG 开启时序列化调试上下文
-            $log_message = sprintf( '[WPCleanAdmin] [%s] %s', $context, print_r( $message, true ) );
+            $log_message = sprintf( '[AdminKit] [%s] %s', $context, print_r( $message, true ) );
         }
 
         // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- 仅 WP_DEBUG 开启时写入调试日志
@@ -53,7 +53,7 @@ trait HelpersLoggingTasks {
      * @param int    $error_code Error code.
      * @return void
      */
-    public function log_error( $message, $context = array(), $error_code = WPAK_Errors::ERROR_UNKNOWN ) {
+    public function log_error( $message, $context = array(), $error_code = ADMIN_KIT_Errors::ERROR_UNKNOWN ) {
         $context_str = ! empty( $context ) ? ' | Context: ' . json_encode( $context ) : '';
         $this->log( "Error [{$error_code}]: {$message}{$context_str}", 'error' );
     }

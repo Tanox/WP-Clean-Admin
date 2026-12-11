@@ -8,7 +8,7 @@
  * 注：根命名空间 legacy 类已于 1.9.12 归档至 archive/（运行期不加载），
  * 相关断言随之移除。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.9.19
  */
 
@@ -31,20 +31,20 @@ class PluginAutoloadSmokeTest extends TestCase {
     public function classProvider(): array {
         return array(
             // modules 子命名空间（modular 类体系）。
-            array( 'WPCleanAdmin\\Modules\\Core\\Classes\\Core' ),
-            array( 'WPCleanAdmin\\Modules\\Core\\Classes\\Module_Loader' ),
-            array( 'WPCleanAdmin\\Modules\\Core\\Classes\\Error_Handler' ),
-            array( 'WPCleanAdmin\\Modules\\Admin\\Classes\\Dashboard' ),
-            array( 'WPCleanAdmin\\Modules\\Admin\\Classes\\Login' ),
-            array( 'WPCleanAdmin\\Modules\\Admin\\Classes\\Menu_Customizer' ),
-            array( 'WPCleanAdmin\\Modules\\Admin\\Classes\\Menu_Manager' ),
-            array( 'WPCleanAdmin\\Modules\\Admin\\Classes\\Permissions' ),
-            array( 'WPCleanAdmin\\Modules\\Admin\\Classes\\User_Roles' ),
-            array( 'WPCleanAdmin\\Modules\\Admin\\Settings\\Settings' ),
-            array( 'WPCleanAdmin\\Modules\\Utilities\\Classes\\Helpers' ),
-            array( 'WPCleanAdmin\\Modules\\Utilities\\Classes\\Cache' ),
-            array( 'WPCleanAdmin\\Modules\\Utilities\\Classes\\Resources' ),
-            array( 'WPCleanAdmin\\Modules\\Utilities\\Classes\\I18n' ),
+            array( 'AdminKit\\Modules\\Core\\Classes\\Core' ),
+            array( 'AdminKit\\Modules\\Core\\Classes\\Module_Loader' ),
+            array( 'AdminKit\\Modules\\Core\\Classes\\Error_Handler' ),
+            array( 'AdminKit\\Modules\\Admin\\Classes\\Dashboard' ),
+            array( 'AdminKit\\Modules\\Admin\\Classes\\Login' ),
+            array( 'AdminKit\\Modules\\Admin\\Classes\\Menu_Customizer' ),
+            array( 'AdminKit\\Modules\\Admin\\Classes\\Menu_Manager' ),
+            array( 'AdminKit\\Modules\\Admin\\Classes\\Permissions' ),
+            array( 'AdminKit\\Modules\\Admin\\Classes\\User_Roles' ),
+            array( 'AdminKit\\Modules\\Admin\\Settings\\Settings' ),
+            array( 'AdminKit\\Modules\\Utilities\\Classes\\Helpers' ),
+            array( 'AdminKit\\Modules\\Utilities\\Classes\\Cache' ),
+            array( 'AdminKit\\Modules\\Utilities\\Classes\\Resources' ),
+            array( 'AdminKit\\Modules\\Utilities\\Classes\\I18n' ),
         );
     }
 

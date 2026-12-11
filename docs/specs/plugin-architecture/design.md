@@ -1,10 +1,10 @@
-# Admin Kit Chan 架构设计规范
+# Admin Kit 架构设计规范
 
 > **状态**：历史/设计层规范　|　**适用基线**：2.0.0　|　**更新日期**：2026-12-10
-> **历史/设计层规格提示（1.11.2）**：本文记录当时架构设计，不代表当前运行期；当前实现以 `AdminKitChan/includes/modules/` 为准，机器可读接口契约以 [`docs/openapi.yaml`](../../openapi.yaml) 为准。数据库备份、恢复、表优化、Elementor/主题模板模块、严格 CSP 与自定义 REST 路由均未实现或已移除。
+> **历史/设计层规格提示（1.11.2）**：本文记录当时架构设计，不代表当前运行期；当前实现以 `AdminKit/includes/modules/` 为准，机器可读接口契约以 [`docs/openapi.yaml`](../../openapi.yaml) 为准。数据库备份、恢复、表优化、Elementor/主题模板模块、严格 CSP 与自定义 REST 路由均未实现或已移除。
 
 ## Context
-Admin Kit Chan 是一个基于模块化设计的 WordPress 插件，旨在提供全面的 WordPress 后台清理和优化功能。插件采用面向对象的设计模式，遵循 WordPress 最佳实践，确保插件的可扩展性、可维护性和安全性。
+Admin Kit 是一个基于模块化设计的 WordPress 插件，旨在提供全面的 WordPress 后台清理和优化功能。插件采用面向对象的设计模式，遵循 WordPress 最佳实践，确保插件的可扩展性、可维护性和安全性。
 
 ## Goals / Non-Goals
 
@@ -50,12 +50,12 @@ Admin Kit Chan 是一个基于模块化设计的 WordPress 插件，旨在提供
   - 自定义事件系统: 增加复杂性，不便于与其他 WordPress 插件集成
 
 ### 5. 统一 AJAX 网关（1.8.3 确立）
-- **Decision**: 所有后台 AJAX 经由 `WPCleanAdmin\AJAX\Gateway_Base`，强制字段名 `_wpnonce` + nonce action `wpak_ajax_nonce` + capability `manage_options`，禁止裸 `add_action('wp_ajax_*')`
+- **Decision**: 所有后台 AJAX 经由 `AdminKit\AJAX\Gateway_Base`，强制字段名 `_wpnonce` + nonce action `admin_kit_ajax_nonce` + capability `manage_options`，禁止裸 `add_action('wp_ajax_*')`
 - **Reason**: 终结 1.8.3 前 nonce 字段名（`_wpnonce`/`nonce`）不一致导致半数 handler 校验失败的功能缺陷
 - **Alternatives considered**: 各 handler 自行校验 —— 曾导致不一致
 
 ### 6. 高保真原型作为开发基线
-- **Decision（历史）**: 早期以 `prototype/` 作为 UI 参照；该目录已删除，当前权威参照为 `WPCleanAdmin\Modules\*` 运行期代码与 `.github/CONTRIBUTING.md`，新模块须继承 `Module_Base`、经网关注册 AJAX
+- **Decision（历史）**: 早期以 `prototype/` 作为 UI 参照；该目录已删除，当前权威参照为 `AdminKit\Modules\*` 运行期代码与 `.github/CONTRIBUTING.md`，新模块须继承 `Module_Base`、经网关注册 AJAX
 - **Reason**: 提供可运行基线，缩短起步成本，保证架构与交互一致性
 - **Alternatives considered**: 仅文档规范 —— 无代码参照易再次产生双份实现
 
@@ -65,16 +65,16 @@ Admin Kit Chan 是一个基于模块化设计的 WordPress 插件，旨在提供
 
 | 层次 | 描述 | 主要组件 |
 | --- | --- | --- |
-| 核心层 | 插件的基础架构，负责初始化和协调其他模块 | `WPCleanAdmin\Core`（适配层，逐步迁移）、`Autoloader`、`Core Functions` |
-| AJAX 网关层 | 统一校验 nonce + capability 后分发 | `WPCleanAdmin\AJAX\Gateway_Base` |
-| 功能层（权威实现） | 模块化功能类 `WPCleanAdmin\Modules\<Domain>\Classes\Module_<Name>` | `Modules\Admin\Module_Dashboard`、`Modules\Cleanup\Module_Cleanup`、`Modules\Performance\Module_Performance`、`Modules\Security\Module_Security`、`Modules\Database\Module_Database`、`Modules\Diagnostics\Module_Diagnostics`、`Modules\Settings\Module_Settings` |
+| 核心层 | 插件的基础架构，负责初始化和协调其他模块 | `AdminKit\Core`（适配层，逐步迁移）、`Autoloader`、`Core Functions` |
+| AJAX 网关层 | 统一校验 nonce + capability 后分发 | `AdminKit\AJAX\Gateway_Base` |
+| 功能层（权威实现） | 模块化功能类 `AdminKit\Modules\<Domain>\Classes\Module_<Name>` | `Modules\Admin\Module_Dashboard`、`Modules\Cleanup\Module_Cleanup`、`Modules\Performance\Module_Performance`、`Modules\Security\Module_Security`、`Modules\Database\Module_Database`、`Modules\Diagnostics\Module_Diagnostics`、`Modules\Settings\Module_Settings` |
 | 资源层 | 静态资源文件 | CSS、JavaScript、语言文件 |
-| 配置层 | 插件设置和配置 | `wpak_settings`、`wpak_menu_visibility` |
+| 配置层 | 插件设置和配置 | `admin_kit_settings`、`admin_kit_menu_visibility` |
 | 扩展层 | 插件扩展机制 | Hooks、API |
 
 ### 核心组件
 
-#### 插件主文件 (admin-kit-chan.php)
+#### 插件主文件 (admin-kit.php)
 - **功能**: 插件的入口文件，负责定义常量、加载必要文件、初始化插件
 - **主要职责**:
   - 定义插件常量
@@ -88,7 +88,7 @@ Admin Kit Chan 是一个基于模块化设计的 WordPress 插件，旨在提供
 - **主要职责**:
   - 注册自动加载函数
   - 根据命名空间和类名加载对应的文件
-  - 支持 `WPCleanAdmin` 命名空间
+  - 支持 `AdminKit` 命名空间
 
 #### 核心类 (Core)
 - **功能**: 插件的核心类，负责初始化所有模块和注册钩子
@@ -98,7 +98,7 @@ Admin Kit Chan 是一个基于模块化设计的 WordPress 插件，旨在提供
   - 处理插件激活和停用
   - 设置默认插件设置
 
-#### 核心函数 (wpak-core-functions.php)
+#### 核心函数 (admin-kit-core-functions.php)
 - **功能**: 提供插件的核心函数，供其他模块使用
 - **主要职责**:
   - 提供设置获取和更新函数
@@ -246,22 +246,22 @@ Admin Kit Chan 是一个基于模块化设计的 WordPress 插件，旨在提供
 
 | 钩子名称 | 描述 | 参数 |
 | --- | --- | --- |
-| wpak_init | 插件初始化完成后触发 | 无 |
-| wpak_after_save_settings | 设置保存后触发 | $settings |
-| wpak_cleanup_database | 运行数据库清理时触发 | $options |
-| wpak_cleanup_media | 运行媒体清理时触发 | $options |
-| wpak_cleanup_comments | 运行评论清理时触发 | $options |
-| wpak_cleanup_content | 运行内容清理时触发 | $options |
-| wpak_clear_cache | 清除缓存时触发 | 无 |
+| admin_kit_init | 插件初始化完成后触发 | 无 |
+| admin_kit_after_save_settings | 设置保存后触发 | $settings |
+| admin_kit_cleanup_database | 运行数据库清理时触发 | $options |
+| admin_kit_cleanup_media | 运行媒体清理时触发 | $options |
+| admin_kit_cleanup_comments | 运行评论清理时触发 | $options |
+| admin_kit_cleanup_content | 运行内容清理时触发 | $options |
+| admin_kit_clear_cache | 清除缓存时触发 | 无 |
 
 ### 过滤器钩子
 | 钩子名称 | 描述 | 参数 | 返回值 |
 | --- | --- | --- | --- |
-| wpak_hidden_menus | 过滤要隐藏的菜单 | $menus | 过滤后的菜单数组 |
-| wpak_disabled_features | 过滤要禁用的功能 | $features | 过滤后的功能数组 |
-| wpak_optimization_options | 过滤优化选项 | $options | 过滤后的优化选项 |
-| wpak_database_cleanup_options | 过滤数据库清理选项 | $options | 过滤后的清理选项 |
-| wpak_settings | 过滤插件设置 | $settings | 过滤后的设置 |
+| admin_kit_hidden_menus | 过滤要隐藏的菜单 | $menus | 过滤后的菜单数组 |
+| admin_kit_disabled_features | 过滤要禁用的功能 | $features | 过滤后的功能数组 |
+| admin_kit_optimization_options | 过滤优化选项 | $options | 过滤后的优化选项 |
+| admin_kit_database_cleanup_options | 过滤数据库清理选项 | $options | 过滤后的清理选项 |
+| admin_kit_settings | 过滤插件设置 | $settings | 过滤后的设置 |
 | user_has_cap | 过滤用户权限 | $allcaps, $caps, $args | 过滤后的权限数组 |
 | rest_authentication_errors | 过滤 REST API 认证结果 | $result | 过滤后的认证结果 |
 | tiny_mce_plugins | 过滤 TinyMCE 插件 | $plugins | 过滤后的插件数组 |
@@ -272,34 +272,34 @@ Admin Kit Chan 是一个基于模块化设计的 WordPress 插件，旨在提供
 
 ```php
 // 获取插件设置
-wpak_get_settings( $key, $default );
+admin_kit_get_settings( $key, $default );
 
 // 更新插件设置
-wpak_update_settings( $settings );
+admin_kit_update_settings( $settings );
 
 // 检查用户权限
-wpak_current_user_can();
+admin_kit_current_user_can();
 
 // 获取清理统计信息
-wpak_get_cleanup_stats();
+admin_kit_get_cleanup_stats();
 
 // 清除缓存
-wpak_clear_cache();
+admin_kit_clear_cache();
 
 // 获取性能统计信息
-wpak_get_performance_stats();
+admin_kit_get_performance_stats();
 
 // 过滤用户权限
-wpak_filter_user_capabilities( $allcaps, $caps, $args );
+admin_kit_filter_user_capabilities( $allcaps, $caps, $args );
 
 // 检查用户功能权限
-wpak_has_feature_permission( $feature, $user_id );
+admin_kit_has_feature_permission( $feature, $user_id );
 
 // 限制管理后台访问
-wpak_restrict_admin_access();
+admin_kit_restrict_admin_access();
 
 // 限制特定管理页面访问
-wpak_restrict_specific_admin_pages();
+admin_kit_restrict_specific_admin_pages();
 ```
 
 ### 扩展机制
@@ -330,7 +330,7 @@ wpak_restrict_specific_admin_pages();
 
 ### 权限检查
 - **所有管理操作必须检查权限**：防止未授权访问
-- **函数**：`wpak_current_user_can()`, `current_user_can()`
+- **函数**：`admin_kit_current_user_can()`, `current_user_can()`
 
 ### 安全头部
 - **添加安全 HTTP 头部**：增强网站安全性
@@ -371,9 +371,9 @@ wpak_restrict_specific_admin_pages();
 - **版本控制**：使用 Git 进行版本控制
 
 ### 错误处理
-- **日志记录**：使用 `wpak_log()` 函数记录日志
+- **日志记录**：使用 `admin_kit_log()` 函数记录日志
 - **异常处理**：使用 `try/catch` 块处理异常
-- **管理通知**：使用 `wpak_admin_notice()` 函数显示通知
+- **管理通知**：使用 `admin_kit_admin_notice()` 函数显示通知
 
 ### 数据迁移
 - **设置迁移**：支持设置的导入和导出

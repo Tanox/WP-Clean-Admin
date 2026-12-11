@@ -1,39 +1,39 @@
-# Admin Kit Chan API 文档
+# Admin Kit API 文档
 
 > **状态**：历史/设计层规范（1.8.5 基线）　|　**适用基线**：2.0.0　|　**更新日期**：2026-12-10
-> **历史/设计层规格提示**：本文记录当时需求，不代表当前运行期；当前实现以 `AdminKitChan/includes/modules/` 为准，机器可读接口契约以 [`docs/openapi.yaml`](../../openapi.yaml) 为准。数据库备份、恢复、表优化与自定义 REST 路由均未实现；当前对外接口仅为 5 个 AJAX action。
-> 本文描述 API 设计约定，**运行期实际端点以 `AdminKitChan/includes/ajax/` 与 `Module_Loader` 注册清单为准**（部分设计中的 `Gateway_Base`/`Module_*` 骨架类未落地）。
+> **历史/设计层规格提示**：本文记录当时需求，不代表当前运行期；当前实现以 `AdminKit/includes/modules/` 为准，机器可读接口契约以 [`docs/openapi.yaml`](../../openapi.yaml) 为准。数据库备份、恢复、表优化与自定义 REST 路由均未实现；当前对外接口仅为 5 个 AJAX action。
+> 本文描述 API 设计约定，**运行期实际端点以 `AdminKit/includes/ajax/` 与 `Module_Loader` 注册清单为准**（部分设计中的 `Gateway_Base`/`Module_*` 骨架类未落地）。
 > 版本历史以根 `CHANGELOG.md` 为准；开发规范以 [`../../../.github/CONTRIBUTING.md`](../../../.github/CONTRIBUTING.md) 为准。
 
 ## 1. 概述
 
-Admin Kit Chan API 提供了一系列用于管理和配置 Admin Kit Chan 插件的编程接口，允许开发者通过代码与插件进行交互，实现自动化配置和扩展功能。
+Admin Kit API 提供了一系列用于管理和配置 Admin Kit 插件的编程接口，允许开发者通过代码与插件进行交互，实现自动化配置和扩展功能。
 
 ## 2. 基本信息
 
 ### 2.1 API 版本
-插件版本与 API 版本同源，唯一来源为仓库根 `VERSION`（派生到插件头 `Version:` 与 `WPAK_VERSION`）；变更记录见根 `CHANGELOG.md`。本文不写死当前版本号，避免文档漂移。
+插件版本与 API 版本同源，唯一来源为仓库根 `VERSION`（派生到插件头 `Version:` 与 `ADMIN_KIT_VERSION`）；变更记录见根 `CHANGELOG.md`。本文不写死当前版本号，避免文档漂移。
 
 ### 2.2 命名空间
-- 全局函数：`wpak_` 前缀，直接可用（见第 3 节）
-- 模块化类：`WPCleanAdmin\Modules\<Domain>\Classes\Module_<Name>`
-- AJAX 网关：`WPCleanAdmin\AJAX\Gateway_Base`（统一 nonce + capability 校验）
-- 旧式 `WPCleanAdmin\Core` / `Menu_Manager` / `Permissions` / `Login` 已迁移至模块化架构，下版删除
+- 全局函数：`admin_kit_` 前缀，直接可用（见第 3 节）
+- 模块化类：`AdminKit\Modules\<Domain>\Classes\Module_<Name>`
+- AJAX 网关：`AdminKit\AJAX\Gateway_Base`（统一 nonce + capability 校验）
+- 旧式 `AdminKit\Core` / `Menu_Manager` / `Permissions` / `Login` 已迁移至模块化架构，下版删除
 
 ### 2.3 前缀
-全局函数使用 `wpak_` 前缀，例如 `wpak_get_settings()`。
+全局函数使用 `admin_kit_` 前缀，例如 `admin_kit_get_settings()`。
 
 ## 2.4 AJAX 接口标准（权威契约）
 
-所有后台交互 AJAX 必须经由 `WPCleanAdmin\AJAX\Gateway_Base::register()`，**禁止裸 `add_action('wp_ajax_*')`**。本契约以运行期 AJAX 注册与 `docs/api-reference.md` 为准；早期原型目录已移除。
+所有后台交互 AJAX 必须经由 `AdminKit\AJAX\Gateway_Base::register()`，**禁止裸 `add_action('wp_ajax_*')`**。本契约以运行期 AJAX 注册与 `docs/api-reference.md` 为准；早期原型目录已移除。
 
 ### 2.4.1 请求
 | 字段 | 值 |
 |------|-----|
 | 后端注册 | `add_action('wp_ajax_<action>', ...)` |
 | 请求体 `action` | `<action>` |
-| nonce 字段名 | **`_wpnonce`**（固定，前端经 `wp_nonce_field('wpak_ajax_nonce', '_wpnonce')` 注入） |
-| nonce action | **`wpak_ajax_nonce`**（全局唯一，所有 handler 共用） |
+| nonce 字段名 | **`_wpnonce`**（固定，前端经 `wp_nonce_field('admin_kit_ajax_nonce', '_wpnonce')` 注入） |
+| nonce action | **`admin_kit_ajax_nonce`**（全局唯一，所有 handler 共用） |
 | 权限 | `current_user_can('manage_options')`（公开 handler 除外） |
 
 ### 2.4.2 成功响应
@@ -55,15 +55,15 @@ Admin Kit Chan API 提供了一系列用于管理和配置 Admin Kit Chan 插件
 ### 2.4.4 已注册 AJAX action 一览
 | action | 模块 | 说明 |
 |--------|------|------|
-| `wpak_dashboard_scan` | Dashboard | 一键体检，返回 metrics |
-| `wpak_cleanup_run` | Cleanup | 执行清理，参数 `task` |
-| `wpak_perf_toggle` | Performance | 切换优化项，参数 `option`/`value` |
-| `wpak_security_save` | Security | 保存菜单可见性，参数 `menus` |
-| `wpak_db_backup` | Database | 备份数据库 |
-| `wpak_db_optimize` | Database | 优化数据表 |
-| `wpak_diag_run` | Diagnostics | 运行环境诊断 |
-| `wpak_settings_save` | Settings | 保存全局设置，参数 `settings`（JSON） |
-| `wpak_settings_load` | Settings | 读取全局设置 |
+| `admin_kit_dashboard_scan` | Dashboard | 一键体检，返回 metrics |
+| `admin_kit_cleanup_run` | Cleanup | 执行清理，参数 `task` |
+| `admin_kit_perf_toggle` | Performance | 切换优化项，参数 `option`/`value` |
+| `admin_kit_security_save` | Security | 保存菜单可见性，参数 `menus` |
+| `admin_kit_db_backup` | Database | 备份数据库 |
+| `admin_kit_db_optimize` | Database | 优化数据表 |
+| `admin_kit_diag_run` | Diagnostics | 运行环境诊断 |
+| `admin_kit_settings_save` | Settings | 保存全局设置，参数 `settings`（JSON） |
+| `admin_kit_settings_load` | Settings | 读取全局设置 |
 
 ### 2.4.5 业务数据结构（Schema）
 | 模块 | 关键字段 | 类型约束 |
@@ -85,7 +85,7 @@ type SettingsConfig = {
 }
 ```
 - 写入前递归 `sanitize_settings`（`Module_Base` 提供）
-- 存储于 `wp_options` 键 `wpak_settings`；菜单可见性另存 `wpak_menu_visibility`
+- 存储于 `wp_options` 键 `admin_kit_settings`；菜单可见性另存 `admin_kit_menu_visibility`
 - 保存时合并默认值（业务规则 R4）
 
 ## 3. 核心 API
@@ -94,13 +94,13 @@ type SettingsConfig = {
 
 ```php
 /**
- * 获取 Admin Kit Chan 插件设置
+ * 获取 Admin Kit 插件设置
  *
  * @param string $key 可选，设置键名
  * @param mixed $default 可选，默认值
  * @return mixed 插件设置值或数组
  */
-function wpak_get_settings( $key = '', $default = false ) {}
+function admin_kit_get_settings( $key = '', $default = false ) {}
 ```
 
 **参数**：
@@ -116,12 +116,12 @@ function wpak_get_settings( $key = '', $default = false ) {}
 
 ```php
 /**
- * 更新 Admin Kit Chan 插件设置
+ * 更新 Admin Kit 插件设置
  *
  * @param array $settings 要更新的设置数组
  * @return bool 更新是否成功
  */
-function wpak_update_settings( $settings ) {}
+function admin_kit_update_settings( $settings ) {}
 ```
 
 **参数**：
@@ -141,7 +141,7 @@ function wpak_update_settings( $settings ) {}
  * @param mixed $default 可选，默认值
  * @return mixed 数据库设置值或数组
  */
-function wpak_get_database_settings( $key = '', $default = false ) {}
+function admin_kit_get_database_settings( $key = '', $default = false ) {}
 ```
 
 **参数**：
@@ -163,7 +163,7 @@ function wpak_get_database_settings( $key = '', $default = false ) {}
  * @param mixed $default 可选，默认值
  * @return mixed 性能设置值或数组
  */
-function wpak_get_performance_settings( $key = '', $default = false ) {}
+function admin_kit_get_performance_settings( $key = '', $default = false ) {}
 ```
 
 **参数**：
@@ -179,11 +179,11 @@ function wpak_get_performance_settings( $key = '', $default = false ) {}
 
 ```php
 /**
- * 检查当前用户是否有访问 WPAK 功能的权限
+ * 检查当前用户是否有访问 Admin Kit 功能的权限
  *
  * @return bool True if user has access, false otherwise
  */
-function wpak_current_user_can() {}
+function admin_kit_current_user_can() {}
 ```
 
 **返回值**：
@@ -199,7 +199,7 @@ function wpak_current_user_can() {}
  * @param string $path 可选，插件目录相对路径
  * @return string 完整插件 URL
  */
-function wpak_get_plugin_url( $path = '' ) {}
+function admin_kit_get_plugin_url( $path = '' ) {}
 ```
 
 **参数**：
@@ -217,7 +217,7 @@ function wpak_get_plugin_url( $path = '' ) {}
  * @param string $path 可选，插件目录相对路径
  * @return string 完整插件目录路径
  */
-function wpak_get_plugin_dir( $path = '' ) {}
+function admin_kit_get_plugin_dir( $path = '' ) {}
 ```
 
 **参数**：
@@ -235,7 +235,7 @@ function wpak_get_plugin_dir( $path = '' ) {}
  * @param string $asset_path 可选，资源相对路径
  * @return string 完整资源 URL
  */
-function wpak_get_asset_url( $asset_path = '' ) {}
+function admin_kit_get_asset_url( $asset_path = '' ) {}
 ```
 
 **参数**：
@@ -253,7 +253,7 @@ function wpak_get_asset_url( $asset_path = '' ) {}
  * @param string $template_name 模板名称
  * @return string 完整模板路径
  */
-function wpak_get_template_path( $template_name ) {}
+function admin_kit_get_template_path( $template_name ) {}
 ```
 
 **参数**：
@@ -271,7 +271,7 @@ function wpak_get_template_path( $template_name ) {}
  * @param string $template_name 模板名称
  * @param array $args 可选，传递给模板的参数
  */
-function wpak_load_template( $template_name, $args = array() ) {}
+function admin_kit_load_template( $template_name, $args = array() ) {}
 ```
 
 **参数**：
@@ -287,7 +287,7 @@ function wpak_load_template( $template_name, $args = array() ) {}
  * @param string $message 通知消息
  * @param string $type 通知类型（success, error, warning, info）
  */
-function wpak_admin_notice( $message, $type = 'info' ) {}
+function admin_kit_admin_notice( $message, $type = 'info' ) {}
 ```
 
 **参数**：
@@ -302,7 +302,7 @@ function wpak_admin_notice( $message, $type = 'info' ) {}
  *
  * @return string 插件版本号
  */
-function wpak_get_version() {}
+function admin_kit_get_version() {}
 ```
 
 **返回值**：
@@ -316,7 +316,7 @@ function wpak_get_version() {}
  *
  * @return bool True if debug mode is enabled, false otherwise
  */
-function wpak_is_debug() {}
+function admin_kit_is_debug() {}
 ```
 
 **返回值**：
@@ -332,7 +332,7 @@ function wpak_is_debug() {}
  * @param mixed $message 要记录的消息
  * @param string $context 日志上下文
  */
-function wpak_log( $message, $context = 'general' ) {}
+function admin_kit_log( $message, $context = 'general' ) {}
 ```
 
 **参数**：
@@ -348,7 +348,7 @@ function wpak_log( $message, $context = 'general' ) {}
  * @param array $data 要净化的数据
  * @return array 净化后的数据
  */
-function wpak_sanitize_array( $data ) {}
+function admin_kit_sanitize_array( $data ) {}
 ```
 
 **参数**：
@@ -366,7 +366,7 @@ function wpak_sanitize_array( $data ) {}
  * @param string $default 可选，默认标签
  * @return string 当前标签
  */
-function wpak_get_current_tab( $default = 'dashboard' ) {}
+function admin_kit_get_current_tab( $default = 'dashboard' ) {}
 ```
 
 **参数**：
@@ -384,7 +384,7 @@ function wpak_get_current_tab( $default = 'dashboard' ) {}
  * @param string $tab 可选，标签
  * @return string 设置页面 URL
  */
-function wpak_get_settings_url( $tab = '' ) {}
+function admin_kit_get_settings_url( $tab = '' ) {}
 ```
 
 **参数**：
@@ -397,16 +397,16 @@ function wpak_get_settings_url( $tab = '' ) {}
 
 ```php
 /**
- * 检查当前页面是否为 WPAK 设置页面
+ * 检查当前页面是否为 Admin Kit 设置页面
  *
- * @return bool True if current page is WPAK settings page, false otherwise
+ * @return bool True if current page is Admin Kit settings page, false otherwise
  */
-function wpak_is_settings_page() {}
+function admin_kit_is_settings_page() {}
 ```
 
 **返回值**：
-- `true`：当前页面是 WPAK 设置页面
-- `false`：当前页面不是 WPAK 设置页面
+- `true`：当前页面是 Admin Kit 设置页面
+- `false`：当前页面不是 Admin Kit 设置页面
 
 ### 3.19 获取插件菜单 slug
 
@@ -416,7 +416,7 @@ function wpak_is_settings_page() {}
  *
  * @return string 插件菜单 slug
  */
-function wpak_get_menu_slug() {}
+function admin_kit_get_menu_slug() {}
 ```
 
 **返回值**：
@@ -430,7 +430,7 @@ function wpak_get_menu_slug() {}
  *
  * @return string 插件文本域
  */
-function wpak_get_text_domain() {}
+function admin_kit_get_text_domain() {}
 ```
 
 **返回值**：
@@ -445,7 +445,7 @@ function wpak_get_text_domain() {}
  * @param string $version 要检查的版本
  * @return bool True if WordPress version is greater than or equal to specified version, false otherwise
  */
-function wpak_is_wp_version_gte( $version ) {}
+function admin_kit_is_wp_version_gte( $version ) {}
 ```
 
 **参数**：
@@ -464,7 +464,7 @@ function wpak_is_wp_version_gte( $version ) {}
  * @param string $tab 当前标签
  * @return string 管理页面标题
  */
-function wpak_get_admin_page_title( $tab = '' ) {}
+function admin_kit_get_admin_page_title( $tab = '' ) {}
 ```
 
 **参数**：
@@ -481,9 +481,9 @@ function wpak_get_admin_page_title( $tab = '' ) {}
 /**
  * 获取菜单管理器单例实例
  *
- * @return WPCleanAdmin\Menu_Manager 菜单管理器实例
+ * @return AdminKit\Menu_Manager 菜单管理器实例
  */
-WPCleanAdmin\Menu_Manager::getInstance();
+AdminKit\Menu_Manager::getInstance();
 ```
 
 ### 4.2 获取所有菜单项目
@@ -494,7 +494,7 @@ WPCleanAdmin\Menu_Manager::getInstance();
  *
  * @return array 菜单项目数组
  */
-WPCleanAdmin\Menu_Manager::getInstance()->get_menu_items();
+AdminKit\Menu_Manager::getInstance()->get_menu_items();
 ```
 
 **返回值**：
@@ -509,7 +509,7 @@ WPCleanAdmin\Menu_Manager::getInstance()->get_menu_items();
  * @param array $menu_items 要保存的菜单项目
  * @return array 保存结果
  */
-WPCleanAdmin\Menu_Manager::getInstance()->save_menu_items( $menu_items );
+AdminKit\Menu_Manager::getInstance()->save_menu_items( $menu_items );
 ```
 
 **参数**：
@@ -524,7 +524,7 @@ WPCleanAdmin\Menu_Manager::getInstance()->save_menu_items( $menu_items );
 /**
  * 应用角色基础菜单限制
  */
-WPCleanAdmin\Menu_Manager::getInstance()->apply_role_based_menu_restrictions();
+AdminKit\Menu_Manager::getInstance()->apply_role_based_menu_restrictions();
 ```
 
 ## 5. 权限管理 API
@@ -535,9 +535,9 @@ WPCleanAdmin\Menu_Manager::getInstance()->apply_role_based_menu_restrictions();
 /**
  * 获取权限管理器单例实例
  *
- * @return WPCleanAdmin\Permissions 权限管理器实例
+ * @return AdminKit\Permissions 权限管理器实例
  */
-WPCleanAdmin\Permissions::getInstance();
+AdminKit\Permissions::getInstance();
 ```
 
 ### 5.2 检查用户是否具有功能权限
@@ -550,7 +550,7 @@ WPCleanAdmin\Permissions::getInstance();
  * @param int|null $user_id 用户 ID，默认为当前用户
  * @return bool 是否具有权限
  */
-WPCleanAdmin\Permissions::getInstance()->has_feature_permission( $feature, $user_id = null );
+AdminKit\Permissions::getInstance()->has_feature_permission( $feature, $user_id = null );
 ```
 
 **参数**：
@@ -570,7 +570,7 @@ WPCleanAdmin\Permissions::getInstance()->has_feature_permission( $feature, $user
  * @param int|null $user_id 用户 ID，默认为当前用户
  * @return array 用户权限信息
  */
-WPCleanAdmin\Permissions::getInstance()->get_user_permissions( $user_id = null );
+AdminKit\Permissions::getInstance()->get_user_permissions( $user_id = null );
 ```
 
 **参数**：
@@ -587,9 +587,9 @@ WPCleanAdmin\Permissions::getInstance()->get_user_permissions( $user_id = null )
 /**
  * 获取登录管理器单例实例
  *
- * @return WPCleanAdmin\Login 登录管理器实例
+ * @return AdminKit\Login 登录管理器实例
  */
-WPCleanAdmin\Login::getInstance();
+AdminKit\Login::getInstance();
 ```
 
 ### 6.2 生成双因素认证密钥
@@ -600,7 +600,7 @@ WPCleanAdmin\Login::getInstance();
  *
  * @param int $user_id 用户 ID
  */
-WPCleanAdmin\Login::getInstance()->generate_two_factor_secret( $user_id );
+AdminKit\Login::getInstance()->generate_two_factor_secret( $user_id );
 ```
 
 **参数**：
@@ -615,7 +615,7 @@ WPCleanAdmin\Login::getInstance()->generate_two_factor_secret( $user_id );
  * @param int $user_id 用户 ID
  * @return string QR 码 URL
  */
-WPCleanAdmin\Login::getInstance()->get_qr_code_url( $user_id );
+AdminKit\Login::getInstance()->get_qr_code_url( $user_id );
 ```
 
 **参数**：
@@ -634,7 +634,7 @@ WPCleanAdmin\Login::getInstance()->get_qr_code_url( $user_id );
  * @param int $user_id 用户 ID
  * @return bool 代码是否有效
  */
-WPCleanAdmin\Login::getInstance()->verify_two_factor_code( $code, $user_id );
+AdminKit\Login::getInstance()->verify_two_factor_code( $code, $user_id );
 ```
 
 **参数**：
@@ -653,9 +653,9 @@ WPCleanAdmin\Login::getInstance()->verify_two_factor_code( $code, $user_id );
 /**
  * 获取性能管理器单例实例
  *
- * @return WPCleanAdmin\Performance 性能管理器实例
+ * @return AdminKit\Performance 性能管理器实例
  */
-WPCleanAdmin\Performance::getInstance();
+AdminKit\Performance::getInstance();
 ```
 
 ## 8. 数据库管理 API
@@ -666,9 +666,9 @@ WPCleanAdmin\Performance::getInstance();
 /**
  * 获取数据库管理器单例实例
  *
- * @return WPCleanAdmin\Database 数据库管理器实例
+ * @return AdminKit\Database 数据库管理器实例
  */
-WPCleanAdmin\Database::getInstance();
+AdminKit\Database::getInstance();
 ```
 
 ## 9. 核心模块 API
@@ -679,9 +679,9 @@ WPCleanAdmin\Database::getInstance();
 /**
  * 获取核心类单例实例
  *
- * @return WPCleanAdmin\Core 核心类实例
+ * @return AdminKit\Core 核心类实例
  */
-WPCleanAdmin\Core::getInstance();
+AdminKit\Core::getInstance();
 ```
 
 ### 9.2 激活插件
@@ -690,7 +690,7 @@ WPCleanAdmin\Core::getInstance();
 /**
  * 激活插件
  */
-WPCleanAdmin\Core::getInstance()->activate();
+AdminKit\Core::getInstance()->activate();
 ```
 
 ### 9.3 停用插件
@@ -699,7 +699,7 @@ WPCleanAdmin\Core::getInstance()->activate();
 /**
  * 停用插件
  */
-WPCleanAdmin\Core::getInstance()->deactivate();
+AdminKit\Core::getInstance()->deactivate();
 ```
 
 ## 10. 应用场景
@@ -708,14 +708,14 @@ WPCleanAdmin\Core::getInstance()->deactivate();
 
 ```php
 // 获取当前设置
-$settings = wpak_get_settings();
+$settings = admin_kit_get_settings();
 
 // 修改设置
 $settings['general']['clean_admin_bar'] = 1;
 $settings['menu']['simplify_admin_menu'] = 1;
 
 // 保存设置
-wpak_update_settings( $settings );
+admin_kit_update_settings( $settings );
 ```
 
 ### 10.2 示例：为用户生成双因素认证密钥
@@ -725,10 +725,10 @@ wpak_update_settings( $settings );
 $user_id = get_current_user_id();
 
 // 生成双因素认证密钥
-WPCleanAdmin\Login::getInstance()->generate_two_factor_secret( $user_id );
+AdminKit\Login::getInstance()->generate_two_factor_secret( $user_id );
 
 // 获取 QR 码 URL
-$qr_code_url = WPCleanAdmin\Login::getInstance()->get_qr_code_url( $user_id );
+$qr_code_url = AdminKit\Login::getInstance()->get_qr_code_url( $user_id );
 
 // 显示 QR 码
 echo '<img src="' . esc_url( $qr_code_url ) . '" alt="Two-factor Authentication QR Code" />';
@@ -738,7 +738,7 @@ echo '<img src="' . esc_url( $qr_code_url ) . '" alt="Two-factor Authentication 
 
 ```php
 // 检查当前用户是否具有某个功能的权限
-if ( WPCleanAdmin\Permissions::getInstance()->has_feature_permission( 'manage_options' ) ) {
+if ( AdminKit\Permissions::getInstance()->has_feature_permission( 'manage_options' ) ) {
     // 执行需要权限的操作
     echo 'You have permission to manage options.';
 } else {
@@ -758,7 +758,7 @@ if ( WPCleanAdmin\Permissions::getInstance()->has_feature_permission( 'manage_op
 
 | 版本 | 日期 | 变更内容 |
 |------|------|----------|
-| 1.8.3 | 2026-08-08 | 增补 AJAX 接口标准（统一网关 _wpnonce/wpak_ajax_nonce、错误码、已注册 action、业务数据结构）、设置模块数据结构；同步模块化架构命名空间 |
+| 1.8.3 | 2026-08-08 | 增补 AJAX 接口标准（统一网关 _wpnonce/admin_kit_ajax_nonce、错误码、已注册 action、业务数据结构）、设置模块数据结构；同步模块化架构命名空间 |
 | 1.8.1 | 2026-05-17 | 修复了诊断模块 API 引用，完善了诊断功能文档 |
 | 1.8.0 | 2026-01-02 | 更新了API文档，添加了所有实际存在的函数 |
 | 1.7.15 | 2025-11-30 | 初始 API 文档 |
@@ -788,12 +788,12 @@ if ( WPCleanAdmin\Permissions::getInstance()->has_feature_permission( 'manage_op
 
 ## 14. 支持与反馈
 
-如果您在使用 Admin Kit Chan API 时遇到问题或有任何建议，欢迎通过以下方式联系我们：
+如果您在使用 Admin Kit API 时遇到问题或有任何建议，欢迎通过以下方式联系我们：
 
-- GitHub Issues：https://github.com/sutchan/Admin-Kit-Chan/issues
-- 项目文档：https://github.com/sutchan/Admin-Kit-Chan/tree/main/docs
+- GitHub Issues：https://github.com/sutchan/Admin-Kit/issues
+- 项目文档：https://github.com/sutchan/Admin-Kit/tree/main/docs
 - 电子邮件：[您的电子邮件地址]
 
 ## 15. 许可证
 
-Admin Kit Chan API 遵循 GPLv2 或更高版本许可证。
+Admin Kit API 遵循 GPLv2 或更高版本许可证。

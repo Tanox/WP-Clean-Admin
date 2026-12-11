@@ -1,8 +1,8 @@
 <?php
 /**
- * WPCleanAdmin 文件说明。
+ * AdminKit 文件说明。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.10.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Core Functions Tests
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  */
 
 use PHPUnit\Framework\TestCase;
@@ -32,9 +32,9 @@ class CoreFunctionsTest extends TestCase {
      * @return void
      */
     public function test_core_functions_exist() {
-        $this->assertTrue( function_exists( 'wpak_get_settings' ) );
-        $this->assertTrue( function_exists( 'wpak_get_version' ) );
-        $this->assertTrue( function_exists( 'wpak_get_text_domain' ) );
+        $this->assertTrue( function_exists( 'admin_kit_get_settings' ) );
+        $this->assertTrue( function_exists( 'admin_kit_get_version' ) );
+        $this->assertTrue( function_exists( 'admin_kit_get_text_domain' ) );
     }
 
     /**
@@ -43,7 +43,7 @@ class CoreFunctionsTest extends TestCase {
      * @return void
      */
     public function test_get_version() {
-        $version = wpak_get_version();
+        $version = admin_kit_get_version();
         $this->assertIsString( $version );
         $this->assertNotEmpty( $version );
     }
@@ -54,8 +54,8 @@ class CoreFunctionsTest extends TestCase {
      * @return void
      */
     public function test_get_text_domain() {
-        $domain = wpak_get_text_domain();
-        $this->assertEquals( 'admin-kit-chan', $domain );
+        $domain = admin_kit_get_text_domain();
+        $this->assertEquals( 'admin-kit', $domain );
     }
 
     /**
@@ -64,17 +64,17 @@ class CoreFunctionsTest extends TestCase {
      * @return void
      */
     public function test_partial_update_preserves_other_groups(): void {
-        $GLOBALS['wpak_test_options']['wpak_settings'] = array(
+        $GLOBALS['admin_kit_test_options']['admin_kit_settings'] = array(
             'login'    => array( 'login_captcha' => 1 ),
             'security' => array( 'two_factor_auth' => 1 ),
         );
-        wpak_flush_settings_cache();
+        admin_kit_flush_settings_cache();
 
         $this->assertTrue(
-            wpak_update_settings( array( 'general' => array( 'clean_admin_bar' => 0 ) ) )
+            admin_kit_update_settings( array( 'general' => array( 'clean_admin_bar' => 0 ) ) )
         );
 
-        $settings = wpak_get_settings();
+        $settings = admin_kit_get_settings();
         $this->assertSame( 1, $settings['login']['login_captcha'] );
         $this->assertSame( 1, $settings['security']['two_factor_auth'] );
         $this->assertEquals( 0, $settings['general']['clean_admin_bar'] );
@@ -86,10 +86,10 @@ class CoreFunctionsTest extends TestCase {
      * @return void
      */
     public function test_update_settings_returns_true_when_value_is_unchanged(): void {
-        $GLOBALS['wpak_test_options']['wpak_settings'] = wpak_get_settings();
-        wpak_flush_settings_cache();
+        $GLOBALS['admin_kit_test_options']['admin_kit_settings'] = admin_kit_get_settings();
+        admin_kit_flush_settings_cache();
 
-        $this->assertTrue( wpak_update_settings( wpak_get_settings() ) );
+        $this->assertTrue( admin_kit_update_settings( admin_kit_get_settings() ) );
     }
 
     /**
@@ -100,13 +100,13 @@ class CoreFunctionsTest extends TestCase {
      * @return void
      */
     public function test_get_version_matches_plugin_header(): void {
-        $header_file = dirname( __DIR__ ) . '/admin-kit-chan.php';
+        $header_file = dirname( __DIR__ ) . '/admin-kit.php';
         $this->assertFileExists( $header_file );
 
         $header = (string) file_get_contents( $header_file );
         $this->assertSame( 1, preg_match( '/^[ \t\/*#@]*Version:\s*([0-9]+(?:\.[0-9]+)*)/mi', $header, $matches ) );
 
-        $this->assertSame( $matches[1], wpak_get_version() );
+        $this->assertSame( $matches[1], admin_kit_get_version() );
     }
 
     /**
@@ -117,10 +117,10 @@ class CoreFunctionsTest extends TestCase {
      * @return void
      */
     public function test_get_plugin_url_does_not_produce_site_root_path(): void {
-        $url = wpak_get_plugin_url( '/assets/css/wpak-admin.css' );
+        $url = admin_kit_get_plugin_url( '/assets/css/admin-kit-admin.css' );
 
         $this->assertStringStartsNotWith( '/assets/', $url );
-        $this->assertStringEndsWith( '/assets/css/wpak-admin.css', $url );
+        $this->assertStringEndsWith( '/assets/css/admin-kit-admin.css', $url );
     }
 
     /**
@@ -132,7 +132,7 @@ class CoreFunctionsTest extends TestCase {
      * @return void
      */
     public function test_sanitize_array_does_not_leak_reference(): void {
-        $helpers = \WPCleanAdmin\Modules\Utilities\Classes\Helpers::getInstance();
+        $helpers = \AdminKit\Modules\Utilities\Classes\Helpers::getInstance();
 
         $data     = array(
 		'first' => 'a',
@@ -154,11 +154,11 @@ class CoreFunctionsTest extends TestCase {
     }
 
     /**
-     * 执行 test_wpak_sanitize_array_does_not_leak_reference。
+     * 执行 test_admin_kit_sanitize_array_does_not_leak_reference。
      *
      * @return void
      */
-    public function test_wpak_sanitize_array_does_not_leak_reference(): void {
+    public function test_admin_kit_sanitize_array_does_not_leak_reference(): void {
         $data     = array(
 		'first' => 'a',
 		'nested' => array( 'second' => 'b' ),
@@ -168,7 +168,7 @@ class CoreFunctionsTest extends TestCase {
 		'nested' => array( 'second' => 'b' ),
 		);
 
-        $sanitized = wpak_sanitize_array( $data );
+        $sanitized = admin_kit_sanitize_array( $data );
 
         $this->assertSame( $expected, $sanitized );
 

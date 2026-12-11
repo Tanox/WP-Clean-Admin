@@ -1,8 +1,8 @@
 <?php
 /**
- * WPCleanAdmin 文件说明。
+ * AdminKit 文件说明。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.10.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
@@ -16,12 +16,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * 错误处理器唯一化回归测试（OPT-004）
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.9.19
  */
 
 use PHPUnit\Framework\TestCase;
-use WPCleanAdmin\Modules\Utilities\Classes\Helpers;
+use AdminKit\Modules\Utilities\Classes\Helpers;
 
 /**
  * ErrorHandlerTest 类。

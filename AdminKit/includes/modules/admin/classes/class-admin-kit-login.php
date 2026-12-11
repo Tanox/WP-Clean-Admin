@@ -1,29 +1,29 @@
 <?php
 /**
- * WPCleanAdmin Login Class
+ * AdminKit Login Class
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
 // 依赖的子类文件——放在 ABSPATH 守卫之后，避免在非 WP 环境（如 CLI）下意外加载
-require_once __DIR__ . '/class-wpak-login-captcha.php';
-require_once __DIR__ . '/class-wpak-login-two-factor.php';
-require_once __DIR__ . '/class-wpak-login-style.php';
-require_once __DIR__ . '/class-wpak-login-attempts.php';
-require_once __DIR__ . '/class-wpak-login-style-tasks.php';
-require_once __DIR__ . '/class-wpak-login-attempts-tasks.php';
-require_once __DIR__ . '/class-wpak-login-captcha-tasks.php';
-require_once __DIR__ . '/class-wpak-login-two-factor-tasks.php';
+require_once __DIR__ . '/class-admin-kit-login-captcha.php';
+require_once __DIR__ . '/class-admin-kit-login-two-factor.php';
+require_once __DIR__ . '/class-admin-kit-login-style.php';
+require_once __DIR__ . '/class-admin-kit-login-attempts.php';
+require_once __DIR__ . '/class-admin-kit-login-style-tasks.php';
+require_once __DIR__ . '/class-admin-kit-login-attempts-tasks.php';
+require_once __DIR__ . '/class-admin-kit-login-captcha-tasks.php';
+require_once __DIR__ . '/class-admin-kit-login-two-factor-tasks.php';
 
 /**
  * Login class
@@ -102,8 +102,8 @@ class Login {
      */
     public function init() {
         // Handle CAPTCHA image request（仅在验证码启用时响应，避免任意访客触发 transient 写入）
-        if ( isset( $_GET['wpak_captcha'] ) && is_scalar( $_GET['wpak_captcha'] ) && '1' === (string) $_GET['wpak_captcha'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.MissingUnslash,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
-            $settings = function_exists( '\wpak_get_settings' ) ? \wpak_get_settings() : array();
+        if ( isset( $_GET['admin_kit_captcha'] ) && is_scalar( $_GET['admin_kit_captcha'] ) && '1' === (string) $_GET['admin_kit_captcha'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.MissingUnslash,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
+            $settings = function_exists( '\admin_kit_get_settings' ) ? \admin_kit_get_settings() : array();
             if ( ! empty( $settings['login']['login_captcha'] ) && $this->captcha->is_available() ) {
                 $this->captcha->generate_captcha_image();
             }

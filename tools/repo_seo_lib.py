@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GitHub repository SEO/GEO checks for sutchan/Admin-Kit-Chan."""
+"""GitHub repository SEO/GEO checks for sutchan/Admin-Kit."""
 
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ COMMUNITY_FILES = [
 def request(url: str, token: str | None = None):
     headers = {
         "Accept": "application/vnd.github+json",
-        "User-Agent": "wpak-seo-check",
+        "User-Agent": "admin-kit-seo-check",
         "X-GitHub-Api-Version": "2022-11-28",
     }
     if token:
@@ -58,7 +58,7 @@ def content_text(owner: str, repo: str, path: str, token: str | None) -> str:
 
 def url_ok(url: str) -> bool:
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "wpak-seo-check"})
+        req = urllib.request.Request(url, headers={"User-Agent": "admin-kit-seo-check"})
         with urllib.request.urlopen(req, timeout=15) as response:
             return 200 <= response.status < 400
     except Exception:

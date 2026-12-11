@@ -1,24 +1,24 @@
 <?php
 /**
- * WPCleanAdmin User Roles Data
+ * AdminKit User Roles Data
  *
  * 承载角色默认能力清单与角色 CRUD 操作，从 User_Roles 主类抽取。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-require_once __DIR__ . '/class-wpak-user-roles-data-capabilities-tasks.php';
-require_once __DIR__ . '/class-wpak-user-roles-data-crud-tasks.php';
+require_once __DIR__ . '/class-admin-kit-user-roles-data-capabilities-tasks.php';
+require_once __DIR__ . '/class-admin-kit-user-roles-data-crud-tasks.php';
 
 /**
  * 用户角色数据/操作类

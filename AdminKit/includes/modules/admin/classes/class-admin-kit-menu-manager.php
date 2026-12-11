@@ -1,20 +1,20 @@
 <?php
 /**
- * WPCleanAdmin Menu Manager Class
+ * AdminKit Menu Manager Class
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
-require_once __DIR__ . '/class-wpak-menu-manager-data.php';
-require_once __DIR__ . '/class-wpak-menu-manager-restrict.php';
-require_once __DIR__ . '/class-wpak-menu-manager-simplification-tasks.php';
-require_once __DIR__ . '/class-wpak-menu-manager-delegation-tasks.php';
+require_once __DIR__ . '/class-admin-kit-menu-manager-data.php';
+require_once __DIR__ . '/class-admin-kit-menu-manager-restrict.php';
+require_once __DIR__ . '/class-admin-kit-menu-manager-simplification-tasks.php';
+require_once __DIR__ . '/class-admin-kit-menu-manager-delegation-tasks.php';
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -84,7 +84,7 @@ class Menu_Manager {
             return;
         }
 
-        $settings = function_exists( '\wpak_get_settings' ) ? \wpak_get_settings() : array();
+        $settings = function_exists( '\admin_kit_get_settings' ) ? \admin_kit_get_settings() : array();
 
         // 「清理仪表盘」与「移除仪表盘小工具」等效，任一开启即生效
         if ( ! empty( $settings['menu']['remove_dashboard_widgets'] ) || ! empty( $settings['general']['clean_dashboard'] ) ) {
@@ -101,7 +101,7 @@ class Menu_Manager {
             \add_action( 'admin_bar_menu', array( $this, 'remove_wp_logo_node' ), 999 );
         }
 
-        // 菜单排序/隐藏统一由 Menu_Customizer（wpak_menu_customizer_settings）处理；
+        // 菜单排序/隐藏统一由 Menu_Customizer（admin_kit_menu_customizer_settings）处理；
         // 旧的 menu.menu_items 逻辑已废弃，不能再次执行，否则会与定制器冲突。
 
         // Apply role-based menu restrictions（内部按 role_based_restrictions 决定是否执行）

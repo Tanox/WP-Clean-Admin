@@ -1,12 +1,12 @@
 <?php
 /**
- * WPCleanAdmin 资源优化与仪表盘清理回归测试。
+ * AdminKit 资源优化与仪表盘清理回归测试。
  *
  * 覆盖两处此前失效的行为：
  * - `resources.disable_heartbeat` 在 WP 6.3+ 仅 remove_action 已无效，须注销脚本句柄；
  * - 「清理仪表盘」清单缺少 WP 5.3+ 新增的快速草稿 / 站点健康 / PHP 提示挂件。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.11.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
@@ -18,8 +18,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use PHPUnit\Framework\TestCase;
-use WPCleanAdmin\Modules\Admin\Classes\Menu_Manager;
-use WPCleanAdmin\Modules\Utilities\Classes\Resources;
+use AdminKit\Modules\Admin\Classes\Menu_Manager;
+use AdminKit\Modules\Utilities\Classes\Resources;
 
 /**
  * ResourcesOptimizationTest 类。
@@ -32,14 +32,14 @@ class ResourcesOptimizationTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpak_test_options']              = array();
-        $GLOBALS['wpak_test_actions']              = array();
-        $GLOBALS['wpak_test_filters']              = array();
-        $GLOBALS['wpak_test_deregistered_scripts'] = array();
-        $GLOBALS['wpak_test_dequeued_scripts']     = array();
-        $GLOBALS['wpak_test_removed_meta_boxes']   = array();
+        $GLOBALS['admin_kit_test_options']              = array();
+        $GLOBALS['admin_kit_test_actions']              = array();
+        $GLOBALS['admin_kit_test_filters']              = array();
+        $GLOBALS['admin_kit_test_deregistered_scripts'] = array();
+        $GLOBALS['admin_kit_test_dequeued_scripts']     = array();
+        $GLOBALS['admin_kit_test_removed_meta_boxes']   = array();
 
-        wpak_flush_settings_cache();
+        admin_kit_flush_settings_cache();
     }
 
     /**
@@ -48,14 +48,14 @@ class ResourcesOptimizationTest extends TestCase {
      * @return void
      */
     public function test_heartbeat_script_deregistered_when_enabled(): void {
-        $GLOBALS['wpak_test_options']['wpak_settings'] = array(
+        $GLOBALS['admin_kit_test_options']['admin_kit_settings'] = array(
             'resources' => array( 'disable_heartbeat' => 1 ),
         );
-        wpak_flush_settings_cache();
+        admin_kit_flush_settings_cache();
 
         Resources::getInstance()->optimize_admin_resources();
 
-        $this->assertContains( 'heartbeat', $GLOBALS['wpak_test_deregistered_scripts'] );
+        $this->assertContains( 'heartbeat', $GLOBALS['admin_kit_test_deregistered_scripts'] );
     }
 
     /**
@@ -64,14 +64,14 @@ class ResourcesOptimizationTest extends TestCase {
      * @return void
      */
     public function test_heartbeat_script_kept_when_disabled(): void {
-        $GLOBALS['wpak_test_options']['wpak_settings'] = array(
+        $GLOBALS['admin_kit_test_options']['admin_kit_settings'] = array(
             'resources' => array( 'disable_heartbeat' => 0 ),
         );
-        wpak_flush_settings_cache();
+        admin_kit_flush_settings_cache();
 
         Resources::getInstance()->optimize_admin_resources();
 
-        $this->assertNotContains( 'heartbeat', $GLOBALS['wpak_test_deregistered_scripts'] );
+        $this->assertNotContains( 'heartbeat', $GLOBALS['admin_kit_test_deregistered_scripts'] );
     }
 
     /**
@@ -80,14 +80,14 @@ class ResourcesOptimizationTest extends TestCase {
      * @return void
      */
     public function test_heartbeat_script_deregistered_on_frontend(): void {
-        $GLOBALS['wpak_test_options']['wpak_settings'] = array(
+        $GLOBALS['admin_kit_test_options']['admin_kit_settings'] = array(
             'resources' => array( 'disable_heartbeat' => 1 ),
         );
-        wpak_flush_settings_cache();
+        admin_kit_flush_settings_cache();
 
         Resources::getInstance()->optimize_frontend_resources();
 
-        $this->assertContains( 'heartbeat', $GLOBALS['wpak_test_deregistered_scripts'] );
+        $this->assertContains( 'heartbeat', $GLOBALS['admin_kit_test_deregistered_scripts'] );
     }
 
     /**
@@ -98,7 +98,7 @@ class ResourcesOptimizationTest extends TestCase {
     public function test_dashboard_cleanup_removes_modern_widgets(): void {
         Menu_Manager::getInstance()->remove_dashboard_widgets();
 
-        $removed = array_column( $GLOBALS['wpak_test_removed_meta_boxes'], 0 );
+        $removed = array_column( $GLOBALS['admin_kit_test_removed_meta_boxes'], 0 );
 
         $this->assertContains( 'dashboard_quick_press', $removed );
         $this->assertContains( 'dashboard_site_health', $removed );
@@ -113,7 +113,7 @@ class ResourcesOptimizationTest extends TestCase {
     public function test_dashboard_cleanup_keeps_legacy_widgets(): void {
         Menu_Manager::getInstance()->remove_dashboard_widgets();
 
-        $removed = array_column( $GLOBALS['wpak_test_removed_meta_boxes'], 0 );
+        $removed = array_column( $GLOBALS['admin_kit_test_removed_meta_boxes'], 0 );
 
         $this->assertContains( 'dashboard_activity', $removed );
         $this->assertContains( 'dashboard_right_now', $removed );

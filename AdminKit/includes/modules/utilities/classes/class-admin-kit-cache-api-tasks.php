@@ -1,16 +1,16 @@
 <?php
 /**
- * WPCleanAdmin Cache API Tasks
+ * AdminKit Cache API Tasks
  *
  * 承载缓存的统一读写删清分发入口，从 Cache 主类抽取。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version  2.0.1
  * @author Tanox
  * @since 1.9.14
  */
 
-namespace WPCleanAdmin\Modules\Utilities\Classes;
+namespace AdminKit\Modules\Utilities\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

@@ -1,30 +1,30 @@
 <?php
 /**
- * WPCleanAdmin Helpers Class
+ * AdminKit Helpers Class
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version  2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Utilities\Classes;
+namespace AdminKit\Modules\Utilities\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
 // 引入拆分出的 Helpers trait
-require_once __DIR__ . '/class-wpak-helpers-format-tasks.php';
-require_once __DIR__ . '/class-wpak-helpers-error-tasks.php';
-require_once __DIR__ . '/class-wpak-helpers-logging-tasks.php';
-require_once __DIR__ . '/class-wpak-helpers-validation-tasks.php';
+require_once __DIR__ . '/class-admin-kit-helpers-format-tasks.php';
+require_once __DIR__ . '/class-admin-kit-helpers-error-tasks.php';
+require_once __DIR__ . '/class-admin-kit-helpers-logging-tasks.php';
+require_once __DIR__ . '/class-admin-kit-helpers-validation-tasks.php';
 
 /**
- * Error codes for WPCleanAdmin plugin
+ * Error codes for AdminKit plugin
  */
-abstract class WPAK_Errors {
+abstract class ADMIN_KIT_Errors {
     /**
      * 成员说明。
      *

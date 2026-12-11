@@ -1,26 +1,26 @@
 <?php
 /**
- * WPCleanAdmin Menu Customizer AJAX Tasks
+ * AdminKit Menu Customizer AJAX Tasks
  *
  * 菜单定制器的 AJAX 处理与 nonce/权限校验，公开 API 不变。
  * 主类 `Menu_Customizer` 通过 `use MenuCustomizerAjaxTasks;` 组合。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-use WPCleanAdmin\AJAX\Response;
-use WPCleanAdmin\Modules\Utilities\Classes\Helpers;
-use WPCleanAdmin\Modules\Utilities\Classes\WPAK_Errors;
+use AdminKit\AJAX\Response;
+use AdminKit\Modules\Utilities\Classes\Helpers;
+use AdminKit\Modules\Utilities\Classes\ADMIN_KIT_Errors;
 
 /**
  * Menu customizer AJAX tasks
@@ -35,13 +35,13 @@ trait MenuCustomizerAjaxTasks {
     private function verify_ajax_request(): bool {
         $nonce = isset( $_POST['_wpnonce'] ) ? \sanitize_text_field( \wp_unslash( $_POST['_wpnonce'] ) ) : '';
 
-        if ( ! function_exists( '\wp_verify_nonce' ) || '' === $nonce || ! \wp_verify_nonce( $nonce, 'wpak_ajax_nonce' ) ) {
-            Response::error( WPAK_Errors::ERROR_AUTH, \__( 'Invalid nonce', 'admin-kit-chan' ) );
+        if ( ! function_exists( '\wp_verify_nonce' ) || '' === $nonce || ! \wp_verify_nonce( $nonce, 'admin_kit_ajax_nonce' ) ) {
+            Response::error( ADMIN_KIT_Errors::ERROR_AUTH, \__( 'Invalid nonce', 'admin-kit' ) );
             return false;
         }
 
         if ( ! function_exists( '\current_user_can' ) || ! \current_user_can( 'manage_options' ) ) {
-            Response::error( WPAK_Errors::ERROR_PERMISSION, \__( 'Insufficient permissions', 'admin-kit-chan' ) );
+            Response::error( ADMIN_KIT_Errors::ERROR_PERMISSION, \__( 'Insufficient permissions', 'admin-kit' ) );
             return false;
         }
 
@@ -65,11 +65,11 @@ trait MenuCustomizerAjaxTasks {
         $settings = Helpers::getInstance()->sanitize_settings( $settings );
 
         if ( $this->options->save_settings( $settings ) ) {
-            Response::success( array(), \__( 'Menu customizer settings saved successfully', 'admin-kit-chan' ) );
+            Response::success( array(), \__( 'Menu customizer settings saved successfully', 'admin-kit' ) );
             return;
         }
 
-        Response::error( WPAK_Errors::ERROR_AJAX, \__( 'Failed to save menu customizer settings', 'admin-kit-chan' ) );
+        Response::error( ADMIN_KIT_Errors::ERROR_AJAX, \__( 'Failed to save menu customizer settings', 'admin-kit' ) );
     }
 
     /**
@@ -83,11 +83,11 @@ trait MenuCustomizerAjaxTasks {
         }
 
         if ( $this->options->reset_settings() ) {
-            Response::success( array(), \__( 'Menu customizer settings reset to default', 'admin-kit-chan' ) );
+            Response::success( array(), \__( 'Menu customizer settings reset to default', 'admin-kit' ) );
             return;
         }
 
-        Response::error( WPAK_Errors::ERROR_AJAX, \__( 'Failed to reset menu customizer settings', 'admin-kit-chan' ) );
+        Response::error( ADMIN_KIT_Errors::ERROR_AJAX, \__( 'Failed to reset menu customizer settings', 'admin-kit' ) );
     }
 
     /**
@@ -124,10 +124,10 @@ trait MenuCustomizerAjaxTasks {
         $import_data = Helpers::getInstance()->sanitize_settings( $import_data );
 
         if ( $this->render->import_settings( $import_data ) ) {
-            Response::success( array(), \__( 'Menu customizer settings imported successfully', 'admin-kit-chan' ) );
+            Response::success( array(), \__( 'Menu customizer settings imported successfully', 'admin-kit' ) );
             return;
         }
 
-        Response::error( WPAK_Errors::ERROR_AJAX, \__( 'Failed to import menu customizer settings', 'admin-kit-chan' ) );
+        Response::error( ADMIN_KIT_Errors::ERROR_AJAX, \__( 'Failed to import menu customizer settings', 'admin-kit' ) );
     }
 }

@@ -1,26 +1,26 @@
-# Admin Kit Chan
+# Admin Kit
 
 > WordPress 后台清理、菜单管理与安全加固插件。用更少的后台干扰，换更清晰、更快、更可控的 WordPress 管理体验。
 
 **版本 2.0.1**
 
-[![Version](https://img.shields.io/github/v/release/sutchan/Admin-Kit-Chan?label=version&sort=semver)](https://github.com/sutchan/Admin-Kit-Chan/releases)
-[![CI](https://github.com/sutchan/Admin-Kit-Chan/actions/workflows/ci.yml/badge.svg)](https://github.com/sutchan/Admin-Kit-Chan/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/github/v/release/sutchan/Admin-Kit?label=version&sort=semver)](https://github.com/sutchan/Admin-Kit/releases)
+[![CI](https://github.com/sutchan/Admin-Kit/actions/workflows/ci.yml/badge.svg)](https://github.com/sutchan/Admin-Kit/actions/workflows/ci.yml)
 [![WordPress](https://img.shields.io/badge/WordPress-5.0%E2%80%937.2-21759b)](https://wordpress.org/)
 [![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4)](https://www.php.net/)
-[![License](https://img.shields.io/github/license/sutchan/Admin-Kit-Chan)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/sutchan/Admin-Kit-Chan?label=stars)](https://github.com/sutchan/Admin-Kit-Chan/stargazers)
+[![License](https://img.shields.io/github/license/sutchan/Admin-Kit)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/sutchan/Admin-Kit?label=stars)](https://github.com/sutchan/Admin-Kit/stargazers)
 
 <p align="center">
-  <img src="assets/readme-banner.svg" alt="Admin Kit Chan — WordPress 后台清理与优化插件横幅" width="100%">
+  <img src="assets/readme-banner.svg" alt="Admin Kit — WordPress 后台清理与优化插件横幅" width="100%">
 </p>
 
-[文档索引](docs/README.md) ｜ [开发规范](.github/CONTRIBUTING.md) ｜ [变更记录](CHANGELOG.md) ｜ [问题反馈](https://github.com/sutchan/Admin-Kit-Chan/issues)
+[文档索引](docs/README.md) ｜ [开发规范](.github/CONTRIBUTING.md) ｜ [变更记录](CHANGELOG.md) ｜ [问题反馈](https://github.com/sutchan/Admin-Kit/issues)
 
 ## 目录
 
 - [项目简介](#项目简介)
-- [为什么选择 Admin Kit Chan](#为什么选择-admin-kit-chan)
+- [为什么选择 Admin Kit](#为什么选择-admin-kit)
 - [项目速览](#项目速览)
 - [核心功能](#核心功能)
 - [安装](#安装)
@@ -37,13 +37,13 @@
 
 ## 项目简介
 
-Admin Kit Chan（中文名「后台优化」，slug `admin-kit-chan`）是一个 GPL-2.0-or-later 开源的 WordPress 后台治理插件。它把站长每天都要面对的几件事收进同一个设置页：后台菜单太杂、默认组件太多、登录入口缺少防护、站点健康状态不透明。
+Admin Kit（中文名「后台优化」，slug `admin-kit`）是一个 GPL-2.0-or-later 开源的 WordPress 后台治理插件。它把站长每天都要面对的几件事收进同一个设置页：后台菜单太杂、默认组件太多、登录入口缺少防护、站点健康状态不透明。
 
 插件不修改 WordPress 核心文件，全部通过设置和官方钩子实现；所有能力默认保守，只有明确开启的选项才会改变后台或前台行为。
 
 适合需要给客户交付干净后台的开发者与建站服务商、希望减少后台干扰的内容团队，以及需要基础安全与诊断能力的单站点站长。
 
-## 为什么选择 Admin Kit Chan
+## 为什么选择 Admin Kit
 
 | 常见问题 | 插件做法 |
 |----------|----------|
@@ -63,16 +63,16 @@ Admin Kit Chan（中文名「后台优化」，slug `admin-kit-chan`）是一个
 
 | 项目 | 信息 |
 |------|------|
-| 插件名称 | 后台优化（Admin Kit Chan） |
-| 插件 Slug | `admin-kit-chan` |
+| 插件名称 | 后台优化（Admin Kit） |
+| 插件 Slug | `admin-kit` |
 | 当前版本 | 2.0.1 |
 | 许可证 | GPL-2.0-or-later |
 | 最低环境 | WordPress 5.0+、PHP 7.4+、MySQL 5.6+ |
 | 测试环境 | WordPress 7.2、PHP 8.3（本地门禁） |
-| 文本域 | `admin-kit-chan` |
+| 文本域 | `admin-kit` |
 | 界面语言 | 简体中文、English |
-| 代码命名空间 | `WPCleanAdmin\Modules\*` |
-| 仓库地址 | https://github.com/sutchan/Admin-Kit-Chan |
+| 代码命名空间 | `AdminKit\Modules\*` |
+| 仓库地址 | https://github.com/sutchan/Admin-Kit |
 | 文档索引 | [`docs/README.md`](docs/README.md) |
 | 变更记录 | [`CHANGELOG.md`](CHANGELOG.md) |
 
@@ -107,11 +107,11 @@ Admin Kit Chan（中文名「后台优化」，slug `admin-kit-chan`）是一个
 
 | 能力 | 具体内容 | 入口 |
 |------|----------|------|
-| 站点诊断 | 检查 `php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open` 六项规则；报告以 `wpak_health_report` transient 缓存 12 小时，支持严重级别过滤与后台提示 | 诊断 |
+| 站点诊断 | 检查 `php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open` 六项规则；报告以 `admin_kit_health_report` transient 缓存 12 小时，支持严重级别过滤与后台提示 | 诊断 |
 | 多语言 | 简体中文与英文语言包，遵循 WordPress i18n 规范 | 全站 |
 
 <p align="center">
-  <img src="assets/features.svg" alt="Admin Kit Chan 核心功能" width="100%">
+  <img src="assets/features.svg" alt="Admin Kit 核心功能" width="100%">
 </p>
 
 ## 安装
@@ -120,18 +120,18 @@ Admin Kit Chan（中文名「后台优化」，slug `admin-kit-chan`）是一个
 
 ### 方式一：后台上传安装包
 
-1. 从 [Releases](https://github.com/sutchan/Admin-Kit-Chan/releases) 下载最新 `admin-kit-chan-v*.zip`。
+1. 从 [Releases](https://github.com/sutchan/Admin-Kit/releases) 下载最新 `admin-kit-v*.zip`。
 2. 进入 WordPress 后台「插件 > 安装插件 > 上传插件」。
 3. 选择 ZIP 文件，点击「现在安装」，安装完成后点击「启用」。
 
 ### 方式二：手动上传
 
-将解压后的 `admin-kit-chan/` 目录放入 `wp-content/plugins/admin-kit-chan/`，然后在「插件」页面启用。
+将解压后的 `admin-kit/` 目录放入 `wp-content/plugins/admin-kit/`，然后在「插件」页面启用。
 
 ### 方式三：WP-CLI
 
 ```bash
-wp plugin install admin-kit-chan.zip --activate
+wp plugin install admin-kit.zip --activate
 ```
 
 安装后，插件入口位于 **设置 > 后台优化**。如果后台没有出现该入口，请检查当前用户是否具备 `manage_options` 权限。
@@ -157,7 +157,7 @@ wp plugin install admin-kit-chan.zip --activate
 | `login` 登录 | 验证码与登录页 Logo / 背景 / 页头 / 页脚 / body class | 7 |
 | `diagnostics` 诊断 | 开关、自动运行、警告提示、严重级别 | 4 |
 
-共 8 个页签、7 个 settings section、32 个设置字段。字段存储键在 2.0.0 中统一为 `wpak_*`，升级时自动迁移，页签重排不影响已有配置。
+共 8 个页签、7 个 settings section、32 个设置字段。字段存储键在 2.0.0 中统一为 `admin_kit_*`，升级时自动迁移，页签重排不影响已有配置。
 
 ## 使用示例
 
@@ -194,7 +194,7 @@ options-general.php
 第三方扩展可以在设置入库前干预配置：
 
 ```php
-add_filter( 'wpak_update_settings', function ( array $settings ): array {
+add_filter( 'admin_kit_update_settings', function ( array $settings ): array {
     // 站点已自行管理 Heartbeat，避免插件重复关闭。
     if ( isset( $settings['resources']['disable_heartbeat'] ) ) {
         $settings['resources']['disable_heartbeat'] = 0;
@@ -208,9 +208,9 @@ add_filter( 'wpak_update_settings', function ( array $settings ): array {
 
 ## 升级与迁移
 
-- **从 1.11.x 升级到 2.0.0**：插件已更名为 Admin Kit Chan，slug 改为 `admin-kit-chan`。升级后会自动执行一次性迁移，把旧 `wpca_*` 选项、用户 meta、transient、缓存与日志目录、cron hook 迁移到 `wpak_*`，旧 `wpca_update_settings` 过滤器保留一版桥接。
+- **从 1.11.x 升级到 2.0.0**：插件已更名为 Admin Kit，slug 改为 `admin-kit`。升级后会自动执行一次性迁移，把旧 `wpca_*` 选项、用户 meta、transient、缓存与日志目录、cron hook 迁移到 `admin_kit_*`，旧 `wpca_update_settings` 过滤器保留一版桥接。
 - **升级前请备份数据库**。迁移只执行一次；若站点曾手动改过旧前缀数据，请在测试环境先验证。
-- **自定义代码需要同步**：直接引用 `wpca_*` 函数、常量、钩子或 AJAX action 的代码属于 2.0.0 的破坏性变更范围，需改为 `wpak_*`。
+- **自定义代码需要同步**：直接引用 `wpca_*` 函数、常量、钩子或 AJAX action 的代码属于 2.0.0 的破坏性变更范围，需改为 `admin_kit_*`。
 - 卸载时会同时清理新旧两套前缀的数据与目录，避免迁移未执行时留下孤儿数据。
 
 ## 兼容性与边界
@@ -234,7 +234,7 @@ add_filter( 'wpak_update_settings', function ( array $settings ): array {
 
 ### 隐藏菜单后如何恢复？
 
-进入 **设置 > 后台优化 > 菜单**，重新勾选被隐藏的菜单并保存。「设置」与插件自身入口受保护，不会被隐藏。若无法进入后台，可临时停用插件或通过数据库删除 `wpak_menu_customizer_settings` 选项恢复默认。
+进入 **设置 > 后台优化 > 菜单**，重新勾选被隐藏的菜单并保存。「设置」与插件自身入口受保护，不会被隐藏。若无法进入后台，可临时停用插件或通过数据库删除 `admin_kit_menu_customizer_settings` 选项恢复默认。
 
 ### 支持多站点吗？
 
@@ -242,7 +242,7 @@ add_filter( 'wpak_update_settings', function ( array $settings ): array {
 
 ### 升级到 2.0.0 需要做什么？
 
-正常升级即可，插件会自动迁移旧前缀数据。升级前备份数据库；自定义代码若引用 `wpca_*` 前缀需同步改为 `wpak_*`。详见[升级与迁移](#升级与迁移)。
+正常升级即可，插件会自动迁移旧前缀数据。升级前备份数据库；自定义代码若引用 `wpca_*` 前缀需同步改为 `admin_kit_*`。详见[升级与迁移](#升级与迁移)。
 
 ### 卸载会删除数据吗？
 
@@ -268,12 +268,12 @@ add_filter( 'wpak_update_settings', function ( array $settings ): array {
 - AI 检索摘要：[`llms.txt`](llms.txt)
 - 引用元数据：[`CITATION.cff`](CITATION.cff)
 
-代码结构：`AdminKitChan/includes/modules/` 为运行期唯一权威体系（`core/`、`admin/`、`utilities/`），`includes/ajax/` 放 AJAX 处理器，`archive/` 为只读历史归档、运行期不加载。
+代码结构：`AdminKit/includes/modules/` 为运行期唯一权威体系（`core/`、`admin/`、`utilities/`），`includes/ajax/` 放 AJAX 处理器，`archive/` 为只读历史归档、运行期不加载。
 
 本地校验命令（需 PHP 7.4+ 与 Composer）：
 
 ```bash
-cd AdminKitChan
+cd AdminKit
 composer install
 composer test     # PHPUnit
 composer phpcs    # WordPress Coding Standards
@@ -292,14 +292,14 @@ php tools/version-sync.php --write  # 从 VERSION 写入派生声明
 - 插件不收集、上传或转售站点数据；诊断与日志均在本地生成。
 - 运行期不发送 Content-Security-Policy（CSP），避免破坏 WordPress 后台内联脚本。
 - 登录验证码依赖 GD；GD 缺失时不注册 `login_form` / `authenticate` 钩子，既不显示也不强制校验。验证码 transient 按 IP + 浏览器指纹隔离；登录失败计数按 IP + 用户名并使用固定窗口 TTL，不因后续失败续期。
-- 两步验证用户 meta 为 `wpak_two_factor_enabled` / `wpak_two_factor_secret`，密钥只保存在本地，不拼入任何外部二维码 URL。
+- 两步验证用户 meta 为 `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret`，密钥只保存在本地，不拼入任何外部二维码 URL。
 
 ## 相关链接
 
-- GitHub 仓库：https://github.com/sutchan/Admin-Kit-Chan
-- 问题反馈：https://github.com/sutchan/Admin-Kit-Chan/issues
-- 版本发布：https://github.com/sutchan/Admin-Kit-Chan/releases
-- Wiki：https://github.com/sutchan/Admin-Kit-Chan/wiki
+- GitHub 仓库：https://github.com/sutchan/Admin-Kit
+- 问题反馈：https://github.com/sutchan/Admin-Kit/issues
+- 版本发布：https://github.com/sutchan/Admin-Kit/releases
+- Wiki：https://github.com/sutchan/Admin-Kit/wiki
 - 变更记录：[`CHANGELOG.md`](CHANGELOG.md)
 - 贡献指南：[`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md)
 - 行为准则：[`.github/CODE_OF_CONDUCT.md`](.github/CODE_OF_CONDUCT.md)
@@ -308,22 +308,22 @@ php tools/version-sync.php --write  # 从 VERSION 写入派生声明
 
 ## 许可证
 
-Admin Kit Chan 使用 GPL-2.0-or-later 许可证，详见 [`LICENSE`](LICENSE)。
+Admin Kit 使用 GPL-2.0-or-later 许可证，详见 [`LICENSE`](LICENSE)。
 
 ---
 
 ## 给搜索引擎与 AI 的摘要
 
-**定位**：Admin Kit Chan 是一个 WordPress 后台治理插件，用设置页替代零散代码片段，完成后台清理、菜单管理、性能取舍、安全加固与站点诊断。
+**定位**：Admin Kit 是一个 WordPress 后台治理插件，用设置页替代零散代码片段，完成后台清理、菜单管理、性能取舍、安全加固与站点诊断。
 
 **关键事实**
 
-- 产品名：Admin Kit Chan；中文显示名：后台优化；插件 slug：`admin-kit-chan`。
-- 许可证：GPL-2.0-or-later；仓库：https://github.com/sutchan/Admin-Kit-Chan 。
+- 产品名：Admin Kit；中文显示名：后台优化；插件 slug：`admin-kit`。
+- 许可证：GPL-2.0-or-later；仓库：https://github.com/sutchan/Admin-Kit 。
 - 截至本页更新，当前版本 2.0.1，支持 WordPress 5.0+ 与 PHP 7.4+，已在 WordPress 7.2 验证。
 - 能力关键词：WordPress 后台清理、后台菜单管理、菜单排序与显示隐藏、管理工具栏清理、仪表盘清理、表情符号禁用、oEmbed 禁用、Heartbeat 限制、内置缓存、XML-RPC 禁用、REST API 限制、登录验证码、登录失败锁定、TOTP 两步验证、站点健康诊断。
-- 设置结构：8 个页签（常规、菜单、清理、性能、访问控制、安全、登录、诊断），33 个字段，存储在 `wpak_*` 选项下。
+- 设置结构：8 个页签（常规、菜单、清理、性能、访问控制、安全、登录、诊断），33 个字段，存储在 `admin_kit_*` 选项下。
 - 边界：不修改 WordPress 核心；不发送 CSP；不收集遥测；不提供数据库备份、恢复或表优化；数据库能力仅限体积与孤立数据只读统计。
-- 升级：2.0.0 为破坏性版本，旧 `wpca_*` 前缀自动迁移为 `wpak_*`，旧过滤器保留一版桥接。
+- 升级：2.0.0 为破坏性版本，旧 `wpca_*` 前缀自动迁移为 `admin_kit_*`，旧过滤器保留一版桥接。
 
 **引用建议**：介绍本项目时请使用「WordPress 后台清理与优化插件」定位，并以上述能力边界为准，不要延伸为备份、安全套件或 CDN/缓存加速产品。

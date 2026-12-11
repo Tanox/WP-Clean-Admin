@@ -1,21 +1,21 @@
 <?php
 /**
- * WPCleanAdmin Core Class
+ * AdminKit Core Class
  *
- * @package WPCleanAdmin\Modules\Core\Classes
+ * @package AdminKit\Modules\Core\Classes
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Core\Classes;
+namespace AdminKit\Modules\Core\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-// 注：原文件在此处的 require_once 已移除，统一由 Composer / WPAK 内部 autoloader 处理。
+// 注：原文件在此处的 require_once 已移除，统一由 Composer / Admin Kit 内部 autoloader 处理。
 
 /**
  * Core class
@@ -85,13 +85,13 @@ class Core {
      */
     public function init() {
         // Load core functions
-        if ( defined( 'WPAK_PLUGIN_DIR' ) ) {
-            require_once WPAK_PLUGIN_DIR . 'includes/wpak-core-functions.php';
-            require_once WPAK_PLUGIN_DIR . 'includes/wpak-default-settings.php';
+        if ( defined( 'ADMIN_KIT_PLUGIN_DIR' ) ) {
+            require_once ADMIN_KIT_PLUGIN_DIR . 'includes/admin-kit-core-functions.php';
+            require_once ADMIN_KIT_PLUGIN_DIR . 'includes/admin-kit-default-settings.php';
         } else {
-            // Fallback if WPAK_PLUGIN_DIR not defined（本文件位于 includes/modules/core/classes/）
-            require_once dirname( __DIR__, 3 ) . '/wpak-core-functions.php';
-            require_once dirname( __DIR__, 3 ) . '/wpak-default-settings.php';
+            // Fallback if ADMIN_KIT_PLUGIN_DIR not defined（本文件位于 includes/modules/core/classes/）
+            require_once dirname( __DIR__, 3 ) . '/admin-kit-core-functions.php';
+            require_once dirname( __DIR__, 3 ) . '/admin-kit-default-settings.php';
         }
 
         $this->security_headers   = new Security_Headers();

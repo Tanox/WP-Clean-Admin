@@ -1,4 +1,4 @@
-# Admin Kit Chan - Translation Guide
+# Admin Kit - Translation Guide
 
 > **适用基线**：2.0.0　|　**更新日期**：2026-12-10
 > 本文说明翻译文件结构、维护口径与编译方式；开发规范以 [`.github/CONTRIBUTING.md`](../../.github/CONTRIBUTING.md) 为准。
@@ -7,32 +7,32 @@
 
 | 文件 | 条目 | 状态 |
 |------|------|------|
-| `admin-kit-chan.pot` | 200 | 当前源码提取模板，覆盖全部 gettext 包装函数 |
-| `admin-kit-chan-zh_CN.po` / `.mo` | 200 / 200 | 100% 已翻译，0 未翻译、0 obsolete；简中显示名为「后台优化」 |
-| `admin-kit-chan-en_US.po` / `.mo` | 200 / 200 | 英文镜像与模板同步 |
+| `admin-kit.pot` | 200 | 当前源码提取模板，覆盖全部 gettext 包装函数 |
+| `admin-kit-zh_CN.po` / `.mo` | 200 / 200 | 100% 已翻译，0 未翻译、0 obsolete；简中显示名为「后台优化」 |
+| `admin-kit-en_US.po` / `.mo` | 200 / 200 | 英文镜像与模板同步 |
 
-> 英文品牌名 `Admin Kit Chan` 保留在插件头、`.pot` 模板与 `en_US` 镜像中；简体中文显示名统一为「后台优化」，由 `zh_CN` 的 `Admin Kit Chan` 条目提供。`zh_CN` 翻译项非空，避免历史上空 `msgstr` 导致插件列表名称空白。
+> 英文品牌名 `Admin Kit` 保留在插件头、`.pot` 模板与 `en_US` 镜像中；简体中文显示名统一为「后台优化」，由 `zh_CN` 的 `Admin Kit` 条目提供。`zh_CN` 翻译项非空，避免历史上空 `msgstr` 导致插件列表名称空白。
 
 ## 翻译文件结构
 
-本目录包含 Admin Kit Chan 插件的国际化翻译文件：
+本目录包含 Admin Kit 插件的国际化翻译文件：
 
-- `admin-kit-chan.pot` - 翻译模板文件，包含所有可翻译字符串
-- `admin-kit-chan-en_US.po` / `.mo` - 英文翻译文件与编译产物
-- `admin-kit-chan-zh_CN.po` / `.mo` - 简体中文翻译文件与编译产物
+- `admin-kit.pot` - 翻译模板文件，包含所有可翻译字符串
+- `admin-kit-en_US.po` / `.mo` - 英文翻译文件与编译产物
+- `admin-kit-zh_CN.po` / `.mo` - 简体中文翻译文件与编译产物
 
 ## 维护口径与约束
 
 1. **模板先行**：新增或修改源码文案后，先重建 `.pot`，再从模板更新各语言 `.po`，最后编译 `.mo`；不要只改 `.mo`。
-2. **提取函数完整**：模板必须覆盖 `__`、`_e`、`esc_html__`、`esc_html_e`、`esc_attr__`、`esc_attr_e`、`_x`、`_ex`、`_n`、`_nx`，以及 `wpak_get_admin_page_title()` 中的 `$translate()` 调用。
+2. **提取函数完整**：模板必须覆盖 `__`、`_e`、`esc_html__`、`esc_html_e`、`esc_attr__`、`esc_attr_e`、`_x`、`_ex`、`_n`、`_nx`，以及 `admin_kit_get_admin_page_title()` 中的 `$translate()` 调用。
 3. **占位符一致**：`%s`、`%d`、`%1$s` 等占位符与 HTML 标签必须与原文逐一对应；复数条目必须提供 `msgid_plural`。
-4. **中文显示名**：`Admin Kit Chan` 在 `zh_CN.po/.mo` 中译为「后台优化」，`.pot` 与 `en_US` 保留英文原文；含品牌名的中文文案（仪表盘、设置、健康检查、设置页说明）同步使用「后台优化」。
+4. **中文显示名**：`Admin Kit` 在 `zh_CN.po/.mo` 中译为「后台优化」，`.pot` 与 `en_US` 保留英文原文；含品牌名的中文文案（仪表盘、设置、健康检查、设置页说明）同步使用「后台优化」。
 5. **版本头同步**：`.po/.pot` 的 `Project-Id-Version` 由根 `VERSION` 经 `php tools/version-sync.php --write` 统一维护，不手动改版本号。
 6. **提交前校验**：确认 `.po` 100% translated、0 obsolete，`.mo` 条目数与 `.po` 一致，占位符校验 0 差异。
 
 ## 为什么翻译未生效？
 
-WordPress 需要编译后的 `.mo` 文件来加载翻译，而不是 `.po` 文件。本目录已提供 `admin-kit-chan-en_US.mo` 与 `admin-kit-chan-zh_CN.mo`；字符串变更后须重新编译并提交。
+WordPress 需要编译后的 `.mo` 文件来加载翻译，而不是 `.po` 文件。本目录已提供 `admin-kit-en_US.mo` 与 `admin-kit-zh_CN.mo`；字符串变更后须重新编译并提交。
 
 ## 如何编译 .mo 文件
 
@@ -47,7 +47,7 @@ WordPress 需要编译后的 `.mo` 文件来加载翻译，而不是 `.po` 文�
 
 1. 安装 "Loco Translate" 插件
 2. 在 WordPress 后台导航到 "Loco Translate" > "插件"
-3. 找到 "后台优化（Admin Kit Chan）"
+3. 找到 "后台优化（Admin Kit）"
 4. 点击 "编辑" 按钮
 5. 点击 "保存" 按钮，Loco Translate 会自动编译 `.mo` 文件
 
@@ -64,8 +64,8 @@ sudo apt-get install gettext
 brew install gettext
 
 # 编译 .mo 文件
-msgfmt admin-kit-chan-zh_CN.po -o admin-kit-chan-zh_CN.mo
-msgfmt admin-kit-chan-en_US.po -o admin-kit-chan-en_US.mo
+msgfmt admin-kit-zh_CN.po -o admin-kit-zh_CN.mo
+msgfmt admin-kit-en_US.po -o admin-kit-en_US.mo
 ```
 
 > 若维护环境没有 GNU gettext，可用 Python `polib` 读取、写入和编译 `.po/.mo`；提交前仍须完成条目数与占位符校验。
@@ -75,11 +75,11 @@ msgfmt admin-kit-chan-en_US.po -o admin-kit-chan-en_US.mo
 1. 编译 `.mo` 文件后，确保它们与 `.po` 文件在同一目录
 2. 在 WordPress 后台，导航到 "设置" > "常规"
 3. 将 "站点语言" 设置为您要测试的语言（例如 "简体中文"）
-4. 刷新页面，查看 Admin Kit Chan 的界面是否已翻译
+4. 刷新页面，查看 Admin Kit 的界面是否已翻译
 
 ## 如何添加新语言
 
-1. 复制 `admin-kit-chan.pot` 文件，并重命名为 `admin-kit-chan-{locale}.po`，其中 `{locale}` 是语言代码（例如 `fr_FR` 表示法语）
+1. 复制 `admin-kit.pot` 文件，并重命名为 `admin-kit-{locale}.po`，其中 `{locale}` 是语言代码（例如 `fr_FR` 表示法语）
 2. 使用 Poedit 或其他翻译工具编辑 `.po` 文件
 3. 保存文件，生成对应的 `.mo` 文件
 4. 将新的 `.po` 和 `.mo` 文件上传到 `languages` 目录
@@ -89,8 +89,8 @@ msgfmt admin-kit-chan-en_US.po -o admin-kit-chan-en_US.mo
 WordPress 要求翻译文件遵循以下命名规范：
 
 ```
-admin-kit-chan-{locale}.po
-admin-kit-chan-{locale}.mo
+admin-kit-{locale}.po
+admin-kit-{locale}.mo
 ```
 
 其中 `{locale}` 是语言代码，格式为 `language_COUNTRY`，例如：
@@ -106,10 +106,10 @@ admin-kit-chan-{locale}.mo
 
 1. **检查 .mo 文件是否存在**：确保每个 `.po` 文件都有对应的 `.mo` 文件
 2. **检查文件权限**：确保 `.mo` 文件可被服务器读取
-3. **检查文件命名**：确保文件名符合 `admin-kit-chan-{locale}.mo` 格式
+3. **检查文件命名**：确保文件名符合 `admin-kit-{locale}.mo` 格式
 4. **检查 WordPress 语言设置**：确保您的 WordPress 站点语言设置正确
 5. **清除缓存**：如果您使用了缓存插件，请清除缓存
-6. **检查文本域**：确保翻译函数中的文本域为 `WPAK_TEXT_DOMAIN`
+6. **检查文本域**：确保翻译函数中的文本域为 `ADMIN_KIT_TEXT_DOMAIN`
 
 ### 示例翻译函数
 
@@ -117,19 +117,19 @@ admin-kit-chan-{locale}.mo
 
 ```php
 // 基本翻译
-__('Text to translate', WPAK_TEXT_DOMAIN);
+__('Text to translate', ADMIN_KIT_TEXT_DOMAIN);
 
 // 直接输出翻译
-_e('Text to translate', WPAK_TEXT_DOMAIN);
+_e('Text to translate', ADMIN_KIT_TEXT_DOMAIN);
 
 // 带上下文的翻译
-_x('Text to translate', 'Context description', WPAK_TEXT_DOMAIN);
+_x('Text to translate', 'Context description', ADMIN_KIT_TEXT_DOMAIN);
 
 // 复数形式翻译
-_n('Singular text', 'Plural text', $count, WPAK_TEXT_DOMAIN);
+_n('Singular text', 'Plural text', $count, ADMIN_KIT_TEXT_DOMAIN);
 
 // 带上下文的复数形式翻译
-_nx('Singular text', 'Plural text', $count, 'Context description', WPAK_TEXT_DOMAIN);
+_nx('Singular text', 'Plural text', $count, 'Context description', ADMIN_KIT_TEXT_DOMAIN);
 ```
 
 ## 贡献翻译
@@ -137,6 +137,6 @@ _nx('Singular text', 'Plural text', $count, 'Context description', WPAK_TEXT_DOM
 如果您想贡献翻译，请：
 1. 翻译 `.po` 文件
 2. 编译生成 `.mo` 文件
-3. 提交 Pull Request 到 GitHub 仓库：https://github.com/sutchan/Admin-Kit-Chan
+3. 提交 Pull Request 到 GitHub 仓库：https://github.com/sutchan/Admin-Kit
 
-感谢您对 Admin Kit Chan 国际化的贡献！
+感谢您对 Admin Kit 国际化的贡献！

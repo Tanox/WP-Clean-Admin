@@ -1,8 +1,8 @@
 <?php
 /**
- * WPCleanAdmin 文件说明。
+ * AdminKit 文件说明。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.10.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
@@ -16,13 +16,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * 统一 AJAX 响应契约测试（OPT-002）
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.9.19
  */
 
 use PHPUnit\Framework\TestCase;
-use WPCleanAdmin\AJAX\Response;
-use WPCleanAdmin\Modules\Utilities\Classes\WPAK_Errors;
+use AdminKit\AJAX\Response;
+use AdminKit\Modules\Utilities\Classes\ADMIN_KIT_Errors;
 
 /**
  * ResponseTest 类。
@@ -35,7 +35,7 @@ class ResponseTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpak_test_json'] = null;
+        $GLOBALS['admin_kit_test_json'] = null;
     }
 
     /**
@@ -46,10 +46,10 @@ class ResponseTest extends TestCase {
     public function test_success_payload(): void {
         Response::success( array( 'settings' => array( 'enabled' => true ) ), 'Saved' );
 
-        $this->assertSame( true, $GLOBALS['wpak_test_json']['success'] );
-        $this->assertSame( 'Saved', $GLOBALS['wpak_test_json']['message'] );
-        $this->assertSame( array( 'enabled' => true ), $GLOBALS['wpak_test_json']['data']['settings'] );
-        $this->assertArrayNotHasKey( 'error_code', $GLOBALS['wpak_test_json'] );
+        $this->assertSame( true, $GLOBALS['admin_kit_test_json']['success'] );
+        $this->assertSame( 'Saved', $GLOBALS['admin_kit_test_json']['message'] );
+        $this->assertSame( array( 'enabled' => true ), $GLOBALS['admin_kit_test_json']['data']['settings'] );
+        $this->assertArrayNotHasKey( 'error_code', $GLOBALS['admin_kit_test_json'] );
     }
 
     /**
@@ -58,11 +58,11 @@ class ResponseTest extends TestCase {
      * @return void
      */
     public function test_error_payload_with_error_code(): void {
-        Response::error( WPAK_Errors::ERROR_PERMISSION, 'Denied' );
+        Response::error( ADMIN_KIT_Errors::ERROR_PERMISSION, 'Denied' );
 
-        $this->assertSame( false, $GLOBALS['wpak_test_json']['success'] );
-        $this->assertSame( 1002, $GLOBALS['wpak_test_json']['error_code'] );
-        $this->assertSame( 'Denied', $GLOBALS['wpak_test_json']['message'] );
-        $this->assertSame( array(), $GLOBALS['wpak_test_json']['data'] );
+        $this->assertSame( false, $GLOBALS['admin_kit_test_json']['success'] );
+        $this->assertSame( 1002, $GLOBALS['admin_kit_test_json']['error_code'] );
+        $this->assertSame( 'Denied', $GLOBALS['admin_kit_test_json']['message'] );
+        $this->assertSame( array(), $GLOBALS['admin_kit_test_json']['data'] );
     }
 }

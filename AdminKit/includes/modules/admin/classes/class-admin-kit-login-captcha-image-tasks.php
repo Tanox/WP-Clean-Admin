@@ -1,18 +1,18 @@
 <?php
 /**
- * WPCleanAdmin Login Captcha Image Tasks
+ * AdminKit Login Captcha Image Tasks
  *
  * 负责渲染登录验证码 PNG 图像（GD 缺失时返回 500）。
  * 主类 `Login_Captcha` 通过 `use LoginCaptchaImageTasks;` 组合。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

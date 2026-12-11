@@ -5,17 +5,17 @@
  * 覆盖：验证码 / 登录尝试限制 / 两步验证必须由设置开关控制；
  * TOTP 生成结果与 RFC 6238 测试向量一致，且能容忍密钥中的换行与空格。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.9.19
  */
 
-namespace WPCleanAdmin\Tests;
+namespace AdminKit\Tests;
 
 use PHPUnit\Framework\TestCase;
-use WPCleanAdmin\Modules\Admin\Classes\Login_Attempts;
-use WPCleanAdmin\Modules\Admin\Classes\Login_Captcha;
-use WPCleanAdmin\Modules\Admin\Classes\Login_TOTP;
-use WPCleanAdmin\Modules\Admin\Classes\Login_TwoFactor;
+use AdminKit\Modules\Admin\Classes\Login_Attempts;
+use AdminKit\Modules\Admin\Classes\Login_Captcha;
+use AdminKit\Modules\Admin\Classes\Login_TOTP;
+use AdminKit\Modules\Admin\Classes\Login_TwoFactor;
 
 require_once __DIR__ . '/bootstrap.php';
 
@@ -30,10 +30,10 @@ class LoginProtectionTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpak_test_options'] = array();
-        $GLOBALS['wpak_test_actions'] = array();
-        $GLOBALS['wpak_test_filters'] = array();
-        wpak_flush_settings_cache();
+        $GLOBALS['admin_kit_test_options'] = array();
+        $GLOBALS['admin_kit_test_actions'] = array();
+        $GLOBALS['admin_kit_test_filters'] = array();
+        admin_kit_flush_settings_cache();
     }
 
     /**
@@ -42,10 +42,10 @@ class LoginProtectionTest extends TestCase {
      * @return void
      */
     protected function tearDown(): void {
-        $GLOBALS['wpak_test_options'] = array();
-        $GLOBALS['wpak_test_actions'] = array();
-        $GLOBALS['wpak_test_filters'] = array();
-        wpak_flush_settings_cache();
+        $GLOBALS['admin_kit_test_options'] = array();
+        $GLOBALS['admin_kit_test_actions'] = array();
+        $GLOBALS['admin_kit_test_filters'] = array();
+        admin_kit_flush_settings_cache();
     }
 
     /**
@@ -55,8 +55,8 @@ class LoginProtectionTest extends TestCase {
      * @return void
      */
     private function set_settings( array $settings ): void {
-        $GLOBALS['wpak_test_options']['wpak_settings'] = $settings;
-        wpak_flush_settings_cache();
+        $GLOBALS['admin_kit_test_options']['admin_kit_settings'] = $settings;
+        admin_kit_flush_settings_cache();
     }
 
     /**
@@ -69,8 +69,8 @@ class LoginProtectionTest extends TestCase {
 
         ( new Login_Captcha() )->init();
 
-        $this->assertArrayNotHasKey( 'authenticate', $GLOBALS['wpak_test_filters'] );
-        $this->assertArrayNotHasKey( 'login_form', $GLOBALS['wpak_test_actions'] );
+        $this->assertArrayNotHasKey( 'authenticate', $GLOBALS['admin_kit_test_filters'] );
+        $this->assertArrayNotHasKey( 'login_form', $GLOBALS['admin_kit_test_actions'] );
     }
 
     /**
@@ -83,8 +83,8 @@ class LoginProtectionTest extends TestCase {
 
         ( new Login_Captcha() )->init();
 
-        $this->assertArrayHasKey( 'authenticate', $GLOBALS['wpak_test_filters'] );
-        $this->assertArrayHasKey( 'login_form', $GLOBALS['wpak_test_actions'] );
+        $this->assertArrayHasKey( 'authenticate', $GLOBALS['admin_kit_test_filters'] );
+        $this->assertArrayHasKey( 'login_form', $GLOBALS['admin_kit_test_actions'] );
     }
 
     /**
@@ -97,8 +97,8 @@ class LoginProtectionTest extends TestCase {
 
         ( new Login_Attempts() )->init();
 
-        $this->assertArrayNotHasKey( 'authenticate', $GLOBALS['wpak_test_filters'] );
-        $this->assertArrayNotHasKey( 'wp_login_failed', $GLOBALS['wpak_test_actions'] );
+        $this->assertArrayNotHasKey( 'authenticate', $GLOBALS['admin_kit_test_filters'] );
+        $this->assertArrayNotHasKey( 'wp_login_failed', $GLOBALS['admin_kit_test_actions'] );
     }
 
     /**
@@ -111,9 +111,9 @@ class LoginProtectionTest extends TestCase {
 
         ( new Login_Attempts() )->init();
 
-        $this->assertArrayHasKey( 'authenticate', $GLOBALS['wpak_test_filters'] );
-        $this->assertArrayHasKey( 'wp_login_failed', $GLOBALS['wpak_test_actions'] );
-        $this->assertArrayHasKey( 'wp_login', $GLOBALS['wpak_test_actions'] );
+        $this->assertArrayHasKey( 'authenticate', $GLOBALS['admin_kit_test_filters'] );
+        $this->assertArrayHasKey( 'wp_login_failed', $GLOBALS['admin_kit_test_actions'] );
+        $this->assertArrayHasKey( 'wp_login', $GLOBALS['admin_kit_test_actions'] );
     }
 
     /**
@@ -126,8 +126,8 @@ class LoginProtectionTest extends TestCase {
 
         ( new Login_TwoFactor() )->init();
 
-        $this->assertArrayNotHasKey( 'wp_authenticate_user', $GLOBALS['wpak_test_filters'] );
-        $this->assertArrayNotHasKey( 'show_user_profile', $GLOBALS['wpak_test_actions'] );
+        $this->assertArrayNotHasKey( 'wp_authenticate_user', $GLOBALS['admin_kit_test_filters'] );
+        $this->assertArrayNotHasKey( 'show_user_profile', $GLOBALS['admin_kit_test_actions'] );
     }
 
     /**
@@ -140,9 +140,9 @@ class LoginProtectionTest extends TestCase {
 
         ( new Login_TwoFactor() )->init();
 
-        $this->assertArrayHasKey( 'wp_authenticate_user', $GLOBALS['wpak_test_filters'] );
-        $this->assertArrayHasKey( 'show_user_profile', $GLOBALS['wpak_test_actions'] );
-        $this->assertArrayHasKey( 'edit_user_profile', $GLOBALS['wpak_test_actions'] );
+        $this->assertArrayHasKey( 'wp_authenticate_user', $GLOBALS['admin_kit_test_filters'] );
+        $this->assertArrayHasKey( 'show_user_profile', $GLOBALS['admin_kit_test_actions'] );
+        $this->assertArrayHasKey( 'edit_user_profile', $GLOBALS['admin_kit_test_actions'] );
     }
 
     /**

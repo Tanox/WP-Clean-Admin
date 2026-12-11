@@ -1,5 +1,5 @@
 {
-    "name": "tanox/admin-kit-chan",
+    "name": "tanox/admin-kit",
     "description": "A comprehensive WordPress admin cleanup and optimization plugin",
     "type": "wordpress-plugin",
     "license": "GPL-2.0-or-later",
@@ -22,7 +22,7 @@
     },
     "autoload": {
         "psr-4": {
-            "WPCleanAdmin\\": "includes/"
+            "AdminKit\\": "includes/"
         }
     },
     "config": {

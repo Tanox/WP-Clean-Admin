@@ -1,11 +1,11 @@
 <?php
 /**
- * Admin Kit Chan legacy data migration helpers
+ * Admin Kit legacy data migration helpers
  *
  * 提供 wpca_* option / user meta / 目录 / cron 的改名逻辑；
  * 由 wpak-migration.php 在升级时 require_once，公开函数签名保持不变。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  */

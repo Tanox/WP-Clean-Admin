@@ -28,7 +28,7 @@ jobs:
           status=0
           while IFS= read -r -d '' f; do
             out="$(php -l "$f" 2>&1)" || { status=1; echo "::error file=$f::$out"; }
-          done < <( find AdminKitChan -type f -name '*.php' -print0 )
+          done < <( find AdminKit -type f -name '*.php' -print0 )
           exit $status
 
   version-consistency:
@@ -61,13 +61,13 @@ jobs:
           php-version: '8.1'
           tools: composer
       - name: Install dependencies
-        working-directory: AdminKitChan
+        working-directory: AdminKit
         run: composer install --no-interaction --prefer-dist --no-progress
       - name: Register coding standards
-        working-directory: AdminKitChan
+        working-directory: AdminKit
         run: vendor/bin/phpcs --config-set installed_paths "$(pwd)/vendor/wp-coding-standards/wpcs,$(pwd)/vendor/phpcsstandards/phpcsutils,$(pwd)/vendor/phpcsstandards/phpcsextra"
       - name: Run phpcs
-        working-directory: AdminKitChan
+        working-directory: AdminKit
         # Aggregate violations by sniff source into ::error:: annotations:
         # the full report overflows the public check-run annotation limit,
         # while the per-sniff counts are exactly what drives ruleset tuning.
@@ -96,10 +96,10 @@ jobs:
           tools: composer
           extensions: mysqli
       - name: Install dependencies
-        working-directory: AdminKitChan
+        working-directory: AdminKit
         run: composer install --no-interaction --prefer-dist --no-progress
       - name: Run PHPUnit
-        working-directory: AdminKitChan
+        working-directory: AdminKit
         # On failure, mirror the tail of the output into ::error:: annotations
         # so the details are retrievable via the public check-run API (raw
         # logs need admin auth).
@@ -128,13 +128,13 @@ jobs:
           extensions: mysqli
           coverage: pcov
       - name: Install dependencies
-        working-directory: AdminKitChan
+        working-directory: AdminKit
         run: composer install --no-interaction --prefer-dist --no-progress
       - name: Run PHPUnit with coverage
-        working-directory: AdminKitChan
+        working-directory: AdminKit
         run: vendor/bin/phpunit --coverage-clover /tmp/clover.xml
       - name: Check coverage threshold
-        working-directory: AdminKitChan
+        working-directory: AdminKit
         # Surface the measured value in the annotation: the baseline number is
         # needed before this gate can be made blocking (see docs/tasks.md).
         run: |
@@ -158,9 +158,9 @@ jobs:
         # Match the release archive so Plugin Check sees exactly what users get.
         run: |
           mkdir -p build
-          git archive --format=tar HEAD AdminKitChan | tar -x -C build
-          mv build/AdminKitChan build/admin-kit-chan
+          git archive --format=tar HEAD AdminKit | tar -x -C build
+          mv build/AdminKit build/admin-kit
       - name: Run Plugin Check
         uses: wordpress/plugin-check-action@v1
         with:
-          build-dir: build/admin-kit-chan
+          build-dir: build/admin-kit

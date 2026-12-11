@@ -1,23 +1,23 @@
 <?php
 /**
- * Admin Kit Chan 扩展示例（T016）
+ * Admin Kit 扩展示例（T016）
  *
  * 演示基于 Extension_API（规范阶段，见 ../docs/changes/规范改进与功能增强计划/specs/extension-api/spec.md）
  * 与现有公开接口的第三方扩展写法：
- *  - 通过 wpak_update_settings 过滤器干预设置入库
+ *  - 通过 admin_kit_update_settings 过滤器干预设置入库
  *  - 复用 Helpers 的错误响应结构与日志
  *  - 复用 Cache 的三级缓存入口
  *
  * 使用方式：作为 mu-plugin 放入 wp-content/mu-plugins/，或包装为普通插件。
  *
- * @package WPCleanAdmin_Example_Extension
+ * @package AdminKit_Example_Extension
  * @version 1.10.1
  */
 
-namespace WPCleanAdminExample;
+namespace AdminKitExample;
 
-use WPCleanAdmin\Modules\Utilities\Classes\Cache;
-use WPCleanAdmin\Modules\Utilities\Classes\Helpers;
+use AdminKit\Modules\Utilities\Classes\Cache;
+use AdminKit\Modules\Utilities\Classes\Helpers;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -35,14 +35,14 @@ final class Sample_Extension {
      */
     public static function boot(): void {
         // 1) 设置入库前干预：强制关闭某个性能子项，防止被管理端误开。
-        add_filter( 'wpak_update_settings', array( __CLASS__, 'guard_settings' ) );
+        add_filter( 'admin_kit_update_settings', array( __CLASS__, 'guard_settings' ) );
 
         // 2) 演示缓存：对昂贵计算结果做 10 分钟内存缓存。
         add_action( 'admin_init', array( __CLASS__, 'warm_heavy_result' ) );
     }
 
     /**
-     * 过滤插件设置（wpak_update_settings 过滤器）。
+     * 过滤插件设置（admin_kit_update_settings 过滤器）。
      *
      * @param array $settings 经插件校验后的完整设置数组。
      * @return array 修改后的设置数组。
@@ -78,7 +78,7 @@ final class Sample_Extension {
             Helpers::getInstance()->log_error(
                 'example heavy result failed',
                 array( 'exception' => $e->getMessage() ),
-                \WPCleanAdmin\Modules\Utilities\Classes\WPAK_Errors::ERROR_UNKNOWN
+                \AdminKit\Modules\Utilities\Classes\ADMIN_KIT_Errors::ERROR_UNKNOWN
             );
         }
     }

@@ -1,8 +1,8 @@
 <?php
 /**
- * WPCleanAdmin Stub Loader
+ * AdminKit Stub Loader
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
@@ -10,14 +10,14 @@
  */
 
 // 按依赖顺序加载拆分后的函数桩声明块。
-require_once __DIR__ . '/wpak-wordpress-stubs-core.php';
-require_once __DIR__ . '/wpak-wordpress-stubs-core-part2.php';
-require_once __DIR__ . '/wpak-wordpress-stubs-i18n.php';
-require_once __DIR__ . '/wpak-wordpress-stubs-i18n-part2.php';
-require_once __DIR__ . '/wpak-wordpress-stubs-data.php';
-require_once __DIR__ . '/wpak-wordpress-stubs-data-part2.php';
-require_once __DIR__ . '/wpak-wordpress-stubs-data-part3.php';
-require_once __DIR__ . '/wpak-wordpress-stubs-misc.php';
-require_once __DIR__ . '/wpak-wordpress-stubs-misc-part2.php';
-require_once __DIR__ . '/wpak-wordpress-stubs-content.php';
-require_once __DIR__ . '/wpak-wordpress-stubs-content-part2.php';
+require_once __DIR__ . '/admin-kit-wordpress-stubs-core.php';
+require_once __DIR__ . '/admin-kit-wordpress-stubs-core-part2.php';
+require_once __DIR__ . '/admin-kit-wordpress-stubs-i18n.php';
+require_once __DIR__ . '/admin-kit-wordpress-stubs-i18n-part2.php';
+require_once __DIR__ . '/admin-kit-wordpress-stubs-data.php';
+require_once __DIR__ . '/admin-kit-wordpress-stubs-data-part2.php';
+require_once __DIR__ . '/admin-kit-wordpress-stubs-data-part3.php';
+require_once __DIR__ . '/admin-kit-wordpress-stubs-misc.php';
+require_once __DIR__ . '/admin-kit-wordpress-stubs-misc-part2.php';
+require_once __DIR__ . '/admin-kit-wordpress-stubs-content.php';
+require_once __DIR__ . '/admin-kit-wordpress-stubs-content-part2.php';

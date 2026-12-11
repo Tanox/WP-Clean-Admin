@@ -1,10 +1,10 @@
 <?php
 /**
- * WPCleanAdmin Core Settings Sanitize
+ * AdminKit Core Settings Sanitize
  *
  * 承载设置数组的递归消毒函数，从核心设置函数文件按职责拆分。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
@@ -21,14 +21,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param array $data Data to sanitize.
  * @return array Sanitized data
  */
-function wpak_sanitize_array( $data ) {
+function admin_kit_sanitize_array( $data ) {
     if ( ! is_array( $data ) ) {
         return function_exists( 'sanitize_text_field' ) ? \sanitize_text_field( $data ) : $data;
     }
 
     foreach ( $data as &$value ) {
         if ( is_array( $value ) ) {
-            $value = wpak_sanitize_array( $value );
+            $value = admin_kit_sanitize_array( $value );
         } else {
             $value = function_exists( 'sanitize_text_field' ) ? \sanitize_text_field( $value ) : $value;
         }

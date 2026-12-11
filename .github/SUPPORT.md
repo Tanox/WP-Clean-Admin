@@ -10,7 +10,7 @@
 - **README**：仓库根目录 `README.md`（中文）/ `README.en.md`（英文），了解安装与核心功能
 - **开发文档**：`DEVELOPMENT.md`
 - **功能规范**：`docs/specs/` 下按模块组织的规范文档
-- **插件样式**：`AdminKitChan/assets/css/`
+- **插件样式**：`AdminKit/assets/css/`
 
 ## 2. 提交 Issue
 

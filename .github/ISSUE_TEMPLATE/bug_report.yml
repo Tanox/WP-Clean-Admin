@@ -1,5 +1,5 @@
 name: Bug 报告（Bug Report）
-description: 报告 Admin Kit Chan 的缺陷或异常行为
+description: 报告 Admin Kit 的缺陷或异常行为
 title: "fix: "
 labels: ["bug"]
 body:

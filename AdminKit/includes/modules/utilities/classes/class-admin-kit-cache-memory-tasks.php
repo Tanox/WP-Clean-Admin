@@ -1,16 +1,16 @@
 <?php
 /**
- * WPCleanAdmin Cache Memory Tasks
+ * AdminKit Cache Memory Tasks
  *
  * 承载内存缓存后端的读写删清逻辑，从 Cache 主类抽取。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version  2.0.1
  * @author Tanox
  * @since 1.9.14
  */
 
-namespace WPCleanAdmin\Modules\Utilities\Classes;
+namespace AdminKit\Modules\Utilities\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

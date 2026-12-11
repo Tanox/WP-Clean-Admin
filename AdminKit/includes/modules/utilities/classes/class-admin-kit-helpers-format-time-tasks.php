@@ -1,17 +1,17 @@
 <?php
 /**
- * WPCleanAdmin Helpers Format Time Tasks
+ * AdminKit Helpers Format Time Tasks
  *
  * 承载时间格式化逻辑，由 HelpersFormatTasks 以组合 trait 方式引入。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version  2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.11.0
  */
 
-namespace WPCleanAdmin\Modules\Utilities\Classes;
+namespace AdminKit\Modules\Utilities\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -38,19 +38,19 @@ trait HelpersFormatTimeTasks {
 
         if ( $days > 0 ) {
             /* translators: %d: number of days. */
-            $result[] = sprintf( \_n( '%d day', '%d days', $days, 'admin-kit-chan' ), $days );
+            $result[] = sprintf( \_n( '%d day', '%d days', $days, 'admin-kit' ), $days );
         }
         if ( $hours > 0 ) {
             /* translators: %d: number of hours. */
-            $result[] = sprintf( \_n( '%d hour', '%d hours', $hours, 'admin-kit-chan' ), $hours );
+            $result[] = sprintf( \_n( '%d hour', '%d hours', $hours, 'admin-kit' ), $hours );
         }
         if ( $minutes > 0 ) {
             /* translators: %d: number of minutes. */
-            $result[] = sprintf( \_n( '%d minute', '%d minutes', $minutes, 'admin-kit-chan' ), $minutes );
+            $result[] = sprintf( \_n( '%d minute', '%d minutes', $minutes, 'admin-kit' ), $minutes );
         }
         if ( $seconds > 0 ) {
             /* translators: %d: number of seconds. */
-            $result[] = sprintf( \_n( '%d second', '%d seconds', $seconds, 'admin-kit-chan' ), $seconds );
+            $result[] = sprintf( \_n( '%d second', '%d seconds', $seconds, 'admin-kit' ), $seconds );
         }
 
         return implode( ', ', $result );

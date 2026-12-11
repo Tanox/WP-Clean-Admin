@@ -1,7 +1,7 @@
 # 配置说明
 
 > **适用基线**：2.0.0　|　**更新日期**：2026-12-10　|　**状态**：Wiki 配置页
-> 中文显示名为「后台优化」，英文品牌为 Admin Kit Chan；设置入口为 **设置 > Clean Admin / 后台优化**。
+> 中文显示名为「后台优化」，英文品牌为 Admin Kit；设置入口为 **设置 > Clean Admin / 后台优化**。
 
 设置页共八个 Tab：常规 `general`、菜单 `menu`、清理 `cleanup`、性能 `performance`、访问控制 `access`、安全 `security`、登录 `login`、诊断 `diagnostics`。其中 `menu` 为独立渲染的菜单管理界面，不属于 settings section；其余七个设置 Tab 合计 33 个字段。
 
@@ -15,7 +15,7 @@
 - 拖拽顶级菜单调整顺序，也可用上下按钮微调。
 - 取消勾选可隐藏顶级菜单或子菜单；隐藏不影响菜单注册与权限。
 - 「设置」和插件自身的设置页为受保护项，无法隐藏。
-- 支持展开/收起子菜单、保存与重置；保存走 `wpak_save_menu_customizer`，配置写入 `wpak_menu_customizer_settings`。
+- 支持展开/收起子菜单、保存与重置；保存走 `admin_kit_save_menu_customizer`，配置写入 `admin_kit_menu_customizer_settings`。
 
 ## 清理
 
@@ -52,5 +52,5 @@
 ## 数据库与 AJAX 边界
 
 - 仪表盘仅异步读取数据库体积、transients、孤立 postmeta/termmeta 的只读统计；不提供备份、恢复或表优化。
-- 共 5 个 AJAX action：`wpak_save_menu_customizer`、`wpak_reset_menu_customizer`、`wpak_export_menu_customizer`、`wpak_import_menu_customizer`、`wpak_dashboard_stats`。
-- 请求字段 `action`，nonce 字段名 `_wpnonce`，nonce 动作串 `wpak_ajax_nonce`，能力要求 `manage_options`。
+- 共 5 个 AJAX action：`admin_kit_save_menu_customizer`、`admin_kit_reset_menu_customizer`、`admin_kit_export_menu_customizer`、`admin_kit_import_menu_customizer`、`admin_kit_dashboard_stats`。
+- 请求字段 `action`，nonce 字段名 `_wpnonce`，nonce 动作串 `admin_kit_ajax_nonce`，能力要求 `manage_options`。

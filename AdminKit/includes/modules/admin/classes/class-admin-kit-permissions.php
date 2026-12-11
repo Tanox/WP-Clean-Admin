@@ -1,18 +1,18 @@
 <?php
 /**
- * WPCleanAdmin Permissions Class
+ * AdminKit Permissions Class
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
-require_once __DIR__ . '/class-wpak-permissions-checker.php';
-require_once __DIR__ . '/class-wpak-permissions-restrict.php';
+require_once __DIR__ . '/class-admin-kit-permissions-checker.php';
+require_once __DIR__ . '/class-admin-kit-permissions-restrict.php';
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
@@ -71,7 +71,7 @@ class Permissions {
             \add_filter( 'user_has_cap', array( $this, 'filter_user_capabilities' ) );
         }
         // 后台访问限制按设置开关注册（默认关闭，避免影响订阅者等角色的正常后台访问）
-        $settings = function_exists( '\wpak_get_settings' ) ? \wpak_get_settings() : array();
+        $settings = function_exists( '\admin_kit_get_settings' ) ? \admin_kit_get_settings() : array();
         if ( ! empty( $settings['permissions']['restrict_admin_access'] ) && function_exists( 'add_action' ) ) {
             \add_action( 'admin_init', array( $this, 'restrict_admin_access' ) );
         }
@@ -86,7 +86,7 @@ class Permissions {
      * @return bool
      */
     private function is_feature_restriction_enabled(): bool {
-        $settings = function_exists( '\wpak_get_settings' ) ? \wpak_get_settings() : array();
+        $settings = function_exists( '\admin_kit_get_settings' ) ? \admin_kit_get_settings() : array();
 
         return ! empty( $settings['permissions']['restrict_features'] );
     }
@@ -98,11 +98,11 @@ class Permissions {
      *
      * @param array $allcaps All capabilities assigned to the user.
      * @return array Modified capabilities
-     * @uses wpak_get_settings() To retrieve plugin settings
+     * @uses admin_kit_get_settings() To retrieve plugin settings
      */
     public function filter_user_capabilities( $allcaps ) {
         // Load settings
-        $settings = \wpak_get_settings();
+        $settings = \admin_kit_get_settings();
         // Apply permission filters based on settings
         if ( isset( $settings['permissions'] ) ) {
             // Restrict access to certain features

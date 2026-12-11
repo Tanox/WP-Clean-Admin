@@ -1,23 +1,23 @@
 <?php
 /**
- * WPCleanAdmin Menu Customizer Options
+ * AdminKit Menu Customizer Options
  *
  * 承载菜单定制设置的读写与分组 CRUD，从 Menu_Customizer 主类抽取。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version  2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-require_once __DIR__ . '/class-wpak-menu-customizer-options-groups-tasks.php';
+require_once __DIR__ . '/class-admin-kit-menu-customizer-options-groups-tasks.php';
 
 
 /**
@@ -27,7 +27,7 @@ class Menu_Customizer_Options {
 
     use MenuCustomizerOptionsGroupsTasks;
 
-    const OPTION_KEY = 'wpak_menu_customizer_settings';
+    const OPTION_KEY = 'admin_kit_menu_customizer_settings';
 
     /**
      * 请求内迁移标记
@@ -105,9 +105,9 @@ class Menu_Customizer_Options {
     }
 
     /**
-     * 将旧版 wpak_settings 中的菜单定制数据迁移到独立 option。
+     * 将旧版 admin_kit_settings 中的菜单定制数据迁移到独立 option。
      *
-     * 仅在独立 option 不存在时写入，且不删除旧数据，避免影响其它读取 wpak_settings 的模块。
+     * 仅在独立 option 不存在时写入，且不删除旧数据，避免影响其它读取 admin_kit_settings 的模块。
      *
      * @return void
      */
@@ -117,7 +117,7 @@ class Menu_Customizer_Options {
         }
         self::$legacy_migrated = true;
 
-        $legacy = \get_option( 'wpak_settings', array() );
+        $legacy = \get_option( 'admin_kit_settings', array() );
         if ( ! is_array( $legacy ) || ! isset( $legacy['menu_customizer'] ) ) {
             return;
         }

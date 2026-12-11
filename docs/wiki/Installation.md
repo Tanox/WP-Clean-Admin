@@ -1,7 +1,7 @@
 # 安装
 
 > **适用基线**：2.0.0　|　**更新日期**：2026-12-10　|　**状态**：Wiki 安装页
-> 中文显示名为「后台优化」，英文品牌为 Admin Kit Chan；设置入口为 **设置 > Clean Admin / 后台优化**。
+> 中文显示名为「后台优化」，英文品牌为 Admin Kit；设置入口为 **设置 > Clean Admin / 后台优化**。
 
 ## 环境要求
 
@@ -9,24 +9,24 @@
 - PHP 7.4 或更高版本
 - MySQL 5.6 或更高版本
 - 当前用户具备 `manage_options` 权限
-- 使用文件缓存时，`wp-content/uploads/wpak-cache/` 需可写；否则改用 memory/database 后端或关闭内置缓存
+- 使用文件缓存时，`wp-content/uploads/admin-kit-cache/` 需可写；否则改用 memory/database 后端或关闭内置缓存
 - 使用登录验证码时需要 PHP GD；GD 缺失时验证码不显示也不强制校验，不会拒绝请求
 
 ## 后台上传
 
-1. 从 [Releases](https://github.com/sutchan/Admin-Kit-Chan/releases) 下载 `admin-kit-chan-v2.0.0.zip`。
+1. 从 [Releases](https://github.com/sutchan/Admin-Kit/releases) 下载 `admin-kit-v2.0.0.zip`。
 2. 进入 WordPress 后台「插件 > 安装插件 > 上传插件」。
 3. 选择 ZIP，点击「现在安装」，完成后点击「启用」。
 4. 进入「设置 > Clean Admin / 后台优化」。
 
 ## 手动上传
 
-将解压后的 `AdminKitChan/` 放入 `wp-content/plugins/admin-kit-chan/`，然后在插件页面启用。
+将解压后的 `AdminKit/` 放入 `wp-content/plugins/admin-kit/`，然后在插件页面启用。
 
 ## WP-CLI
 
 ```bash
-wp plugin install admin-kit-chan.zip --activate
+wp plugin install admin-kit.zip --activate
 ```
 
 WP-CLI 与后台上传、手动上传等价，仅安装入口不同。

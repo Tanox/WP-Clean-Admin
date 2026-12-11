@@ -1,8 +1,8 @@
 <?php
 /**
- * WPCleanAdmin 文件说明。
+ * AdminKit 文件说明。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.10.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
@@ -16,12 +16,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * 设置字段回显回归测试（OPT-003）
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.9.19
  */
 
 use PHPUnit\Framework\TestCase;
-use WPCleanAdmin\Modules\Admin\Settings\Settings_Fields;
+use AdminKit\Modules\Admin\Settings\Settings_Fields;
 
 /**
  * SettingsFieldsEchoTest 类。
@@ -34,20 +34,20 @@ class SettingsFieldsEchoTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpak_test_options'] = array();
-        wpak_flush_settings_cache();
+        $GLOBALS['admin_kit_test_options'] = array();
+        admin_kit_flush_settings_cache();
     }
 
     /**
-     * 执行 test_echo_prefers_nested_wpak_settings_value。
+     * 执行 test_echo_prefers_nested_admin_kit_settings_value。
      *
      * @return void
      */
-    public function test_echo_prefers_nested_wpak_settings_value(): void {
-        $GLOBALS['wpak_test_options']['wpak_settings']   = array(
+    public function test_echo_prefers_nested_admin_kit_settings_value(): void {
+        $GLOBALS['admin_kit_test_options']['admin_kit_settings']   = array(
             'general' => array( 'clean_admin_bar' => 0 ),
         );
-        $GLOBALS['wpak_test_options']['clean_admin_bar'] = 1;
+        $GLOBALS['admin_kit_test_options']['clean_admin_bar'] = 1;
 
         $html = $this->render(
             array(
@@ -58,7 +58,7 @@ class SettingsFieldsEchoTest extends TestCase {
             )
         );
 
-        $this->assertStringContainsString( 'name="wpak_settings[general][clean_admin_bar]"', $html );
+        $this->assertStringContainsString( 'name="admin_kit_settings[general][clean_admin_bar]"', $html );
         $this->assertStringNotContainsString( 'checked="checked"', $html );
     }
 
@@ -68,7 +68,7 @@ class SettingsFieldsEchoTest extends TestCase {
      * @return void
      */
     public function test_echo_falls_back_to_standalone_option(): void {
-        $GLOBALS['wpak_test_options']['clean_dashboard'] = 1;
+        $GLOBALS['admin_kit_test_options']['clean_dashboard'] = 1;
 
         $html = $this->render(
             array(

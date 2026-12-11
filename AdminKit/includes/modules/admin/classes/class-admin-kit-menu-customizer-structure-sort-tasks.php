@@ -1,18 +1,18 @@
 <?php
 /**
- * WPCleanAdmin Menu Customizer Structure Sort Tasks
+ * AdminKit Menu Customizer Structure Sort Tasks
  *
  * 菜单结构排序（顶级菜单顺序、单个父菜单内的子菜单顺序），从结构任务中拆分。
  * 主类 `Menu_Customizer_Render` 通过 `use MenuCustomizerStructureSortTasks;` 组合。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.11.0
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

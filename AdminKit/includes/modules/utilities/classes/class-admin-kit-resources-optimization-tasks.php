@@ -1,18 +1,18 @@
 <?php
 /**
- * WPCleanAdmin Resources Optimization Tasks
+ * AdminKit Resources Optimization Tasks
  *
  * 资源优化相关任务（hook 驱动的表情符号/嵌入/REST/心跳禁用与 REST 拦截）。
  * 主类 `Resources` 通过 `use ResourcesOptimizationTasks;` 组合，公开 API 不变。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Utilities\Classes;
+namespace AdminKit\Modules\Utilities\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -30,7 +30,7 @@ trait ResourcesOptimizationTasks {
      */
     public function optimize_frontend_resources(): void {
         // Load settings
-        $settings = \wpak_get_settings();
+        $settings = \admin_kit_get_settings();
 
         // Apply frontend resource optimizations based on settings
         if ( isset( $settings['resources'] ) ) {
@@ -68,7 +68,7 @@ trait ResourcesOptimizationTasks {
      * @return void
      */
     public function optimize_admin_resources(): void {
-        $settings = function_exists( '\wpak_get_settings' ) ? \wpak_get_settings() : array();
+        $settings = function_exists( '\admin_kit_get_settings' ) ? \admin_kit_get_settings() : array();
 
         // 后台心跳：先移除旧版核心的入队回调，再注销脚本句柄（见 deregister_heartbeat()）
         if ( ! empty( $settings['resources']['disable_heartbeat'] ) ) {
@@ -119,7 +119,7 @@ trait ResourcesOptimizationTasks {
             return;
         }
 
-        $settings = function_exists( '\wpak_get_settings' ) ? \wpak_get_settings() : array();
+        $settings = function_exists( '\admin_kit_get_settings' ) ? \admin_kit_get_settings() : array();
         $enabled  = ! empty( $settings['security']['restrict_rest_api'] )
             || ! empty( $settings['resources']['disable_rest_api'] );
 
@@ -146,7 +146,7 @@ trait ResourcesOptimizationTasks {
         }
 
         if ( class_exists( 'WP_Error' ) ) {
-            return new \WP_Error( 'rest_not_logged_in', \__( 'REST API is disabled for non-authenticated users', 'admin-kit-chan' ), array( 'status' => 403 ) );
+            return new \WP_Error( 'rest_not_logged_in', \__( 'REST API is disabled for non-authenticated users', 'admin-kit' ), array( 'status' => 403 ) );
         }
 
         return $result;

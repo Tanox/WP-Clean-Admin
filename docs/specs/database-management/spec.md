@@ -1,7 +1,7 @@
-# Admin Kit Chan 数据库管理规范
+# Admin Kit 数据库管理规范
 
 > **状态**：历史/设计层规范　|　**适用基线**：2.0.0　|　**更新日期**：2026-12-10
-> **历史/设计层规格提示（1.11.2）**：本文记录当时需求，不代表当前运行期；当前实现以 `AdminKitChan/includes/modules/` 为准，机器可读接口契约以 [`docs/openapi.yaml`](../../openapi.yaml) 为准。数据库备份、恢复、表优化与自定义 REST 路由均未实现；当前数据库管理仅提供仪表盘只读统计。
+> **历史/设计层规格提示（1.11.2）**：本文记录当时需求，不代表当前运行期；当前实现以 `AdminKit/includes/modules/` 为准，机器可读接口契约以 [`docs/openapi.yaml`](../../openapi.yaml) 为准。数据库备份、恢复、表优化与自定义 REST 路由均未实现；当前数据库管理仅提供仪表盘只读统计。
 
 ## 设计参考
 
@@ -14,7 +14,7 @@
 系统SHALL提供清理数据库的功能
 
 #### Scenario: 成功清理数据库
-- **WHEN** 管理员在Admin Kit Chan数据库管理页面选择了要清理的数据库表
+- **WHEN** 管理员在Admin Kit数据库管理页面选择了要清理的数据库表
 - **THEN** 系统将清理选定的数据库表
 - **AND** 系统将显示清理结果，包括删除的记录数量和释放的空间
 
@@ -22,7 +22,7 @@
 系统SHALL提供优化数据库的功能
 
 #### Scenario: 成功优化数据库
-- **WHEN** 管理员在Admin Kit Chan数据库管理页面选择了要优化的数据库表
+- **WHEN** 管理员在Admin Kit数据库管理页面选择了要优化的数据库表
 - **THEN** 系统将优化选定的数据库表
 - **AND** 系统将显示优化结果，包括优化的表数量和提高的性能
 
@@ -30,7 +30,7 @@
 系统SHALL提供备份数据库的功能
 
 #### Scenario: 成功备份数据库
-- **WHEN** 管理员在Admin Kit Chan数据库管理页面点击了备份数据库按钮
+- **WHEN** 管理员在Admin Kit数据库管理页面点击了备份数据库按钮
 - **THEN** 系统将创建数据库备份
 - **AND** 系统将提供下载备份文件的链接
 
@@ -38,7 +38,7 @@
 系统SHALL提供恢复数据库的功能
 
 #### Scenario: 成功恢复数据库
-- **WHEN** 管理员在Admin Kit Chan数据库管理页面上传了备份文件并点击了恢复按钮
+- **WHEN** 管理员在Admin Kit数据库管理页面上传了备份文件并点击了恢复按钮
 - **THEN** 系统将恢复数据库到备份状态
 - **AND** 系统将显示恢复结果
 
@@ -48,7 +48,7 @@
 系统SHALL提供不同级别的数据库优化选项
 
 #### Scenario: 选择数据库优化级别
-- **WHEN** 管理员在Admin Kit Chan数据库管理页面选择了数据库优化级别
+- **WHEN** 管理员在Admin Kit数据库管理页面选择了数据库优化级别
 - **THEN** 系统将按照所选级别优化数据库
 - **AND** 管理员可以根据数据库需求调整优化级别
 
@@ -56,7 +56,7 @@
 系统SHALL允许配置数据库备份选项
 
 #### Scenario: 成功配置备份选项
-- **WHEN** 管理员在Admin Kit Chan数据库管理页面配置了备份选项
+- **WHEN** 管理员在Admin Kit数据库管理页面配置了备份选项
 - **THEN** 系统将按照配置的选项创建数据库备份
 - **AND** 备份选项包括备份名称、备份类型和备份位置
 
@@ -69,24 +69,24 @@
 - 使用 PHP 函数 `exec` 或 `mysql` 恢复数据库
 
 ### 相关文件
-- `includes/class-wpak-database.php` - 数据库管理核心类
-- `includes/class-wpak-database-settings.php` - 数据库管理设置类
+- `includes/class-admin-kit-database.php` - 数据库管理核心类
+- `includes/class-admin-kit-database-settings.php` - 数据库管理设置类
 
 ### 相关API
 
 ```php
 // 清理数据库
-wpak_cleanup_database( $tables );
+admin_kit_cleanup_database( $tables );
 
 // 优化数据库
-wpak_optimize_database( $tables );
+admin_kit_optimize_database( $tables );
 
 // 备份数据库
-wpak_backup_database( $options );
+admin_kit_backup_database( $options );
 
 // 恢复数据库
-wpak_restore_database( $backup_file );
+admin_kit_restore_database( $backup_file );
 
 // 获取数据库表信息
-wpak_get_database_table_info();
+admin_kit_get_database_table_info();
 ```

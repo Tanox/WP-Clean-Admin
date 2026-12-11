@@ -1,10 +1,10 @@
 /**
- * Admin Kit Chan — 全局 AJAX 错误提示
+ * Admin Kit — 全局 AJAX 错误提示
  *
  * 设置页 Tab / 表单 / 保存提示分别由 settings 目录下的脚本负责。
  * 本文件仅提供跨页面统一的 AJAX 失败提示，避免各模块重复 alert。
  *
- * @package WPAK
+ * @package Admin Kit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
@@ -13,19 +13,19 @@
 (function ($) {
     'use strict';
 
-    window.WPCleanAdmin = window.WPCleanAdmin || {};
+    window.AdminKit = window.AdminKit || {};
 
     $(document).ajaxError(function (event, xhr, settings, error) {
-        console.error('WPAK AJAX Error:', error);
+        console.error('Admin Kit AJAX Error:', error);
 
-        var l10n = window.wpakSettingsLocalize || {};
-        var $notice = $('#wpak-ajax-notice');
+        var l10n = window.adminKitSettingsLocalize || {};
+        var $notice = $('#admin-kit-ajax-notice');
         if (!$notice.length) {
             $notice = $('<div>')
-                .attr('id', 'wpak-ajax-notice')
+                .attr('id', 'admin-kit-ajax-notice')
                 .attr('role', 'status')
                 .attr('aria-live', 'polite')
-                .addClass('wpak-inline-message wpak-inline-error');
+                .addClass('admin-kit-inline-message admin-kit-inline-error');
             $('body').append($notice);
         }
         $notice.text(l10n.ajax_error || 'An AJAX request failed. Please try again.').show();

@@ -1,11 +1,11 @@
 <?php
 /**
- * Admin Kit Chan uninstall routine
+ * Admin Kit uninstall routine
  *
  * Removes all plugin data (options, transients, user meta) when the plugin
  * is deleted through the WordPress admin. Triggered by WordPress core only.
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  */
 

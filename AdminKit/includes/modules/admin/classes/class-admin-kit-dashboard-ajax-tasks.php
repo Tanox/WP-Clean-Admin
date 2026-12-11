@@ -1,25 +1,25 @@
 <?php
 /**
- * WPCleanAdmin Dashboard AJAX Tasks
+ * AdminKit Dashboard AJAX Tasks
  *
  * 仪表盘统计数据的 AJAX 端点（骨架先行、异步填充），带 nonce + 能力校验。
  * 主类 `Dashboard` 通过 `use DashboardAjaxTasks;` 组合。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.19
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-use WPCleanAdmin\AJAX\Response;
-use WPCleanAdmin\Modules\Utilities\Classes\WPAK_Errors;
+use AdminKit\AJAX\Response;
+use AdminKit\Modules\Utilities\Classes\ADMIN_KIT_Errors;
 
 /**
  * DashboardAjaxTasks 类。
@@ -34,13 +34,13 @@ trait DashboardAjaxTasks {
     private function verify_dashboard_ajax_request(): bool {
         $nonce = isset( $_POST['_wpnonce'] ) ? \sanitize_text_field( \wp_unslash( $_POST['_wpnonce'] ) ) : '';
 
-        if ( ! function_exists( '\wp_verify_nonce' ) || '' === $nonce || ! \wp_verify_nonce( $nonce, 'wpak_ajax_nonce' ) ) {
-            Response::error( WPAK_Errors::ERROR_AUTH, \__( 'Invalid nonce', 'admin-kit-chan' ) );
+        if ( ! function_exists( '\wp_verify_nonce' ) || '' === $nonce || ! \wp_verify_nonce( $nonce, 'admin_kit_ajax_nonce' ) ) {
+            Response::error( ADMIN_KIT_Errors::ERROR_AUTH, \__( 'Invalid nonce', 'admin-kit' ) );
             return false;
         }
 
         if ( ! function_exists( '\current_user_can' ) || ! \current_user_can( 'manage_options' ) ) {
-            Response::error( WPAK_Errors::ERROR_PERMISSION, \__( 'Insufficient permissions', 'admin-kit-chan' ) );
+            Response::error( ADMIN_KIT_Errors::ERROR_PERMISSION, \__( 'Insufficient permissions', 'admin-kit' ) );
             return false;
         }
 

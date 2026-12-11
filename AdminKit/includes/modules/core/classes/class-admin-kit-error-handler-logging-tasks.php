@@ -1,17 +1,17 @@
 <?php
 /**
- * WPCleanAdmin Error Handler Logging Tasks
+ * AdminKit Error Handler Logging Tasks
  *
  * 错误日志写入与日志级别读写，公开 API 不变。
  * 主类 `Error_Handler` 通过 `use ErrorLoggingTasks;` 组合。
  *
- * @package WPCleanAdmin\Modules\Core\Classes
+ * @package AdminKit\Modules\Core\Classes
  * @version 2.0.1
  * @author Tanox
  * @since 1.8.0
  */
 
-namespace WPCleanAdmin\Modules\Core\Classes;
+namespace AdminKit\Modules\Core\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -46,7 +46,7 @@ trait ErrorLoggingTasks {
             // Log to WordPress debug log
             if ( \defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ) {
                 $message = sprintf(
-                    '[Admin Kit Chan] %s: %s in %s:%d',
+                    '[Admin Kit] %s: %s in %s:%d',
                     strtoupper( $error['level'] ),
                     $error['message'],
                     $error['file'],

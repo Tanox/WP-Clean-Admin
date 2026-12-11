@@ -1,17 +1,17 @@
 <?php
 /**
- * WPCleanAdmin Login Attempts
+ * AdminKit Login Attempts
  *
  * 承载登录尝试限制与失败记录逻辑，从 Login 主类抽取。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version  2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -45,7 +45,7 @@ class Login_Attempts {
             return;
         }
 
-        $settings = function_exists( '\wpak_get_settings' ) ? \wpak_get_settings() : array();
+        $settings = function_exists( '\admin_kit_get_settings' ) ? \admin_kit_get_settings() : array();
         if ( empty( $settings['login']['restrict_login_attempts'] ) ) {
             return;
         }
@@ -77,7 +77,7 @@ class Login_Attempts {
         $login_attempts = ( function_exists( '\get_transient' ) ? \get_transient( $this->get_key( $user_ip, $username ) ) : 0 );
 
         if ( is_numeric( $login_attempts ) && (int) $login_attempts >= $max_attempts ) {
-            return new \WP_Error( 'too_many_attempts', \__( 'Too many login attempts. Please try again later.', 'admin-kit-chan' ) );
+            return new \WP_Error( 'too_many_attempts', \__( 'Too many login attempts. Please try again later.', 'admin-kit' ) );
         }
 
         return $user;
@@ -153,7 +153,7 @@ class Login_Attempts {
      * @return int
      */
     private function get_setting_int( string $key, int $default ): int {
-        $settings = function_exists( '\wpak_get_settings' ) ? \wpak_get_settings() : array();
+        $settings = function_exists( '\admin_kit_get_settings' ) ? \admin_kit_get_settings() : array();
 
         return isset( $settings['login'][ $key ] ) && is_numeric( $settings['login'][ $key ] )
             ? (int) $settings['login'][ $key ]
@@ -181,7 +181,7 @@ class Login_Attempts {
         // 站点位于反向代理 / CDN 之后时 REMOTE_ADDR 是代理地址，所有访客会被计入同一 IP；
         // 由过滤器返回真实访客 IP，返回值仍须通过 IP 校验，防止伪造值绕过锁定。
         if ( function_exists( '\apply_filters' ) ) {
-            $filtered = \apply_filters( 'wpak_client_ip', $ip );
+            $filtered = \apply_filters( 'admin_kit_client_ip', $ip );
 
             if ( is_string( $filtered ) && false !== filter_var( $filtered, FILTER_VALIDATE_IP ) ) {
                 $ip = $filtered;
@@ -204,6 +204,6 @@ class Login_Attempts {
     private function get_key( string $user_ip, string $username = '' ): string {
         $normalized = is_string( $username ) ? strtolower( trim( $username ) ) : '';
 
-        return 'wpak_login_attempts_' . md5( $user_ip . '|' . $normalized );
+        return 'admin_kit_login_attempts_' . md5( $user_ip . '|' . $normalized );
     }
 }

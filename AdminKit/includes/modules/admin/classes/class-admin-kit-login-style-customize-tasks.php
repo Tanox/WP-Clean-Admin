@@ -1,18 +1,18 @@
 <?php
 /**
- * WPCleanAdmin Login Style Customize Tasks
+ * AdminKit Login Style Customize Tasks
  *
  * 登录页 Logo/背景定制（含内联样式输出），公开 API 不变。
  * 主类 `Login_Style` 通过 `use LoginStyleCustomizeTasks;` 组合。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -30,7 +30,7 @@ trait LoginStyleCustomizeTasks {
      */
     public function customize_login_page(): void {
         // Load settings
-        $settings = \wpak_get_settings();
+        $settings = \admin_kit_get_settings();
 
         // Customize login page based on settings
         if ( isset( $settings['login'] ) && function_exists( 'add_action' ) ) {
@@ -53,7 +53,7 @@ trait LoginStyleCustomizeTasks {
      */
     public function add_custom_login_logo(): void {
         // Load settings
-        $settings = \wpak_get_settings();
+        $settings = \admin_kit_get_settings();
 
         if ( isset( $settings['login'] ) && isset( $settings['login']['login_logo_url'] ) && ! empty( $settings['login']['login_logo_url'] ) ) {
             $logo_url    = ( function_exists( 'esc_url' ) ? \esc_url( $settings['login']['login_logo_url'] ) : $settings['login']['login_logo_url'] );
@@ -79,7 +79,7 @@ trait LoginStyleCustomizeTasks {
      */
     public function add_custom_login_background(): void {
         // Load settings
-        $settings = \wpak_get_settings();
+        $settings = \admin_kit_get_settings();
 
         if ( isset( $settings['login'] ) && isset( $settings['login']['login_background_url'] ) && ! empty( $settings['login']['login_background_url'] ) ) {
             $background_url      = ( function_exists( 'esc_url' ) ? \esc_url( $settings['login']['login_background_url'] ) : $settings['login']['login_background_url'] );

@@ -1,18 +1,18 @@
 <?php
 /**
- * WPCleanAdmin User Roles Capabilities Tasks
+ * AdminKit User Roles Capabilities Tasks
  *
  * 角色注册与能力读写/重置逻辑，公开 API 不变。
  * 主类 `User_Roles` 通过 `use UserRolesCapabilitiesTasks;` 组合。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -26,12 +26,12 @@ trait UserRolesCapabilitiesTasks {
     /**
      * Register custom roles
      *
-     * @uses wpak_get_settings() To retrieve plugin settings
+     * @uses admin_kit_get_settings() To retrieve plugin settings
      * @return void
      */
     public function register_custom_roles() {
         // Load settings
-        $settings = \wpak_get_settings();
+        $settings = \admin_kit_get_settings();
 
         // Register custom roles based on settings
         if ( isset( $settings['user_roles'] ) && isset( $settings['user_roles']['custom_roles'] ) ) {

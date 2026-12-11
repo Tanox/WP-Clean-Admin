@@ -1,24 +1,24 @@
 <?php
 /**
- * WPCleanAdmin Login Style
+ * AdminKit Login Style
  *
  * 承载登录页样式/脚本注入与头部定制逻辑，从 Login 主类抽取。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-require_once __DIR__ . '/class-wpak-login-style-enqueue-tasks.php';
-require_once __DIR__ . '/class-wpak-login-style-customize-tasks.php';
+require_once __DIR__ . '/class-admin-kit-login-style-enqueue-tasks.php';
+require_once __DIR__ . '/class-admin-kit-login-style-customize-tasks.php';
 
 
 /**

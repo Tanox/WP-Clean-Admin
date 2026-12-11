@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-labelledby="banner-title banner-desc">
-  <title id="banner-title">Admin Kit Chan 项目横幅</title>
+  <title id="banner-title">Admin Kit 项目横幅</title>
   <desc id="banner-desc">极简清新风格横幅，展示产品名称、定位与菜单管理、性能选项、安全加固三项能力。</desc>
   <defs>
     <style>
@@ -22,7 +22,7 @@
 
   <g transform="translate(72 74)">
     <text class="eyebrow" x="0" y="0">WordPress 后台治理插件</text>
-    <text class="title" x="0" y="78">Admin Kit Chan</text>
+    <text class="title" x="0" y="78">Admin Kit</text>
     <text class="subtitle" x="2" y="126">让后台更清晰、更快、更可控</text>
 
     <g transform="translate(0 166)">

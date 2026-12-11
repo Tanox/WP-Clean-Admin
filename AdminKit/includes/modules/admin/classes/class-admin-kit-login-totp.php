@@ -1,18 +1,18 @@
 <?php
 /**
- * WPCleanAdmin Login TOTP
+ * AdminKit Login TOTP
  *
  * 承载基于时间的一次性密码（TOTP）生成与校验逻辑，
  * 从 Login_TwoFactor 主类抽取，保持单一职责。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version  2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

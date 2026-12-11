@@ -1,18 +1,18 @@
 <?php
 /**
- * WPCleanAdmin Settings Field Renderers Input Tasks
+ * AdminKit Settings Field Renderers Input Tasks
  *
  * 基础输入类字段渲染（text/textarea/checkbox/radio/select/number），公开 API 不变。
  * 主类 `Settings_Field_Renderers` 通过 `use SettingsFieldRenderersInputTasks;` 组合。
  *
- * @package WPCleanAdmin\Modules\Admin\Settings
+ * @package AdminKit\Modules\Admin\Settings
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Settings;
+namespace AdminKit\Modules\Admin\Settings;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

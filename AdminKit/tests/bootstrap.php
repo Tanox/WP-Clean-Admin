@@ -5,7 +5,7 @@
  * 在非 WordPress 运行时提供最小 WP 函数 polyfill，并加载插件过程式
  * 核心函数，使单元测试（无需完整 WP 环境）可独立运行并验证插件逻辑。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.9.19
  */
 
@@ -18,11 +18,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once __DIR__ . '/wp-polyfill.php';
 
 // 默认设置唯一来源（激活钩子与设置校验共用，测试同样需要）
-require_once dirname( __DIR__ ) . '/includes/wpak-default-settings.php';
+require_once dirname( __DIR__ ) . '/includes/admin-kit-default-settings.php';
 
 // 定义插件核心常量（主插件文件在测试环境中不加载，故在此补齐）
-if ( ! defined( 'WPAK_TEXT_DOMAIN' ) ) {
-    define( 'WPAK_TEXT_DOMAIN', 'admin-kit-chan' );
+if ( ! defined( 'ADMIN_KIT_TEXT_DOMAIN' ) ) {
+    define( 'ADMIN_KIT_TEXT_DOMAIN', 'admin-kit' );
 }
 
 // 最小 WordPress 函数 polyfill（仅覆盖测试所需，行为等价于 WP 核心）
@@ -35,5 +35,5 @@ require_once __DIR__ . '/bootstrap-polyfill-i18n.php';
 // 加载 PSR-4 autoloader（ABSPATH 已定义，不会加载空白 IDE stub）
 require_once dirname( __DIR__ ) . '/includes/autoload.php';
 
-// 加载过程式核心函数（定义 wpak_get_settings / wpak_get_version 等）
-require_once dirname( __DIR__ ) . '/includes/wpak-core-functions.php';
+// 加载过程式核心函数（定义 admin_kit_get_settings / admin_kit_get_version 等）
+require_once dirname( __DIR__ ) . '/includes/admin-kit-core-functions.php';

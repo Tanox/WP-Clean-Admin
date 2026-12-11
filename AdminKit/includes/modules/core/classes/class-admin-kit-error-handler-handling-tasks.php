@@ -1,17 +1,17 @@
 <?php
 /**
- * WPCleanAdmin Error Handler Handling Tasks
+ * AdminKit Error Handler Handling Tasks
  *
  * PHP 错误/异常/停机回调处理，公开 API 不变。
  * 主类 `Error_Handler` 通过 `use ErrorHandlingTasks;` 组合。
  *
- * @package WPCleanAdmin\Modules\Core\Classes
+ * @package AdminKit\Modules\Core\Classes
  * @version 2.0.1
  * @author Tanox
  * @since 1.8.0
  */
 
-namespace WPCleanAdmin\Modules\Core\Classes;
+namespace AdminKit\Modules\Core\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

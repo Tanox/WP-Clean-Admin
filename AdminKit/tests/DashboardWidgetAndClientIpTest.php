@@ -5,15 +5,15 @@
  * 覆盖：小部件默认显示 / 可在「常规」关闭；锁定计数使用的 IP 只接受合法地址，
  * 非法 REMOTE_ADDR 不参与计数。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  */
 
-namespace WPCleanAdmin\Tests;
+namespace AdminKit\Tests;
 
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
-use WPCleanAdmin\Modules\Admin\Classes\Login_Attempts;
+use AdminKit\Modules\Admin\Classes\Login_Attempts;
 
 require_once __DIR__ . '/bootstrap.php';
 
@@ -28,8 +28,8 @@ class DashboardWidgetAndClientIpTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpak_test_options'] = array();
-        unset( $GLOBALS['wpak_settings_cache'] );
+        $GLOBALS['admin_kit_test_options'] = array();
+        unset( $GLOBALS['admin_kit_settings_cache'] );
         unset( $_SERVER['REMOTE_ADDR'] );
     }
 
@@ -39,8 +39,8 @@ class DashboardWidgetAndClientIpTest extends TestCase {
      * @return void
      */
     protected function tearDown(): void {
-        $GLOBALS['wpak_test_options'] = array();
-        unset( $GLOBALS['wpak_settings_cache'] );
+        $GLOBALS['admin_kit_test_options'] = array();
+        unset( $GLOBALS['admin_kit_settings_cache'] );
         unset( $_SERVER['REMOTE_ADDR'] );
     }
 
@@ -50,7 +50,7 @@ class DashboardWidgetAndClientIpTest extends TestCase {
      * @return void
      */
     public function test_dashboard_widget_defaults_to_enabled(): void {
-        $this->assertTrue( wpak_is_dashboard_widget_enabled() );
+        $this->assertTrue( admin_kit_is_dashboard_widget_enabled() );
     }
 
     /**
@@ -59,11 +59,11 @@ class DashboardWidgetAndClientIpTest extends TestCase {
      * @return void
      */
     public function test_dashboard_widget_can_be_disabled(): void {
-        $GLOBALS['wpak_test_options']['wpak_settings'] = array(
+        $GLOBALS['admin_kit_test_options']['admin_kit_settings'] = array(
             'general' => array( 'dashboard_widget' => 0 ),
         );
 
-        $this->assertFalse( wpak_is_dashboard_widget_enabled() );
+        $this->assertFalse( admin_kit_is_dashboard_widget_enabled() );
     }
 
     /**
@@ -72,11 +72,11 @@ class DashboardWidgetAndClientIpTest extends TestCase {
      * @return void
      */
     public function test_dashboard_widget_enabled_flag_is_honoured(): void {
-        $GLOBALS['wpak_test_options']['wpak_settings'] = array(
+        $GLOBALS['admin_kit_test_options']['admin_kit_settings'] = array(
             'general' => array( 'dashboard_widget' => 1 ),
         );
 
-        $this->assertTrue( wpak_is_dashboard_widget_enabled() );
+        $this->assertTrue( admin_kit_is_dashboard_widget_enabled() );
     }
 
     /**

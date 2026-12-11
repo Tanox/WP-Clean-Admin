@@ -1,23 +1,23 @@
 <?php
 /**
- * WPCleanAdmin User Roles Class
+ * AdminKit User Roles Class
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-require_once __DIR__ . '/class-wpak-user-roles-data.php';
-require_once __DIR__ . '/class-wpak-user-roles-capabilities-tasks.php';
-require_once __DIR__ . '/class-wpak-user-roles-delegation-tasks.php';
+require_once __DIR__ . '/class-admin-kit-user-roles-data.php';
+require_once __DIR__ . '/class-admin-kit-user-roles-capabilities-tasks.php';
+require_once __DIR__ . '/class-admin-kit-user-roles-delegation-tasks.php';
 
 /**
  * User_Roles class

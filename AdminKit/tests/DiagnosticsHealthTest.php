@@ -4,14 +4,14 @@
  *
  * 覆盖：开关门控（默认关闭时零钩子）、通知开关、严重级别筛选语义。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.9.19
  */
 
-namespace WPCleanAdmin\Tests;
+namespace AdminKit\Tests;
 
 use PHPUnit\Framework\TestCase;
-use WPCleanAdmin\Modules\Core\Classes\Diagnostics_Health;
+use AdminKit\Modules\Core\Classes\Diagnostics_Health;
 
 require_once __DIR__ . '/bootstrap.php';
 
@@ -26,10 +26,10 @@ class DiagnosticsHealthTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpak_test_options'] = array();
-        $GLOBALS['wpak_test_actions'] = array();
-        $GLOBALS['wpak_test_filters'] = array();
-        wpak_flush_settings_cache();
+        $GLOBALS['admin_kit_test_options'] = array();
+        $GLOBALS['admin_kit_test_actions'] = array();
+        $GLOBALS['admin_kit_test_filters'] = array();
+        admin_kit_flush_settings_cache();
     }
 
     /**
@@ -38,10 +38,10 @@ class DiagnosticsHealthTest extends TestCase {
      * @return void
      */
     protected function tearDown(): void {
-        $GLOBALS['wpak_test_options'] = array();
-        $GLOBALS['wpak_test_actions'] = array();
-        $GLOBALS['wpak_test_filters'] = array();
-        wpak_flush_settings_cache();
+        $GLOBALS['admin_kit_test_options'] = array();
+        $GLOBALS['admin_kit_test_actions'] = array();
+        $GLOBALS['admin_kit_test_filters'] = array();
+        admin_kit_flush_settings_cache();
     }
 
     /**
@@ -50,15 +50,15 @@ class DiagnosticsHealthTest extends TestCase {
      * @return void
      */
     public function test_register_does_nothing_when_disabled(): void {
-        $GLOBALS['wpak_test_options']['wpak_settings'] = array(
+        $GLOBALS['admin_kit_test_options']['admin_kit_settings'] = array(
             'diagnostics' => array( 'enable_diagnostics' => 0 ),
         );
-        wpak_flush_settings_cache();
+        admin_kit_flush_settings_cache();
 
         ( new Diagnostics_Health() )->register();
 
-        $this->assertArrayNotHasKey( 'admin_init', $GLOBALS['wpak_test_actions'] );
-        $this->assertArrayNotHasKey( 'admin_notices', $GLOBALS['wpak_test_actions'] );
+        $this->assertArrayNotHasKey( 'admin_init', $GLOBALS['admin_kit_test_actions'] );
+        $this->assertArrayNotHasKey( 'admin_notices', $GLOBALS['admin_kit_test_actions'] );
     }
 
     /**
@@ -67,18 +67,18 @@ class DiagnosticsHealthTest extends TestCase {
      * @return void
      */
     public function test_register_skips_notice_when_warnings_disabled(): void {
-        $GLOBALS['wpak_test_options']['wpak_settings'] = array(
+        $GLOBALS['admin_kit_test_options']['admin_kit_settings'] = array(
             'diagnostics' => array(
                 'enable_diagnostics' => 1,
                 'show_warnings'      => 0,
             ),
         );
-        wpak_flush_settings_cache();
+        admin_kit_flush_settings_cache();
 
         ( new Diagnostics_Health() )->register();
 
-        $this->assertArrayHasKey( 'admin_init', $GLOBALS['wpak_test_actions'] );
-        $this->assertArrayNotHasKey( 'admin_notices', $GLOBALS['wpak_test_actions'] );
+        $this->assertArrayHasKey( 'admin_init', $GLOBALS['admin_kit_test_actions'] );
+        $this->assertArrayNotHasKey( 'admin_notices', $GLOBALS['admin_kit_test_actions'] );
     }
 
     /**

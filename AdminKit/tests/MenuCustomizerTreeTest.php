@@ -4,15 +4,15 @@
  *
  * 覆盖隐藏/受保护菜单、排序分隔符与分组保留。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.10.0
  */
 
-namespace WPCleanAdmin\Tests;
+namespace AdminKit\Tests;
 
 use PHPUnit\Framework\TestCase;
-use WPCleanAdmin\Modules\Admin\Classes\Menu_Customizer_Options;
-use WPCleanAdmin\Modules\Admin\Classes\Menu_Customizer_Tree;
+use AdminKit\Modules\Admin\Classes\Menu_Customizer_Options;
+use AdminKit\Modules\Admin\Classes\Menu_Customizer_Tree;
 
 require_once __DIR__ . '/bootstrap.php';
 
@@ -27,7 +27,7 @@ class MenuCustomizerTreeTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpak_test_options'] = array();
+        $GLOBALS['admin_kit_test_options'] = array();
         $GLOBALS['menu']              = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具
         $GLOBALS['submenu']           = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具
     }
@@ -39,7 +39,7 @@ class MenuCustomizerTreeTest extends TestCase {
      */
     protected function tearDown(): void {
         unset( $GLOBALS['menu'], $GLOBALS['submenu'] );
-        $GLOBALS['wpak_test_options'] = array();
+        $GLOBALS['admin_kit_test_options'] = array();
     }
 
     /**
@@ -58,7 +58,7 @@ class MenuCustomizerTreeTest extends TestCase {
                 ),
                 'submenu_items' => array(
                     'options-general.php' => array(
-                        'admin-kit-chan'    => array( 'hidden' => true ),
+                        'admin-kit'    => array( 'hidden' => true ),
                         'options-writing.php' => array( 'hidden' => true ),
                     ),
                 ),
@@ -73,7 +73,7 @@ class MenuCustomizerTreeTest extends TestCase {
         $GLOBALS['submenu'] = array( // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具
             'options-general.php' => array(
                 array( 'Settings', 'manage_options', 'options-general.php' ),
-                array( 'Clean Admin', 'manage_options', 'admin-kit-chan' ),
+                array( 'Clean Admin', 'manage_options', 'admin-kit' ),
                 array( 'Writing', 'manage_options', 'options-writing.php' ),
             ),
         );
@@ -85,7 +85,7 @@ class MenuCustomizerTreeTest extends TestCase {
             array_values( array_column( $GLOBALS['menu'], 2 ) )
         );
         $this->assertSame(
-            array( 'options-general.php', 'admin-kit-chan' ),
+            array( 'options-general.php', 'admin-kit' ),
             array_values( array_column( $GLOBALS['submenu']['options-general.php'], 2 ) )
         );
     }
@@ -112,7 +112,7 @@ class MenuCustomizerTreeTest extends TestCase {
         );
         // 排序不能覆盖 WordPress 菜单项索引 5 的 hookname。
         $this->assertSame( 5, $menu[0][5] );
-        $this->assertArrayNotHasKey( '_wpak_order', $menu[0] );
+        $this->assertArrayNotHasKey( '_admin_kit_order', $menu[0] );
     }
 
     /**

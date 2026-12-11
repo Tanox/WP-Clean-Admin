@@ -1,26 +1,26 @@
 <?php
 /**
- * WPCleanAdmin Login Two Factor
+ * AdminKit Login Two Factor
  *
  * 承载双因素认证的逻辑（密钥生成、OTP、QR、校验与表单），从 Login 主类抽取。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-require_once __DIR__ . '/class-wpak-login-totp.php';
-require_once __DIR__ . '/class-wpak-login-two-factor-secret-tasks.php';
-require_once __DIR__ . '/class-wpak-login-two-factor-auth-tasks.php';
-require_once __DIR__ . '/class-wpak-login-two-factor-profile-tasks.php';
+require_once __DIR__ . '/class-admin-kit-login-totp.php';
+require_once __DIR__ . '/class-admin-kit-login-two-factor-secret-tasks.php';
+require_once __DIR__ . '/class-admin-kit-login-two-factor-auth-tasks.php';
+require_once __DIR__ . '/class-admin-kit-login-two-factor-profile-tasks.php';
 
 /**
  * 双因素认证类
@@ -60,7 +60,7 @@ class Login_TwoFactor {
             return;
         }
 
-        $settings = function_exists( '\wpak_get_settings' ) ? \wpak_get_settings() : array();
+        $settings = function_exists( '\admin_kit_get_settings' ) ? \admin_kit_get_settings() : array();
         if ( empty( $settings['security']['two_factor_auth'] ) ) {
             return;
         }

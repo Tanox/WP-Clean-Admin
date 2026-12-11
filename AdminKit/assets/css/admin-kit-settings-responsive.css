@@ -1,47 +1,47 @@
 /*
- * Admin Kit Chan — Settings Responsive / State Styles
+ * Admin Kit — Settings Responsive / State Styles
  *
  * 窄屏沿用核心表单堆叠规则，仅补充标签横滑与状态文案。
  *
- * @package WPAK
+ * @package Admin Kit
  * @version 2.0.1
  */
 
 @media screen and (max-width: 782px) {
-    .wpak-settings-wrap .wpak-tabs-nav {
+    .admin-kit-settings-wrap .admin-kit-tabs-nav {
         flex-wrap: nowrap;
         overflow-x: auto;
         scrollbar-width: thin;
     }
 
-    .wpak-settings-wrap .wpak-tab-button {
+    .admin-kit-settings-wrap .admin-kit-tab-button {
         flex: 0 0 auto;
     }
 
-    .wpak-settings-wrap .wpak-settings-submit {
+    .admin-kit-settings-wrap .admin-kit-settings-submit {
         flex-direction: column;
         align-items: stretch;
     }
 
-    .wpak-settings-wrap .wpak-settings-submit .button {
+    .admin-kit-settings-wrap .admin-kit-settings-submit .button {
         width: 100%;
     }
 
     /* 核心 forms.css 已在窄屏把 .form-table 行改为块级，这里只收紧左右内边距。 */
-    .wpak-settings-wrap .wpak-tab-content .form-table th,
-    .wpak-settings-wrap .wpak-tab-content .form-table td {
+    .admin-kit-settings-wrap .admin-kit-tab-content .form-table th,
+    .admin-kit-settings-wrap .admin-kit-tab-content .form-table td {
         padding-left: 0;
         padding-right: 0;
     }
 }
 
-.wpak-settings-wrap .wpak-saving,
-.wpak-settings-wrap .wpak-success {
-    color: var(--wpak-accent);
+.admin-kit-settings-wrap .admin-kit-saving,
+.admin-kit-settings-wrap .admin-kit-success {
+    color: var(--admin-kit-accent);
     font-weight: 600;
 }
 
-.wpak-settings-wrap .wpak-error {
+.admin-kit-settings-wrap .admin-kit-error {
     color: #b32d2e;
     font-weight: 600;
 }

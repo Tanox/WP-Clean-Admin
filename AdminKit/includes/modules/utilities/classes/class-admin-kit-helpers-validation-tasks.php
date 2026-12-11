@@ -1,17 +1,17 @@
 <?php
 /**
- * WPCleanAdmin Helpers Validation Tasks
+ * AdminKit Helpers Validation Tasks
  *
  * 承载能力校验、参数校验、AJAX nonce 校验与 AJAX/验证错误响应，从 Helpers 主类抽取。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version  2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.14
  */
 
-namespace WPCleanAdmin\Modules\Utilities\Classes;
+namespace AdminKit\Modules\Utilities\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -64,7 +64,7 @@ trait HelpersValidationTasks {
             if ( ! isset( $params[ $param_name ] ) || empty( $params[ $param_name ] ) ) {
                 $errors[ $param_name ] = sprintf(
                     /* translators: %s: request parameter name. */
-                    \__( 'The %s parameter is required.', 'admin-kit-chan' ),
+                    \__( 'The %s parameter is required.', 'admin-kit' ),
                     $param_name
                 );
             }
@@ -103,11 +103,11 @@ trait HelpersValidationTasks {
      * @param string $action Nonce action.
      * @return bool True if nonce is valid
      */
-    public function validate_ajax_nonce( $nonce, $action = 'wpak_ajax_nonce' ) {
+    public function validate_ajax_nonce( $nonce, $action = 'admin_kit_ajax_nonce' ) {
         if ( ! function_exists( '\wp_verify_nonce' ) || ! \wp_verify_nonce( $nonce, $action ) ) {
             $this->handle_ajax_error(
-                \__( 'Security verification failed. Please try again.', 'admin-kit-chan' ),
-                WPAK_Errors::ERROR_AUTH
+                \__( 'Security verification failed. Please try again.', 'admin-kit' ),
+                ADMIN_KIT_Errors::ERROR_AUTH
             );
             return false;
         }
@@ -125,7 +125,7 @@ trait HelpersValidationTasks {
      * @param array  $additional_data Additional data.
      * @return void Outputs JSON error response and exits
      */
-    public function handle_ajax_error( $message = '', $error_code = WPAK_Errors::ERROR_AJAX, $additional_data = array() ) {
+    public function handle_ajax_error( $message = '', $error_code = ADMIN_KIT_Errors::ERROR_AJAX, $additional_data = array() ) {
         $response = $this->create_error_response( $error_code, $message, $additional_data );
 
         if ( function_exists( '\wp_send_json' ) ) {
@@ -149,11 +149,11 @@ trait HelpersValidationTasks {
      */
     public function handle_validation_errors( $errors = array(), $message = '' ) {
         if ( empty( $message ) ) {
-            $message = \__( 'Validation failed. Please check your entries.', 'admin-kit-chan' );
+            $message = \__( 'Validation failed. Please check your entries.', 'admin-kit' );
         }
 
         return $this->create_error_response(
-            WPAK_Errors::ERROR_VALIDATION,
+            ADMIN_KIT_Errors::ERROR_VALIDATION,
             $message,
             array( 'validation_errors' => $errors )
         );

@@ -2,7 +2,7 @@
 
 > **适用基线**：2.0.1　|　**更新日期**：2026-12-11　|　**状态**：进行中（Wiki 首页初始化待 GitHub 网页端）
 
-本文记录 `sutchan/Admin-Kit-Chan` 仓库页面的搜索引擎优化（SEO）与生成式引擎优化（GEO）基线、实际改动、验收口径和可重复执行的检查方法。
+本文记录 `sutchan/Admin-Kit` 仓库页面的搜索引擎优化（SEO）与生成式引擎优化（GEO）基线、实际改动、验收口径和可重复执行的检查方法。
 > §2–§5、§8 中标注 2026-12-07 的观测值是当时的历史快照，不追溯改写；当前版本以根 `VERSION` 与 `CHANGELOG.md` 为准，开发规范以 [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) 为准。
 
 ## 1. 目标与边界
@@ -22,7 +22,7 @@
 | 仓库名称 | `WP-Clean-Admin`，已含核心品牌词 |
 | 仓库描述 | 仅中文体验型文案，缺少英文检索词与具体功能词 |
 | Topics | 9 个：`admin`、`cleanup`、`customization`、`dashboard`、`php`、`web`、`wordpress`、`wordpress-admin`、`wordpress-plugin` |
-| Homepage | `wpak.ewuse.com`；DNS 无法解析，`curl` 返回 `Could not resolve host` |
+| Homepage | `admin_kit.ewuse.com`；DNS 无法解析，`curl` 返回 `Could not resolve host` |
 | Wiki | 关闭（`has_wiki=false`） |
 | README.md | 约 5,668 字节；无目录、速览表、安装示例、FAQ、徽章与集中链接区 |
 | README.en.md | 约 5,601 字节；与中文结构基本镜像，但同样缺少结构化检索信息 |
@@ -36,10 +36,10 @@
 
 | 项目 | 当前状态 | 验证方式 |
 |------|----------|----------|
-| 仓库名称 | `Admin-Kit-Chan`（2026-12-10 由 `WP-Clean-Admin` 改名，旧地址由 GitHub 重定向） | GitHub API `name` |
+| 仓库名称 | `Admin-Kit`（2026-12-10 由 `WP-Clean-Admin` 改名，旧地址由 GitHub 重定向） | GitHub API `name` |
 | 仓库描述 | 中英双语，覆盖 WordPress、后台清理、菜单管理、性能、安全、XML-RPC/REST、诊断 | GitHub API `description` |
-| Topics | 20 个：`wordpress`、`wordpress-plugin`、`dashboard`、`php`、`wordpress-admin`、`diagnostics`、`menu-manager`、`admin-cleanup`、`admin-bar`、`admin-menu`、`admin-kit-chan`、`login-security`、`rest-api`、`site-health`、`two-factor-authentication`、`wp-admin`、`xml-rpc`、`database`、`performance`、`security` | GitHub API `/topics` |
-| Homepage | `https://github.com/sutchan/Admin-Kit-Chan#readme`，HTTP 可访问 | 检查脚本 `homepage_live` |
+| Topics | 20 个：`wordpress`、`wordpress-plugin`、`dashboard`、`php`、`wordpress-admin`、`diagnostics`、`menu-manager`、`admin-cleanup`、`admin-bar`、`admin-menu`、`admin-kit`、`login-security`、`rest-api`、`site-health`、`two-factor-authentication`、`wp-admin`、`xml-rpc`、`database`、`performance`、`security` | GitHub API `/topics` |
+| Homepage | `https://github.com/sutchan/Admin-Kit#readme`，HTTP 可访问 | 检查脚本 `homepage_live` |
 | Wiki | `has_wiki=true`；内容源 `docs/wiki/` 已就绪，首页需网页端初始化 | GitHub API + 本地文件 |
 | README.md | 16 个二级章节：目录、项目简介、项目速览、核心功能、安装、快速上手、使用示例、兼容性、FAQ、开发者文档、安全、链接、许可证、原型、更新日志、AI 摘要 | 本地统计 + 检查脚本 |
 | README.en.md | 与中文镜像对齐，同样包含 16 个二级章节 | 本地统计 |
@@ -51,16 +51,16 @@
 | Wiki 内容源 | `docs/wiki/` 提供 Home、Installation、Configuration、FAQ、Troubleshooting 与发布说明 | 本地文件 |
 | 社区健康文件 | 历史快照：2026-12-07 同步到 1.10.1；当前已同步到 2.0.0，`.github/SECURITY.md` 支持表为 1.11.x | `git diff` / `.github/` 文件头 |
 
-> **2026-12-11 复核**：README 重构后仍为 16 个二级章节（目录、项目简介、为什么选择 Admin Kit Chan、项目速览、核心功能、安装、快速上手、使用示例、升级与迁移、兼容性与边界、FAQ、开发者文档、安全与隐私、链接、许可证、AI 摘要）。本次修正登录能力入口归属（验证码与登录页定制在「登录」，失败锁定在「访问控制」，两步验证开关在「安全」），补充设置页签字段表、2.0.0 升级迁移说明与本地校验命令，并把单段 AI 摘要改为结构化事实块；`README_SECTIONS` 与 `README_KEYWORDS` 检查项全部保留。
+> **2026-12-11 复核**：README 重构后仍为 16 个二级章节（目录、项目简介、为什么选择 Admin Kit、项目速览、核心功能、安装、快速上手、使用示例、升级与迁移、兼容性与边界、FAQ、开发者文档、安全与隐私、链接、许可证、AI 摘要）。本次修正登录能力入口归属（验证码与登录页定制在「登录」，失败锁定在「访问控制」，两步验证开关在「安全」），补充设置页签字段表、2.0.0 升级迁移说明与本地校验命令，并把单段 AI 摘要改为结构化事实块；`README_SECTIONS` 与 `README_KEYWORDS` 检查项全部保留。
 
 ## 4. 仓库名称决策
 
-2026-12-10 前，仓库名称为 `WP-Clean-Admin`（旧插件 brand 的遗留），本方案当时选择不改名。插件更名为 Admin Kit Chan（slug `admin-kit-chan`）后，仓库名与品牌、slug、Composer 包名、CI 打包目录不一致的问题必须收口，因此执行了改名：
+2026-12-10 前，仓库名称为 `WP-Clean-Admin`（旧插件 brand 的遗留），本方案当时选择不改名。插件更名为 Admin Kit（slug `admin-kit`）后，仓库名与品牌、slug、Composer 包名、CI 打包目录不一致的问题必须收口，因此执行了改名：
 
-- 新名称 `Admin-Kit-Chan`：仓库页标题、Open Graph 标题、clone 地址与 Release 下载地址统一带品牌词；slug 层面（`admin-kit-chan`）由插件、文本域与文档承担检索词。
+- 新名称 `Admin-Kit`：仓库页标题、Open Graph 标题、clone 地址与 Release 下载地址统一带品牌词；slug 层面（`admin-kit`）由插件、文本域与文档承担检索词。
 - 旧地址 `https://github.com/sutchan/WP-Clean-Admin` 由 GitHub 自动重定向，历史链接（`CHANGELOG.md`、`docs/archive/`、`docs/releases/`）不追溯改写。
-- About 区同步更新：description 前置品牌名，Homepage 由已失效的 `wpak.appti.cn` 改为仓库 README 锚点 `https://github.com/sutchan/Admin-Kit-Chan#readme`。
-- Topics 增加 `admin-kit-chan`，受 GitHub 20 个上限限制移除低检索价值的 `gpl-2`（许可证已在 README、`composer.json` 与 `readme.txt` 中声明）。
+- About 区同步更新：description 前置品牌名，Homepage 由已失效的 `admin_kit.appti.cn` 改为仓库 README 锚点 `https://github.com/sutchan/Admin-Kit#readme`。
+- Topics 增加 `admin-kit`，受 GitHub 20 个上限限制移除低检索价值的 `gpl-2`（许可证已在 README、`composer.json` 与 `readme.txt` 中声明）。
 - 仓库可见性、协作设置与发布流程不变；本地 `origin` 已指向新地址。
 
 ## 5. 改动清单
@@ -74,18 +74,18 @@
 - `tools/repo_seo_check.py` + `tools/repo_seo_lib.py`：通过 GitHub REST API 检查仓库元数据、README 结构、社区文件、Release 说明与 GEO 文件。
 - `tools/version-sync-declarations.php`：把 `README.md` / `README.en.md` / `CITATION.cff` / `llms.txt` 的版本展示纳入版本一致性门禁。
 - `.github/CONTRIBUTING.md` / `.github/SECURITY.md` / `.github/SUPPORT.md`：刷新适用基线与支持版本表。
-- GitHub 远端：仓库名改为 `Admin-Kit-Chan`，description、topics、homepage、has_wiki 已通过 REST API 更新；Release body 已更新。
+- GitHub 远端：仓库名改为 `Admin-Kit`，description、topics、homepage、has_wiki 已通过 REST API 更新；Release body 已更新。
 - 仓库内引用：`README*`、`AGENTS.md`、`CITATION.cff`、`index.html`、`llms.txt`、`docs/wiki/*`、`docs/specs/*`、`.github/*`、插件头 `Plugin URI`、`readme.txt`、语言包 `Report-Msgid-Bugs-To` 与 `tools/repo_seo_*.py` 默认仓库名统一为新地址。
 
 ## 6. 面向生成式引擎的内容结构
 
 ### 6.1 稳定实体声明
 
-- 规范名称：Admin Kit Chan
+- 规范名称：Admin Kit
 - 中文显示名：后台优化
-- 别名：`admin-kit-chan`、Admin Kit Chan WordPress plugin、WordPress 后台清理插件
+- 别名：`admin-kit`、Admin Kit WordPress plugin、WordPress 后台清理插件
 - 实体类型：WordPress admin cleanup and optimization plugin
-- 仓库：`https://github.com/sutchan/Admin-Kit-Chan`
+- 仓库：`https://github.com/sutchan/Admin-Kit`
 - 版本：2.0.0
 - 许可证：GPL-2.0-or-later
 - 运行环境：WordPress 5.0+、PHP 7.4+、MySQL 5.6+
@@ -94,7 +94,7 @@
 
 | 问题 | 期望被抽取的答案 |
 |------|------------------|
-| Admin Kit Chan 是什么？ | 开源的 WordPress 后台清理、菜单管理、性能优化、安全加固与站点诊断插件 |
+| Admin Kit 是什么？ | 开源的 WordPress 后台清理、菜单管理、性能优化、安全加固与站点诊断插件 |
 | 能做什么？ | 菜单拖拽排序与显示隐藏、后台清理、Emoji/oEmbed/Heartbeat 选项、XML-RPC/REST 限制、验证码/2FA、诊断与仪表盘概览 |
 | 怎么安装？ | 下载 Release ZIP → 插件后台上传 → 启用 → 设置 > Clean Admin |
 | 是否收集数据？ | 不收集遥测；诊断与日志在本地生成 |
@@ -108,7 +108,7 @@
 - `CITATION.cff`：标准软件引用元数据，GitHub 可直接展示“Cite this repository”。
 - `README.md` 的“项目速览”“核心功能”“兼容性与边界”“常见问题”“给搜索引擎与 AI 的简短摘要”。
 - `docs/wiki/`：面向最终用户的短页面，避免把 AI 引用引向过长的过程文档。
-- `docs/openapi.yaml`：HTTP 契约的机器可读来源；插件无自定义 `wpak/v1` REST 路由，AI 不得虚构接口。
+- `docs/openapi.yaml`：HTTP 契约的机器可读来源；插件无自定义 `admin_kit/v1` REST 路由，AI 不得虚构接口。
 
 ### 6.4 供外部文档站复用的 JSON-LD 示例
 
@@ -118,12 +118,12 @@ GitHub 会剥离 README 中的 `<script>`，因此不在 README 内联 JSON-LD�
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "Admin Kit Chan",
+  "name": "Admin Kit",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "WordPress 5.0+, PHP 7.4+",
   "softwareVersion": "2.0.0",
   "license": "https://spdx.org/licenses/GPL-2.0-or-later.html",
-  "url": "https://github.com/sutchan/Admin-Kit-Chan",
+  "url": "https://github.com/sutchan/Admin-Kit",
   "description": "WordPress admin cleanup, menu management, performance, security hardening and diagnostics plugin."
 }
 ```
@@ -133,7 +133,7 @@ GitHub 会剥离 README 中的 `<script>`，因此不在 README 内联 JSON-LD�
 ### 7.1 远端检查（推送后）
 
 ```bash
-python tools/repo_seo_check.py --owner sutchan --repo Admin-Kit-Chan \
+python tools/repo_seo_check.py --owner sutchan --repo Admin-Kit \
   --output docs/seo-after-20261207.json
 ```
 
@@ -159,22 +159,22 @@ python tools/repo_seo_check.py --owner sutchan --repo Admin-Kit-Chan \
 
 - GitHub Insights → Traffic：对比优化前 14 天与优化后 14/30 天的 Views、Unique visitors、Clones、Referring sites、Popular content。
 - 生成式引擎抽样问题：
-  - “What is Admin Kit Chan?”
-  - “Admin Kit Chan 是什么？能做什么？”
+  - “What is Admin Kit?”
+  - “Admin Kit 是什么？能做什么？”
   - “Which WordPress plugin can reorder and hide admin menus?”
-  - “Admin Kit Chan 支持数据库备份吗？”
+  - “Admin Kit 支持数据库备份吗？”
 - 验收标准：不得把项目描述成数据库备份工具；不得声称支持多站点网络；不得遗漏 GPL-2.0-or-later。
 
 ### 7.4 社交预览验证
 
-GitHub 没有公开 social preview 上传 API。需打开 `https://github.com/sutchan/Admin-Kit-Chan/settings`，在 Social preview 中上传 `assets/social-preview.jpg`。上传后已通过仓库页面 `og:image` 校验：返回 1280×640、148,992 字节，SHA256 与本地 `assets/social-preview.jpg` 一致。可用 Slack / X / LinkedIn 分享预览或第三方 OG 调试器复核；平台可能缓存旧图，需等待刷新或手动 Scrape Again。
+GitHub 没有公开 social preview 上传 API。需打开 `https://github.com/sutchan/Admin-Kit/settings`，在 Social preview 中上传 `assets/social-preview.jpg`。上传后已通过仓库页面 `og:image` 校验：返回 1280×640、148,992 字节，SHA256 与本地 `assets/social-preview.jpg` 一致。可用 Slack / X / LinkedIn 分享预览或第三方 OG 调试器复核；平台可能缓存旧图，需等待刷新或手动 Scrape Again。
 
 ## 8. 效果评估口径
 
 | 指标 | 优化前 | 当前实测 | 目标 |
 |------|--------|----------|------|
-| 仓库名称 | `WP-Clean-Admin`（旧品牌） | `Admin-Kit-Chan` | 与插件品牌一致、可被检索 |
-| Homepage | `wpak.appti.cn`（DNS 已失效） | 仓库 README 锚点，HTTP 可访问 | 可访问、无失效域名 |
+| 仓库名称 | `WP-Clean-Admin`（旧品牌） | `Admin-Kit` | 与插件品牌一致、可被检索 |
+| Homepage | `admin_kit.appti.cn`（DNS 已失效） | 仓库 README 锚点，HTTP 可访问 | 可访问、无失效域名 |
 | About 描述 | 中文旧文案，无英文功能词 | 中英双语，含核心功能词 | 无乱码、含核心功能词 |
 | Topics | 9 | 20 | ≥ 12 且覆盖核心能力 |
 | README.md 结构 | 无目录/速览/FAQ/链接区 | 16 个二级章节，含速览/FAQ/链接/AI 摘要 | 含目录、速览、安装、FAQ、链接、AI 摘要 |
@@ -205,6 +205,6 @@ GitHub 没有公开 social preview 上传 API。需打开 `https://github.com/su
 | `README.md` | 1.10.1 | 重构用户入口与结构化事实 |
 | `README.en.md` | 1.10.1 | 英文镜像同步 |
 | `docs/SEO-GEO.md` | 1.10.7 | 复核当前版本基线、中文显示名与社区规范入口；1.10.1 行为历史快照 |
-| `docs/SEO-GEO.md` | 1.11.2 | 同步 Admin Kit Chan / admin-kit-chan 与 1.11.2 验证基线；1.10.7 及更早为历史快照 |
-| `docs/SEO-GEO.md` | 1.11.2 | 记录 GitHub 仓库改名 `Admin-Kit-Chan`、About/Homepage/Topics 更新与仓库内链接同步 |
+| `docs/SEO-GEO.md` | 1.11.2 | 同步 Admin Kit / admin-kit 与 1.11.2 验证基线；1.10.7 及更早为历史快照 |
+| `docs/SEO-GEO.md` | 1.11.2 | 记录 GitHub 仓库改名 `Admin-Kit`、About/Homepage/Topics 更新与仓库内链接同步 |
 | `README.md` / `README.en.md` | 2.0.0 | 2026-12-11 重构为「问题 → 能力 → 验证」结构：新增「为什么选择」、设置页签字段表、升级与迁移、可复制的本地校验命令与结构化 AI 事实块；修正登录能力入口归属 |

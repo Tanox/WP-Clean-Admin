@@ -1,18 +1,18 @@
 <?php
 /**
- * WPCleanAdmin Menu Customizer Structure Tasks
+ * AdminKit Menu Customizer Structure Tasks
  *
- * 后台菜单结构快照与构建；排序逻辑见 `class-wpak-menu-customizer-structure-sort-tasks.php`。
+ * 后台菜单结构快照与构建；排序逻辑见 `class-admin-kit-menu-customizer-structure-sort-tasks.php`。
  * 主类 `Menu_Customizer_Render` 通过 `use MenuCustomizerStructureTasks;` 组合。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.10.0
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

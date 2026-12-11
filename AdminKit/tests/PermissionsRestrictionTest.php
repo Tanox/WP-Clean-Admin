@@ -4,16 +4,16 @@
  *
  * 覆盖：restrict_specific_pages 字段声明、默认值、受限页面列表归一化。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.9.19
  */
 
-namespace WPCleanAdmin\Tests;
+namespace AdminKit\Tests;
 
 use PHPUnit\Framework\TestCase;
-use WPCleanAdmin\Modules\Admin\Classes\Permissions;
-use WPCleanAdmin\Modules\Admin\Classes\Permissions_Restrict;
-use WPCleanAdmin\Modules\Admin\Settings\Settings_Field_Definitions;
+use AdminKit\Modules\Admin\Classes\Permissions;
+use AdminKit\Modules\Admin\Classes\Permissions_Restrict;
+use AdminKit\Modules\Admin\Settings\Settings_Field_Definitions;
 
 require_once __DIR__ . '/bootstrap.php';
 
@@ -28,10 +28,10 @@ class PermissionsRestrictionTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpak_test_options'] = array();
-        $GLOBALS['wpak_test_actions'] = array();
-        $GLOBALS['wpak_test_filters'] = array();
-        wpak_flush_settings_cache();
+        $GLOBALS['admin_kit_test_options'] = array();
+        $GLOBALS['admin_kit_test_actions'] = array();
+        $GLOBALS['admin_kit_test_filters'] = array();
+        admin_kit_flush_settings_cache();
     }
 
     /**
@@ -40,10 +40,10 @@ class PermissionsRestrictionTest extends TestCase {
      * @return void
      */
     protected function tearDown(): void {
-        $GLOBALS['wpak_test_options'] = array();
-        $GLOBALS['wpak_test_actions'] = array();
-        $GLOBALS['wpak_test_filters'] = array();
-        wpak_flush_settings_cache();
+        $GLOBALS['admin_kit_test_options'] = array();
+        $GLOBALS['admin_kit_test_actions'] = array();
+        $GLOBALS['admin_kit_test_filters'] = array();
+        admin_kit_flush_settings_cache();
     }
 
     /**
@@ -65,7 +65,7 @@ class PermissionsRestrictionTest extends TestCase {
      * @return void
      */
     public function test_restrict_specific_pages_defaults_are_registered(): void {
-        $defaults = wpak_default_settings();
+        $defaults = admin_kit_default_settings();
 
         $this->assertArrayHasKey( 'restrict_specific_pages', $defaults['permissions'] );
         $this->assertArrayHasKey( 'restricted_pages', $defaults['permissions'] );

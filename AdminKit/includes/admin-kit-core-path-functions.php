@@ -1,10 +1,10 @@
 <?php
 /**
- * WPCleanAdmin Core Path Functions
+ * AdminKit Core Path Functions
  *
- * 承载插件路径、URL 与模板加载工具，从 wpak-core-functions.php 按职责抽取。
+ * 承载插件路径、URL 与模板加载工具，从 admin-kit-core-functions.php 按职责抽取。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
@@ -24,8 +24,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param string $path Path relative to plugin directory.
  * @return string Full plugin URL
  */
-function wpak_get_plugin_url( $path = '' ) {
-    $base_url = defined( 'WPAK_PLUGIN_URL' ) ? (string) WPAK_PLUGIN_URL : '';
+function admin_kit_get_plugin_url( $path = '' ) {
+    $base_url = defined( 'ADMIN_KIT_PLUGIN_URL' ) ? (string) ADMIN_KIT_PLUGIN_URL : '';
 
     if ( '' === $base_url && function_exists( '\plugin_dir_url' ) ) {
         $base_url = (string) \plugin_dir_url( dirname( __DIR__ ) . '/' );
@@ -45,8 +45,8 @@ function wpak_get_plugin_url( $path = '' ) {
  * @param string $path Path relative to plugin directory.
  * @return string Full plugin directory path
  */
-function wpak_get_plugin_dir( $path = '' ) {
-    $base_dir = defined( 'WPAK_PLUGIN_DIR' ) ? WPAK_PLUGIN_DIR : dirname( __DIR__ ) . '/';
+function admin_kit_get_plugin_dir( $path = '' ) {
+    $base_dir = defined( 'ADMIN_KIT_PLUGIN_DIR' ) ? ADMIN_KIT_PLUGIN_DIR : dirname( __DIR__ ) . '/';
     $dir      = rtrim( $base_dir, '/' );
     return $dir . '/' . ltrim( $path, '/' );
 }
@@ -57,8 +57,8 @@ function wpak_get_plugin_dir( $path = '' ) {
  * @param string $asset_path Asset path relative to assets directory.
  * @return string Full asset URL
  */
-function wpak_get_asset_url( $asset_path = '' ) {
-    return wpak_get_plugin_url( '/assets/' . ltrim( $asset_path, '/' ) );
+function admin_kit_get_asset_url( $asset_path = '' ) {
+    return admin_kit_get_plugin_url( '/assets/' . ltrim( $asset_path, '/' ) );
 }
 
 /**
@@ -67,8 +67,8 @@ function wpak_get_asset_url( $asset_path = '' ) {
  * @param string $template_name Template name.
  * @return string Full template path
  */
-function wpak_get_template_path( $template_name ) {
-    return wpak_get_plugin_dir( '/includes/templates/' . $template_name );
+function admin_kit_get_template_path( $template_name ) {
+    return admin_kit_get_plugin_dir( '/includes/templates/' . $template_name );
 }
 
 /**
@@ -78,8 +78,8 @@ function wpak_get_template_path( $template_name ) {
  * @param array  $args Arguments to pass to template.
  * @return void
  */
-function wpak_load_template( $template_name, $args = array() ) {
-    $template_path = wpak_get_template_path( $template_name );
+function admin_kit_load_template( $template_name, $args = array() ) {
+    $template_path = admin_kit_get_template_path( $template_name );
 
     if ( file_exists( $template_path ) ) {
         // EXTR_SKIP 避免覆盖已存在的变量（如 $template_name、$template_path），

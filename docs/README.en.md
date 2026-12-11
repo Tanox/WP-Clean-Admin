@@ -52,7 +52,7 @@
 
 | Directory | Contents | Rules |
 |-----------|----------|-------|
-| [`specs/`](specs/) | Feature specs (formerly `openspec/specs/`, 2.0.0 baseline) | Spec baseline; current implementation lives in `AdminKitChan/includes/modules/` |
+| [`specs/`](specs/) | Feature specs (formerly `openspec/specs/`, 2.0.0 baseline) | Spec baseline; current implementation lives in `AdminKit/includes/modules/` |
 | [`changes/`](changes/) | Change proposals (formerly `openspec/changes/`) | Proposal records; move to `archive/` when complete |
 | [`docs/archive/`](archive/) | Archived specs and old proposals (formerly `openspec/archive/`) | **Read-only history** — not current facts |
 | [`project.md`](project.md) / [`spec-config.yaml`](spec-config.yaml) / [`spec-changelog.md`](spec-changelog.md) | Former OpenSpec project context, tool config and spec changelog | Historical snapshot/config; spec changelog no longer maintained |
@@ -76,10 +76,10 @@
 
 1. **Headings**: ATX (`#`), continuously numbered sections, **no duplicate numbering within one document**; `##` is a top-level section, `###` a subsection.
 2. **Language**: Simplified Chinese is primary. English documents use the `<original-name>.en.md` naming convention (e.g. `user-guide.en.md`) and mirror the Chinese original section by section. Technical identifiers (class names, function names, paths, commands) use inline code backticks.
-3. **Path references**: use repository-root-relative paths written as `` `AdminKitChan/includes/autoload.php:46` `` (path:line). Never reference paths that no longer exist.
+3. **Path references**: use repository-root-relative paths written as `` `AdminKit/includes/autoload.php:46` `` (path:line). Never reference paths that no longer exist.
 4. **Tables**: used for lists, mappings and status comparisons; headers and separator rows must be complete; status values are standardized to `待办` / `进行中` / `已完成` / `阻塞` (todo / in progress / done / blocked).
 5. **Task lists**: use `- [ ]` / `- [x]`; `docs/tasks.md` holds unfinished items only. Completed items and historical progress logs move to `docs/tasks-done.md`; the main list must not retain a historical progress-log section.
-6. **Code blocks**: must declare a language (`php`, `bash`, `json`, `text`); commands run at the repository root by default, and must state `cd AdminKitChan` explicitly when they need to run inside `AdminKitChan/`.
+6. **Code blocks**: must declare a language (`php`, `bash`, `json`, `text`); commands run at the repository root by default, and must state `cd AdminKit` explicitly when they need to run inside `AdminKit/`.
 7. **OPENSPEC markers are retired**: the former `openspec/` directory has been merged into `docs/`; all documents follow this format section and **must not** use `<!-- OPENSPEC:START -->` / `<!-- OPENSPEC:END -->`.
 8. **File naming**: dated snapshots use `name_YYYYMMDD.md`; stable documents use fixed names. Historical files keep their original names and are never renamed.
 9. **Encoding**: UTF-8 without BOM, LF line endings, trailing newline preserved.
@@ -89,7 +89,7 @@
 ## 3. Version and Status Labels (Mandatory)
 
 - Every document header uses a blockquote (`>`) carrying `适用基线` (applicable baseline — the current plugin version), `更新日期` (last updated) and, where relevant, `状态` (authoritative / historical snapshot / in progress).
-- The version must match the root `VERSION` (the plugin header `Version:` and `WPAK_VERSION` are derived declarations); **never hard-code an outdated version** in a document as "the current version".
+- The version must match the root `VERSION` (the plugin header `Version:` and `ADMIN_KIT_VERSION` are derived declarations); **never hard-code an outdated version** in a document as "the current version".
 - When a historical document mentions an older version (e.g. 1.8.3), it must also be labeled "historical baseline snapshot, does not reflect the current state" and marked as a historical snapshot in the §1 index.
 - When referring to a specific commit, use the short hash (e.g. `5fd486d`); version history belongs in `CHANGELOG.md` only — other documents link to it instead of copying it.
 - Standard status vocabulary: authoritative, quick reference, user documentation, assistant instructions, historical snapshot, in progress, todo, done, blocked, read-only.
@@ -106,8 +106,8 @@ The complete glossary lives in `.github/CONTRIBUTING.md` §10. Summary (left col
 | Archive layer (or `archive/`) | "legacy class files (backward compatible)", "traditional layer" |
 | Task trait / composed trait | "sub-modules", "trait inside trait" |
 | Governance split | the generic term "refactoring" |
-| Bootstrap main file | "Core class" (when referring to `admin-kit-chan.php`) |
-| Version source (root `VERSION`; derived: plugin header `Version:` + `WPAK_VERSION`) | each file maintaining its own version number |
+| Bootstrap main file | "Core class" (when referring to `admin-kit.php`) |
+| Version source (root `VERSION`; derived: plugin header `Version:` + `ADMIN_KIT_VERSION`) | each file maintaining its own version number |
 
 ---
 
@@ -117,8 +117,8 @@ After changing code, check whether documentation needs syncing using the table b
 
 | Change type | Documents that must be updated |
 |-------------|------------------------------|
-| Version bump | Edit only the root `VERSION`, then run `php tools/version-sync.php --write`; derived plugin header / `WPAK_VERSION`, `readme.txt`, `README.md`/`README.en.md`, language file headers, `@version` and governance-document baselines are synced automatically. Add a version section to `CHANGELOG.md` manually. Documentation-only changes do not bump the version. See [`版本管理规范.md`](版本管理规范.md) |
-| Directory layout change | `.github/CONTRIBUTING.md` §2, `DEVELOPMENT.md`, `AGENTS.md` §2, this file §1, `AdminKitChan/includes/modules/README.md` |
+| Version bump | Edit only the root `VERSION`, then run `php tools/version-sync.php --write`; derived plugin header / `ADMIN_KIT_VERSION`, `readme.txt`, `README.md`/`README.en.md`, language file headers, `@version` and governance-document baselines are synced automatically. Add a version section to `CHANGELOG.md` manually. Documentation-only changes do not bump the version. See [`版本管理规范.md`](版本管理规范.md) |
+| Directory layout change | `.github/CONTRIBUTING.md` §2, `DEVELOPMENT.md`, `AGENTS.md` §2, this file §1, `AdminKit/includes/modules/README.md` |
 | New or changed public API | `CHANGELOG.md`, the matching `docs/specs/<feature>/spec.md` |
 | Completed governance split | `docs/tasks.md` (move out) → `docs/tasks-done.md` (archive). Completed tasks and historical progress logs follow the same path; update `CHANGELOG.md` |
 | CI / branching policy change | `.github/workflows/ci.yml`, `.github/CONTRIBUTING.md` §6/§7, `docs/tasks.md` |
@@ -171,7 +171,7 @@ After changing code, check whether documentation needs syncing using the table b
 | `AGENTS.md` | Two `## 3.` headings, §5.2 claiming every document needs OPENSPEC markers, §7 module table listing archived legacy class names | Corrected |
 | `.github/PULL_REQUEST_TEMPLATE.md` | Referenced `CONTRIBUTING.md`, which did not exist at the time | File created; the latest commit moved the standard to `.github/CONTRIBUTING.md` and deleted the root copy, and the template reference was synced |
 | `README.md` / `README.en.md` / `SECURITY.md` / former `openspec/AGENTS.md` (removed, content merged into §6) | Inconsistent historical version labels (1.9.13 / 1.9.10 / 1.8.x / 1.8.5) | Unified to 1.9.14 on 2026-11-07, then kept in sync with each release (current baseline 2.0.0) |
-| `AdminKitChan/includes/modules/README.md` | Described non-existent `frontend/`, `admin/ajax/` and `Core::init_modules()` | Rewritten against the actual directories |
+| `AdminKit/includes/modules/README.md` | Described non-existent `frontend/`, `admin/ajax/` and `Core::init_modules()` | Rewritten against the actual directories |
 | `.github/workflows/ci.yml` | Triggered on a non-existent `develop` branch | Aligned to `main` + PRs |
 | `docs/设计规范_20260808.md`, `docs/审计报告_20260808.md` | Based on the 1.8.3 baseline, describing an obsolete prototype layout | Deleted on 2026-11-25 (content had become invalid and no longer matched the current code); this index no longer references them |
 
@@ -183,7 +183,7 @@ After changing code, check whether documentation needs syncing using the table b
 |------------------|---------------------------|------|------------|---------|
 | 1.6 | 2.0.0 | 2026-12-11 | Tanox | Clarified that `tasks-done.md` archives both completed tasks and historical progress logs, and that the main list must not retain a historical progress-log section (documentation-only, no version bump) |
 | 1.5 | 2.0.0 | 2026-12-10 | Tanox | `插件提交规范.md`（Plugin Submission Guidelines）raised to 1.5: restored the inline ignores for the migration-layer `rename()` and the `wpca_update_settings` compatibility bridge, bringing the packaged plugin back to 0 ERROR / 0 WARNING; `Tested up to` raised to 7.2 after testing; documentation-only, no version bump |
-| 1.4 | 1.11.2 | 2026-12-10 | Tanox | Synced to the 2.0.0 baseline (Admin Kit Chan / admin-kit-chan, 108/431, 147/0, 151/0, Plugin Check 0 findings); documentation-only, no version bump |
+| 1.4 | 1.11.2 | 2026-12-10 | Tanox | Synced to the 2.0.0 baseline (Admin Kit / admin-kit, 108/431, 147/0, 151/0, Plugin Check 0 findings); documentation-only, no version bump |
 | 1.3 | 1.10.7 | 2026-12-09 | Tanox | Authoritative standard changed to `.github/CONTRIBUTING.md` (root copy deleted); de-duplicated the document map, registered all 8 English mirrors and the version/temporary-file spec rows, and synced the 1.10.7 verification baseline (documentation-only, no version bump) |
 | 1.2 | 1.10.6 | 2026-12-09 | Tanox | Merged the former `openspec/` into `docs/specs`, `docs/changes` and `docs/archive`, retired OPENSPEC markers, and added §6 Spec and Proposal Flow |
 | 1.1 | 1.9.19 | 2026-12-06 | Tanox | Version labels and sync rules now derive from the root `VERSION`; document index records the version management specification |

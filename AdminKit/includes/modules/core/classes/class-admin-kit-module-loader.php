@@ -1,17 +1,17 @@
 <?php
 /**
- * WPCleanAdmin Module Loader
+ * AdminKit Module Loader
  *
  * 承载各模块的加载顺序与实例化逻辑，从 Core 主类抽取。
  *
- * @package WPCleanAdmin\Modules\Core\Classes
+ * @package AdminKit\Modules\Core\Classes
  * @version  2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Core\Classes;
+namespace AdminKit\Modules\Core\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -37,7 +37,7 @@ class Module_Loader {
             // 捕获 Throwable 而非 Exception，以同时处理 PHP 7+ 的 Error（如类型错误、未定义方法）
             if ( function_exists( 'error_log' ) ) {
                 // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- 模块初始化失败必须留痕，此时插件日志器可能尚未就绪
-                \error_log( 'WPAK Module Init Error (' . $class_name . '): ' . $e->getMessage() );
+                \error_log( 'Admin Kit Module Init Error (' . $class_name . '): ' . $e->getMessage() );
             }
         }
     }
@@ -49,10 +49,10 @@ class Module_Loader {
      */
     public function load_modular_modules(): void {
         // Load admin settings module
-        $this->safe_init( 'WPCleanAdmin\\Modules\\Admin\\Settings\\Settings' );
+        $this->safe_init( 'AdminKit\\Modules\\Admin\\Settings\\Settings' );
 
         // Load core modules
-        $this->safe_init( 'WPCleanAdmin\\Modules\\Core\\Classes\\Error_Handler' );
+        $this->safe_init( 'AdminKit\\Modules\\Core\\Classes\\Error_Handler' );
 
         // Load admin modules
         $admin_modules = array(
@@ -64,7 +64,7 @@ class Module_Loader {
             'Login',
         );
         foreach ( $admin_modules as $module ) {
-            $this->safe_init( 'WPCleanAdmin\\Modules\\Admin\\Classes\\' . $module );
+            $this->safe_init( 'AdminKit\\Modules\\Admin\\Classes\\' . $module );
         }
 
         // Load utility modules
@@ -75,7 +75,7 @@ class Module_Loader {
             'Resources',
         );
         foreach ( $utility_modules as $module ) {
-            $this->safe_init( 'WPCleanAdmin\\Modules\\Utilities\\Classes\\' . $module );
+            $this->safe_init( 'AdminKit\\Modules\\Utilities\\Classes\\' . $module );
         }
     }
 }

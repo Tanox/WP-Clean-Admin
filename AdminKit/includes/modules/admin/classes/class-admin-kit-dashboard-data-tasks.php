@@ -1,18 +1,18 @@
 <?php
 /**
- * WPCleanAdmin Dashboard Data Tasks
+ * AdminKit Dashboard Data Tasks
  *
  * 仪表盘数据委托与快捷操作执行，公开 API 不变。
  * 主类 `Dashboard` 通过 `use DashboardDataTasks;` 组合。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

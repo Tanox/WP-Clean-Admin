@@ -4,7 +4,7 @@
  *
  * 仅提供迁移函数所需的 prepare / esc_like / get_col / get_var / query 行为。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.0
  * @author Tanox
  */

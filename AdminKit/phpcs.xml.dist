@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<ruleset name="WPCleanAdmin">
-    <description>WPCleanAdmin coding standards (WordPress + PSR-4 hybrid)</description>
+<ruleset name="AdminKit">
+    <description>AdminKit coding standards (WordPress + PSR-4 hybrid)</description>
 
     <file>includes</file>
     <file>tests</file>
@@ -8,7 +8,7 @@
         引导主文件与卸载脚本此前不在扫描范围内，导致其格式与 SQL 拼写问题
         长期未被 PHPCS 门禁发现；此处显式纳入，使「PHPCS 0 违规」覆盖整个插件。
     -->
-    <file>admin-kit-chan.php</file>
+    <file>admin-kit.php</file>
     <file>uninstall.php</file>
     <exclude-pattern>*/vendor/*</exclude-pattern>
 
@@ -53,7 +53,7 @@
         -->
         <exclude name="Generic.CodeAnalysis.UnusedFunctionParameter"/>
         <!--
-            文本域统一使用 WPAK_TEXT_DOMAIN 常量，WPCS 无法静态解析常量值。
+            文本域统一使用 ADMIN_KIT_TEXT_DOMAIN 常量，WPCS 无法静态解析常量值。
         -->
         <exclude name="WordPress.WP.I18n.NonSingularStringLiteralDomain"/>
         <!--

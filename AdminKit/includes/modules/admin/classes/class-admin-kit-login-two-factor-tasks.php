@@ -1,18 +1,18 @@
 <?php
 /**
- * WPCleanAdmin Login Two-Factor Tasks
+ * AdminKit Login Two-Factor Tasks
  *
  * 双因素认证相关委托方法（转发至 `Login_TwoFactor`），公开 API 不变。
  * 主类 `Login` 通过 `use LoginTwoFactorTasks;` 组合。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

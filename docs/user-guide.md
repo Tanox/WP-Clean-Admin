@@ -1,7 +1,7 @@
-# Admin Kit Chan 用户操作指南
+# Admin Kit 用户操作指南
 
 > **适用基线**：2.0.1　|　**更新日期**：2026-12-10　|　**状态**：用户文档
-> 中文显示名为「后台优化」，英文品牌为 Admin Kit Chan；设置入口为 **设置 > Clean Admin / 后台优化**。本文面向站点管理员与编辑用户。安装部署见 [`安装部署指南.md`](安装部署指南.md)；常见问题见 [`FAQ与故障排除.md`](FAQ与故障排除.md)；功能背景见 [`功能模块说明.md`](功能模块说明.md)。
+> 中文显示名为「后台优化」，英文品牌为 Admin Kit；设置入口为 **设置 > Clean Admin / 后台优化**。本文面向站点管理员与编辑用户。安装部署见 [`安装部署指南.md`](安装部署指南.md)；常见问题见 [`FAQ与故障排除.md`](FAQ与故障排除.md)；功能背景见 [`功能模块说明.md`](功能模块说明.md)。
 
 ## 目录
 
@@ -25,8 +25,8 @@
 
 | 角色 | 可访问范围 | 关键能力 | 依据 |
 |------|------------|----------|------|
-| 管理员（Administrator） | 设置页、菜单定制、权限/角色、诊断、只读数据库统计 | `manage_options`；所有写操作要求此能力 | `modules/admin/classes/class-wpak-menu-customizer-ajax-tasks.php`、`includes/ajax/settings-ajax.php` |
-| 编辑（Editor） | 仅其默认 WordPress 能力；插件不额外授权 | 受 `Permissions::filter_user_capabilities()` 影响 | `modules/admin/classes/class-wpak-permissions.php` |
+| 管理员（Administrator） | 设置页、菜单定制、权限/角色、诊断、只读数据库统计 | `manage_options`；所有写操作要求此能力 | `modules/admin/classes/class-admin-kit-menu-customizer-ajax-tasks.php`、`includes/ajax/settings-ajax.php` |
+| 编辑（Editor） | 仅其默认 WordPress 能力；插件不额外授权 | 受 `Permissions::filter_user_capabilities()` 影响 | `modules/admin/classes/class-admin-kit-permissions.php` |
 | 作者 / 投稿者 / 订阅者 | 默认 WordPress 能力 | 不提供插件设置入口 | `UserRolesDataCapabilitiesTasks::get_default_role_capabilities()` |
 | 自定义角色 | 由管理员在角色管理中创建 | 能力可增删改、可重置为内置默认值 | `UserRolesCapabilitiesTasks` |
 
@@ -39,7 +39,7 @@
 3. 七个设置 Tab（`general`/`cleanup`/`performance`/`access`/`security`/`login`/`diagnostics`）合计 **33 个设置字段**；`menu` Tab 为独立渲染的菜单管理界面，不属于 settings section，也不计入这 33 个字段。
 4. 保持默认开关，逐项启用功能并在前台/后台验证效果。
 5. 需要 2FA 时：先用测试账号完成 TOTP 绑定，再对其他账号启用强制策略。
-6. 亚洲语言环境（如中文）建议使用 `admin-kit-chan-zh_CN.mo` 翻译文件（已随包提供）。
+6. 亚洲语言环境（如中文）建议使用 `admin-kit-zh_CN.mo` 翻译文件（已随包提供）。
 
 ## 3. 操作流程图
 
@@ -70,13 +70,13 @@ sequenceDiagram
     participant U as 管理员
     participant P as 设置页/定制器
     participant A as admin-ajax.php
-    participant O as wpak_menu_customizer_settings
+    participant O as admin_kit_menu_customizer_settings
     U->>P: 打开菜单定制器
-    P->>A: action=wpak_save_menu_customizer + _wpnonce + settings
-    A->>A: 校验 nonce action=wpak_ajax_nonce 与 manage_options
+    P->>A: action=admin_kit_save_menu_customizer + _wpnonce + settings
+    A->>A: 校验 nonce action=admin_kit_ajax_nonce 与 manage_options
     A->>O: 递归消毒后保存
     O-->>U: success=true
-    Note over U,O: wpak_menu_customizer_settings 为唯一数据源，保存后立即生效
+    Note over U,O: admin_kit_menu_customizer_settings 为唯一数据源，保存后立即生效
 ```
 
 ### 3.3 管理员启用 TOTP 双因素流程
@@ -88,7 +88,7 @@ sequenceDiagram
     participant T as Login_TwoFactor
     U->>L: 输入账号密码
     L->>T: wp_authenticate_user 钩子
-    T->>U: 渲染 2FA 表单（wpak_nonce）
+    T->>U: 渲染 2FA 表单（admin_kit_nonce）
     U->>T: 提交 TOTP 验证码
     T->>T: Login_TOTP::verify()
     T-->>L: 成功 → 登录；失败 → WP_Error
@@ -99,7 +99,7 @@ sequenceDiagram
 | 选项卡 | 操作步骤 | 关键配置项 | 生效范围 |
 |--------|----------|------------|----------|
 | General（常规） | 选择日志级别 → 保存 | `general.log_level` | 插件错误日志 |
-| Menu（菜单） | 拖拽或 ↑/↓ 调整后台顶级菜单顺序 → 展开子菜单后用 ↑/↓ 在组内调整二级菜单顺序 → 勾选/取消各菜单与子菜单的「显示」→ 点击「保存菜单设置」 | `wpak_menu_customizer_settings.menu_order` / `submenu_order.*` / `menu_items.*.hidden` / `submenu_items.*.*.hidden` | 后台左侧菜单；即时生效；独立渲染 |
+| Menu（菜单） | 拖拽或 ↑/↓ 调整后台顶级菜单顺序 → 展开子菜单后用 ↑/↓ 在组内调整二级菜单顺序 → 勾选/取消各菜单与子菜单的「显示」→ 点击「保存菜单设置」 | `admin_kit_menu_customizer_settings.menu_order` / `submenu_order.*` / `menu_items.*.hidden` / `submenu_items.*.*.hidden` | 后台左侧菜单；即时生效；独立渲染 |
 | Cleanup（清理） | 勾选后台清理项 → 保存 | `general.clean_admin_bar` / `clean_dashboard` / `remove_wp_logo` / `resources.remove_admin_toolbar` | 后台界面与前台工具栏 |
 | Performance（性能） | 逐项启用 emoji/oEmbed/心跳 → 设置缓存开关与 TTL → 保存 | `resources.disable_emojis` / `disable_embed` / `disable_heartbeat`；`performance.cache_enabled` / `cache_expiration`（60–86400 秒，默认 3600） | 前台请求与缓存 |
 | Access（访问控制） | 设置后台访问范围、受限页面与登录失败锁定 → 保存 | `permissions.restrict_admin_access` / `restrict_specific_pages` / `restricted_pages` / `restrict_features`；`login.restrict_login_attempts` / `max_login_attempts` / `lockout_duration` | 后台访问与登录尝试限制 |
@@ -108,24 +108,24 @@ sequenceDiagram
 | Diagnostics（诊断） | 启用诊断 → 按需开启自动运行/告警 → 选择严重程度 → 保存 | `diagnostics.enable_diagnostics` / `auto_run_diagnostics` / `show_warnings` / `severity_filter` | 后台通知与健康报告 |
 
 - 八个 Tab 中，`menu` 独立渲染，不属于 settings section；其余七个 Tab 合计 33 个字段（General 2 / Cleanup 4 / Performance 5 / Access 7 / Security 4 / Login 7 / Diagnostics 4）。字段存储键不变，重排只影响展示位置。
-- 诊断共 6 项检查：`php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open`；报告缓存 12 小时（transient `wpak_health_report`），按 `show_warnings` / `severity_filter` 输出 `#wpak-health-notice` 通知。
-- 页面容器 ID：`wpak-settings-wrap`、`wpak-settings-tabs`、`wpak-tabs-nav`、`wpak-tabs-content`；Tab 按钮 ID：`wpak-tab-btn-general` / `-menu` / `-cleanup` / `-performance` / `-access` / `-security` / `-login` / `-diagnostics`（面板 ID 对应 `wpak-tab-{tab}`）；保存区 `wpak-settings-submit` / `wpak-save-button` / `wpak-save-message`。菜单管理额外提供 `wpak-menu-manager`、`wpak-menu-list`、`wpak-menu-save`、`wpak-menu-reset`、`wpak-menu-message`。
-- 设置保存后由下一次请求通过 `wpak_get_settings()` 读取；若使用对象缓存插件，请刷新其缓存以确保选项更新可见。
+- 诊断共 6 项检查：`php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open`；报告缓存 12 小时（transient `admin_kit_health_report`），按 `show_warnings` / `severity_filter` 输出 `#admin-kit-health-notice` 通知。
+- 页面容器 ID：`admin-kit-settings-wrap`、`admin-kit-settings-tabs`、`admin-kit-tabs-nav`、`admin-kit-tabs-content`；Tab 按钮 ID：`admin-kit-tab-btn-general` / `-menu` / `-cleanup` / `-performance` / `-access` / `-security` / `-login` / `-diagnostics`（面板 ID 对应 `admin-kit-tab-{tab}`）；保存区 `admin-kit-settings-submit` / `admin-kit-save-button` / `admin-kit-save-message`。菜单管理额外提供 `admin-kit-menu-manager`、`admin-kit-menu-list`、`admin-kit-menu-save`、`admin-kit-menu-reset`、`admin-kit-menu-message`。
+- 设置保存后由下一次请求通过 `admin_kit_get_settings()` 读取；若使用对象缓存插件，请刷新其缓存以确保选项更新可见。
 
 ## 5. 菜单定制器操作
 
 1. 进入 **设置 > Clean Admin / 后台优化 → Menu**，页面列出当前用户可访问的后台顶级菜单与子菜单。
 2. 拖拽行首的 `⋮⋮` 手柄调整顶级菜单顺序；也可用行尾 `↑` / `↓` 按钮微调。顺序会保存到 `menu_order`。子菜单展开后，行尾同样提供 `↑` / `↓`，只在当前父菜单组内调整二级菜单顺序，保存到 `submenu_order`；父菜单自身的条目（如「页面」下的「所有页面」）不显示 `↑` / `↓`，恒定置于首位。
 3. 取消「显示」复选框即可隐藏对应菜单；子菜单需先点击行首的 `▸` 展开。隐藏只影响后台菜单显示，不删除菜单注册与权限。
-4. 点击「保存菜单设置」（AJAX action `wpak_save_menu_customizer`）；成功后页面自动刷新，设置即时生效。点击「重置菜单设置」会删除全部菜单定制数据。
-5. **受保护项**：「设置」顶级菜单与插件自身设置页 `admin-kit-chan` 标记为 Protected，不能隐藏，防止锁死插件入口。
-6. **限制**：顶级菜单支持拖拽与上下移动；二级菜单仅能在所属父菜单组内上下移动，不支持跨父菜单移动，也不支持拖拽。父菜单自身的条目恒定置顶且不参与排序——WordPress 以首个二级菜单决定顶级菜单的链接目标，挪动它会让顶级菜单跳到其它页面。菜单定制统一使用 `wpak_menu_customizer_settings` 单一数据源，旧版遗留数据首次打开时自动迁移。
+4. 点击「保存菜单设置」（AJAX action `admin_kit_save_menu_customizer`）；成功后页面自动刷新，设置即时生效。点击「重置菜单设置」会删除全部菜单定制数据。
+5. **受保护项**：「设置」顶级菜单与插件自身设置页 `admin-kit` 标记为 Protected，不能隐藏，防止锁死插件入口。
+6. **限制**：顶级菜单支持拖拽与上下移动；二级菜单仅能在所属父菜单组内上下移动，不支持跨父菜单移动，也不支持拖拽。父菜单自身的条目恒定置顶且不参与排序——WordPress 以首个二级菜单决定顶级菜单的链接目标，挪动它会让顶级菜单跳到其它页面。菜单定制统一使用 `admin_kit_menu_customizer_settings` 单一数据源，旧版遗留数据首次打开时自动迁移。
 
 ## 6. 数据库、缓存与安全操作
 
 ### 6.1 数据库统计（只读）
 
-插件**不提供**数据库备份、恢复或表优化功能。仪表盘仅通过 `wpak_dashboard_stats` 异步读取并显示只读统计：
+插件**不提供**数据库备份、恢复或表优化功能。仪表盘仅通过 `admin_kit_dashboard_stats` 异步读取并显示只读统计：
 
 | 统计项 | 返回字段 | 说明 |
 |--------|----------|------|
@@ -142,7 +142,7 @@ sequenceDiagram
 |------|----------|------|
 | 图形验证码 | 登录页输入图片字符 | 需先在 Security 勾选 `login.login_captcha`；依赖 PHP GD。GD 缺失时 `Login_Captcha::init()` 不注册 `login_form` 与 `authenticate`，验证码**不显示也不强制校验**，不会拒绝请求；诊断项 `captcha_gd_missing` 仅提示 |
 | 失败锁定 | 连续失败达到阈值后暂时锁定 | 勾选 `login.restrict_login_attempts` 后生效；计数键按 **IP + 用户名** 派生，使用固定窗口 TTL；阈值 `max_login_attempts`（1–20，默认 5）、`lockout_duration`（60–86400 秒，默认 300）；登录成功清除该 IP + 用户名的计数 |
-| TOTP 2FA | 管理员勾选 `security.two_factor_auth` → 用户在个人资料页保存资料生成密钥 → 录入当前 6 位动态码完成启用 → 登录时输入密码与动态码 | 表单 nonce 字段为 `wpak_nonce`；user meta 为 `wpak_two_factor_enabled` / `wpak_two_factor_secret`；启用与停用都要当前有效验证码；当前版本不提供恢复码，丢失绑定需清理对应 user meta |
+| TOTP 2FA | 管理员勾选 `security.two_factor_auth` → 用户在个人资料页保存资料生成密钥 → 录入当前 6 位动态码完成启用 → 登录时输入密码与动态码 | 表单 nonce 字段为 `admin_kit_nonce`；user meta 为 `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret`；启用与停用都要当前有效验证码；当前版本不提供恢复码，丢失绑定需清理对应 user meta |
 | 登录页定制 | 设置 LOGO/背景/标题 | 由 `login.*` 字段与 `Login_Style*` 组件注入 |
 
 ### 6.3 REST 限制与 CSP 边界
@@ -154,9 +154,9 @@ sequenceDiagram
 ### 6.4 缓存后端与清理
 
 1. 在 Performance 选项卡设置 `performance.cache_enabled` 与 `cache_expiration`（60–86400 秒，默认 3600）。
-2. 三种后端（memory / database / file）由 `Cache` 模块统一分发；选择 file 时写入 `wp-content/uploads/wpak-cache/`，目录需可写。
-3. 手动清空：删除 `uploads/wpak-cache/` 下的 `.cache` 文件即可；数据库缓存项前缀为 `wpak_cache_%`。
-4. 过期项由 hourly WP-Cron 事件 `wpak_cache_cleanup` 回收；停用/卸载插件时事件会被注销。
+2. 三种后端（memory / database / file）由 `Cache` 模块统一分发；选择 file 时写入 `wp-content/uploads/admin-kit-cache/`，目录需可写。
+3. 手动清空：删除 `uploads/admin-kit-cache/` 下的 `.cache` 文件即可；数据库缓存项前缀为 `admin_kit_cache_%`。
+4. 过期项由 hourly WP-Cron 事件 `admin_kit_cache_cleanup` 回收；停用/卸载插件时事件会被注销。
 
 ### 6.5 诊断面板
 
@@ -170,30 +170,30 @@ sequenceDiagram
 
 | 操作 | 结果 | 风险提示 |
 |------|------|----------|
-| 保存设置 | 写 `wpak_settings`；经递归消毒与 `wpak_update_settings` 过滤器 | 无 nonce/权限时不执行 |
+| 保存设置 | 写 `admin_kit_settings`；经递归消毒与 `admin_kit_update_settings` 过滤器 | 无 nonce/权限时不执行 |
 | 重置设置 | 删除对应选项并回落默认 | 会丢失已有配置，请先导出 |
-| 重置菜单 | 删除 `wpak_menu_customizer_settings`，恢复默认菜单顺序与显示状态 | 不可撤销，请先导出 |
-| 导入菜单配置 | JSON 写入 `wpak_menu_customizer_settings` | 读键一致，导入即时生效 |
+| 重置菜单 | 删除 `admin_kit_menu_customizer_settings`，恢复默认菜单顺序与显示状态 | 不可撤销，请先导出 |
+| 导入菜单配置 | JSON 写入 `admin_kit_menu_customizer_settings` | 读键一致，导入即时生效 |
 
-当前共 5 个 AJAX action，统一要求已登录且具备 `manage_options`；请求字段 `action`，nonce 字段名为 `_wpnonce`，nonce action 为 `wpak_ajax_nonce`，响应统一为 `{success, error_code?, message, data}`。
+当前共 5 个 AJAX action，统一要求已登录且具备 `manage_options`；请求字段 `action`，nonce 字段名为 `_wpnonce`，nonce action 为 `admin_kit_ajax_nonce`，响应统一为 `{success, error_code?, message, data}`。
 
 | AJAX action | 用途 | 关键参数 |
 |-------------|------|----------|
-| `wpak_save_menu_customizer` | 保存菜单定制 | `_wpnonce`、`settings` |
-| `wpak_reset_menu_customizer` | 重置菜单定制 | `_wpnonce` |
-| `wpak_export_menu_customizer` | 导出菜单定制 | `_wpnonce` |
-| `wpak_import_menu_customizer` | 导入菜单定制 | `_wpnonce`、`import_data` |
-| `wpak_dashboard_stats` | 异步读取只读仪表盘统计 | `_wpnonce` |
+| `admin_kit_save_menu_customizer` | 保存菜单定制 | `_wpnonce`、`settings` |
+| `admin_kit_reset_menu_customizer` | 重置菜单定制 | `_wpnonce` |
+| `admin_kit_export_menu_customizer` | 导出菜单定制 | `_wpnonce` |
+| `admin_kit_import_menu_customizer` | 导入菜单定制 | `_wpnonce`、`import_data` |
+| `admin_kit_dashboard_stats` | 异步读取只读仪表盘统计 | `_wpnonce` |
 
 ## 8. 文档版本控制与验证基线
 
 | 文档版本 | 适用插件版本 | 日期 | 维护人 | 变更摘要 |
 |----------|--------------|------|--------|----------|
-| 1.8 | 2.0.1 | 2026-12-11 | Tanox | 同步 2.0.1：设置字段 33 个（常规新增「显示仪表盘小部件」开关），登录锁定 IP 支持 `wpak_client_ip` 过滤器（纯文档变更） |
-| 1.7 | 1.11.2 | 2026-12-10 | Tanox | 同步 1.11.2 现行基线（Admin Kit Chan / admin-kit-chan、108/431、147/0、151/0、Plugin Check 0 发现），修正过期事实（纯文档变更，不 bump 插件版本） |
+| 1.8 | 2.0.1 | 2026-12-11 | Tanox | 同步 2.0.1：设置字段 33 个（常规新增「显示仪表盘小部件」开关），登录锁定 IP 支持 `admin_kit_client_ip` 过滤器（纯文档变更） |
+| 1.7 | 1.11.2 | 2026-12-10 | Tanox | 同步 1.11.2 现行基线（Admin Kit / admin-kit、108/431、147/0、151/0、Plugin Check 0 发现），修正过期事实（纯文档变更，不 bump 插件版本） |
 | 1.6 | 1.10.7 | 2026-12-09 | Tanox | 统一 6 Tab / 32 字段、5 个 AJAX action、`permissions.*`、GD 缺失不注册钩子、诊断 6 项、只读数据库统计与 CSP 边界；修正默认设置与验证基线 |
 | 1.5 | 1.10.0 | 2026-12-07 | Tanox | 新增 Menu 菜单管理 Tab：拖拽排序、显示/隐藏、子菜单展开、受保护菜单与重置；设置页口径更新为六 Tab |
-| 1.4 | 1.9.19 | 2026-12-02 | Tanox | 设置页改为五 Tab / 23 字段，Diagnostics 落地为健康自检与告警；补语义化 ID 清单；修正设置页入口为 `options-general.php?page=admin-kit-chan` |
+| 1.4 | 1.9.19 | 2026-12-02 | Tanox | 设置页改为五 Tab / 23 字段，Diagnostics 落地为健康自检与告警；补语义化 ID 清单；修正设置页入口为 `options-general.php?page=admin-kit` |
 | 1.3 | 1.9.18 | 2026-12-01 | Tanox | 设置页改为四 Tab 口径；补齐登录防护开关（验证码/尝试限制/2FA 默认关闭）、锁定阈值与 2FA 资料页绑定流程 |
 | 1.2 | 1.9.18 | 2026-11-25 | Tanox | 纠正旧版文档中的数据库备份/恢复描述，补充缓存后端与清理、诊断面板操作步骤；移除已过时的「菜单定制已知问题」标注 |
 | 1.1 | 1.9.18 | 2026-11-25 | Tanox | OPT-001 落地后更新菜单定制保存/导入说明；REST 限制章节改为 403 语义 |

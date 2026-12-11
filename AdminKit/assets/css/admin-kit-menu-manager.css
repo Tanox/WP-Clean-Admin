@@ -1,19 +1,19 @@
 /**
- * Admin Kit Chan — 菜单管理 Tab（基础布局）
+ * Admin Kit — 菜单管理 Tab（基础布局）
  *
  * 列表、行布局、拖拽状态与操作按钮。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @since 1.10.0
  */
 
-.wpak-menu-manager {
+.admin-kit-menu-manager {
     margin: 16px 0;
 }
 
-.wpak-menu-manager-header {
+.admin-kit-menu-manager-header {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -21,84 +21,84 @@
     margin-bottom: 16px;
 }
 
-.wpak-menu-manager-header h2 {
+.admin-kit-menu-manager-header h2 {
     margin: 0 0 4px;
     font-size: 18px;
 }
 
-.wpak-menu-manager-tools {
+.admin-kit-menu-manager-tools {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
 }
 
-.wpak-menu-list,
-.wpak-menu-sublist {
+.admin-kit-menu-list,
+.admin-kit-menu-sublist {
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
-.wpak-menu-list {
+.admin-kit-menu-list {
     border: 1px solid #dcdcde;
     border-radius: 4px;
     background: #fff;
 }
 
-.wpak-menu-item {
+.admin-kit-menu-item {
     border-bottom: 1px solid #f0f0f1;
     background: #fff;
 }
 
-.wpak-menu-item:last-child {
+.admin-kit-menu-item:last-child {
     border-bottom: 0;
 }
 
-.wpak-menu-item.is-hidden,
-.wpak-menu-subitem.is-hidden {
+.admin-kit-menu-item.is-hidden,
+.admin-kit-menu-subitem.is-hidden {
     background: #f6f7f7;
     opacity: 0.72;
 }
 
-.wpak-menu-item.dragging {
+.admin-kit-menu-item.dragging {
     opacity: 0.45;
 }
 
-.wpak-menu-item.drag-over-top {
+.admin-kit-menu-item.drag-over-top {
     box-shadow: inset 0 3px 0 #2271b1;
 }
 
-.wpak-menu-item.drag-over-bottom {
+.admin-kit-menu-item.drag-over-bottom {
     box-shadow: inset 0 -3px 0 #2271b1;
 }
 
-.wpak-menu-item-main {
+.admin-kit-menu-item-main {
     display: flex;
     align-items: center;
     gap: 10px;
     padding: 10px 12px;
 }
 
-.wpak-menu-drag {
+.admin-kit-menu-drag {
     color: #8c8f94;
     cursor: grab;
     user-select: none;
     letter-spacing: -2px;
 }
 
-.wpak-menu-drag:active {
+.admin-kit-menu-drag:active {
     cursor: grabbing;
 }
 
-.wpak-menu-toggle-submenu,
-.wpak-menu-toggle-placeholder {
+.admin-kit-menu-toggle-submenu,
+.admin-kit-menu-toggle-placeholder {
     width: 24px;
     min-width: 24px;
     height: 24px;
     padding: 0;
 }
 
-.wpak-menu-toggle-submenu {
+.admin-kit-menu-toggle-submenu {
     border: 0;
     background: transparent;
     color: #2271b1;
@@ -107,11 +107,11 @@
     line-height: 1;
 }
 
-.wpak-menu-toggle-submenu[aria-expanded="true"] {
+.admin-kit-menu-toggle-submenu[aria-expanded="true"] {
     transform: rotate(90deg);
 }
 
-.wpak-menu-visibility {
+.admin-kit-menu-visibility {
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -120,7 +120,7 @@
     color: #50575e;
 }
 
-.wpak-menu-title {
+.admin-kit-menu-title {
     font-weight: 600;
     min-width: 0;
     overflow: hidden;
@@ -128,37 +128,37 @@
     white-space: nowrap;
 }
 
-.wpak-menu-slug {
+.admin-kit-menu-slug {
     font-size: 11px;
     color: #646970;
     background: #f6f7f7;
 }
 
-.wpak-menu-protected,
-.wpak-menu-count {
+.admin-kit-menu-protected,
+.admin-kit-menu-count {
     font-size: 11px;
     padding: 1px 6px;
     border-radius: 10px;
     white-space: nowrap;
 }
 
-.wpak-menu-protected {
+.admin-kit-menu-protected {
     color: #8a4b00;
     background: #fcf9e8;
 }
 
-.wpak-menu-count {
+.admin-kit-menu-count {
     color: #50575e;
     background: #f0f0f1;
 }
 
-.wpak-menu-move {
+.admin-kit-menu-move {
     margin-left: auto;
     display: inline-flex;
     gap: 4px;
 }
 
-.wpak-menu-move .button-link {
+.admin-kit-menu-move .button-link {
     min-width: 24px;
     height: 24px;
     line-height: 24px;

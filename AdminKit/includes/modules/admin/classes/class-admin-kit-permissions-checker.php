@@ -1,17 +1,17 @@
 <?php
 /**
- * WPCleanAdmin Permissions Checker
+ * AdminKit Permissions Checker
  *
  * 承载功能权限与用户权限的计算逻辑，从 Permissions 主类抽取。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version  2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -42,7 +42,7 @@ class Permissions_Checker {
         }
 
         // Load settings
-        $settings = \wpak_get_settings();
+        $settings = \admin_kit_get_settings();
 
         // Check if feature is restricted
         if ( isset( $settings['permissions']['feature_restrictions'] ) && isset( $settings['permissions']['feature_restrictions'][ $feature ] ) ) {
@@ -94,7 +94,7 @@ class Permissions_Checker {
         $roles = $user->roles;
 
         // Load settings
-        $settings = \wpak_get_settings();
+        $settings = \admin_kit_get_settings();
 
         // Get feature permissions
         $feature_permissions = array();

@@ -8,15 +8,15 @@
  * 3. 登录失败计数采用固定窗口（首次失败写入到期时间，后续失败不刷新 TTL），
  *    攻击者无法通过持续尝试让计数永不过期。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.10.6
  */
 
-namespace WPCleanAdmin\Tests;
+namespace AdminKit\Tests;
 
 use PHPUnit\Framework\TestCase;
-use WPCleanAdmin\Modules\Admin\Classes\Login_Attempts;
-use WPCleanAdmin\Modules\Admin\Classes\Login_Captcha;
+use AdminKit\Modules\Admin\Classes\Login_Attempts;
+use AdminKit\Modules\Admin\Classes\Login_Captcha;
 
 require_once __DIR__ . '/bootstrap.php';
 
@@ -31,15 +31,15 @@ class LoginIsolationTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpak_test_options']            = array();
-        $GLOBALS['wpak_test_actions']            = array();
-        $GLOBALS['wpak_test_filters']            = array();
-        $GLOBALS['wpak_test_transients']         = array();
-        $GLOBALS['wpak_test_transient_timeouts'] = array();
+        $GLOBALS['admin_kit_test_options']            = array();
+        $GLOBALS['admin_kit_test_actions']            = array();
+        $GLOBALS['admin_kit_test_filters']            = array();
+        $GLOBALS['admin_kit_test_transients']         = array();
+        $GLOBALS['admin_kit_test_transient_timeouts'] = array();
 
         $_SERVER['REMOTE_ADDR'] = '203.0.113.10';
 
-        wpak_flush_settings_cache();
+        admin_kit_flush_settings_cache();
     }
 
     /**
@@ -48,15 +48,15 @@ class LoginIsolationTest extends TestCase {
      * @return void
      */
     protected function tearDown(): void {
-        $GLOBALS['wpak_test_options']            = array();
-        $GLOBALS['wpak_test_actions']            = array();
-        $GLOBALS['wpak_test_filters']            = array();
-        $GLOBALS['wpak_test_transients']         = array();
-        $GLOBALS['wpak_test_transient_timeouts'] = array();
+        $GLOBALS['admin_kit_test_options']            = array();
+        $GLOBALS['admin_kit_test_actions']            = array();
+        $GLOBALS['admin_kit_test_filters']            = array();
+        $GLOBALS['admin_kit_test_transients']         = array();
+        $GLOBALS['admin_kit_test_transient_timeouts'] = array();
 
         unset( $_SERVER['HTTP_USER_AGENT'], $_SERVER['HTTP_ACCEPT_LANGUAGE'] );
 
-        wpak_flush_settings_cache();
+        admin_kit_flush_settings_cache();
     }
 
     /**

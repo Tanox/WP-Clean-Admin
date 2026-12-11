@@ -1,7 +1,7 @@
-# Admin Kit Chan — Optimization Assessment & Roadmap
+# Admin Kit — Optimization Assessment & Roadmap
 
 > **Applies to baseline**: 2.0.1 | **Updated**: 2026-12-10 | **Status**: assessment (12 items implemented; landed items marked "implemented", open items kept as proposals)
-> Scope: authoritative `AdminKitChan/includes/modules/**` plus runtime-loaded root files (`wpak-core-*.php`, `admin-kit-chan.php`, `uninstall.php`); excludes `archive/`, `tests/`, `vendor/`.
+> Scope: authoritative `AdminKit/includes/modules/**` plus runtime-loaded root files (`admin-kit-core-*.php`, `admin-kit.php`, `uninstall.php`); excludes `archive/`, `tests/`, `vendor/`.
 > Method: static code review, cross-reference and local verification. 2.0.0 baseline: PHPUnit **109 tests / 435 assertions**, PHPCS **151 files / 0 violations** (blocking gate), PHP lint **155 files / 0 failures**, JS syntax **6 files / 0 failures**, coverage **29.78% (1201/4033) below the 70% threshold and non-blocking**.
 > Open items (coverage re-testing, multisite review, large-site benchmarking, WordPress.org release) are kept as proposals and tracked in [`tasks.md`](tasks.md). The authoritative standard is `.github/CONTRIBUTING.md` (the former root `CONTRIBUTING.md` has been removed); the version comes solely from the root `VERSION`, and documentation-only changes go to `CHANGELOG.md [Unreleased]` without a version bump.
 
@@ -41,9 +41,9 @@
 
 ## 3. Functional correctness and contracts
 
-- **OPT-001 (P0, fixed)**: menu customizer read/write key mismatch and AJAX not registered by default. `Menu_Customizer_Options` is now the single source (`wpak_menu_customizer_settings`); four AJAX actions registered unconditionally; legacy data migrated idempotently. Registered actions 0→4.
-- **OPT-002 (P1, fixed)**: three AJAX response contracts coexisted. Added `WPCleanAdmin\AJAX\Response` (`success()`/`error()` with `error_code`); all menu handlers migrated; `sanitize_settings()` moved into `Helpers`; three never-registered settings handlers deleted. JSON contract variants 3→1.
-- **OPT-003 (P1, fixed)**: settings fields echoed the wrong option key. `Settings_Fields::render_field()` now prefers `wpak_settings[group][id]` with `array_key_exists` (so `0`/`false` echo correctly); field `name` uses the same nested path; regression test `SettingsFieldsEchoTest.php` added.
+- **OPT-001 (P0, fixed)**: menu customizer read/write key mismatch and AJAX not registered by default. `Menu_Customizer_Options` is now the single source (`admin_kit_menu_customizer_settings`); four AJAX actions registered unconditionally; legacy data migrated idempotently. Registered actions 0→4.
+- **OPT-002 (P1, fixed)**: three AJAX response contracts coexisted. Added `AdminKit\AJAX\Response` (`success()`/`error()` with `error_code`); all menu handlers migrated; `sanitize_settings()` moved into `Helpers`; three never-registered settings handlers deleted. JSON contract variants 3→1.
+- **OPT-003 (P1, fixed)**: settings fields echoed the wrong option key. `Settings_Fields::render_field()` now prefers `admin_kit_settings[group][id]` with `array_key_exists` (so `0`/`false` echo correctly); field `name` uses the same nested path; regression test `SettingsFieldsEchoTest.php` added.
 
 ## 4. Architecture and error handling
 
@@ -55,19 +55,19 @@
 
 ## 6. Performance and resources
 
-- **OPT-006 (P1, fixed)**: database cache cleanup had no LIMIT and no expiry cron. Now batched `LIMIT 500` deletes plus hourly WP-Cron `wpak_cache_cleanup` (unscheduled on deactivate/uninstall).
-- **OPT-007 (P1, fixed)**: file cache lived in the plugin directory with per-request glob and non-atomic writes. Moved to `wp_upload_dir()['basedir']/wpak-cache` with `index.php`/`.htaccess`; temp file + `rename()` atomic writes; cleanup via hourly cron using `FilesystemIterator`; legacy PHP serialization replaced with JSON.
-- **OPT-008 (P2, fixed)**: repeated full settings reads. `wpak_get_settings()` memoizes via `$GLOBALS['wpak_settings_cache']`; `wpak_flush_settings_cache()` and write-path invalidation added.
-- **OPT-010 (P2, fixed)**: dashboard performed heavy full-table queries synchronously. Stats are cached via the `Cache` file backend; orphan-meta counts rewritten with `NOT EXISTS`; 4→0 heavy queries on cache hit. The AJAX lazy skeleton was implemented by DOC-010A: `wp_ajax_wpak_dashboard_stats` (nonce `_wpnonce` / action `wpak_ajax_nonce` / capability `manage_options`) fills the skeleton asynchronously, no longer a residual item. The dashboard provides read-only statistics only — no database cleanup/optimization write actions.
+- **OPT-006 (P1, fixed)**: database cache cleanup had no LIMIT and no expiry cron. Now batched `LIMIT 500` deletes plus hourly WP-Cron `admin_kit_cache_cleanup` (unscheduled on deactivate/uninstall).
+- **OPT-007 (P1, fixed)**: file cache lived in the plugin directory with per-request glob and non-atomic writes. Moved to `wp_upload_dir()['basedir']/admin-kit-cache` with `index.php`/`.htaccess`; temp file + `rename()` atomic writes; cleanup via hourly cron using `FilesystemIterator`; legacy PHP serialization replaced with JSON.
+- **OPT-008 (P2, fixed)**: repeated full settings reads. `admin_kit_get_settings()` memoizes via `$GLOBALS['admin_kit_settings_cache']`; `admin_kit_flush_settings_cache()` and write-path invalidation added.
+- **OPT-010 (P2, fixed)**: dashboard performed heavy full-table queries synchronously. Stats are cached via the `Cache` file backend; orphan-meta counts rewritten with `NOT EXISTS`; 4→0 heavy queries on cache hit. The AJAX lazy skeleton was implemented by DOC-010A: `wp_ajax_admin_kit_dashboard_stats` (nonce `_wpnonce` / action `admin_kit_ajax_nonce` / capability `manage_options`) fills the skeleton asynchronously, no longer a residual item. The dashboard provides read-only statistics only — no database cleanup/optimization write actions.
 
 ## 7. UX and accessibility
 
-- **OPT-009 (P1, fixed)**: all tabs rendered every field without ARIA. Each tab now uses a unique settings-page slug; WAI-ARIA tab pattern added; status container `role="status" aria-live="polite"`; inline `<style>` moved to `assets/css/wpak-settings.css`. Duplicate inputs 16→4.
+- **OPT-009 (P1, fixed)**: all tabs rendered every field without ARIA. Each tab now uses a unique settings-page slug; WAI-ARIA tab pattern added; status container `role="status" aria-live="polite"`; inline `<style>` moved to `assets/css/admin-kit-settings.css`. Duplicate inputs 16→4.
 - **OPT-011 (P1, fixed)**: front-end feedback relied on `alert()` and `.html()` interpolation. All `alert()`/`.html()` removed across dashboard/settings/main JS; server text rendered via `.text()`; in-page status messages added. Unescaped interpolation points 4→0.
 
 ## 8. Engineering governance and docs
 
-- **OPT-012 (P2, partially closed → 2.0.0 update)**: coverage gate tool `tools/check-coverage.php` (default 70%), composer `test:coverage` script and CI `coverage` job are ready, but 2.0.0 measures **29.78% (1201/4033) below 70%** so the gate remains **non-blocking** — coverage re-testing stays a proposal (VERIFY-005 / TASK-DOC-012A). **PHPCS implemented**: cleaned to **151 files / 0 violations**, CI `continue-on-error` removed and the gate is blocking (re-verified in 2.0.0). `docs/openapi.yaml` (OpenAPI 3.1) was added and synced; registered AJAX interfaces corrected from 4 to 5 (adding `wpak_dashboard_stats`). `uninstall.php` clears cron and cache directories, and since 1.10.7 all DELETE statements use `$wpdb->prepare()`. No `wpak/v1` REST routes — the plugin intentionally exposes **5 AJAX actions** only.
+- **OPT-012 (P2, partially closed → 2.0.0 update)**: coverage gate tool `tools/check-coverage.php` (default 70%), composer `test:coverage` script and CI `coverage` job are ready, but 2.0.0 measures **29.78% (1201/4033) below 70%** so the gate remains **non-blocking** — coverage re-testing stays a proposal (VERIFY-005 / TASK-DOC-012A). **PHPCS implemented**: cleaned to **151 files / 0 violations**, CI `continue-on-error` removed and the gate is blocking (re-verified in 2.0.0). `docs/openapi.yaml` (OpenAPI 3.1) was added and synced; registered AJAX interfaces corrected from 4 to 5 (adding `admin_kit_dashboard_stats`). `uninstall.php` clears cron and cache directories, and since 1.10.7 all DELETE statements use `$wpdb->prepare()`. No `admin_kit/v1` REST routes — the plugin intentionally exposes **5 AJAX actions** only.
 
 ## 9. Roadmap
 

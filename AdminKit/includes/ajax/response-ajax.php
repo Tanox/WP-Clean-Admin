@@ -1,26 +1,26 @@
 <?php
 /**
- * WPCleanAdmin AJAX Response
+ * AdminKit AJAX Response
  *
  * 统一 AJAX JSON 响应契约：{success, message, data} / {success, error_code, message, data}
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.17
  */
 
-namespace WPCleanAdmin\AJAX;
+namespace AdminKit\AJAX;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-// WPAK_Errors 与 Helpers 定义在同一文件，确保错误码常量可用
-require_once dirname( __DIR__ ) . '/modules/utilities/classes/class-wpak-helpers.php';
+// ADMIN_KIT_Errors 与 Helpers 定义在同一文件，确保错误码常量可用
+require_once dirname( __DIR__ ) . '/modules/utilities/classes/class-admin-kit-helpers.php';
 
-use WPCleanAdmin\Modules\Utilities\Classes\WPAK_Errors;
+use AdminKit\Modules\Utilities\Classes\ADMIN_KIT_Errors;
 
 /**
  * AJAX 响应工厂
@@ -47,12 +47,12 @@ final class Response {
     /**
      * 输出错误响应
      *
-     * @param int    $error_code WPAK_Errors 错误码.
+     * @param int    $error_code ADMIN_KIT_Errors 错误码.
      * @param string $message 错误消息.
      * @param array  $data 附加数据.
      * @return void
      */
-    public static function error( $error_code = WPAK_Errors::ERROR_UNKNOWN, $message = '', $data = array() ): void {
+    public static function error( $error_code = ADMIN_KIT_Errors::ERROR_UNKNOWN, $message = '', $data = array() ): void {
         self::send(
             array(
                 'success'    => false,

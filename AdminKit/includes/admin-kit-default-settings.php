@@ -1,12 +1,12 @@
 <?php
 /**
- * WPCleanAdmin Default Settings
+ * AdminKit Default Settings
  *
  * 插件默认设置的唯一来源：激活钩子与设置校验共享同一份结构，
  * 避免多处硬编码默认值导致键路径漂移（历史上 `performance.disable_emojis`
  * 与模块实际读取的 `resources.disable_emojis` 不一致）。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-if ( ! function_exists( 'wpak_default_settings' ) ) {
+if ( ! function_exists( 'admin_kit_default_settings' ) ) {
     /**
      * 获取插件默认设置结构
      *
@@ -26,7 +26,7 @@ if ( ! function_exists( 'wpak_default_settings' ) ) {
      *
      * @return array
      */
-    function wpak_default_settings(): array {
+    function admin_kit_default_settings(): array {
         return array(
             'general'     => array(
                 'clean_admin_bar'  => 1,
@@ -82,7 +82,7 @@ if ( ! function_exists( 'wpak_default_settings' ) ) {
     }
 }
 
-if ( ! function_exists( 'wpak_merge_settings' ) ) {
+if ( ! function_exists( 'admin_kit_merge_settings' ) ) {
     /**
      * 递归合并设置：默认值打底，现有值优先
      *
@@ -93,7 +93,7 @@ if ( ! function_exists( 'wpak_merge_settings' ) ) {
      * @param array $current 现有设置.
      * @return array
      */
-    function wpak_merge_settings( $defaults, $current ): array {
+    function admin_kit_merge_settings( $defaults, $current ): array {
         if ( ! is_array( $defaults ) ) {
             return is_array( $current ) ? $current : array();
         }
@@ -104,7 +104,7 @@ if ( ! function_exists( 'wpak_merge_settings' ) ) {
 
         foreach ( $current as $key => $value ) {
             if ( isset( $defaults[ $key ] ) && is_array( $defaults[ $key ] ) && is_array( $value ) ) {
-                $defaults[ $key ] = wpak_merge_settings( $defaults[ $key ], $value );
+                $defaults[ $key ] = admin_kit_merge_settings( $defaults[ $key ], $value );
                 continue;
             }
 

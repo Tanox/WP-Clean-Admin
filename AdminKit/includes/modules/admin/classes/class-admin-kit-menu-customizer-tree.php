@@ -1,26 +1,26 @@
 <?php
 /**
- * WPCleanAdmin Menu Customizer Tree
+ * AdminKit Menu Customizer Tree
  *
  * 承载菜单结构构建、排序与分组逻辑，从 Menu_Customizer 主类抽取。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-require_once __DIR__ . '/class-wpak-menu-customizer-options.php';
-require_once __DIR__ . '/class-wpak-menu-customizer-tree-customize-tasks.php';
-require_once __DIR__ . '/class-wpak-menu-customizer-tree-order-tasks.php';
-require_once __DIR__ . '/class-wpak-menu-customizer-tree-submenu-order-tasks.php';
+require_once __DIR__ . '/class-admin-kit-menu-customizer-options.php';
+require_once __DIR__ . '/class-admin-kit-menu-customizer-tree-customize-tasks.php';
+require_once __DIR__ . '/class-admin-kit-menu-customizer-tree-order-tasks.php';
+require_once __DIR__ . '/class-admin-kit-menu-customizer-tree-submenu-order-tasks.php';
 
 /**
  * 菜单结构构建类
@@ -29,14 +29,14 @@ class Menu_Customizer_Tree {
 
     /**
      * 不允许隐藏的顶级菜单：插件设置页位于「设置」下，隐藏后可能锁死管理入口；
-     * `admin-kit-chan` 同时列入，兼容未来改为顶级菜单的布局。
+     * `admin-kit` 同时列入，兼容未来改为顶级菜单的布局。
      */
-    const PROTECTED_MENU_SLUGS = array( 'options-general.php', 'admin-kit-chan' );
+    const PROTECTED_MENU_SLUGS = array( 'options-general.php', 'admin-kit' );
 
     /**
      * 不允许隐藏的子菜单：插件自身设置页。
      */
-    const PROTECTED_SUBMENU_SLUGS = array( 'admin-kit-chan' );
+    const PROTECTED_SUBMENU_SLUGS = array( 'admin-kit' );
 
     use MenuCustomizerTreeCustomizeTasks;
     use MenuCustomizerTreeOrderTasks;

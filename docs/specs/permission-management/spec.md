@@ -1,4 +1,4 @@
-# Admin Kit Chan 权限管理规范
+# Admin Kit 权限管理规范
 
 > **状态**：历史/设计层规范　|　**适用基线**：2.0.0　|　**更新日期**：2026-12-10
 > **现行边界**：本文保留当时需求正文；当前设置键以 `permissions.*` 为准，包括 `restrict_admin_access`、`restrict_specific_pages`、`restricted_pages` 与 `restrict_features`。旧键 `feature_restrictions` 不存在；所有写操作仍要求 `manage_options`。
@@ -14,7 +14,7 @@
 系统SHALL提供过滤用户权限的功能，允许根据设置修改用户的权限
 
 #### Scenario: 成功过滤用户权限
-- **WHEN** 管理员在Admin Kit Chan设置页面启用了权限过滤功能
+- **WHEN** 管理员在Admin Kit设置页面启用了权限过滤功能
 - **THEN** 系统将根据设置过滤用户的权限
 - **AND** 非管理员用户将被限制访问某些功能
 
@@ -38,7 +38,7 @@
 系统SHALL提供限制管理后台访问的功能，允许管理员控制哪些用户可以访问后台
 
 #### Scenario: 成功限制管理后台访问
-- **WHEN** 管理员在Admin Kit Chan设置页面启用了管理后台访问限制
+- **WHEN** 管理员在Admin Kit设置页面启用了管理后台访问限制
 - **THEN** 只有具有管理权限的用户才能访问WordPress后台
 - **AND** 未授权用户将被重定向到网站首页
 
@@ -46,7 +46,7 @@
 系统SHALL提供限制特定管理页面访问的功能，允许管理员控制哪些用户可以访问特定的管理页面
 
 #### Scenario: 成功限制特定管理页面访问
-- **WHEN** 管理员在Admin Kit Chan设置页面设置了特定管理页面的访问限制
+- **WHEN** 管理员在Admin Kit设置页面设置了特定管理页面的访问限制
 - **THEN** 只有具有管理权限的用户才能访问被限制的管理页面
 - **AND** 未授权用户将被重定向到管理仪表盘
 
@@ -56,7 +56,7 @@
 系统SHALL允许为不同功能设置访问限制，基于用户角色和权限
 
 #### Scenario: 成功设置功能访问限制
-- **WHEN** 管理员在Admin Kit Chan设置页面为某个功能设置了访问限制
+- **WHEN** 管理员在Admin Kit设置页面为某个功能设置了访问限制
 - **THEN** 系统将根据设置限制用户对该功能的访问
 - **AND** 只有具有所需角色或权限的用户才能访问该功能
 
@@ -69,24 +69,24 @@
 - 使用 WordPress 函数 `get_current_user_id` 和 `get_user_by` 获取用户信息
 
 ### 相关文件
-- `includes/class-wpak-permissions.php` - 权限管理核心类
-- `includes/class-wpak-user-roles.php` - 用户角色管理类
+- `includes/class-admin-kit-permissions.php` - 权限管理核心类
+- `includes/class-admin-kit-user-roles.php` - 用户角色管理类
 
 ### 相关API
 
 ```php
 // 过滤用户权限
-wpak_filter_user_capabilities( $allcaps, $caps, $args );
+admin_kit_filter_user_capabilities( $allcaps, $caps, $args );
 
 // 检查用户是否有特定功能的访问权限
-wpak_has_feature_permission( $feature, $user_id );
+admin_kit_has_feature_permission( $feature, $user_id );
 
 // 获取用户权限信息
-wpak_get_user_permissions( $user_id );
+admin_kit_get_user_permissions( $user_id );
 
 // 限制管理后台访问
-wpak_restrict_admin_access();
+admin_kit_restrict_admin_access();
 
 // 限制特定管理页面访问
-wpak_restrict_specific_admin_pages();
+admin_kit_restrict_specific_admin_pages();
 ```

@@ -7,14 +7,14 @@
  * 2. 采用固定窗口（首次失败写入锁定窗口，后续失败不刷新 TTL），
  *    攻击者无法通过持续尝试让计数永不过期。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.10.6
  */
 
-namespace WPCleanAdmin\Tests;
+namespace AdminKit\Tests;
 
 use PHPUnit\Framework\TestCase;
-use WPCleanAdmin\Modules\Admin\Classes\Login_Attempts;
+use AdminKit\Modules\Admin\Classes\Login_Attempts;
 
 require_once __DIR__ . '/bootstrap.php';
 
@@ -29,15 +29,15 @@ class LoginAttemptsIsolationTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpak_test_options']            = array();
-        $GLOBALS['wpak_test_actions']            = array();
-        $GLOBALS['wpak_test_filters']            = array();
-        $GLOBALS['wpak_test_transients']         = array();
-        $GLOBALS['wpak_test_transient_timeouts'] = array();
+        $GLOBALS['admin_kit_test_options']            = array();
+        $GLOBALS['admin_kit_test_actions']            = array();
+        $GLOBALS['admin_kit_test_filters']            = array();
+        $GLOBALS['admin_kit_test_transients']         = array();
+        $GLOBALS['admin_kit_test_transient_timeouts'] = array();
 
         $_SERVER['REMOTE_ADDR'] = '203.0.113.10';
 
-        wpak_flush_settings_cache();
+        admin_kit_flush_settings_cache();
     }
 
     /**
@@ -46,13 +46,13 @@ class LoginAttemptsIsolationTest extends TestCase {
      * @return void
      */
     protected function tearDown(): void {
-        $GLOBALS['wpak_test_options']            = array();
-        $GLOBALS['wpak_test_actions']            = array();
-        $GLOBALS['wpak_test_filters']            = array();
-        $GLOBALS['wpak_test_transients']         = array();
-        $GLOBALS['wpak_test_transient_timeouts'] = array();
+        $GLOBALS['admin_kit_test_options']            = array();
+        $GLOBALS['admin_kit_test_actions']            = array();
+        $GLOBALS['admin_kit_test_filters']            = array();
+        $GLOBALS['admin_kit_test_transients']         = array();
+        $GLOBALS['admin_kit_test_transient_timeouts'] = array();
 
-        wpak_flush_settings_cache();
+        admin_kit_flush_settings_cache();
     }
 
     /**
@@ -99,14 +99,14 @@ class LoginAttemptsIsolationTest extends TestCase {
      * @return void
      */
     public function test_failed_logins_do_not_lock_other_users_on_same_ip(): void {
-        $GLOBALS['wpak_test_options']['wpak_settings'] = array(
+        $GLOBALS['admin_kit_test_options']['admin_kit_settings'] = array(
             'login' => array(
                 'restrict_login_attempts' => 1,
                 'max_login_attempts'      => 3,
                 'lockout_duration'        => 300,
             ),
         );
-        wpak_flush_settings_cache();
+        admin_kit_flush_settings_cache();
 
         $attempts = new Login_Attempts();
 
@@ -137,14 +137,14 @@ class LoginAttemptsIsolationTest extends TestCase {
      * @return void
      */
     public function test_failed_logins_use_fixed_window_not_sliding(): void {
-        $GLOBALS['wpak_test_options']['wpak_settings'] = array(
+        $GLOBALS['admin_kit_test_options']['admin_kit_settings'] = array(
             'login' => array(
                 'restrict_login_attempts' => 1,
                 'max_login_attempts'      => 5,
                 'lockout_duration'        => 300,
             ),
         );
-        wpak_flush_settings_cache();
+        admin_kit_flush_settings_cache();
 
         $attempts = new Login_Attempts();
 

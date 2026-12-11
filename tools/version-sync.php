@@ -11,7 +11,7 @@
  *   php tools/version-sync.php            # check only (default, CI mode)
  *   php tools/version-sync.php --write    # apply the version to managed files
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  */
 
 declare(strict_types=1);
@@ -41,7 +41,7 @@ $write_mode = in_array( '--write', $argv, true );
 $errors     = array();
 $updated    = array();
 
-wpak_sync_declarations( $root, $version, $write_mode, $errors, $updated );
+admin_kit_sync_declarations( $root, $version, $write_mode, $errors, $updated );
 
 if ( $write_mode ) {
 	foreach ( $updated as $path ) {

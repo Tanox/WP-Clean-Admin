@@ -1,18 +1,18 @@
 <?php
 /**
- * WPCleanAdmin Menu Customizer Tree Submenu Order Tasks
+ * AdminKit Menu Customizer Tree Submenu Order Tasks
  *
  * 单个父菜单内的子菜单排序，公开 API 不变。
  * 主类 `Menu_Customizer_Tree` 通过 `use MenuCustomizerTreeSubmenuOrderTasks;` 组合。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.11.0
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

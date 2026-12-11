@@ -1,28 +1,28 @@
 <?php
 /**
- * WPCleanAdmin Error Handler
+ * AdminKit Error Handler
  *
- * @package WPCleanAdmin\Modules\Core\Classes
+ * @package AdminKit\Modules\Core\Classes
  * @version 2.0.1
  * @author Tanox
  * @since 1.8.0
  */
 
-namespace WPCleanAdmin\Modules\Core\Classes;
+namespace AdminKit\Modules\Core\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-require_once __DIR__ . '/class-wpak-error-levels.php';
-require_once __DIR__ . '/class-wpak-file-logger.php';
-require_once __DIR__ . '/class-wpak-error-config.php';
-require_once __DIR__ . '/class-wpak-error-handler-handling-tasks.php';
-require_once __DIR__ . '/class-wpak-error-handler-logging-tasks.php';
+require_once __DIR__ . '/class-admin-kit-error-levels.php';
+require_once __DIR__ . '/class-admin-kit-file-logger.php';
+require_once __DIR__ . '/class-admin-kit-error-config.php';
+require_once __DIR__ . '/class-admin-kit-error-handler-handling-tasks.php';
+require_once __DIR__ . '/class-admin-kit-error-handler-logging-tasks.php';
 
-use WPCleanAdmin\Modules\Core\Classes\Error_Levels;
-use WPCleanAdmin\Modules\Core\Classes\File_Logger;
-use WPCleanAdmin\Modules\Core\Classes\Error_Config;
+use AdminKit\Modules\Core\Classes\Error_Levels;
+use AdminKit\Modules\Core\Classes\File_Logger;
+use AdminKit\Modules\Core\Classes\Error_Config;
 
 /**
  * Error handler class

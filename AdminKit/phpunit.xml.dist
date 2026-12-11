@@ -7,7 +7,7 @@
          convertNoticesToExceptions="true"
          convertWarningsToExceptions="true">
     <testsuites>
-        <testsuite name="WPCleanAdmin Test Suite">
+        <testsuite name="AdminKit Test Suite">
             <directory>tests</directory>
         </testsuite>
     </testsuites>

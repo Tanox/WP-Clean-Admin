@@ -4,15 +4,15 @@
  *
  * 覆盖：保留未纳管键、按声明校验/裁剪、复选框缺省为 0、非法下拉回退。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.9.19
  */
 
-namespace WPCleanAdmin\Tests;
+namespace AdminKit\Tests;
 
 use PHPUnit\Framework\TestCase;
-use WPCleanAdmin\Modules\Admin\Settings\Settings_Field_Definitions;
-use WPCleanAdmin\Modules\Admin\Settings\Settings_Validation;
+use AdminKit\Modules\Admin\Settings\Settings_Field_Definitions;
+use AdminKit\Modules\Admin\Settings\Settings_Validation;
 
 require_once __DIR__ . '/bootstrap.php';
 
@@ -27,8 +27,8 @@ class SettingsValidationTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['wpak_test_options'] = array();
-        wpak_flush_settings_cache();
+        $GLOBALS['admin_kit_test_options'] = array();
+        admin_kit_flush_settings_cache();
     }
 
     /**
@@ -37,8 +37,8 @@ class SettingsValidationTest extends TestCase {
      * @return void
      */
     protected function tearDown(): void {
-        $GLOBALS['wpak_test_options'] = array();
-        wpak_flush_settings_cache();
+        $GLOBALS['admin_kit_test_options'] = array();
+        admin_kit_flush_settings_cache();
     }
 
     /**
@@ -47,13 +47,13 @@ class SettingsValidationTest extends TestCase {
      * @return void
      */
     public function test_preserves_unmanaged_groups_and_rewrites_declared_fields(): void {
-        $GLOBALS['wpak_test_options']['wpak_settings'] = array(
+        $GLOBALS['admin_kit_test_options']['admin_kit_settings'] = array(
             'menu'     => array(
                 'menu_items' => array( 'dashboard' => array( 'hidden' => true ) ),
             ),
             'security' => array( 'two_factor_auth' => 1 ),
         );
-        wpak_flush_settings_cache();
+        admin_kit_flush_settings_cache();
 
         $validated = Settings_Validation::getInstance()->validate(
             array(
@@ -118,10 +118,10 @@ class SettingsValidationTest extends TestCase {
      * @return void
      */
     public function test_non_array_input_returns_existing_settings(): void {
-        $GLOBALS['wpak_test_options']['wpak_settings'] = array(
+        $GLOBALS['admin_kit_test_options']['admin_kit_settings'] = array(
             'general' => array( 'log_level' => 'warning' ),
         );
-        wpak_flush_settings_cache();
+        admin_kit_flush_settings_cache();
 
         $validated = Settings_Validation::getInstance()->validate( null );
 

@@ -1,7 +1,7 @@
-# Admin Kit Chan 诊断规范
+# Admin Kit 诊断规范
 
 > **状态**：历史/设计层规范　|　**适用基线**：2.0.0　|　**更新日期**：2026-12-10
-> **现行边界**：本文保留当时需求正文；当前 `Diagnostics_Health` 仅实现 6 项检查：`php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open`，报告缓存 12 小时（transient `wpak_health_report`）。MySQL、内存、文件权限、SSL、缓存状态及单项手动检查未实现。
+> **现行边界**：本文保留当时需求正文；当前 `Diagnostics_Health` 仅实现 6 项检查：`php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open`，报告缓存 12 小时（transient `admin_kit_health_report`）。MySQL、内存、文件权限、SSL、缓存状态及单项手动检查未实现。
 
 ## 设计参考
 
@@ -14,12 +14,12 @@
 系统SHALL提供WordPress系统诊断功能
 
 #### Scenario: 运行完整诊断
-- **WHEN** 管理员在Admin Kit Chan诊断页面点击"运行完整诊断"按钮
+- **WHEN** 管理员在Admin Kit诊断页面点击"运行完整诊断"按钮
 - **THEN** 系统将运行所有诊断检查
 - **AND** 系统将显示诊断结果，包括通过、警告和失败的检查
 
 #### Scenario: 运行单个诊断检查
-- **WHEN** 管理员在Admin Kit Chan诊断页面选择了特定的诊断检查
+- **WHEN** 管理员在Admin Kit诊断页面选择了特定的诊断检查
 - **THEN** 系统将只运行选定的诊断检查
 - **AND** 系统将显示该检查的详细结果
 
@@ -27,7 +27,7 @@
 系统SHALL将诊断检查分类为不同的类别
 
 #### Scenario: 显示诊断检查分类
-- **WHEN** 管理员访问Admin Kit Chan诊断页面
+- **WHEN** 管理员访问Admin Kit诊断页面
 - **THEN** 系统将按类别显示诊断检查
 - **AND** 类别包括核心、服务器、数据库、安全、性能、插件、主题
 
@@ -143,14 +143,14 @@
 - 使用get_option('active_plugins')检查缓存插件
 
 ### 相关文件
-- `includes/class-wpak-diagnostics.php` - 诊断功能核心类
+- `includes/class-admin-kit-diagnostics.php` - 诊断功能核心类
 - `includes/ajax/diagnostics-ajax.php` - 诊断AJAX处理类
 
 ### 相关API
 
 ```php
 // 获取诊断检查列表
-$diagnostics = WPCleanAdmin\Diagnostics::getInstance();
+$diagnostics = AdminKit\Diagnostics::getInstance();
 $checks = $diagnostics->get_checks();
 
 // 运行所有诊断检查

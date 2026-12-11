@@ -1,18 +1,18 @@
 <?php
 /**
- * WPCleanAdmin Login Captcha Storage Tasks
+ * AdminKit Login Captcha Storage Tasks
  *
  * 承载验证码的 transient 键派生与访客标识计算，从 Login_Captcha 主类抽取。
  * 主类 `Login_Captcha` 通过 `use LoginCaptchaStorageTasks;` 组合。
  *
- * @package WPCleanAdmin\Modules\Admin\Classes
+ * @package AdminKit\Modules\Admin\Classes
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.10.7
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -34,7 +34,7 @@ trait LoginCaptchaStorageTasks {
      * @return string transient 键.
      */
     private function get_captcha_transient_key( string $user_ip ): string {
-        return 'wpak_captcha_' . md5( $user_ip . '|' . $this->get_browser_fingerprint() );
+        return 'admin_kit_captcha_' . md5( $user_ip . '|' . $this->get_browser_fingerprint() );
     }
 
     /**

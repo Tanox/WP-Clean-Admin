@@ -1,18 +1,18 @@
 <?php
 /**
- * WPCleanAdmin Dashboard Widget Tasks
+ * AdminKit Dashboard Widget Tasks
  *
  * 仪表盘小部件注册/渲染与脚本样式入队，公开 API 不变。
  * 主类 `Dashboard` 通过 `use DashboardWidgetTasks;` 组合。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -30,15 +30,15 @@ trait DashboardWidgetTasks {
      */
     public function register_dashboard_widgets() {
         // 用户可在「常规」关闭该小部件；未注册即等于移除，符合 WP.org 指南要求。
-        if ( function_exists( '\wpak_is_dashboard_widget_enabled' ) && ! \wpak_is_dashboard_widget_enabled() ) {
+        if ( function_exists( '\admin_kit_is_dashboard_widget_enabled' ) && ! \admin_kit_is_dashboard_widget_enabled() ) {
             return;
         }
 
-        // Add WPAK dashboard widget
+        // Add Admin Kit dashboard widget
         if ( function_exists( '\wp_add_dashboard_widget' ) ) {
             \wp_add_dashboard_widget(
-                'wpak_dashboard_widget',
-                \__( 'Admin Kit Chan', 'admin-kit-chan' ),
+                'admin_kit_dashboard_widget',
+                \__( 'Admin Kit', 'admin-kit' ),
                 array( $this, 'render_dashboard_widget' )
             );
         }
@@ -52,24 +52,24 @@ trait DashboardWidgetTasks {
     public function render_dashboard_widget() {
         // 首屏先输出骨架，统计数据由 AJAX 异步填充，避免重型查询阻塞仪表盘渲染。
         ?>
-        <div class="wpak-dashboard-widget" id="wpak-dashboard-widget">
-            <h3><?php \esc_html_e( 'Dashboard Overview', 'admin-kit-chan' ); ?></h3>
-            <div class="wpak-dashboard-stats" id="wpak-dashboard-stats" aria-busy="true">
-                <div class="wpak-stat-item wpak-stat-skeleton">
-                    <span class="wpak-stat-label"><?php \esc_html_e( 'Database Size', 'admin-kit-chan' ); ?></span>
-                    <span class="wpak-stat-value" data-stat="database_size">&hellip;</span>
+        <div class="admin-kit-dashboard-widget" id="admin-kit-dashboard-widget">
+            <h3><?php \esc_html_e( 'Dashboard Overview', 'admin-kit' ); ?></h3>
+            <div class="admin-kit-dashboard-stats" id="admin-kit-dashboard-stats" aria-busy="true">
+                <div class="admin-kit-stat-item admin-kit-stat-skeleton">
+                    <span class="admin-kit-stat-label"><?php \esc_html_e( 'Database Size', 'admin-kit' ); ?></span>
+                    <span class="admin-kit-stat-value" data-stat="database_size">&hellip;</span>
                 </div>
-                <div class="wpak-stat-item wpak-stat-skeleton">
-                    <span class="wpak-stat-label"><?php \esc_html_e( 'Transients', 'admin-kit-chan' ); ?></span>
-                    <span class="wpak-stat-value" data-stat="transients">&hellip;</span>
+                <div class="admin-kit-stat-item admin-kit-stat-skeleton">
+                    <span class="admin-kit-stat-label"><?php \esc_html_e( 'Transients', 'admin-kit' ); ?></span>
+                    <span class="admin-kit-stat-value" data-stat="transients">&hellip;</span>
                 </div>
-                <div class="wpak-stat-item wpak-stat-skeleton">
-                    <span class="wpak-stat-label"><?php \esc_html_e( 'Orphaned Postmeta', 'admin-kit-chan' ); ?></span>
-                    <span class="wpak-stat-value" data-stat="orphaned_postmeta">&hellip;</span>
+                <div class="admin-kit-stat-item admin-kit-stat-skeleton">
+                    <span class="admin-kit-stat-label"><?php \esc_html_e( 'Orphaned Postmeta', 'admin-kit' ); ?></span>
+                    <span class="admin-kit-stat-value" data-stat="orphaned_postmeta">&hellip;</span>
                 </div>
-                <div class="wpak-stat-item wpak-stat-skeleton">
-                    <span class="wpak-stat-label"><?php \esc_html_e( 'Orphaned Termmeta', 'admin-kit-chan' ); ?></span>
-                    <span class="wpak-stat-value" data-stat="orphaned_termmeta">&hellip;</span>
+                <div class="admin-kit-stat-item admin-kit-stat-skeleton">
+                    <span class="admin-kit-stat-label"><?php \esc_html_e( 'Orphaned Termmeta', 'admin-kit' ); ?></span>
+                    <span class="admin-kit-stat-value" data-stat="orphaned_termmeta">&hellip;</span>
                 </div>
             </div>
         </div>
@@ -91,26 +91,26 @@ trait DashboardWidgetTasks {
         // Enqueue dashboard CSS（组件令牌 + 统计卡片样式）
         if ( function_exists( '\wp_enqueue_style' ) ) {
             \wp_enqueue_style(
-                'wpak-components',
-                WPAK_PLUGIN_URL . 'assets/css/wpak-components.css',
+                'admin-kit-components',
+                ADMIN_KIT_PLUGIN_URL . 'assets/css/admin-kit-components.css',
                 array(),
-                WPAK_VERSION
+                ADMIN_KIT_VERSION
             );
             \wp_enqueue_style(
-                'wpak-dashboard-ui',
-                WPAK_PLUGIN_URL . 'assets/css/wpak-admin.css',
-                array( 'wpak-components' ),
-                WPAK_VERSION
+                'admin-kit-dashboard-ui',
+                ADMIN_KIT_PLUGIN_URL . 'assets/css/admin-kit-admin.css',
+                array( 'admin-kit-components' ),
+                ADMIN_KIT_VERSION
             );
         }
 
         // Enqueue dashboard JS
         if ( function_exists( '\wp_enqueue_script' ) ) {
             \wp_enqueue_script(
-                'wpak-dashboard',
-                WPAK_PLUGIN_URL . 'assets/js/wpak-dashboard.js',
+                'admin-kit-dashboard',
+                ADMIN_KIT_PLUGIN_URL . 'assets/js/admin-kit-dashboard.js',
                 array( 'jquery' ),
-                WPAK_VERSION,
+                ADMIN_KIT_VERSION,
                 true
             );
         }
@@ -118,11 +118,11 @@ trait DashboardWidgetTasks {
         // Localize script
         if ( function_exists( '\wp_localize_script' ) && function_exists( '\wp_create_nonce' ) && function_exists( '\admin_url' ) ) {
             \wp_localize_script(
-                'wpak-dashboard',
-                'wpak_dashboard_vars',
+                'admin-kit-dashboard',
+                'admin_kit_dashboard_vars',
                 array(
                     'ajax_url' => \admin_url( 'admin-ajax.php' ),
-                    'nonce'    => \wp_create_nonce( 'wpak_ajax_nonce' ),
+                    'nonce'    => \wp_create_nonce( 'admin_kit_ajax_nonce' ),
                 )
             );
         }

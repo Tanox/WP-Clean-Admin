@@ -1,8 +1,8 @@
 <?php
 /**
- * WPCleanAdmin Polyfill Loader
+ * AdminKit Polyfill Loader
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.10.2
  * @author Tanox
  * @author URI: https://github.com/Tanox

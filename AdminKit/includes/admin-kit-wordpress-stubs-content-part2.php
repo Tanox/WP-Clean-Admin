@@ -1,8 +1,8 @@
 <?php
 /**
- * Wpak-wordpress-stubs-part5.php —— 自动按声明块拆分的 WordPress 函数桩/测试填充（第 2 部分）。
+ * AdminKit-wordpress-stubs-part5.php —— 自动按声明块拆分的 WordPress 函数桩/测试填充（第 2 部分）。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 2.0.1
  */
 
@@ -10,11 +10,11 @@ if ( defined( 'ABSPATH' ) ) {
     return;
 }
 
-if ( ! class_exists( 'WPAK_Errors' ) ) {
+if ( ! class_exists( 'ADMIN_KIT_Errors' ) ) {
     /**
-     * WPAK_Errors 类。
+     * ADMIN_KIT_Errors 类。
      */
-    class WPAK_Errors {
+    class ADMIN_KIT_Errors {
         /**
          * 执行 add。
          *

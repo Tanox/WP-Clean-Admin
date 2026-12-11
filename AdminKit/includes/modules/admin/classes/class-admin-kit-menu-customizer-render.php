@@ -1,25 +1,25 @@
 <?php
 /**
- * WPCleanAdmin Menu Customizer Render
+ * AdminKit Menu Customizer Render
  *
  * 承载 admin bar 定制与结构导出/导入逻辑，从 Menu_Customizer 主类抽取。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version  2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
 
-namespace WPCleanAdmin\Modules\Admin\Classes;
+namespace AdminKit\Modules\Admin\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-require_once __DIR__ . '/class-wpak-menu-customizer-options.php';
-require_once __DIR__ . '/class-wpak-menu-customizer-structure-tasks.php';
-require_once __DIR__ . '/class-wpak-menu-customizer-structure-sort-tasks.php';
+require_once __DIR__ . '/class-admin-kit-menu-customizer-options.php';
+require_once __DIR__ . '/class-admin-kit-menu-customizer-structure-tasks.php';
+require_once __DIR__ . '/class-admin-kit-menu-customizer-structure-sort-tasks.php';
 
 /**
  * 菜单渲染/导出类

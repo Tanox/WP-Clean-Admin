@@ -1,13 +1,13 @@
-# Admin Kit Chan 详细设计文档
+# Admin Kit 详细设计文档
 
 > **状态**：历史/设计层规范（1.8.5 基线，2026-09 校正）　|　**适用基线**：2.0.0　|　**更新日期**：2026-12-10
-> **历史/设计层规格提示**：本文描述架构设计与历史方案，**不代表当前运行期实现**。当前实现以 `AdminKitChan/includes/modules/` 为准，机器可读接口契约以 [`docs/openapi.yaml`](../../openapi.yaml) 为准；数据库备份、恢复、表优化、严格 CSP 与自定义 REST 路由均未实现或已移除。
+> **历史/设计层规格提示**：本文描述架构设计与历史方案，**不代表当前运行期实现**。当前实现以 `AdminKit/includes/modules/` 为准，机器可读接口契约以 [`docs/openapi.yaml`](../../openapi.yaml) 为准；数据库备份、恢复、表优化、严格 CSP 与自定义 REST 路由均未实现或已移除。
 > 版本历史以根 `CHANGELOG.md` 为准；开发规范以 [`../../../.github/CONTRIBUTING.md`](../../../.github/CONTRIBUTING.md) 为准。
 > 文中示例代码里的版本号、目录路径仅作示意，落地时按 `../../../.github/CONTRIBUTING.md` §3/§9 执行。
 
 ## 1. 项目概述
 
-Admin Kit Chan 是一个 WordPress 插件，用于管理后台清理和优化；当前版本以根 `VERSION` 为准（版本历史见根 `CHANGELOG.md`；本文为历史设计基线，含已废弃结构描述）。运行期唯一权威实现为 `WPCleanAdmin\Modules\*`，遵循 WordPress 最佳实践，注重安全性、性能和用户体验。
+Admin Kit 是一个 WordPress 插件，用于管理后台清理和优化；当前版本以根 `VERSION` 为准（版本历史见根 `CHANGELOG.md`；本文为历史设计基线，含已废弃结构描述）。运行期唯一权威实现为 `AdminKit\Modules\*`，遵循 WordPress 最佳实践，注重安全性、性能和用户体验。
 
 **项目特点**：
 - 模块化设计，便于扩展和维护
@@ -28,15 +28,15 @@ Admin Kit Chan 是一个 WordPress 插件，用于管理后台清理和优化；
 ### 2.1 插件主目录结构
 
 ```
-AdminKitChan/
+AdminKit/
 ├── assets/                    # 静态资源目录
 │   ├── css/                   # CSS 文件
-│   │   ├── wpak-admin.css     # 后台管理样式
-│   │   └── wpak-settings.css  # 设置页面样式
+│   │   ├── admin-kit-admin.css     # 后台管理样式
+│   │   └── admin-kit-settings.css  # 设置页面样式
 │   └── js/                    # JavaScript 文件
-│       ├── wpak-login.js      # 登录页面脚本
-│       ├── wpak-main.js       # 主脚本
-│       └── wpak-settings.js   # 设置页面脚本
+│       ├── admin-kit-login.js      # 登录页面脚本
+│       ├── admin-kit-main.js       # 主脚本
+│       └── admin-kit-settings.js   # 设置页面脚本
 ├── includes/                  # 核心功能目录
 │   ├── ajax/                  # AJAX 处理目录
 │   │   ├── cleanup-ajax.php   # 清理功能 AJAX 处理
@@ -54,46 +54,46 @@ AdminKitChan/
 │   │   └── menu-customization.php # 菜单定制设置
 │   ├── autoload.php           # 自动加载文件
 │   ├── class-*.php            # 各个功能类
-│   ├── wpak-core-functions.php # 核心函数
-│   └── wpak-wordpress-stubs.php # WordPress 函数存根
+│   ├── admin-kit-core-functions.php # 核心函数
+│   └── admin-kit-wordpress-stubs.php # WordPress 函数存根
 ├── languages/                 # 语言文件目录
-│   ├── admin-kit-chan-en_US.mo # 英文翻译文件
-│   ├── admin-kit-chan-en_US.po # 英文翻译源文件
-│   ├── admin-kit-chan-zh_CN.mo # 中文翻译文件
-│   ├── admin-kit-chan-zh_CN.po # 中文翻译源文件
-│   └── admin-kit-chan.pot     # 翻译模板文件
+│   ├── admin-kit-en_US.mo # 英文翻译文件
+│   ├── admin-kit-en_US.po # 英文翻译源文件
+│   ├── admin-kit-zh_CN.mo # 中文翻译文件
+│   ├── admin-kit-zh_CN.po # 中文翻译源文件
+│   └── admin-kit.pot     # 翻译模板文件
 ├── CHANGELOG.md               # 版本更新记录
-└── admin-kit-chan.php         # 插件主文件
+└── admin-kit.php         # 插件主文件
 ```
 
 ### 2.2 核心文件说明
 
 | 文件名 | 功能描述 | 位置 |
 |--------|----------|------|
-| admin-kit-chan.php | 插件主文件，负责初始化和设置 | 根目录 |
+| admin-kit.php | 插件主文件，负责初始化和设置 | 根目录 |
 | autoload.php | 自动加载器，处理类的加载 | includes/ |
-| class-wpak-core.php | 核心类，负责模块初始化和协调 | includes/ |
-| wpak-core-functions.php | 核心函数，提供通用功能 | includes/ |
-| wpak-wordpress-stubs.php | WordPress 函数存根，用于 IDE 支持 | includes/ |
+| class-admin-kit-core.php | 核心类，负责模块初始化和协调 | includes/ |
+| admin-kit-core-functions.php | 核心函数，提供通用功能 | includes/ |
+| admin-kit-wordpress-stubs.php | WordPress 函数存根，用于 IDE 支持 | includes/ |
 
 ## 3. 核心功能模块
 
-### 3.1 插件主文件 (admin-kit-chan.php)
+### 3.1 插件主文件 (admin-kit.php)
 
 #### 3.1.1 基本信息
 
 ```php
 <?php
 /**
- * Plugin Name: Admin Kit Chan
- * Plugin URI: https://github.com/sutchan/Admin-Kit-Chan
+ * Plugin Name: Admin Kit
+ * Plugin URI: https://github.com/sutchan/Admin-Kit
  * Description: A comprehensive WordPress admin cleanup and optimization plugin
  * Version: 1.9.17
  * Author: Tanox
  * Author URI: https://github.com/Tanox
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: admin-kit-chan
+ * Text Domain: admin-kit
  * Domain Path: /languages
  * Network: true
  * Requires at least: 5.0
@@ -174,23 +174,23 @@ if ( ! function_exists( 'plugin_basename' ) ) {
 
 ```php
 // Define plugin constants
-define( 'WPAK_VERSION', '1.9.17' );
-define( 'WPAK_PLUGIN_DIR', ( function_exists( 'plugin_dir_path' ) ? plugin_dir_path( __FILE__ ) : dirname( __FILE__ ) . '/' ) );
-define( 'WPAK_PLUGIN_URL', ( function_exists( 'plugin_dir_url' ) ? plugin_dir_url( __FILE__ ) : '' ) );
-define( 'WPAK_TEXT_DOMAIN', 'admin-kit-chan' );
+define( 'ADMIN_KIT_VERSION', '1.9.17' );
+define( 'ADMIN_KIT_PLUGIN_DIR', ( function_exists( 'plugin_dir_path' ) ? plugin_dir_path( __FILE__ ) : dirname( __FILE__ ) . '/' ) );
+define( 'ADMIN_KIT_PLUGIN_URL', ( function_exists( 'plugin_dir_url' ) ? plugin_dir_url( __FILE__ ) : '' ) );
+define( 'ADMIN_KIT_TEXT_DOMAIN', 'admin-kit' );
 ```
 
 #### 3.1.5 自动加载器加载
 
 ```php
 // Load autoloader
-$autoloader_path = WPAK_PLUGIN_DIR . 'includes/autoload.php';
+$autoloader_path = ADMIN_KIT_PLUGIN_DIR . 'includes/autoload.php';
 if ( file_exists( $autoloader_path ) ) {
     require_once $autoloader_path;
 } else {
     // Log error if autoloader not found
     if ( function_exists( 'error_log' ) ) {
-        error_log( 'Admin Kit Chan Error: Autoloader file not found at ' . $autoloader_path );
+        error_log( 'Admin Kit Error: Autoloader file not found at ' . $autoloader_path );
     }
 }
 ```
@@ -201,19 +201,19 @@ if ( file_exists( $autoloader_path ) ) {
 // Fallback autoloader if main autoloader fails
 spl_autoload_register( function( $class ) {
     // Check if the class belongs to our namespace
-    if ( strpos( $class, 'WPCleanAdmin\' ) !== 0 ) {
+    if ( strpos( $class, 'AdminKit\' ) !== 0 ) {
         return;
     }
     
     // Remove namespace prefix
-    $class_name = str_replace( 'WPCleanAdmin\', '', $class );
+    $class_name = str_replace( 'AdminKit\', '', $class );
     
     // Convert camelCase to kebab-case and replace underscores with hyphens
     $file_path = strtolower( preg_replace( '/(?<!^)[A-Z]/', '-$0', $class_name ) );
     $file_path = str_replace( '_', '-', $file_path );
     
     // Build full file path
-    $file = __DIR__ . '/includes/class-wpak-' . $file_path . '.php';
+    $file = __DIR__ . '/includes/class-admin-kit-' . $file_path . '.php';
     
     // Check if file exists and include it
     if ( file_exists( $file ) ) {
@@ -226,42 +226,42 @@ spl_autoload_register( function( $class ) {
 
 ```php
 /**
- * Initialize the Admin Kit Chan plugin
+ * Initialize the Admin Kit plugin
  *
  * This function loads the plugin text domain and initializes the core class.
  * It's hooked to the 'plugins_loaded' action.
  *
  * @since 1.7.15
  */
-function wpak_init() {
+function admin_kit_init() {
     try {
         // Load text domain for translations
         if ( function_exists( 'load_plugin_textdomain' ) && function_exists( 'plugin_basename' ) ) {
             $plugin_basename = plugin_basename( __FILE__ );
             if ( is_string( $plugin_basename ) ) {
-                load_plugin_textdomain( WPAK_TEXT_DOMAIN, false, dirname( $plugin_basename ) . '/languages/' );
+                load_plugin_textdomain( ADMIN_KIT_TEXT_DOMAIN, false, dirname( $plugin_basename ) . '/languages/' );
             }
         }
         
         // Initialize core class
-        if ( class_exists( 'WPCleanAdmin\Modules\Core\Classes\Core' ) ) {
-            WPCleanAdmin\Modules\Core\Classes\Core::getInstance();
+        if ( class_exists( 'AdminKit\Modules\Core\Classes\Core' ) ) {
+            AdminKit\Modules\Core\Classes\Core::getInstance();
         } else {
             // Fallback to legacy core class
-            if ( class_exists( 'WPCleanAdmin\Core' ) ) {
-                WPCleanAdmin\Core::getInstance();
+            if ( class_exists( 'AdminKit\Core' ) ) {
+                AdminKit\Core::getInstance();
             } else {
                 // Log error if core class not found
                 if ( function_exists( 'error_log' ) ) {
-                    error_log( 'Admin Kit Chan Error: Core class not found' );
+                    error_log( 'Admin Kit Error: Core class not found' );
                 }
             }
         }
     } catch ( \Exception $e ) {
         // Log any exceptions during initialization
         if ( function_exists( 'error_log' ) ) {
-            error_log( 'Admin Kit Chan Error during initialization: ' . $e->getMessage() );
-            error_log( 'Admin Kit Chan Error trace: ' . $e->getTraceAsString() );
+            error_log( 'Admin Kit Error during initialization: ' . $e->getMessage() );
+            error_log( 'Admin Kit Error trace: ' . $e->getTraceAsString() );
         }
     }
 }
@@ -272,7 +272,7 @@ function wpak_init() {
 ```php
 // Hook into WordPress initialization
 if ( function_exists( 'add_action' ) ) {
-    add_action( 'plugins_loaded', 'wpak_init' );
+    add_action( 'plugins_loaded', 'admin_kit_init' );
 }
 ```
 
@@ -287,7 +287,7 @@ if ( function_exists( 'add_action' ) ) {
  *
  * @since 1.8.0
  */
-function wpak_emergency_deactivate() {
+function admin_kit_emergency_deactivate() {
     // 获取当前插件的 basename
     if ( function_exists( 'plugin_basename' ) ) {
         $plugin_basename = plugin_basename( __FILE__ );
@@ -300,8 +300,8 @@ function wpak_emergency_deactivate() {
             if ( isset( $_GET['action'] ) && $_GET['action'] === 'activate' && function_exists( 'wp_die' ) && function_exists( 'esc_html__' ) ) {
                 wp_die(
                     esc_html__(
-                        'Admin Kit Chan 插件因严重错误已被自动停用。请查看错误日志以获取更多信息。',
-                        'admin-kit-chan'
+                        'Admin Kit 插件因严重错误已被自动停用。请查看错误日志以获取更多信息。',
+                        'admin-kit'
                     )
                 );
             }
@@ -337,10 +337,10 @@ if ( function_exists( 'register_activation_hook' ) ) {
             
             // Update settings if they don't exist
             if ( function_exists( 'get_option' ) && function_exists( 'update_option' ) ) {
-                $current_settings = get_option( 'wpak_settings', array() );
+                $current_settings = get_option( 'admin_kit_settings', array() );
                 $current_settings = is_array( $current_settings ) ? $current_settings : array();
                 $updated_settings = array_merge( $default_settings, $current_settings );
-                update_option( 'wpak_settings', $updated_settings );
+                update_option( 'admin_kit_settings', $updated_settings );
             }
             
             // Flush rewrite rules
@@ -350,8 +350,8 @@ if ( function_exists( 'register_activation_hook' ) ) {
         } catch ( \Exception $e ) {
             // Log error if activation fails
             if ( function_exists( 'error_log' ) ) {
-                error_log( 'Admin Kit Chan Activation Error: ' . $e->getMessage() );
-                error_log( 'Admin Kit Chan Activation Error Trace: ' . $e->getTraceAsString() );
+                error_log( 'Admin Kit Activation Error: ' . $e->getMessage() );
+                error_log( 'Admin Kit Activation Error Trace: ' . $e->getTraceAsString() );
             }
         }
     });
@@ -372,8 +372,8 @@ if ( function_exists( 'register_deactivation_hook' ) ) {
         } catch ( \Exception $e ) {
             // Log error if deactivation fails
             if ( function_exists( 'error_log' ) ) {
-                error_log( 'Admin Kit Chan Deactivation Error: ' . $e->getMessage() );
-                error_log( 'Admin Kit Chan Deactivation Error Trace: ' . $e->getTraceAsString() );
+                error_log( 'Admin Kit Deactivation Error: ' . $e->getMessage() );
+                error_log( 'Admin Kit Deactivation Error Trace: ' . $e->getTraceAsString() );
             }
         }
     });
@@ -390,10 +390,10 @@ if ( function_exists( 'register_deactivation_hook' ) ) {
  * @return array Modified plugin action links with settings link
  * @since 1.8.0
  */
-function wpak_add_plugin_action_links( $links ) {
+function admin_kit_add_plugin_action_links( $links ) {
     if ( function_exists( '\admin_url' ) && function_exists( '\esc_url' ) && function_exists( '\esc_html' ) && function_exists( '\__' ) ) {
         $settings_link = array(
-            '<a href="' . \esc_url( \admin_url( 'admin.php?page=admin-kit-chan' ) ) . '">' . \esc_html( \__( 'Settings', WPAK_TEXT_DOMAIN ) ) . '</a>'
+            '<a href="' . \esc_url( \admin_url( 'admin.php?page=admin-kit' ) ) . '">' . \esc_html( \__( 'Settings', ADMIN_KIT_TEXT_DOMAIN ) ) . '</a>'
         );
         return array_merge( $settings_link, $links );
     }
@@ -404,7 +404,7 @@ function wpak_add_plugin_action_links( $links ) {
 if ( function_exists( '\add_filter' ) && function_exists( '\plugin_basename' ) ) {
     $plugin_basename = \plugin_basename( __FILE__ );
     if ( is_string( $plugin_basename ) ) {
-        \add_filter( 'plugin_action_links_' . $plugin_basename, 'wpak_add_plugin_action_links' );
+        \add_filter( 'plugin_action_links_' . $plugin_basename, 'admin_kit_add_plugin_action_links' );
     }
 }
 ```
@@ -416,9 +416,9 @@ if ( function_exists( '\add_filter' ) && function_exists( '\plugin_basename' ) )
 ```php
 <?php
 /**
- * WPCleanAdmin PSR-4 Autoloader
+ * AdminKit PSR-4 Autoloader
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.9.17
  * @author Tanox
  * @author URI: https://github.com/Tanox
@@ -434,7 +434,7 @@ if ( function_exists( '\add_filter' ) && function_exists( '\plugin_basename' ) )
 // They can cause conflicts with actual WordPress functions
 if ( ! defined( 'ABSPATH' ) ) {
     // Load WordPress stubs for IDE support
-    require_once __DIR__ . '/wpak-wordpress-stubs.php';
+    require_once __DIR__ . '/admin-kit-wordpress-stubs.php';
     
     // Load Composer stub for IDE support
     if ( file_exists( __DIR__ . '/composer-stub.php' ) ) {
@@ -455,16 +455,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 ```php
 /**
- * Register autoloader for WPCleanAdmin classes
+ * Register autoloader for AdminKit classes
  */
 spl_autoload_register( function( $class ) {
     // Check if the class belongs to our namespace
-    if ( strpos( $class, 'WPCleanAdmin\' ) !== 0 ) {
+    if ( strpos( $class, 'AdminKit\' ) !== 0 ) {
         return;
     }
     
     // Remove namespace prefix
-    $class_name = str_replace( 'WPCleanAdmin\', '', $class );
+    $class_name = str_replace( 'AdminKit\', '', $class );
     
     // Split namespace parts
     $namespace_parts = explode( '\', $class_name );
@@ -483,7 +483,7 @@ spl_autoload_register( function( $class ) {
     }
     
     // Build full file path
-    $plugin_dir = defined( 'WPAK_PLUGIN_DIR' ) ? WPAK_PLUGIN_DIR : dirname( dirname( __FILE__ ) ) . '/';
+    $plugin_dir = defined( 'ADMIN_KIT_PLUGIN_DIR' ) ? ADMIN_KIT_PLUGIN_DIR : dirname( dirname( __FILE__ ) ) . '/';
     
     // Check for files in different locations
     $file_locations = array();
@@ -500,7 +500,7 @@ spl_autoload_register( function( $class ) {
         }
         
         // For modular structure
-        $file_locations[] = $plugin_dir . 'includes/modules/' . $modular_dir_path . 'class-wpak-' . $class_file . '.php';
+        $file_locations[] = $plugin_dir . 'includes/modules/' . $modular_dir_path . 'class-admin-kit-' . $class_file . '.php';
         $file_locations[] = $plugin_dir . 'includes/modules/' . $modular_dir_path . $class_file . '.php';
         
         // For modular classes without prefix
@@ -518,7 +518,7 @@ spl_autoload_register( function( $class ) {
     } 
     // For main classes
     else {
-        $file_locations[] = $plugin_dir . 'includes/class-wpak-' . $class_file . '.php';
+        $file_locations[] = $plugin_dir . 'includes/class-admin-kit-' . $class_file . '.php';
     }
     
     // Check if any of the file locations exist
@@ -531,22 +531,22 @@ spl_autoload_register( function( $class ) {
 } );
 ```
 
-### 3.3 核心类 (class-wpak-core.php)
+### 3.3 核心类 (class-admin-kit-core.php)
 
 #### 3.3.1 基本信息
 
 ```php
 <?php
 /**
- * WPCleanAdmin Core Class（适配层，逐步迁移至 WPCleanAdmin\Modules\*）
+ * AdminKit Core Class（适配层，逐步迁移至 AdminKit\Modules\*）
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version 1.9.17
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
  */
-namespace WPCleanAdmin;
+namespace AdminKit;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -592,11 +592,11 @@ class Core {
      */
     public function init() {
         // Load core functions
-        if ( defined( 'WPAK_PLUGIN_DIR' ) ) {
-            require_once WPAK_PLUGIN_DIR . 'includes/wpak-core-functions.php';
+        if ( defined( 'ADMIN_KIT_PLUGIN_DIR' ) ) {
+            require_once ADMIN_KIT_PLUGIN_DIR . 'includes/admin-kit-core-functions.php';
         } else {
-            // Fallback if WPAK_PLUGIN_DIR not defined
-            require_once dirname( __DIR__ ) . '/wpak-core-functions.php';
+            // Fallback if ADMIN_KIT_PLUGIN_DIR not defined
+            require_once dirname( __DIR__ ) . '/admin-kit-core-functions.php';
         }
         
         // Add security headers
@@ -682,7 +682,7 @@ class Core {
         );
         
         foreach ( $modules as $module ) {
-            $class_name = 'WPCleanAdmin\\' . $module;
+            $class_name = 'AdminKit\\' . $module;
             
             try {
                 if ( class_exists( $class_name ) ) {
@@ -696,7 +696,7 @@ class Core {
                 // This prevents the entire plugin from failing if one module has an issue
                 // Log error for debugging if needed
                 if ( function_exists( 'error_log' ) ) {
-                    \error_log( 'WPAK Legacy Module Init Error: ' . $e->getMessage() );
+                    \error_log( 'Admin Kit Legacy Module Init Error: ' . $e->getMessage() );
                 }
             }
         }
@@ -708,7 +708,7 @@ class Core {
     private function load_modular_modules() {
         // Load admin settings module
         try {
-            $class_name = 'WPCleanAdmin\\Modules\\Admin\\Settings\\Settings';
+            $class_name = 'AdminKit\\Modules\\Admin\\Settings\\Settings';
             if ( class_exists( $class_name ) ) {
                 if ( method_exists( $class_name, 'getInstance' ) ) {
                     $class_name::getInstance();
@@ -716,7 +716,7 @@ class Core {
             }
         } catch ( \Exception $e ) {
             if ( function_exists( 'error_log' ) ) {
-                \error_log( 'WPAK Modular Module Init Error: ' . $e->getMessage() );
+                \error_log( 'Admin Kit Modular Module Init Error: ' . $e->getMessage() );
             }
         }
     }
@@ -766,11 +766,11 @@ class Core {
         );
         
         // Update settings if they don't exist
-        $current_settings = ( function_exists( 'get_option' ) ? \get_option( 'wpak_settings', array() ) : array() );
+        $current_settings = ( function_exists( 'get_option' ) ? \get_option( 'admin_kit_settings', array() ) : array() );
         $updated_settings = ( function_exists( 'wp_parse_args' ) ? \wp_parse_args( $current_settings, $default_settings ) : array_merge( $default_settings, $current_settings ) );
         
         if ( function_exists( 'update_option' ) ) {
-            \update_option( 'wpak_settings', $updated_settings );
+            \update_option( 'admin_kit_settings', $updated_settings );
         }
     }
 }
@@ -791,13 +791,13 @@ class Core {
 - 清理未使用的短代码和空帖子
 
 **技术实现**：
-- 使用 WordPress 钩子 `wpak_cleanup_database` 运行数据库清理
-- 使用 WordPress 钩子 `wpak_cleanup_media` 运行媒体清理
-- 使用 WordPress 钩子 `wpak_cleanup_comments` 运行评论清理
-- 使用 WordPress 钩子 `wpak_cleanup_content` 运行内容清理
+- 使用 WordPress 钩子 `admin_kit_cleanup_database` 运行数据库清理
+- 使用 WordPress 钩子 `admin_kit_cleanup_media` 运行媒体清理
+- 使用 WordPress 钩子 `admin_kit_cleanup_comments` 运行评论清理
+- 使用 WordPress 钩子 `admin_kit_cleanup_content` 运行内容清理
 
 **相关文件**：
-- `includes/class-wpak-cleanup.php` - 后台清理核心类
+- `includes/class-admin-kit-cleanup.php` - 后台清理核心类
 - `includes/ajax/cleanup-ajax.php` - 清理功能 AJAX 处理
 
 ### 4.2 性能优化模块 (Performance)
@@ -817,7 +817,7 @@ class Core {
 - 实现缓存清理功能
 
 **相关文件**：
-- `includes/class-wpak-performance.php` - 性能优化核心类
+- `includes/class-admin-kit-performance.php` - 性能优化核心类
 
 ### 4.3 菜单定制模块 (Menu_Customizer)
 
@@ -835,7 +835,7 @@ class Core {
 - 使用 WordPress 钩子 `admin_bar_menu` 定制管理栏
 
 **相关文件**：
-- `includes/class-wpak-menu-customizer.php` - 菜单定制核心类
+- `includes/class-admin-kit-menu-customizer.php` - 菜单定制核心类
 - `includes/settings/menu-customization.php` - 菜单定制设置
 
 ### 4.4 数据库管理模块 (Database)
@@ -853,7 +853,7 @@ class Core {
 - 实现数据库备份和恢复功能
 
 **相关文件**：
-- `includes/class-wpak-database.php` - 数据库管理核心类
+- `includes/class-admin-kit-database.php` - 数据库管理核心类
 
 ### 4.5 权限管理模块 (Permissions)
 
@@ -870,7 +870,7 @@ class Core {
 - 使用 WordPress 函数 `current_user_can` 检查权限
 
 **相关文件**：
-- `includes/class-wpak-permissions.php` - 权限管理核心类
+- `includes/class-admin-kit-permissions.php` - 权限管理核心类
 
 ### 4.6 用户角色模块 (User_Roles)
 
@@ -886,7 +886,7 @@ class Core {
 - 实现角色管理功能
 
 **相关文件**：
-- `includes/class-wpak-user-roles.php` - 用户角色管理核心类
+- `includes/class-admin-kit-user-roles.php` - 用户角色管理核心类
 
 ### 4.7 登录页面模块 (Login)
 
@@ -901,8 +901,8 @@ class Core {
 - 实现登录页面安全增强功能
 
 **相关文件**：
-- `includes/class-wpak-login.php` - 登录页面优化核心类
-- `assets/js/wpak-login.js` - 登录页面脚本
+- `includes/class-admin-kit-login.php` - 登录页面优化核心类
+- `assets/js/admin-kit-login.js` - 登录页面脚本
 
 ### 4.8 仪表盘模块 (Dashboard)
 
@@ -918,7 +918,7 @@ class Core {
 - 实现系统信息和统计数据显示
 
 **相关文件**：
-- `includes/class-wpak-dashboard.php` - 仪表盘优化核心类
+- `includes/class-admin-kit-dashboard.php` - 仪表盘优化核心类
 - `includes/ajax/dashboard-ajax.php` - 仪表盘 AJAX 处理
 
 ### 4.9 设置模块 (Settings)
@@ -935,8 +935,8 @@ class Core {
 - 实现设置页面和表单处理
 
 **相关文件**：
-- `includes/class-wpak-settings.php` - 设置管理核心类
-- `includes/modules/admin/settings/class-wpak-settings.php` - 模块化设置类
+- `includes/class-admin-kit-settings.php` - 设置管理核心类
+- `includes/modules/admin/settings/class-admin-kit-settings.php` - 模块化设置类
 - `includes/ajax/settings-ajax.php` - 设置 AJAX 处理
 
 ### 4.10 国际化模块 (i18n)
@@ -953,7 +953,7 @@ class Core {
 - 加载翻译文件
 
 **相关文件**：
-- `includes/class-wpak-i18n.php` - 国际化核心类
+- `includes/class-admin-kit-i18n.php` - 国际化核心类
 - `languages/` - 语言文件目录
 
 ### 4.11 扩展 API 模块 (Extension_API)
@@ -969,7 +969,7 @@ class Core {
 - 提供扩展 API
 
 **相关文件**：
-- `includes/class-wpak-extension-api.php` - 扩展 API 核心类
+- `includes/class-admin-kit-extension-api.php` - 扩展 API 核心类
 
 ## 5. 钩子系统
 
@@ -977,23 +977,23 @@ class Core {
 
 | 钩子名称 | 描述 | 参数 |
 |---------|------|------|
-| wpak_init | 插件初始化完成后触发 | 无 |
-| wpak_after_save_settings | 设置保存后触发 | $settings |
-| wpak_cleanup_database | 运行数据库清理时触发 | $options |
-| wpak_cleanup_media | 运行媒体清理时触发 | $options |
-| wpak_cleanup_comments | 运行评论清理时触发 | $options |
-| wpak_cleanup_content | 运行内容清理时触发 | $options |
-| wpak_clear_cache | 清除缓存时触发 | 无 |
+| admin_kit_init | 插件初始化完成后触发 | 无 |
+| admin_kit_after_save_settings | 设置保存后触发 | $settings |
+| admin_kit_cleanup_database | 运行数据库清理时触发 | $options |
+| admin_kit_cleanup_media | 运行媒体清理时触发 | $options |
+| admin_kit_cleanup_comments | 运行评论清理时触发 | $options |
+| admin_kit_cleanup_content | 运行内容清理时触发 | $options |
+| admin_kit_clear_cache | 清除缓存时触发 | 无 |
 
 ### 5.2 过滤器钩子
 
 | 钩子名称 | 描述 | 参数 | 返回值 |
 |---------|------|------|--------|
-| wpak_hidden_menus | 过滤要隐藏的菜单 | $menus | 过滤后的菜单数组 |
-| wpak_disabled_features | 过滤要禁用的功能 | $features | 过滤后的功能数组 |
-| wpak_optimization_options | 过滤优化选项 | $options | 过滤后的优化选项 |
-| wpak_database_cleanup_options | 过滤数据库清理选项 | $options | 过滤后的清理选项 |
-| wpak_settings | 过滤插件设置 | $settings | 过滤后的设置 |
+| admin_kit_hidden_menus | 过滤要隐藏的菜单 | $menus | 过滤后的菜单数组 |
+| admin_kit_disabled_features | 过滤要禁用的功能 | $features | 过滤后的功能数组 |
+| admin_kit_optimization_options | 过滤优化选项 | $options | 过滤后的优化选项 |
+| admin_kit_database_cleanup_options | 过滤数据库清理选项 | $options | 过滤后的清理选项 |
+| admin_kit_settings | 过滤插件设置 | $settings | 过滤后的设置 |
 | user_has_cap | 过滤用户权限 | $allcaps, $caps, $args | 过滤后的权限数组 |
 | rest_authentication_errors | 过滤 REST API 认证结果 | $result | 过滤后的认证结果 |
 | tiny_mce_plugins | 过滤 TinyMCE 插件 | $plugins | 过滤后的插件数组 |
@@ -1004,34 +1004,34 @@ class Core {
 
 ```php
 // 获取插件设置
-wpak_get_settings( $key, $default );
+admin_kit_get_settings( $key, $default );
 
 // 更新插件设置
-wpak_update_settings( $settings );
+admin_kit_update_settings( $settings );
 
 // 检查用户权限
-wpak_current_user_can();
+admin_kit_current_user_can();
 
 // 获取清理统计信息
-wpak_get_cleanup_stats();
+admin_kit_get_cleanup_stats();
 
 // 清除缓存
-wpak_clear_cache();
+admin_kit_clear_cache();
 
 // 获取性能统计信息
-wpak_get_performance_stats();
+admin_kit_get_performance_stats();
 
 // 过滤用户权限
-wpak_filter_user_capabilities( $allcaps, $caps, $args );
+admin_kit_filter_user_capabilities( $allcaps, $caps, $args );
 
 // 检查用户功能权限
-wpak_has_feature_permission( $feature, $user_id );
+admin_kit_has_feature_permission( $feature, $user_id );
 
 // 限制管理后台访问
-wpak_restrict_admin_access();
+admin_kit_restrict_admin_access();
 
 // 限制特定管理页面访问
-wpak_restrict_specific_admin_pages();
+admin_kit_restrict_specific_admin_pages();
 ```
 
 ### 6.2 扩展机制
@@ -1067,7 +1067,7 @@ wpak_restrict_specific_admin_pages();
 ### 7.5 权限检查
 
 - **所有管理操作必须检查权限**：防止未授权访问
-- **函数**：`wpak_current_user_can()`, `current_user_can()`
+- **函数**：`admin_kit_current_user_can()`, `current_user_can()`
 
 ### 7.6 安全头部
 
@@ -1078,26 +1078,26 @@ wpak_restrict_specific_admin_pages();
 
 所有后台 AJAX 必须经由统一网关，禁止裸 `add_action('wp_ajax_*')`，以消除 nonce 字段名不一致缺陷（见 1.8.3 修复记录）。
 
-- **网关类**：`WPCleanAdmin\AJAX\Gateway_Base`（方法 `register($action, $callback, $public)`）
-- **nonce 字段名**：请求体固定为 `_wpnonce`（前端经 `wp_nonce_field('wpak_ajax_nonce', '_wpnonce')` 注入）
-- **nonce action**：全局唯一 `wpak_ajax_nonce`
+- **网关类**：`AdminKit\AJAX\Gateway_Base`（方法 `register($action, $callback, $public)`）
+- **nonce 字段名**：请求体固定为 `_wpnonce`（前端经 `wp_nonce_field('admin_kit_ajax_nonce', '_wpnonce')` 注入）
+- **nonce action**：全局唯一 `admin_kit_ajax_nonce`
 - **权限**：默认 `current_user_can('manage_options')`，公开 handler 除外
 - **校验顺序**：`wp_verify_nonce` → `current_user_can` → 分发；失败返回 JSON `{success:false,data:{message:<code>}}` 与对应 HTTP 状态码（详见 api.md §2.4）
 
 > **历史设计说明**：下方映射出自 1.8.3 设计基线。`prototype/php/` 目录与 `Module_*` 骨架类均已不存在；
-> 当前实际 AJAX action 以 `AdminKitChan/includes/ajax/` 与 `Module_Loader` 注册清单为准，本表仅作设计参考。
+> 当前实际 AJAX action 以 `AdminKit/includes/ajax/` 与 `Module_Loader` 注册清单为准，本表仅作设计参考。
 
 **模块 → AJAX action 映射**（历史设计基线）：
 
 | 模块类 | action |
 |--------|--------|
-| `Modules\Admin\Module_Dashboard` | `wpak_dashboard_scan` / `wpak_dashboard_save` |
-| `Modules\Cleanup\Module_Cleanup` | `wpak_cleanup_run` |
-| `Modules\Performance\Module_Performance` | `wpak_perf_toggle` |
-| `Modules\Security\Module_Security` | `wpak_security_save` |
-| `Modules\Database\Module_Database` | `wpak_db_backup` / `wpak_db_optimize` |
-| `Modules\Diagnostics\Module_Diagnostics` | `wpak_diag_run` |
-| `Modules\Settings\Module_Settings` | `wpak_settings_save` / `wpak_settings_load` |
+| `Modules\Admin\Module_Dashboard` | `admin_kit_dashboard_scan` / `admin_kit_dashboard_save` |
+| `Modules\Cleanup\Module_Cleanup` | `admin_kit_cleanup_run` |
+| `Modules\Performance\Module_Performance` | `admin_kit_perf_toggle` |
+| `Modules\Security\Module_Security` | `admin_kit_security_save` |
+| `Modules\Database\Module_Database` | `admin_kit_db_backup` / `admin_kit_db_optimize` |
+| `Modules\Diagnostics\Module_Diagnostics` | `admin_kit_diag_run` |
+| `Modules\Settings\Module_Settings` | `admin_kit_settings_save` / `admin_kit_settings_load` |
 
 ## 8. 兼容性
 
@@ -1155,8 +1155,8 @@ wpak_restrict_specific_admin_pages();
 
 ### 10.1 文本域
 
-- **文本域常量**：`WPAK_TEXT_DOMAIN`
-- **文本域值**：`admin-kit-chan`
+- **文本域常量**：`ADMIN_KIT_TEXT_DOMAIN`
+- **文本域值**：`admin-kit`
 
 ### 10.2 翻译函数
 
@@ -1165,7 +1165,7 @@ wpak_restrict_specific_admin_pages();
 
 ### 10.3 翻译文件
 
-- **POT 文件**：`admin-kit-chan.pot`
+- **POT 文件**：`admin-kit.pot`
 - **翻译文件**：支持英文、中文等多语言
 - **定期更新**：定期更新翻译文件
 
@@ -1180,12 +1180,12 @@ wpak_restrict_specific_admin_pages();
 
 ### 11.2 命名规范
 
-- **类名**：使用 PascalCase 且禁止下划线；业务类在 `WPCleanAdmin\Modules\...` 命名空间
+- **类名**：使用 PascalCase 且禁止下划线；业务类在 `AdminKit\Modules\...` 命名空间
 - **方法名**：沿用所在类既有风格（现状为 snake_case），同类内保持一致
-- **函数名**：使用 snake_case，例如 `wpak_get_settings()`
+- **函数名**：使用 snake_case，例如 `admin_kit_get_settings()`
 - **变量名**：使用 snake_case，例如 `$plugin_settings`
-- **常量名**：使用全大写字母和下划线，例如 `WPAK_VERSION`
-- **文件名**：使用小写字母和连字符，例如 `class-wpak-core.php`
+- **常量名**：使用全大写字母和下划线，例如 `ADMIN_KIT_VERSION`
+- **文件名**：使用小写字母和连字符，例如 `class-admin-kit-core.php`
 
 ### 11.3 开发流程
 
@@ -1246,7 +1246,7 @@ wpak_restrict_specific_admin_pages();
 
 ## 13. 总结
 
-Admin Kit Chan 插件采用模块化设计，遵循 WordPress 最佳实践，提供了全面的后台清理和优化功能。通过深度集成 WordPress 钩子系统，插件实现了高度的可扩展性和灵活性。
+Admin Kit 插件采用模块化设计，遵循 WordPress 最佳实践，提供了全面的后台清理和优化功能。通过深度集成 WordPress 钩子系统，插件实现了高度的可扩展性和灵活性。
 
 插件的核心功能包括：
 - 后台菜单和仪表盘清理
@@ -1259,4 +1259,4 @@ Admin Kit Chan 插件采用模块化设计，遵循 WordPress 最佳实践，提
 
 插件的设计注重安全性、性能和用户体验，通过严格的输入验证、输出转义、SQL 注入防护、CSRF 防护和权限检查，确保了插件的安全性。
 
-通过本详细设计文档，开发者可以全面了解 Admin Kit Chan 插件的架构、功能和实现细节，为插件的开发、维护和扩展提供了完整的指导。
+通过本详细设计文档，开发者可以全面了解 Admin Kit 插件的架构、功能和实现细节，为插件的开发、维护和扩展提供了完整的指导。

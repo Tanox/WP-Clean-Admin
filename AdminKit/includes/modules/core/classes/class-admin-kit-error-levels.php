@@ -1,17 +1,17 @@
 <?php
 /**
- * WPCleanAdmin Error Levels
+ * AdminKit Error Levels
  *
  * 承载日志级别定义与 PHP 错误号到日志级别的映射，
  * 从 Error_Handler 中抽取，保持单一职责。
  *
- * @package WPCleanAdmin\Modules\Core\Classes
+ * @package AdminKit\Modules\Core\Classes
  * @version 2.0.1
  * @author Tanox
  * @since 1.8.0
  */
 
-namespace WPCleanAdmin\Modules\Core\Classes;
+namespace AdminKit\Modules\Core\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

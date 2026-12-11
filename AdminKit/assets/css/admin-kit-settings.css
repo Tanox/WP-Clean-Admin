@@ -1,5 +1,5 @@
 /*
- * Admin Kit Chan — Settings Page Styles
+ * Admin Kit — Settings Page Styles
  *
  * 继承 WordPress 后台原生视觉：核心配色变量、原生表单表格与按钮样式。
  * 保留全部语义 ID 与 DOM 结构，仅重排信息层级。
@@ -7,16 +7,16 @@
  * @version 2.0.1
  */
 
-.wpak-settings-wrap {
-    --wpak-accent: var(--wp-admin-theme-color, #3858e9);
-    --wpak-line: #c3c4c7;
-    --wpak-ink: #1d2327;
-    --wpak-muted: #646970;
+.admin-kit-settings-wrap {
+    --admin-kit-accent: var(--wp-admin-theme-color, #3858e9);
+    --admin-kit-line: #c3c4c7;
+    --admin-kit-ink: #1d2327;
+    --admin-kit-muted: #646970;
 
-    color: var(--wpak-ink);
+    color: var(--admin-kit-ink);
 }
 
-.wpak-settings-wrap .wpak-settings-form {
+.admin-kit-settings-wrap .admin-kit-settings-form {
     margin-top: 14px;
     padding: 0;
     background: transparent;
@@ -24,26 +24,26 @@
     border-radius: 0;
 }
 
-.wpak-settings-wrap .wpak-settings-tabs {
+.admin-kit-settings-wrap .admin-kit-settings-tabs {
     display: block;
 }
 
 /* 与核心 .nav-tab-wrapper 一致的水平分组标签。 */
-.wpak-settings-wrap .wpak-tabs-nav {
+.admin-kit-settings-wrap .admin-kit-tabs-nav {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
     margin: 0 0 18px;
     padding-top: 9px;
-    border-bottom: 1px solid var(--wpak-line);
+    border-bottom: 1px solid var(--admin-kit-line);
 }
 
-.wpak-settings-wrap .wpak-tab-button {
+.admin-kit-settings-wrap .admin-kit-tab-button {
     display: inline-flex;
     align-items: center;
     margin: 0 0 0 4px;
     padding: 5px 10px;
-    border: 1px solid var(--wpak-line);
+    border: 1px solid var(--admin-kit-line);
     border-bottom: 0;
     background: #dcdcde;
     color: #50575e;
@@ -55,36 +55,36 @@
     white-space: nowrap;
 }
 
-.wpak-settings-wrap .wpak-tab-button:first-child {
+.admin-kit-settings-wrap .admin-kit-tab-button:first-child {
     margin-left: 0;
 }
 
-.wpak-settings-wrap .wpak-tab-button:hover {
+.admin-kit-settings-wrap .admin-kit-tab-button:hover {
     background: #fff;
     color: #3c434a;
 }
 
-.wpak-settings-wrap .wpak-tab-button.active {
+.admin-kit-settings-wrap .admin-kit-tab-button.active {
     margin-bottom: -1px;
     border-bottom: 1px solid #f0f0f1;
     background: #f0f0f1;
     color: #000;
 }
 
-.wpak-settings-wrap .wpak-tab-button:focus-visible {
+.admin-kit-settings-wrap .admin-kit-tab-button:focus-visible {
     outline: 2px solid transparent;
-    box-shadow: 0 0 0 var(--wp-admin-border-width-focus, 1.5px) var(--wpak-accent);
+    box-shadow: 0 0 0 var(--wp-admin-border-width-focus, 1.5px) var(--admin-kit-accent);
 }
 
-.wpak-settings-wrap .wpak-tab-button .dashicons {
+.admin-kit-settings-wrap .admin-kit-tab-button .dashicons {
     display: none;
 }
 
-.wpak-settings-wrap .wpak-tabs-content {
+.admin-kit-settings-wrap .admin-kit-tabs-content {
     min-width: 0;
 }
 
-.wpak-settings-wrap .wpak-tab-content {
+.admin-kit-settings-wrap .admin-kit-tab-content {
     display: none;
     padding: 0;
     background: transparent;
@@ -92,27 +92,27 @@
     border-radius: 0;
 }
 
-.wpak-settings-wrap .wpak-tab-content.active {
+.admin-kit-settings-wrap .admin-kit-tab-content.active {
     display: block;
 }
 
-.wpak-settings-wrap .wpak-tab-content > h2 {
+.admin-kit-settings-wrap .admin-kit-tab-content > h2 {
     margin: 0 0 12px;
     font-size: 20px;
     font-weight: 600;
     line-height: 1.4;
 }
 
-.wpak-settings-wrap .wpak-tab-content > p {
+.admin-kit-settings-wrap .admin-kit-tab-content > p {
     margin: 0 0 16px;
-    color: var(--wpak-muted);
+    color: var(--admin-kit-muted);
 }
 
-.wpak-settings-wrap .wpak-settings-submit {
+.admin-kit-settings-wrap .admin-kit-settings-submit {
     display: flex;
     align-items: center;
     gap: 12px;
     margin-top: 20px;
     padding-top: 16px;
-    border-top: 1px solid var(--wpak-line);
+    border-top: 1px solid var(--admin-kit-line);
 }

@@ -1,17 +1,17 @@
 <?php
 /**
- * WPCleanAdmin Cache File Tasks
+ * AdminKit Cache File Tasks
  *
  * 承载文件缓存后端的读写删清与路径解析逻辑，从 Cache 主类抽取。
  * 过期回收与临时文件清理由 CacheFileCleanupTasks 承担。
  *
- * @package WPCleanAdmin
+ * @package AdminKit
  * @version  2.0.1
  * @author Tanox
  * @since 1.9.14
  */
 
-namespace WPCleanAdmin\Modules\Utilities\Classes;
+namespace AdminKit\Modules\Utilities\Classes;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -167,13 +167,13 @@ trait CacheFileTasks {
             $upload_dir = \wp_upload_dir();
 
             if ( ! empty( $upload_dir['basedir'] ) ) {
-                $cache_dir = \rtrim( $upload_dir['basedir'], '/\\' ) . '/wpak-cache';
+                $cache_dir = \rtrim( $upload_dir['basedir'], '/\\' ) . '/admin-kit-cache';
             }
         }
 
         // 兜底：系统临时目录，不写入插件目录（升级会删除插件目录）
         if ( '' === $cache_dir ) {
-            $cache_dir = \rtrim( \sys_get_temp_dir(), '/\\' ) . '/wpak-cache';
+            $cache_dir = \rtrim( \sys_get_temp_dir(), '/\\' ) . '/admin-kit-cache';
         }
 
         // Create cache directory if it doesn't exist

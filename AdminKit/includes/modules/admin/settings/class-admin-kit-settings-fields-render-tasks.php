@@ -1,17 +1,17 @@
 <?php
 /**
- * WPCleanAdmin Settings Fields Render Tasks
+ * AdminKit Settings Fields Render Tasks
  *
  * 承载 Settings_Fields 对各字段类型渲染器的代理方法，从主类抽取。
  *
- * @package WPCleanAdmin\Modules\Admin\Settings
+ * @package AdminKit\Modules\Admin\Settings
  * @version 2.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18
  */
 
-namespace WPCleanAdmin\Modules\Admin\Settings;
+namespace AdminKit\Modules\Admin\Settings;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
