@@ -1,6 +1,6 @@
 # Admin Kit Project Overview (English)
 
-> **Applies to**: 2.0.1  |  **Last updated**: 2026-12-11  |  **Status**: Current document
+> **Applies to**: 3.0.0  |  **Last updated**: 2026-12-11  |  **Status**: Current document
 > Authoritative standards: [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) (the former root `CONTRIBUTING.md` has been removed); version history: [`CHANGELOG.md`](../CHANGELOG.md); documentation index: [`docs/README.md`](README.md). This document describes only what the current code actually implements; forward-looking material lives in [`优化建议.md`](优化建议.md). The version comes solely from the root `VERSION`; documentation-only changes go to `CHANGELOG.md [Unreleased]` without a version bump.
 > The Simplified Chinese original is [`项目概述.md`](项目概述.md); when the two diverge, the Chinese original wins.
 
@@ -19,7 +19,7 @@
 
 A default WordPress admin area contains a large number of low-adaptability elements (dashboard widgets, admin bar links, emoji, heartbeats, an open REST surface), and site administrators usually have to clean them up one by one using several plugins or scattered code snippets. Admin Kit (Admin Kit) consolidates **admin cleanup, performance optimization, login security, roles and permissions, and diagnostics** into a single plugin, avoiding the maintenance cost and conflict risk of stacking multiple plugins.
 
-The project introduced the modular `modules/` structure in 1.8.0; 1.9.12–1.9.13 settled the architecture (E-1): `AdminKit\Modules\*` is the single authoritative runtime system, and the dead legacy classes under the root `includes/class-admin-kit-*.php` were archived into `archive/legacy-includes-1.9.12/` (read-only); 1.9.17 completed the settings-page asset extraction (E-2) and the >200-line file governance (A-3). The current version is **2.0.0** (root `VERSION` is the single source); the Chinese display name is 「后台优化」 and the English brand is Admin Kit.
+The project introduced the modular `modules/` structure in 1.8.0; 1.9.12–1.9.13 settled the architecture (E-1): `AdminKit\Modules\*` is the single authoritative runtime system, and the dead legacy classes under the root `includes/class-admin-kit-*.php` were archived into `archive/legacy-includes-1.9.12/` (read-only); 1.9.17 completed the settings-page asset extraction (E-2) and the >200-line file governance (A-3). The current version is **2.0.0** (root `VERSION` is the single source); the Chinese display name is 「Admin Kit」 and the English brand is Admin Kit.
 
 ## 2. Goals and Non-Goals
 

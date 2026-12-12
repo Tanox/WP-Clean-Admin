@@ -1,7 +1,7 @@
 # Admin Kit FAQ 与故障排除指南
 
-> **适用基线**：2.0.1　|　**更新日期**：2026-12-10　|　**状态**：用户文档
-> 中文显示名为「后台优化」，设置入口为 **设置 > Clean Admin / 后台优化**。前置阅读：[`安装部署指南.md`](安装部署指南.md)、[`user-guide.md`](user-guide.md)。本文列出**当前版本已知现象**；缺陷跟踪见 [`优化建议.md`](优化建议.md) 与 [`tasks.md`](tasks.md)。
+> **适用基线**：3.0.0　|　**更新日期**：2026-12-10　|　**状态**：用户文档
+> 中文显示名为「Admin Kit」，设置入口为 **设置 > Admin Kit / Admin Kit**。前置阅读：[`安装部署指南.md`](安装部署指南.md)、[`user-guide.md`](user-guide.md)。本文列出**当前版本已知现象**；缺陷跟踪见 [`优化建议.md`](优化建议.md) 与 [`tasks.md`](tasks.md)。
 
 ## 目录
 
@@ -17,10 +17,10 @@
 ## 1. 常见问题（FAQ）
 
 **Q1：插件激活后在哪里配置？**
-后台 → **设置 > Clean Admin / 后台优化**，包含 General / Menu / Cleanup / Performance / Access / Security / Login / Diagnostics 八个选项卡。七个设置 Tab 合计 33 个字段，Menu 为独立渲染的菜单管理界面。插件列表也有 Settings 快捷链接（`admin-kit.php`）。
+后台 → **设置 > Admin Kit / Admin Kit**，包含 General / Menu / Cleanup / Performance / Access / Security / Login / Diagnostics 八个选项卡。七个设置 Tab 合计 33 个字段，Menu 为独立渲染的菜单管理界面。插件列表也有 Settings 快捷链接（`admin-kit.php`）。
 
 **Q2：为什么开启菜单定制后看不到变化？**
-先在「设置 > Clean Admin / 后台优化 → Menu」确认目标菜单的「显示」已勾选、排序已保存；「设置」顶级菜单与插件设置页是受保护项，无法隐藏。当前 5 个 AJAX action 中，菜单定制器 4 个（`admin_kit_save_menu_customizer`、`admin_kit_reset_menu_customizer`、`admin_kit_export_menu_customizer`、`admin_kit_import_menu_customizer`）无条件注册，仪表盘统计 `admin_kit_dashboard_stats` 为第 5 个。菜单数据统一以 `admin_kit_menu_customizer_settings` 为**唯一数据源**，旧版 `admin_kit_settings.menu_customizer` 数据首次读取时幂等迁移。若仍无变化，请确认浏览器 Network 中 `admin-ajax.php` 返回 `success:true`，并清空对象缓存后重试。
+先在「设置 > Admin Kit / Admin Kit → Menu」确认目标菜单的「显示」已勾选、排序已保存；「设置」顶级菜单与插件设置页是受保护项，无法隐藏。当前 5 个 AJAX action 中，菜单定制器 4 个（`admin_kit_save_menu_customizer`、`admin_kit_reset_menu_customizer`、`admin_kit_export_menu_customizer`、`admin_kit_import_menu_customizer`）无条件注册，仪表盘统计 `admin_kit_dashboard_stats` 为第 5 个。菜单数据统一以 `admin_kit_menu_customizer_settings` 为**唯一数据源**，旧版 `admin_kit_settings.menu_customizer` 数据首次读取时幂等迁移。若仍无变化，请确认浏览器 Network 中 `admin-ajax.php` 返回 `success:true`，并清空对象缓存后重试。
 
 **Q3：设置保存后没有立即生效？**
 设置写入 `admin_kit_settings`，由下一次请求通过 `admin_kit_get_settings()` 读取（请求级记忆化，写路径自动失效缓存）。若站点使用对象缓存插件，请刷新其缓存。字段回显优先读取嵌套 `admin_kit_settings[group][id]`，缺失时回退独立 option，表单 `name` 亦同步（OPT-003）。

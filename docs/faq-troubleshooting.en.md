@@ -1,7 +1,7 @@
 # Admin Kit FAQ and Troubleshooting Guide (English)
 
-> **Applies to**: 2.0.1  |  **Last updated**: 2026-12-09  |  **Status**: User documentation
-> The Chinese display name is 「后台优化」 and the settings entry is **Settings > Clean Admin / 后台优化**. Read first: [`installation-guide.en.md`](installation-guide.en.md), [`user-guide.en.md`](user-guide.en.md). This document lists **known behaviours of the current version**; defect tracking lives in [`优化建议.md`](优化建议.md) and [`tasks.md`](tasks.md).
+> **Applies to**: 3.0.0  |  **Last updated**: 2026-12-09  |  **Status**: User documentation
+> The Chinese display name is 「Admin Kit」 and the settings entry is **Settings > Admin Kit / Admin Kit**. Read first: [`installation-guide.en.md`](installation-guide.en.md), [`user-guide.en.md`](user-guide.en.md). This document lists **known behaviours of the current version**; defect tracking lives in [`优化建议.md`](优化建议.md) and [`tasks.md`](tasks.md).
 > The Simplified Chinese original is [`FAQ与故障排除.md`](FAQ与故障排除.md); when the two diverge, the Chinese original wins.
 
 ## Table of Contents
@@ -18,10 +18,10 @@
 ## 1. Frequently Asked Questions
 
 **Q1: Where do I configure the plugin after activation?**
-Admin → **Settings > Clean Admin / 后台优化**, with eight tabs: General / Menu / Cleanup / Performance / Access / Security / Login / Diagnostics. The seven settings tabs contain 33 fields; Menu is an independently rendered menu manager. The plugin list also shows a Settings shortcut link (`admin-kit.php`).
+Admin → **Settings > Admin Kit / Admin Kit**, with eight tabs: General / Menu / Cleanup / Performance / Access / Security / Login / Diagnostics. The seven settings tabs contain 33 fields; Menu is an independently rendered menu manager. The plugin list also shows a Settings shortcut link (`admin-kit.php`).
 
 **Q2: Why do I see no change after enabling menu customization?**
-First open **Settings > Clean Admin / 后台优化 → Menu** and confirm the target menu's "Show" checkbox is ticked and the order was saved. The Settings top-level menu and the plugin's own page are protected and cannot be hidden. Of the five AJAX actions, the four menu customizer actions (`admin_kit_save_menu_customizer`, `admin_kit_reset_menu_customizer`, `admin_kit_export_menu_customizer`, `admin_kit_import_menu_customizer`) are registered unconditionally; `admin_kit_dashboard_stats` is the fifth. Menu data uses `admin_kit_menu_customizer_settings` as its **single data source**, and legacy `admin_kit_settings.menu_customizer` data is migrated idempotently on first read. If nothing changes, confirm that the `admin-ajax.php` request in your browser's Network panel returns `success:true`, then flush your object cache and retry.
+First open **Settings > Admin Kit / Admin Kit → Menu** and confirm the target menu's "Show" checkbox is ticked and the order was saved. The Settings top-level menu and the plugin's own page are protected and cannot be hidden. Of the five AJAX actions, the four menu customizer actions (`admin_kit_save_menu_customizer`, `admin_kit_reset_menu_customizer`, `admin_kit_export_menu_customizer`, `admin_kit_import_menu_customizer`) are registered unconditionally; `admin_kit_dashboard_stats` is the fifth. Menu data uses `admin_kit_menu_customizer_settings` as its **single data source**, and legacy `admin_kit_settings.menu_customizer` data is migrated idempotently on first read. If nothing changes, confirm that the `admin-ajax.php` request in your browser's Network panel returns `success:true`, then flush your object cache and retry.
 
 **Q3: Why do saved settings not take effect immediately?**
 Settings are written to `admin_kit_settings` and read on the next request through `admin_kit_get_settings()` (request-level memoization; write paths invalidate the cache automatically). If your site uses an object-cache plugin, flush its cache. Field echo reads the nested `admin_kit_settings[group][id]` first and falls back to the standalone option, with matching form `name` attributes (OPT-003).

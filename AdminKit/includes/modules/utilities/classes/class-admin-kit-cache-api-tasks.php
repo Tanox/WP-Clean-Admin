@@ -5,7 +5,7 @@
  * 承载缓存的统一读写删清分发入口，从 Cache 主类抽取。
  *
  * @package AdminKit
- * @version  2.0.1
+ * @version  3.0.0
  * @author Tanox
  * @since 1.9.14
  */

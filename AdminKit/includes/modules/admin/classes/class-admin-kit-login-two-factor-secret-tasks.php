@@ -6,7 +6,7 @@
  * 主类 `Login_TwoFactor` 通过 `use LoginTwoFactorSecretTasks;` 组合。
  *
  * @package AdminKit
- * @version 2.0.1
+ * @version 3.0.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15

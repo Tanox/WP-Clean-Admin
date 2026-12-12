@@ -1,10 +1,10 @@
-=== Admin Kit Chan ===
+=== Admin Kit ===
 Contributors: sutchan
 Tags: admin, cleanup, performance, security, menu
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.1
+Stable tag: 3.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ A comprehensive WordPress admin cleanup and optimization plugin.
 
 == Description ==
 
-Admin Kit Chan helps you keep your WordPress dashboard fast, clean and secure:
+Admin Kit helps you keep your WordPress dashboard fast, clean and secure:
 
 * Clean up redundant admin menu items, admin bar nodes and dashboard widgets.
 * Reduce front-end script overhead (emoji, oEmbed, Heartbeat) with opt-in toggles.
@@ -25,13 +25,13 @@ Admin Kit Chan helps you keep your WordPress dashboard fast, clean and secure:
 = Contribute =
 
 Development and issue tracking take place on GitHub:
-https://github.com/sutchan/Admin-Kit-Chan
+https://github.com/sutchan/Admin-Kit
 
 == Installation ==
 
-1. Upload the `admin-kit-chan` folder to the `/wp-content/plugins/` directory.
-2. Activate "Admin Kit Chan" through the "Plugins" menu in WordPress.
-3. Open Settings > Clean Admin (Chinese UI: 设置 > 后台优化) and enable the options you need.
+1. Upload the `admin-kit` folder to the `/wp-content/plugins/` directory.
+2. Activate "Admin Kit" through the "Plugins" menu in WordPress.
+3. Open Settings > Admin Kit (Chinese UI: 设置 > Admin Kit) and enable the options you need.
 
 == Frequently Asked Questions ==
 
@@ -55,7 +55,7 @@ own site:
 * Login attempt counters (IP address and username) and CAPTCHA state are stored
   in WordPress transients with a fixed expiry.
 * Two-factor secrets and per-user preferences are stored in user meta.
-* Optional error logs are written to `wp-content/uploads/wpak-logs` and are never
+* Optional error logs are written to `wp-content/uploads/admin-kit-logs` and are never
   transmitted anywhere.
 
 All options, transients, user meta and log/cache directories are removed when the
@@ -63,11 +63,18 @@ plugin is uninstalled.
 
 == Changelog ==
 
+= 3.0.0 =
+* Changed: plugin renamed to Admin Kit; slug and text domain are now `admin-kit`, and the plugin folder on WordPress.org is `admin-kit`.
+* Refactor: internal prefixes changed from `wpak_*` / `WPAK_*` to `admin_kit_*` / `ADMIN_KIT_*` across functions, constants, class names, namespaces, file names, handles, DOM ids, AJAX actions, cron hooks and filters.
+* Compatibility: existing options, user meta, transients, cache/log directories and cron hooks are migrated automatically on upgrade, for both 2.x (`wpak_*`) and 1.x (`wpca_*`) installs; the legacy `wpak_update_settings` and `wpca_update_settings` filters are bridged for one release.
+* Compatibility: the legacy `wpak_client_ip` filter is bridged to the new `admin_kit_client_ip` filter for one release.
+* Changed: the Chinese display name is now 「Admin Kit」, and the settings entry is Settings > Admin Kit.
+
 = 2.0.1 =
 * Added: "Show Dashboard Widget" toggle under General, so the dashboard widget can be removed instead of always being registered.
 * Added: `wpak_client_ip` filter, so sites behind a reverse proxy or CDN can report the real visitor IP to the login lockout counter.
 * Fix: login lockout accepts only valid IP addresses; malformed `REMOTE_ADDR` values no longer create lockout entries.
-* Docs: installation entry corrected to Settings > Clean Admin.
+* Docs: installation entry corrected to Settings > Admin Kit.
 
 = 2.0.0 =
 * Refactor: internal prefixes changed from `wpca_*` / `WPCA_*` to `wpak_*` / `WPAK_*` across functions, constants, file names, handles, DOM ids, AJAX actions, cron hooks and filters.
@@ -89,9 +96,12 @@ plugin is uninstalled.
 * Docs: clarified that database management is read-only dashboard statistics; no backup, restore or table optimization is provided.
 
 For older releases and the full changelog, see CHANGELOG.md in the plugin repository:
-https://github.com/sutchan/Admin-Kit-Chan/blob/main/CHANGELOG.md
+https://github.com/sutchan/Admin-Kit/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 3.0.0 =
+Renamed to Admin Kit with a new slug, text domain and internal prefixes; settings, 2FA bindings, cache and logs are migrated automatically, but bookmarks to the old settings URL must be updated.
 
 = 2.0.1 =
 Dashboard widget can now be turned off, and CDN sites can report the real visitor IP to the login lockout.

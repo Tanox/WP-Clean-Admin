@@ -4,7 +4,7 @@
  * 窄屏沿用核心表单堆叠规则，仅补充标签横滑与状态文案。
  *
  * @package Admin Kit
- * @version 2.0.1
+ * @version 3.0.0
  */
 
 @media screen and (max-width: 782px) {

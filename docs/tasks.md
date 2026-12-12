@@ -1,6 +1,6 @@
 # Admin Kit 开发任务清单（进行中）
 
-> **适用基线**：2.0.1　|　**本次更新时间**：2026-12-11 17:40 +08:00　|　**维护**：Tanox
+> **适用基线**：3.0.0　|　**本次更新时间**：2026-12-11 17:40 +08:00　|　**维护**：Tanox
 > 本文仅保留**进行中 / 待办 / 阻塞**任务；已完成任务归档至 [`tasks-done.md`](tasks-done.md)。
 > 代码治理拆分规则、文档格式与版本同步流程见 [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) §4.5 / §9 与 [`版本管理规范.md`](版本管理规范.md)，术语见 §10，文档索引见 [`docs/README.md`](README.md)。
 
@@ -16,7 +16,7 @@
 | 代码治理（>200 行拆分） | **已清零**：PHP/JS/CSS 均无超限文件、0 个登记排除项；设置页两份样式为 118 / 47 行 |
 | 文档与规范 | 中文权威 + 8 份英文镜像；`prototype/` 已删除，设置页八 Tab/语义化 ID 已复验 |
 | 状态字段筛选 | 1.10.3 真机批次归档 VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001；2026-12-09 归档 VERIFY-009 / VERIFY-010 与 FIX-I18N-001；当前保留 **6 项**未完成项（含 WPORG-001）；2026-12-10 13:31 复核已完成 0 项、迁移 0 项 |
-| CI / 本地门禁 | 真实 WordPress 7.1.5 / 7.2 + SQLite：插件列表已显示「后台优化（Admin Kit）/ 一个全面的 WordPress 后台清理与优化插件 / 2.0.1 版本」；WP 7.2 上完成安装、启用、设置读取与设置页渲染冒烟；设置页八 Tab / 7 section / 33 字段已逐项保存回显并完成 1440px / 390px 视口复验（VERIFY-010 已归档，2.0.1 新增字段已在 WP 7.1.5 实测切换生效）；PHPUnit **115 tests / 447 assertions**、PHPCS **153 文件 0 违规（0 error / 0 warning）**、PHP lint **121 文件 0 失败**（`AdminKit/` + `tools/`，排除 `vendor/` 与 `tests/`）、JS 语法 **4 文件 0 失败**、版本一致性通过；覆盖率基线上次实测 29.78%（1201/4033，阈值 70%），2.0.1 未复跑；Plugin Check 干净包最新实测 **0 ERROR / 0 WARNING**（125 文件 / 592,329 字节，WP 7.1.5 + Plugin Check 2.2.0；CI job 为阻断门禁），远端复验待下推 |
+| CI / 本地门禁 | 真实 WordPress 7.1.5 / 7.2 + SQLite：插件列表已显示「Admin Kit（Admin Kit）/ 一个全面的 WordPress 后台清理与优化插件 / 2.0.1 版本」；WP 7.2 上完成安装、启用、设置读取与设置页渲染冒烟；设置页八 Tab / 7 section / 33 字段已逐项保存回显并完成 1440px / 390px 视口复验（VERIFY-010 已归档，2.0.1 新增字段已在 WP 7.1.5 实测切换生效）；PHPUnit **115 tests / 447 assertions**、PHPCS **153 文件 0 违规（0 error / 0 warning）**、PHP lint **121 文件 0 失败**（`AdminKit/` + `tools/`，排除 `vendor/` 与 `tests/`）、JS 语法 **4 文件 0 失败**、版本一致性通过；覆盖率基线上次实测 29.78%（1201/4033，阈值 70%），2.0.1 未复跑；Plugin Check 干净包最新实测 **0 ERROR / 0 WARNING**（125 文件 / 592,329 字节，WP 7.1.5 + Plugin Check 2.2.0；CI job 为阻断门禁），远端复验待下推 |
 | 客观阻塞 | 本机已具备 PHP / Composer / PHPCS / Xdebug 与 WordPress 7.1.5 / 7.2 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境，覆盖率距 70% 仍差 **1623 statements**（1201/4033 → 需 2824）；WordPress.org 插件未收录且 SVN 未开通，WPORG-001 阻塞；相关项不作虚假完成标记 |
 
 ---

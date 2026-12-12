@@ -12,7 +12,7 @@
 - `Troubleshooting.md` — 故障排除
 - `README.md` — 本说明
 
-中文显示名为「后台优化」，英文品牌为 Admin Kit；设置入口为「设置 > Clean Admin / 后台优化」。页面内容与 2.0.0 代码事实保持一致。
+中文显示名为「Admin Kit」，英文品牌为 Admin Kit；设置入口为「设置 > Admin Kit / Admin Kit」。页面内容与 2.0.0 代码事实保持一致。
 
 GitHub Wiki 是独立 Git 仓库，且 REST API 不提供“创建首页”端点。仓库启用 Wiki 后，需要先在网页端创建任意首页，之后才能通过 `sutchan/Admin-Kit.wiki.git` 克隆、提交并推送本目录内容。发布步骤：
 

@@ -2,7 +2,7 @@
 
 > A WordPress admin cleanup, menu management, performance and security hardening plugin — less admin clutter, more control.
 
-**Version 2.0.1**
+**Version 3.0.0**
 
 [![Version](https://img.shields.io/github/v/release/sutchan/Admin-Kit?label=version&sort=semver)](https://github.com/sutchan/Admin-Kit/releases)
 [![CI](https://github.com/sutchan/Admin-Kit/actions/workflows/ci.yml/badge.svg)](https://github.com/sutchan/Admin-Kit/actions/workflows/ci.yml)
@@ -37,7 +37,7 @@
 
 ## Overview
 
-Admin Kit (Chinese display name 后台优化, slug `admin-kit`) is an open-source WordPress admin governance plugin under GPL-2.0-or-later. It brings the everyday admin chores into one settings screen: cluttered menus, default widgets nobody uses, an unprotected login form, and an opaque site health status.
+Admin Kit (Chinese display name Admin Kit, slug `admin-kit`) is an open-source WordPress admin governance plugin under GPL-2.0-or-later. It brings the everyday admin chores into one settings screen: cluttered menus, default widgets nobody uses, an unprotected login form, and an opaque site health status.
 
 The plugin never edits WordPress core files; everything runs through settings and official hooks. Every capability is conservative by default — only options you explicitly enable change admin or front-end behavior.
 
@@ -64,9 +64,9 @@ Three design rules:
 | Item | Value |
 |------|-------|
 | Plugin name | Admin Kit |
-| Chinese display name | 后台优化 |
+| Chinese display name | Admin Kit |
 | Plugin slug | `admin-kit` |
-| Current version | 2.0.1 |
+| Current version | 3.0.0 |
 | License | GPL-2.0-or-later |
 | Minimum environment | WordPress 5.0+, PHP 7.4+, MySQL 5.6+ |
 | Tested environment | WordPress 7.2, PHP 8.3 (local gate) |
@@ -79,7 +79,7 @@ Three design rules:
 
 ## Core Features
 
-Eight capabilities in four groups. Everything lives under **Settings > Clean Admin** (Chinese UI: **设置 > 后台优化**) and requires `manage_options`.
+Eight capabilities in four groups. Everything lives under **Settings > Admin Kit** (Chinese UI: **设置 > Admin Kit**) and requires `manage_options`.
 
 ### Admin and menus
 
@@ -135,11 +135,11 @@ Place the extracted `admin-kit/` directory under `wp-content/plugins/admin-kit/`
 wp plugin install admin-kit.zip --activate
 ```
 
-After activation, the plugin entry is available at **Settings > Clean Admin**. If the entry is missing, confirm the current user has the `manage_options` capability.
+After activation, the plugin entry is available at **Settings > Admin Kit**. If the entry is missing, confirm the current user has the `manage_options` capability.
 
 ## Quick Start
 
-1. Go to **Settings > Clean Admin** and review the log level on the General tab.
+1. Go to **Settings > Admin Kit** and review the log level on the General tab.
 2. Open the Menu tab, drag admin menus into your preferred order, and uncheck items you want to hide.
 3. Enable the Cleanup, Performance, Access, Security, Login, and Diagnostics options you need, then click **Save Changes**.
 4. Open the WordPress Dashboard to see database size, transients, and orphaned metadata counts.
@@ -164,7 +164,7 @@ Eight tabs, seven settings sections, 33 fields in total. Option keys are namespa
 
 ### Example 1: Simplify the admin menu
 
-Go to **Settings > Clean Admin > Menu**:
+Go to **Settings > Admin Kit > Menu**:
 
 - Drag Posts, Media, and Pages to the positions you use most; submenu order can be adjusted separately.
 - Uncheck top-level or submenu items you do not need.
@@ -180,7 +180,7 @@ Login-related controls are split across two tabs; combine them as needed:
 
 ### Example 3: Restrict admin access
 
-Go to **Settings > Clean Admin > Access**:
+Go to **Settings > Admin Kit > Access**:
 
 - Enable **Restrict Admin Access** to redirect users without `manage_options` away from wp-admin.
 - To restrict only specific pages, enable **Restrict Specific Pages** and list one slug per line:
@@ -235,7 +235,7 @@ Usually yes, but the built-in cache can overlap with page cache or object cache.
 
 ### How do I restore a hidden menu?
 
-Go to **Settings > Clean Admin > Menu**, re-check the hidden item, and save. Settings and the plugin page are protected. If you cannot access wp-admin, temporarily deactivate the plugin or delete the `admin_kit_menu_customizer_settings` option in the database.
+Go to **Settings > Admin Kit > Menu**, re-check the hidden item, and save. Settings and the plugin page are protected. If you cannot access wp-admin, temporarily deactivate the plugin or delete the `admin_kit_menu_customizer_settings` option in the database.
 
 ### Is multisite supported?
 
@@ -255,7 +255,7 @@ No. The plugin does not send site data to external services; logs and diagnostic
 
 ### Why can't I find the plugin menu?
 
-The entry is registered under Settings as **Clean Admin** (Chinese UI: **后台优化**; page title 后台优化) and requires `manage_options`. If another menu plugin hides it, deactivate the conflicting plugin and reload wp-admin.
+The entry is registered under Settings as **Admin Kit** (Chinese UI: **Admin Kit**; page title Admin Kit) and requires `manage_options`. If another menu plugin hides it, deactivate the conflicting plugin and reload wp-admin.
 
 ## Developer Docs
 
@@ -319,9 +319,9 @@ Admin Kit is licensed under GPL-2.0-or-later. See [`LICENSE`](LICENSE).
 
 **Canonical facts**
 
-- Product: Admin Kit; Chinese display name 后台优化; slug `admin-kit`.
+- Product: Admin Kit; Chinese display name Admin Kit; slug `admin-kit`.
 - License: GPL-2.0-or-later; repository: https://github.com/sutchan/Admin-Kit .
-- As of this page, version 2.0.1, supporting WordPress 5.0+ and PHP 7.4+, verified on WordPress 7.2.
+- As of this page, version 3.0.0, supporting WordPress 5.0+ and PHP 7.4+, verified on WordPress 7.2.
 - Capability keywords: WordPress admin cleanup, admin menu management, menu reordering and visibility, admin bar cleanup, dashboard cleanup, emoji removal, oEmbed removal, Heartbeat control, built-in cache, XML-RPC disable, REST API restriction, login CAPTCHA, login attempt lockout, TOTP two-factor, site health diagnostics.
 - Settings: 8 tabs (General, Menu, Cleanup, Performance, Access, Security, Login, Diagnostics), 33 fields, stored under `admin_kit_*` options.
 - Boundaries: no core file edits, no CSP, no telemetry, no database backup/restore/table optimization; database reporting is limited to read-only size and orphan-data counts.

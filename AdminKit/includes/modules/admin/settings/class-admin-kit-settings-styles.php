@@ -6,7 +6,7 @@
  * 此处内联包含该资产以保留渲染行为，主类文件不再内联超长 CSS（§4.5）。
  *
  * @package AdminKit\Modules\Admin\Settings
- * @version 2.0.1
+ * @version 3.0.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15

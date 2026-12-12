@@ -1,7 +1,7 @@
 # 安装
 
 > **适用基线**：2.0.0　|　**更新日期**：2026-12-10　|　**状态**：Wiki 安装页
-> 中文显示名为「后台优化」，英文品牌为 Admin Kit；设置入口为 **设置 > Clean Admin / 后台优化**。
+> 中文显示名为「Admin Kit」，英文品牌为 Admin Kit；设置入口为 **设置 > Admin Kit / Admin Kit**。
 
 ## 环境要求
 
@@ -17,7 +17,7 @@
 1. 从 [Releases](https://github.com/sutchan/Admin-Kit/releases) 下载 `admin-kit-v2.0.0.zip`。
 2. 进入 WordPress 后台「插件 > 安装插件 > 上传插件」。
 3. 选择 ZIP，点击「现在安装」，完成后点击「启用」。
-4. 进入「设置 > Clean Admin / 后台优化」。
+4. 进入「设置 > Admin Kit / Admin Kit」。
 
 ## 手动上传
 
@@ -33,7 +33,7 @@ WP-CLI 与后台上传、手动上传等价，仅安装入口不同。
 
 ## 安装后检查
 
-- 「设置 > Clean Admin」入口存在，中文界面显示为「后台优化」。
+- 「设置 > Admin Kit」入口存在，中文界面显示为「Admin Kit」。
 - 八个页签可正常切换：常规 `general`、菜单 `menu`、清理 `cleanup`、性能 `performance`、访问控制 `access`、安全 `security`、登录 `login`、诊断 `diagnostics`；七个设置 Tab 共 33 个字段，Menu 独立渲染。
 - 权限项位于 `permissions.*`：`restrict_admin_access`、`restrict_specific_pages`、`restricted_pages`、`restrict_features`，默认均为关闭。
 - 仪表盘统计能加载数据库体积、transients、孤立 postmeta/termmeta；这些是只读统计，插件不提供数据库备份、恢复或表优化。

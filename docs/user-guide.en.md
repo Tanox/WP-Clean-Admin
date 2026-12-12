@@ -1,7 +1,7 @@
 # Admin Kit User Guide (English)
 
-> **Applies to**: 2.0.1  |  **Last updated**: 2026-12-10  |  **Status**: User documentation
-> The Chinese display name is 「后台优化」; the English brand is Admin Kit. Open the settings at **Settings > Clean Admin / 后台优化**. This document is aimed at site administrators and editors. See [`installation-guide.en.md`](installation-guide.en.md) for installation and [`faq-troubleshooting.en.md`](faq-troubleshooting.en.md) for common questions.
+> **Applies to**: 3.0.0  |  **Last updated**: 2026-12-10  |  **Status**: User documentation
+> The Chinese display name is 「Admin Kit」; the English brand is Admin Kit. Open the settings at **Settings > Admin Kit / Admin Kit**. This document is aimed at site administrators and editors. See [`installation-guide.en.md`](installation-guide.en.md) for installation and [`faq-troubleshooting.en.md`](faq-troubleshooting.en.md) for common questions.
 > The Simplified Chinese original is [`user-guide.md`](user-guide.md); when the two diverge, the Chinese original wins.
 
 ## Table of Contents
@@ -36,7 +36,7 @@
 ## 2. Quick Start
 
 1. Install and activate the plugin (see [`installation-guide.en.md`](installation-guide.en.md) §3).
-2. Go to **Settings > Clean Admin / 后台优化** in the admin area. The page has eight tabs: General `general`, Menu `menu`, Cleanup `cleanup`, Performance `performance`, Access `access`, Security `security`, Login `login` and Diagnostics `diagnostics`.
+2. Go to **Settings > Admin Kit / Admin Kit** in the admin area. The page has eight tabs: General `general`, Menu `menu`, Cleanup `cleanup`, Performance `performance`, Access `access`, Security `security`, Login `login` and Diagnostics `diagnostics`.
 3. The seven settings tabs (`general`/`cleanup`/`performance`/`access`/`security`/`login`/`diagnostics`) contain **33 fields** in total. The `menu` tab is an independently rendered menu manager; it is not a settings section and is not counted in those 33 fields.
 4. Keep the defaults, enable features one by one, and verify the effect on both the front end and the admin area.
 5. For 2FA: complete the TOTP binding with a test account first, then enforce the policy on other accounts.
@@ -48,7 +48,7 @@
 
 ```mermaid
 flowchart TD
-    A[Activate the plugin] --> B[Open Settings > Clean Admin / 后台优化]
+    A[Activate the plugin] --> B[Open Settings > Admin Kit / Admin Kit]
     B --> C{Choose a tab}
     C -->|General| D[Log level]
     C -->|Menu| M[Menu order / visibility]
@@ -116,7 +116,7 @@ sequenceDiagram
 
 ## 5. Menu manager
 
-1. Open **Settings > Clean Admin / 后台优化 → Menu**. The tab lists the admin menus and submenus available to the current user.
+1. Open **Settings > Admin Kit / Admin Kit → Menu**. The tab lists the admin menus and submenus available to the current user.
 2. Drag the `⋮⋮` handle to reorder top-level menus, or use the `↑` / `↓` buttons for fine adjustment. The order is stored in `menu_order`. Expanded submenu rows also expose `↑` / `↓`; they reorder the item inside its own parent group and are stored in `submenu_order`. The parent's own entry (e.g. "All Pages" under Pages) has no `↑` / `↓` and always stays first.
 3. Untick "Show" to hide a menu. Expand a top-level row with `▸` to manage its submenus. Hiding only affects the admin menu display; registrations and capabilities are untouched.
 4. Click "Save menu settings" (AJAX action `admin_kit_save_menu_customizer`); the page reloads after success. "Reset menu settings" deletes all menu customization data.

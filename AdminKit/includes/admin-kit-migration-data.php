@@ -2,11 +2,11 @@
 /**
  * Admin Kit legacy data migration helpers
  *
- * 提供 wpca_* option / user meta / 目录 / cron 的改名逻辑；
- * 由 wpak-migration.php 在升级时 require_once，公开函数签名保持不变。
+ * 提供 wpak_* / wpca_* option / user meta / 目录 / cron 的改名逻辑；
+ * 由 admin-kit-migration.php 在升级时 require_once，公开函数签名保持不变。
  *
  * @package AdminKit
- * @version 2.0.1
+ * @version 3.0.0
  * @author Tanox
  */
 
@@ -15,17 +15,32 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Rename legacy options and transients to the wpak_ prefix.
+ * Legacy prefixes mapped to the current admin_kit_ prefix.
+ *
+ * 2.x 使用 wpak_*，1.x 使用 wpca_*；两代直升 3.0 的用户都需迁移。
+ * 新键已存在时保留新键并删除旧键，避免覆盖用户当前配置。
+ *
+ * @return array<string, string> Old prefix => new prefix.
+ */
+function admin_kit_migration_prefix_map() {
+    return array(
+        'wpak_'                     => 'admin_kit_',
+        'wpca_'                     => 'admin_kit_',
+        '_transient_wpak_'          => '_transient_admin_kit_',
+        '_transient_timeout_wpak_'  => '_transient_timeout_admin_kit_',
+        '_transient_wpca_'          => '_transient_admin_kit_',
+        '_transient_timeout_wpca_'  => '_transient_timeout_admin_kit_',
+    );
+}
+
+/**
+ * Rename legacy options and transients to the admin_kit_ prefix.
  *
  * @param object $wpdb WordPress database object.
  * @return bool True when every rename succeeded.
  */
-function wpak_migrate_rename_options( $wpdb ) {
-    $prefix_map = array(
-        'wpca_'                     => 'wpak_',
-        '_transient_wpca_'          => '_transient_wpak_',
-        '_transient_timeout_wpca_'  => '_transient_timeout_wpak_',
-    );
+function admin_kit_migrate_rename_options( $wpdb ) {
+    $prefix_map = admin_kit_migration_prefix_map();
 
     $success = true;
 
@@ -62,38 +77,42 @@ function wpak_migrate_rename_options( $wpdb ) {
 }
 
 /**
- * Rename legacy user meta keys to the wpak_ prefix.
+ * Rename legacy user meta keys to the admin_kit_ prefix.
  *
  * @param object $wpdb WordPress database object.
  * @return bool True when every rename succeeded.
  */
-function wpak_migrate_rename_usermeta( $wpdb ) {
-    $like      = $wpdb->esc_like( 'wpca_' ) . '%';
-    $meta_keys = $wpdb->get_col( $wpdb->prepare( "SELECT meta_key FROM {$wpdb->usermeta} WHERE meta_key LIKE %s", $like ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-    if ( ! is_array( $meta_keys ) ) {
-        return false;
-    }
-
+function admin_kit_migrate_rename_usermeta( $wpdb ) {
     $success = true;
-    $seen    = array();
 
-    foreach ( $meta_keys as $meta_key ) {
-        if ( isset( $seen[ $meta_key ] ) ) {
+    foreach ( array( 'wpak_', 'wpca_' ) as $old_prefix ) {
+        $like      = $wpdb->esc_like( $old_prefix ) . '%';
+        $meta_keys = $wpdb->get_col( $wpdb->prepare( "SELECT meta_key FROM {$wpdb->usermeta} WHERE meta_key LIKE %s", $like ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        if ( ! is_array( $meta_keys ) ) {
+            $success = false;
             continue;
         }
-        $seen[ $meta_key ] = true;
 
-        $new_key = 'wpak_' . substr( $meta_key, strlen( 'wpca_' ) );
-        $exists  = $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->usermeta} WHERE meta_key = %s", $new_key ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        $seen = array();
 
-        if ( (int) $exists > 0 ) {
-            $result = $wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->usermeta} WHERE meta_key = %s", $meta_key ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-        } else {
-            $result = $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->usermeta} SET meta_key = %s WHERE meta_key = %s", $new_key, $meta_key ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-        }
+        foreach ( $meta_keys as $meta_key ) {
+            if ( isset( $seen[ $meta_key ] ) ) {
+                continue;
+            }
+            $seen[ $meta_key ] = true;
 
-        if ( false === $result ) {
-            $success = false;
+            $new_key = 'admin_kit_' . substr( $meta_key, strlen( $old_prefix ) );
+            $exists  = $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->usermeta} WHERE meta_key = %s", $new_key ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+
+            if ( (int) $exists > 0 ) {
+                $result = $wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->usermeta} WHERE meta_key = %s", $meta_key ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+            } else {
+                $result = $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->usermeta} SET meta_key = %s WHERE meta_key = %s", $new_key, $meta_key ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+            }
+
+            if ( false === $result ) {
+                $success = false;
+            }
         }
     }
 
@@ -105,7 +124,7 @@ function wpak_migrate_rename_usermeta( $wpdb ) {
  *
  * @return bool True when no rename failed.
  */
-function wpak_migrate_legacy_directories() {
+function admin_kit_migrate_legacy_directories() {
     $uploads = function_exists( '\wp_upload_dir' ) ? \wp_upload_dir() : array();
     $basedir = ( is_array( $uploads ) && ! empty( $uploads['basedir'] ) )
         ? $uploads['basedir']
@@ -114,9 +133,12 @@ function wpak_migrate_legacy_directories() {
     $temp_base = rtrim( \sys_get_temp_dir(), '/\\' );
 
     $pairs = array(
-        $basedir . '/wpca-cache'   => $basedir . '/wpak-cache',
-        $basedir . '/wpca-logs'    => $basedir . '/wpak-logs',
-        $temp_base . '/wpca-cache' => $temp_base . '/wpak-cache',
+        $basedir . '/wpca-cache'   => $basedir . '/admin-kit-cache',
+        $basedir . '/wpca-logs'    => $basedir . '/admin-kit-logs',
+        $temp_base . '/wpca-cache' => $temp_base . '/admin-kit-cache',
+        $basedir . '/wpak-cache'   => $basedir . '/admin-kit-cache',
+        $basedir . '/wpak-logs'    => $basedir . '/admin-kit-logs',
+        $temp_base . '/wpak-cache' => $temp_base . '/admin-kit-cache',
     );
 
     $success = true;
@@ -137,16 +159,18 @@ function wpak_migrate_legacy_directories() {
 }
 
 /**
- * Clear the legacy cache cleanup cron hook; the new hook is registered by Cache.
+ * Clear the legacy cache cleanup cron hooks; the new hook is registered by Cache.
  *
  * @return void
  */
-function wpak_migrate_legacy_cron() {
+function admin_kit_migrate_legacy_cron() {
     if ( ! function_exists( '\wp_next_scheduled' ) || ! function_exists( '\wp_clear_scheduled_hook' ) ) {
         return;
     }
 
-    if ( \wp_next_scheduled( 'wpca_cache_cleanup' ) ) {
-        \wp_clear_scheduled_hook( 'wpca_cache_cleanup' );
+    foreach ( array( 'wpak_cache_cleanup', 'wpca_cache_cleanup' ) as $legacy_hook ) {
+        if ( \wp_next_scheduled( $legacy_hook ) ) {
+            \wp_clear_scheduled_hook( $legacy_hook );
+        }
     }
 }

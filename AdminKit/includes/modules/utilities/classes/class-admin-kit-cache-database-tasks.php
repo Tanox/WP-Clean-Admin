@@ -5,7 +5,7 @@
  * 承载数据库（options 表）缓存后端的读写删清逻辑，从 Cache 主类抽取。
  *
  * @package AdminKit
- * @version  2.0.1
+ * @version  3.0.0
  * @author Tanox
  * @since 1.9.14
  */

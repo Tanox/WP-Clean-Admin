@@ -1,7 +1,7 @@
 # Admin Kit 用户操作指南
 
-> **适用基线**：2.0.1　|　**更新日期**：2026-12-10　|　**状态**：用户文档
-> 中文显示名为「后台优化」，英文品牌为 Admin Kit；设置入口为 **设置 > Clean Admin / 后台优化**。本文面向站点管理员与编辑用户。安装部署见 [`安装部署指南.md`](安装部署指南.md)；常见问题见 [`FAQ与故障排除.md`](FAQ与故障排除.md)；功能背景见 [`功能模块说明.md`](功能模块说明.md)。
+> **适用基线**：3.0.0　|　**更新日期**：2026-12-10　|　**状态**：用户文档
+> 中文显示名为「Admin Kit」，英文品牌为 Admin Kit；设置入口为 **设置 > Admin Kit / Admin Kit**。本文面向站点管理员与编辑用户。安装部署见 [`安装部署指南.md`](安装部署指南.md)；常见问题见 [`FAQ与故障排除.md`](FAQ与故障排除.md)；功能背景见 [`功能模块说明.md`](功能模块说明.md)。
 
 ## 目录
 
@@ -35,7 +35,7 @@
 ## 2. 快速开始
 
 1. 安装并启用插件（见 [`安装部署指南.md`](安装部署指南.md) §3）。
-2. 进入后台 **设置 > Clean Admin / 后台优化**；页面有八个 Tab：常规 `general`、菜单 `menu`、清理 `cleanup`、性能 `performance`、访问控制 `access`、安全 `security`、登录 `login`、诊断 `diagnostics`。
+2. 进入后台 **设置 > Admin Kit / Admin Kit**；页面有八个 Tab：常规 `general`、菜单 `menu`、清理 `cleanup`、性能 `performance`、访问控制 `access`、安全 `security`、登录 `login`、诊断 `diagnostics`。
 3. 七个设置 Tab（`general`/`cleanup`/`performance`/`access`/`security`/`login`/`diagnostics`）合计 **33 个设置字段**；`menu` Tab 为独立渲染的菜单管理界面，不属于 settings section，也不计入这 33 个字段。
 4. 保持默认开关，逐项启用功能并在前台/后台验证效果。
 5. 需要 2FA 时：先用测试账号完成 TOTP 绑定，再对其他账号启用强制策略。
@@ -47,7 +47,7 @@
 
 ```mermaid
 flowchart TD
-    A[启用插件] --> B[进入 设置 > Clean Admin / 后台优化]
+    A[启用插件] --> B[进入 设置 > Admin Kit / Admin Kit]
     B --> C{选择选项卡}
     C -->|General| D[日志级别]
     C -->|Menu| M[菜单排序 / 显示隐藏]
@@ -114,7 +114,7 @@ sequenceDiagram
 
 ## 5. 菜单定制器操作
 
-1. 进入 **设置 > Clean Admin / 后台优化 → Menu**，页面列出当前用户可访问的后台顶级菜单与子菜单。
+1. 进入 **设置 > Admin Kit / Admin Kit → Menu**，页面列出当前用户可访问的后台顶级菜单与子菜单。
 2. 拖拽行首的 `⋮⋮` 手柄调整顶级菜单顺序；也可用行尾 `↑` / `↓` 按钮微调。顺序会保存到 `menu_order`。子菜单展开后，行尾同样提供 `↑` / `↓`，只在当前父菜单组内调整二级菜单顺序，保存到 `submenu_order`；父菜单自身的条目（如「页面」下的「所有页面」）不显示 `↑` / `↓`，恒定置于首位。
 3. 取消「显示」复选框即可隐藏对应菜单；子菜单需先点击行首的 `▸` 展开。隐藏只影响后台菜单显示，不删除菜单注册与权限。
 4. 点击「保存菜单设置」（AJAX action `admin_kit_save_menu_customizer`）；成功后页面自动刷新，设置即时生效。点击「重置菜单设置」会删除全部菜单定制数据。

@@ -1,7 +1,7 @@
 # Admin Kit Installation and Deployment Guide (English)
 
-> **Applies to**: 2.0.1  |  **Last updated**: 2026-12-10  |  **Status**: Current document
-> The Chinese display name is 「后台优化」; the English brand is Admin Kit. Open the settings at **Settings > Clean Admin / 后台优化**. Audience: site administrators, operations staff and developers. Read [§1 Environment Requirements](#1-environment-requirements) before installing; feature details live in [`功能模块说明.md`](功能模块说明.md).
+> **Applies to**: 3.0.0  |  **Last updated**: 2026-12-10  |  **Status**: Current document
+> The Chinese display name is 「Admin Kit」; the English brand is Admin Kit. Open the settings at **Settings > Admin Kit / Admin Kit**. Audience: site administrators, operations staff and developers. Read [§1 Environment Requirements](#1-environment-requirements) before installing; feature details live in [`功能模块说明.md`](功能模块说明.md).
 > The Simplified Chinese original is [`安装部署指南.md`](安装部署指南.md); when the two diverge, the Chinese original wins.
 
 ## Table of Contents
@@ -52,7 +52,7 @@ Admin → Plugins → Add New → Upload Plugin → choose admin-kit.zip → Ins
 ### 3.2 Manual FTP installation
 
 1. Extract the archive and upload the `AdminKit/` directory to `wp-content/plugins/` (for example `wp-content/plugins/admin-kit/`).
-2. Admin → Plugins → Installed Plugins → activate Admin Kit (Chinese display name 「后台优化」).
+2. Admin → Plugins → Installed Plugins → activate Admin Kit (Chinese display name 「Admin Kit」).
 3. If the directory is not named `admin-kit` the plugin still runs (constants are derived from `ADMIN_KIT_PLUGIN_DIR`/`ADMIN_KIT_PLUGIN_URL`), but language files and update checks may be affected; keeping the standard directory name is recommended.
 
 ### 3.3 WP-CLI installation
@@ -61,7 +61,7 @@ Admin → Plugins → Add New → Upload Plugin → choose admin-kit.zip → Ins
 wp plugin install admin-kit.zip --activate
 ```
 
-Afterwards open **Settings > Clean Admin / 后台优化** and configure the plugin as described in §4. WP-CLI is equivalent to the admin upload and manual upload methods; only the entry point differs.
+Afterwards open **Settings > Admin Kit / Admin Kit** and configure the plugin as described in §4. WP-CLI is equivalent to the admin upload and manual upload methods; only the entry point differs.
 
 ### 3.4 Deactivation and uninstall
 
@@ -72,7 +72,7 @@ Afterwards open **Settings > Clean Admin / 后台优化** and configure the plug
 
 ### 4.1 Entry point and tabs
 
-Admin → **Settings > Clean Admin / 后台优化**. The page has eight tabs: General `general`, Menu `menu`, Cleanup `cleanup`, Performance `performance`, Access `access`, Security `security`, Login `login` and Diagnostics `diagnostics`. The seven settings tabs contain 33 fields; the `menu` tab is an independently rendered menu manager, not a settings section, and is not counted in those 33 fields. Containers and buttons carry semantic IDs (`admin-kit-settings-wrap`, `admin-kit-settings-tabs`, `admin-kit-menu-manager`, `admin-kit-tab-access`, `admin-kit-tab-login`, `admin-kit-tab-diagnostics`, and so on) for automation and troubleshooting.
+Admin → **Settings > Admin Kit / Admin Kit**. The page has eight tabs: General `general`, Menu `menu`, Cleanup `cleanup`, Performance `performance`, Access `access`, Security `security`, Login `login` and Diagnostics `diagnostics`. The seven settings tabs contain 33 fields; the `menu` tab is an independently rendered menu manager, not a settings section, and is not counted in those 33 fields. Containers and buttons carry semantic IDs (`admin-kit-settings-wrap`, `admin-kit-settings-tabs`, `admin-kit-menu-manager`, `admin-kit-tab-access`, `admin-kit-tab-login`, `admin-kit-tab-diagnostics`, and so on) for automation and troubleshooting.
 
 ### 4.2 Defaults written on activation
 

@@ -2,7 +2,7 @@
  * Admin Kit Settings — 保存提示与 AJAX
  *
  * @package AdminKit\Modules\Admin\Settings
- * @version 2.0.1
+ * @version 3.0.0
  * @author Tanox
  * @since 1.9.19
  */

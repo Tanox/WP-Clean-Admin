@@ -3,11 +3,11 @@
 > Admin Kit 是一个开源的 WordPress 后台清理、菜单管理、性能优化、安全加固与站点诊断插件。
 
 - Canonical repository: https://github.com/sutchan/Admin-Kit
-- Current version: 2.0.1
+- Current version: 3.0.0
 - License: GPL-2.0-or-later
 - Minimum requirements: WordPress 5.0+, PHP 7.4+, MySQL 5.6+
 - Plugin slug: `admin-kit`
-- Chinese display name: 后台优化; English brand: Admin Kit; settings entry: 设置 > 后台优化 / Settings > Clean Admin
+- Chinese display name: Admin Kit; English brand: Admin Kit; settings entry: 设置 > Admin Kit / Settings > Admin Kit
 - Text domain: `admin-kit`
 - Languages: Simplified Chinese (`zh_CN`), English (`en_US`)
 
@@ -32,7 +32,7 @@ Admin Kit reduces WordPress admin clutter and adds opt-in protection controls. I
 1. Download the latest release ZIP from https://github.com/sutchan/Admin-Kit/releases
 2. In WordPress admin, go to Plugins > Add New > Upload Plugin.
 3. Upload the ZIP, install, and activate.
-4. Open Settings > 后台优化 (Clean Admin in the English UI).
+4. Open Settings > Admin Kit (Admin Kit in the English UI).
 
 WP-CLI:
 

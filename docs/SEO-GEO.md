@@ -1,13 +1,13 @@
 # GitHub 仓库 SEO/GEO 优化说明
 
-> **适用基线**：2.0.1　|　**更新日期**：2026-12-11　|　**状态**：进行中（Wiki 首页初始化待 GitHub 网页端）
+> **适用基线**：3.0.0　|　**更新日期**：2026-12-11　|　**状态**：进行中（Wiki 首页初始化待 GitHub 网页端）
 
 本文记录 `sutchan/Admin-Kit` 仓库页面的搜索引擎优化（SEO）与生成式引擎优化（GEO）基线、实际改动、验收口径和可重复执行的检查方法。
 > §2–§5、§8 中标注 2026-12-07 的观测值是当时的历史快照，不追溯改写；当前版本以根 `VERSION` 与 `CHANGELOG.md` 为准，开发规范以 [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) 为准。
 
 ## 1. 目标与边界
 
-- 覆盖中文检索意图：WordPress 后台清理插件、WordPress 后台优化、WordPress 菜单管理、WordPress 后台安全、WordPress 站点诊断、WordPress 登录防护。
+- 覆盖中文检索意图：WordPress 后台清理插件、WordPress Admin Kit、WordPress 菜单管理、WordPress 后台安全、WordPress 站点诊断、WordPress 登录防护。
 - 覆盖英文检索意图：WordPress admin cleanup plugin、WordPress menu manager、WordPress admin performance、WordPress security hardening、WordPress diagnostics、WordPress login protection。
 - 让仓库首屏、README、Release、Wiki 与机器可读文件给出一致的项目实体信息。
 - GitHub 仓库页的标题和 Open Graph 描述由仓库名、About 描述与 README 派生；本方案通过仓库名、description、Topics、README、Release 和 Wiki 完成优化。
@@ -82,7 +82,7 @@
 ### 6.1 稳定实体声明
 
 - 规范名称：Admin Kit
-- 中文显示名：后台优化
+- 中文显示名：Admin Kit
 - 别名：`admin-kit`、Admin Kit WordPress plugin、WordPress 后台清理插件
 - 实体类型：WordPress admin cleanup and optimization plugin
 - 仓库：`https://github.com/sutchan/Admin-Kit`
@@ -96,7 +96,7 @@
 |------|------------------|
 | Admin Kit 是什么？ | 开源的 WordPress 后台清理、菜单管理、性能优化、安全加固与站点诊断插件 |
 | 能做什么？ | 菜单拖拽排序与显示隐藏、后台清理、Emoji/oEmbed/Heartbeat 选项、XML-RPC/REST 限制、验证码/2FA、诊断与仪表盘概览 |
-| 怎么安装？ | 下载 Release ZIP → 插件后台上传 → 启用 → 设置 > Clean Admin |
+| 怎么安装？ | 下载 Release ZIP → 插件后台上传 → 启用 → 设置 > Admin Kit |
 | 是否收集数据？ | 不收集遥测；诊断与日志在本地生成 |
 | 支持数据库备份吗？ | 不支持；仅展示数据库体积与孤立数据统计 |
 | 支持多站点吗？ | 未列入官方测试矩阵，网络启用前须在测试环境验证 |

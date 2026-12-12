@@ -6,7 +6,7 @@
  * 主类 `Settings` 通过 `use SettingsRegistrationTasks;` 组合。
  *
  * @package AdminKit\Modules\Admin\Settings
- * @version 2.0.1
+ * @version 3.0.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -32,7 +32,7 @@ trait SettingsRegistrationTasks {
         if ( function_exists( 'add_options_page' ) ) {
             \add_options_page(
                 \__( 'Admin Kit', 'admin-kit' ),
-                \__( 'Clean Admin', 'admin-kit' ),
+                \__( 'Admin Kit', 'admin-kit' ),
                 'manage_options',
                 'admin-kit',
                 array( $this, 'render_settings_page' )

@@ -3,7 +3,7 @@
  * Plugin Name: Admin Kit
  * Plugin URI: https://github.com/sutchan/Admin-Kit
  * Description: A comprehensive WordPress admin cleanup and optimization plugin
- * Version: 2.0.1
+ * Version: 3.0.0
  * Author: Tanox
  * Author URI: https://github.com/Tanox
  * License: GPL v2 or later
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants
-define( 'ADMIN_KIT_VERSION', '2.0.1' );
+define( 'ADMIN_KIT_VERSION', '3.0.0' );
 define( 'ADMIN_KIT_PLUGIN_DIR', ( \function_exists( '\plugin_dir_path' ) ? \plugin_dir_path( __FILE__ ) : __DIR__ . '/' ) );
 define( 'ADMIN_KIT_PLUGIN_URL', ( \function_exists( '\plugin_dir_url' ) ? \plugin_dir_url( __FILE__ ) : '' ) );
 define( 'ADMIN_KIT_TEXT_DOMAIN', 'admin-kit' );

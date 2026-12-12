@@ -2,7 +2,7 @@
 
 > WordPress 后台清理、菜单管理与安全加固插件。用更少的后台干扰，换更清晰、更快、更可控的 WordPress 管理体验。
 
-**版本 2.0.1**
+**版本 3.0.0**
 
 [![Version](https://img.shields.io/github/v/release/sutchan/Admin-Kit?label=version&sort=semver)](https://github.com/sutchan/Admin-Kit/releases)
 [![CI](https://github.com/sutchan/Admin-Kit/actions/workflows/ci.yml/badge.svg)](https://github.com/sutchan/Admin-Kit/actions/workflows/ci.yml)
@@ -37,7 +37,7 @@
 
 ## 项目简介
 
-Admin Kit（中文名「后台优化」，slug `admin-kit`）是一个 GPL-2.0-or-later 开源的 WordPress 后台治理插件。它把站长每天都要面对的几件事收进同一个设置页：后台菜单太杂、默认组件太多、登录入口缺少防护、站点健康状态不透明。
+Admin Kit（中文名「Admin Kit」，slug `admin-kit`）是一个 GPL-2.0-or-later 开源的 WordPress 后台治理插件。它把站长每天都要面对的几件事收进同一个设置页：后台菜单太杂、默认组件太多、登录入口缺少防护、站点健康状态不透明。
 
 插件不修改 WordPress 核心文件，全部通过设置和官方钩子实现；所有能力默认保守，只有明确开启的选项才会改变后台或前台行为。
 
@@ -63,9 +63,9 @@ Admin Kit（中文名「后台优化」，slug `admin-kit`）是一个 GPL-2.0-o
 
 | 项目 | 信息 |
 |------|------|
-| 插件名称 | 后台优化（Admin Kit） |
+| 插件名称 | Admin Kit（Admin Kit） |
 | 插件 Slug | `admin-kit` |
-| 当前版本 | 2.0.1 |
+| 当前版本 | 3.0.0 |
 | 许可证 | GPL-2.0-or-later |
 | 最低环境 | WordPress 5.0+、PHP 7.4+、MySQL 5.6+ |
 | 测试环境 | WordPress 7.2、PHP 8.3（本地门禁） |
@@ -78,7 +78,7 @@ Admin Kit（中文名「后台优化」，slug `admin-kit`）是一个 GPL-2.0-o
 
 ## 核心功能
 
-八项能力分四组，入口统一在 **设置 > 后台优化**（英文 Settings > Clean Admin），需要 `manage_options` 权限。
+八项能力分四组，入口统一在 **设置 > Admin Kit**（英文 Settings > Admin Kit），需要 `manage_options` 权限。
 
 ### 后台与菜单
 
@@ -134,11 +134,11 @@ Admin Kit（中文名「后台优化」，slug `admin-kit`）是一个 GPL-2.0-o
 wp plugin install admin-kit.zip --activate
 ```
 
-安装后，插件入口位于 **设置 > 后台优化**。如果后台没有出现该入口，请检查当前用户是否具备 `manage_options` 权限。
+安装后，插件入口位于 **设置 > Admin Kit**。如果后台没有出现该入口，请检查当前用户是否具备 `manage_options` 权限。
 
 ## 快速上手
 
-1. 进入 **设置 > 后台优化**，先在「常规」页签确认日志级别。
+1. 进入 **设置 > Admin Kit**，先在「常规」页签确认日志级别。
 2. 打开「菜单」页签，拖拽调整后台菜单顺序，取消勾选需要隐藏的菜单。
 3. 按需开启「清理」「性能」「访问控制」「安全」「登录」「诊断」页签中的选项，点击「保存更改」。
 4. 打开 WordPress 仪表盘，查看数据库体积、transients 与孤立元数据概览。
@@ -163,11 +163,11 @@ wp plugin install admin-kit.zip --activate
 
 ### 示例 1：精简后台菜单
 
-进入 **设置 > 后台优化 > 菜单**：
+进入 **设置 > Admin Kit > 菜单**：
 
 - 将「文章」「媒体」「页面」拖到常用位置，子菜单可单独调整顺序。
 - 取消勾选不需要的顶级菜单或子菜单。
-- 「设置」和「后台优化」为受保护项，无法被隐藏，避免误操作后无法进入配置页。
+- 「设置」和「Admin Kit」为受保护项，无法被隐藏，避免误操作后无法进入配置页。
 
 ### 示例 2：登录防护
 
@@ -179,7 +179,7 @@ wp plugin install admin-kit.zip --activate
 
 ### 示例 3：限制后台访问
 
-进入 **设置 > 后台优化 > 访问控制**：
+进入 **设置 > Admin Kit > 访问控制**：
 
 - 开启「限制后台访问」，将没有 `manage_options` 权限的用户重定向到前台。
 - 如需只限制部分页面，开启「限制指定页面」，并按行填写页面 slug，例如：
@@ -234,7 +234,7 @@ add_filter( 'admin_kit_update_settings', function ( array $settings ): array {
 
 ### 隐藏菜单后如何恢复？
 
-进入 **设置 > 后台优化 > 菜单**，重新勾选被隐藏的菜单并保存。「设置」与插件自身入口受保护，不会被隐藏。若无法进入后台，可临时停用插件或通过数据库删除 `admin_kit_menu_customizer_settings` 选项恢复默认。
+进入 **设置 > Admin Kit > 菜单**，重新勾选被隐藏的菜单并保存。「设置」与插件自身入口受保护，不会被隐藏。若无法进入后台，可临时停用插件或通过数据库删除 `admin_kit_menu_customizer_settings` 选项恢复默认。
 
 ### 支持多站点吗？
 
@@ -254,7 +254,7 @@ add_filter( 'admin_kit_update_settings', function ( array $settings ): array {
 
 ### 为什么后台菜单里找不到插件入口？
 
-插件入口注册在「设置」菜单下，中文名称为「后台优化」（英文 Clean Admin，页面标题同为「后台优化」），需要 `manage_options` 权限。若被其他菜单管理插件隐藏，可停用冲突插件后重新进入。
+插件入口注册在「设置」菜单下，中文名称为「Admin Kit」（英文 Admin Kit，页面标题同为「Admin Kit」），需要 `manage_options` 权限。若被其他菜单管理插件隐藏，可停用冲突插件后重新进入。
 
 ## 开发者文档
 
@@ -318,9 +318,9 @@ Admin Kit 使用 GPL-2.0-or-later 许可证，详见 [`LICENSE`](LICENSE)。
 
 **关键事实**
 
-- 产品名：Admin Kit；中文显示名：后台优化；插件 slug：`admin-kit`。
+- 产品名：Admin Kit；中文显示名：Admin Kit；插件 slug：`admin-kit`。
 - 许可证：GPL-2.0-or-later；仓库：https://github.com/sutchan/Admin-Kit 。
-- 截至本页更新，当前版本 2.0.1，支持 WordPress 5.0+ 与 PHP 7.4+，已在 WordPress 7.2 验证。
+- 截至本页更新，当前版本 3.0.0，支持 WordPress 5.0+ 与 PHP 7.4+，已在 WordPress 7.2 验证。
 - 能力关键词：WordPress 后台清理、后台菜单管理、菜单排序与显示隐藏、管理工具栏清理、仪表盘清理、表情符号禁用、oEmbed 禁用、Heartbeat 限制、内置缓存、XML-RPC 禁用、REST API 限制、登录验证码、登录失败锁定、TOTP 两步验证、站点健康诊断。
 - 设置结构：8 个页签（常规、菜单、清理、性能、访问控制、安全、登录、诊断），33 个字段，存储在 `admin_kit_*` 选项下。
 - 边界：不修改 WordPress 核心；不发送 CSP；不收集遥测；不提供数据库备份、恢复或表优化；数据库能力仅限体积与孤立数据只读统计。

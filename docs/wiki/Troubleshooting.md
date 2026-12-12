@@ -1,11 +1,11 @@
 # 故障排除
 
 > **适用基线**：2.0.0　|　**更新日期**：2026-12-10　|　**状态**：Wiki 排障页
-> 中文显示名为「后台优化」，英文品牌为 Admin Kit；设置入口为 **设置 > Clean Admin / 后台优化**。
+> 中文显示名为「Admin Kit」，英文品牌为 Admin Kit；设置入口为 **设置 > Admin Kit / Admin Kit**。
 
 ## 插件列表名称为空
 
-确认 `AdminKit/languages/admin-kit-zh_CN.mo` 未把英文品牌名 `Admin Kit` 翻译为空字符串。中文显示名「后台优化」可翻译，品牌名按约定保留原文。
+确认 `AdminKit/languages/admin-kit-zh_CN.mo` 未把英文品牌名 `Admin Kit` 翻译为空字符串。中文显示名「Admin Kit」可翻译，品牌名按约定保留原文。
 
 ## 设置页空白或页签不切换
 

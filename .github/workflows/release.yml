@@ -100,7 +100,7 @@ jobs:
             echo
             echo "1. 下载下方 \`admin-kit-v$VER.zip\`。"
             echo "2. WordPress 后台进入「插件 > 安装插件 > 上传插件」，选择 ZIP 并安装。"
-            echo "3. 启用后进入「设置 > Clean Admin」配置。"
+            echo "3. 启用后进入「设置 > Admin Kit」配置。"
             echo
             echo "### 本版本变更"
             echo

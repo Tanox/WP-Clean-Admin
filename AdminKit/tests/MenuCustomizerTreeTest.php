@@ -73,7 +73,7 @@ class MenuCustomizerTreeTest extends TestCase {
         $GLOBALS['submenu'] = array( // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具
             'options-general.php' => array(
                 array( 'Settings', 'manage_options', 'options-general.php' ),
-                array( 'Clean Admin', 'manage_options', 'admin-kit' ),
+                array( 'Admin Kit', 'manage_options', 'admin-kit' ),
                 array( 'Writing', 'manage_options', 'options-writing.php' ),
             ),
         );

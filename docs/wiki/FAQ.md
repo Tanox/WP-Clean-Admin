@@ -1,7 +1,7 @@
 # 常见问题
 
 > **适用基线**：2.0.0　|　**更新日期**：2026-12-10　|　**状态**：Wiki FAQ 页
-> 中文显示名为「后台优化」，英文品牌为 Admin Kit；设置入口为 **设置 > Clean Admin / 后台优化**。
+> 中文显示名为「Admin Kit」，英文品牌为 Admin Kit；设置入口为 **设置 > Admin Kit / Admin Kit**。
 
 ## 会影响前台吗？
 
@@ -13,7 +13,7 @@
 
 ## 隐藏菜单后如何恢复？
 
-进入「设置 > Clean Admin / 后台优化 > 菜单」，重新勾选并保存。设置页与插件入口受保护。如果无法进入后台，可临时停用插件，或在数据库中删除 `admin_kit_menu_customizer_settings` 选项。
+进入「设置 > Admin Kit / Admin Kit > 菜单」，重新勾选并保存。设置页与插件入口受保护。如果无法进入后台，可临时停用插件，或在数据库中删除 `admin_kit_menu_customizer_settings` 选项。
 
 ## 支持多站点吗？
 
@@ -29,7 +29,7 @@
 
 ## 为什么找不到插件入口？
 
-入口注册在「设置」菜单下，英文为 Clean Admin，中文显示名为「后台优化」（页面标题为 Admin Kit），需要 `manage_options` 权限。若被其他菜单插件隐藏，可停用冲突插件后重新进入。
+入口注册在「设置」菜单下，英文为 Admin Kit，中文显示名为「Admin Kit」（页面标题为 Admin Kit），需要 `manage_options` 权限。若被其他菜单插件隐藏，可停用冲突插件后重新进入。
 
 ## 支持数据库备份吗？
 
