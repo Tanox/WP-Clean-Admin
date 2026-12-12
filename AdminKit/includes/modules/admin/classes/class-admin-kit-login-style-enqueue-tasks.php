@@ -6,7 +6,7 @@
  * 主类 `Login_Style` 通过 `use LoginStyleEnqueueTasks;` 组合。
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -29,7 +29,7 @@ trait LoginStyleEnqueueTasks {
      * @param string $url 参数说明.
      * @return string
      */
-    public function filter_login_header_url( $url ): string {
+    public function filter_login_header_url( $url ) {
         // Load settings
         $settings = \admin_kit_get_settings();
 
@@ -38,7 +38,7 @@ trait LoginStyleEnqueueTasks {
             return ( function_exists( 'esc_url' ) ? \esc_url( $settings['login']['login_header_url'] ) : $settings['login']['login_header_url'] );
         }
 
-        return $url;
+        return is_string( $url ) ? $url : '';
     }
 
     /**
@@ -47,16 +47,17 @@ trait LoginStyleEnqueueTasks {
      * @param string $title 参数说明.
      * @return string
      */
-    public function filter_login_header_title( string $title ): string {
+    public function filter_login_header_title( $title ) {
         // Load settings
         $settings = \admin_kit_get_settings();
 
         // Change login header title if custom title is set
         if ( isset( $settings['login'] ) && isset( $settings['login']['login_header_title'] ) && ! empty( $settings['login']['login_header_title'] ) ) {
-            return ( function_exists( 'esc_html' ) ? \esc_html( $settings['login']['login_header_title'] ) : $settings['login']['login_header_title'] );
+            // 核心会在 title 属性中再次 esc_attr，这里只做纯文本清理，避免二次编码。
+            return ( function_exists( 'sanitize_text_field' ) ? \sanitize_text_field( $settings['login']['login_header_title'] ) : $settings['login']['login_header_title'] );
         }
 
-        return $title;
+        return is_string( $title ) ? $title : '';
     }
 
     /**

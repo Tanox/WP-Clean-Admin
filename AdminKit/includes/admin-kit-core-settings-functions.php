@@ -5,7 +5,7 @@
  * 承载插件选项的读取、写入与递归消毒，从 admin-kit-core-functions.php 按职责抽取。
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.10
@@ -75,8 +75,12 @@ function admin_kit_update_settings( $settings ) {
             $sanitized_value = admin_kit_sanitize_nested_array( $value );
         } elseif ( is_string( $value ) ) {
             $sanitized_value = function_exists( 'sanitize_text_field' ) ? \sanitize_text_field( $value ) : $value;
+        } elseif ( is_int( $value ) ) {
+            $sanitized_value = $value;
+        } elseif ( is_float( $value ) ) {
+            $sanitized_value = $value;
         } elseif ( is_numeric( $value ) ) {
-            $sanitized_value = floatval( $value );
+            $sanitized_value = (string) $value === (string) (int) $value ? (int) $value : (float) $value;
         } elseif ( is_bool( $value ) ) {
             $sanitized_value = $value;
         } else {
@@ -136,8 +140,12 @@ function admin_kit_sanitize_nested_array( $array ) {
             $sanitized[ $sanitized_key ] = admin_kit_sanitize_nested_array( $value );
         } elseif ( is_string( $value ) ) {
             $sanitized[ $sanitized_key ] = function_exists( 'sanitize_text_field' ) ? \sanitize_text_field( $value ) : $value;
+        } elseif ( is_int( $value ) ) {
+            $sanitized[ $sanitized_key ] = $value;
+        } elseif ( is_float( $value ) ) {
+            $sanitized[ $sanitized_key ] = $value;
         } elseif ( is_numeric( $value ) ) {
-            $sanitized[ $sanitized_key ] = floatval( $value );
+            $sanitized[ $sanitized_key ] = (string) $value === (string) (int) $value ? (int) $value : (float) $value;
         } elseif ( is_bool( $value ) ) {
             $sanitized[ $sanitized_key ] = $value;
         }

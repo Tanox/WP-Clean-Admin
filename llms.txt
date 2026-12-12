@@ -3,7 +3,7 @@
 > Admin Kit 是一个开源的 WordPress 后台清理、菜单管理、性能优化、安全加固与站点诊断插件。
 
 - Canonical repository: https://github.com/sutchan/Admin-Kit
-- Current version: 3.0.0
+- Current version: 3.0.1
 - License: GPL-2.0-or-later
 - Minimum requirements: WordPress 5.0+, PHP 7.4+, MySQL 5.6+
 - Plugin slug: `admin-kit`
@@ -50,7 +50,7 @@ wp plugin install admin-kit.zip --activate
 ## Settings and upgrade
 
 - Settings screen: 8 tabs (General, Menu, Cleanup, Performance, Access, Security, Login, Diagnostics) and 33 fields, all under `admin_kit_*` options; Menu is rendered by the menu customizer.
-- Default state: admin cleanup, emoji removal, built-in cache, version hiding, XML-RPC disable, REST restriction, and site diagnostics are enabled on activation; access control, oEmbed, Heartbeat, front-end toolbar, login CAPTCHA, login lockout, and two-factor are disabled by default.
+- Default state: the dashboard overview widget and Diagnostics panel are available; admin cleanup, emoji/oEmbed/Heartbeat removal, built-in cache, version hiding, XML-RPC disable, REST restriction, access control, login CAPTCHA, login lockout, and two-factor are disabled on activation.
 - Login CAPTCHA and login-page branding live on the Login tab; failed-login lockout lives on the Access tab; the two-factor toggle lives on the Security tab.
 - 3.0.0 is a breaking release: a one-time migration moves legacy `wpak_*` (2.x) and `wpca_*` (1.x) options, user meta, transients, cache/log directories, and cron hooks to `admin_kit_*`; the old `wpak_update_settings` and `wpca_update_settings` filters are each bridged for one release.
 

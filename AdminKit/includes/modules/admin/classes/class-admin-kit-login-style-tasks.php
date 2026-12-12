@@ -6,7 +6,7 @@
  * 主类 `Login` 通过 `use LoginStyleTasks;` 组合。
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -39,7 +39,7 @@ trait LoginStyleTasks {
      * @param string $title 参数说明.
      * @return string
      */
-    public function filter_login_header_title( string $title ): string {
+    public function filter_login_header_title( $title ) {
         return $this->style->filter_login_header_title( $title );
     }
 

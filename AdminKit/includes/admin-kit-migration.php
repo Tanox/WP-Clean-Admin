@@ -6,7 +6,7 @@
  * 避免升级后设置归零、2FA 绑定丢失或旧缓存/日志成为孤儿。
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  */
 
@@ -24,6 +24,9 @@ function admin_kit_migrate_legacy_data() {
         return;
     }
 
+    // 兼容桥必须每次请求注册：迁移标记写入后仍要保留一个版本的旧过滤器入口。
+    admin_kit_migrate_legacy_filter_bridge();
+
     if ( \get_option( 'admin_kit_legacy_migration_done' ) ) {
         return;
     }
@@ -39,7 +42,6 @@ function admin_kit_migrate_legacy_data() {
     $migrated = admin_kit_migrate_legacy_directories() && $migrated;
 
     admin_kit_migrate_legacy_cron();
-    admin_kit_migrate_legacy_filter_bridge();
 
     if ( $migrated ) {
         $version = defined( 'ADMIN_KIT_VERSION' ) ? ADMIN_KIT_VERSION : '3.0.0';

@@ -5,7 +5,7 @@
  * 承载登录 CAPTCHA 的生成、图像渲染与校验逻辑，从 Login 主类抽取。
  *
  * @package AdminKit
- * @version  3.0.0
+ * @version  3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -136,6 +136,19 @@ class Login_Captcha {
      * @return object
      */
     public function verify_captcha( $user, $username, $password ) {
+        // 仅对 wp-login.php 的用户名/密码表单生效。
+        // XML-RPC、REST 应用密码、Cron、AJAX 以及程序化 wp_signon() 调用没有
+        // admin_kit_captcha 字段，若一并校验会把非表单登录方式全部锁死。
+        if (
+            ! isset( $_POST['log'], $_POST['pwd'] ) // phpcs:ignore WordPress.Security.NonceVerification.Missing -- 只读登录表单存在性判断
+            || ( defined( 'XMLRPC_REQUEST' ) && XMLRPC_REQUEST )
+            || ( defined( 'REST_REQUEST' ) && REST_REQUEST )
+            || ( defined( 'DOING_CRON' ) && DOING_CRON )
+            || ( defined( 'DOING_AJAX' ) && DOING_AJAX )
+        ) {
+            return $user;
+        }
+
         // Skip if user is already an error
         if ( function_exists( '\is_wp_error' ) && \is_wp_error( $user ) ) {
             return $user;
@@ -162,10 +175,13 @@ class Login_Captcha {
         }
 
         // Verify CAPTCHA code with a constant-time comparison
+        $submitted_code = is_scalar( $submitted_code ) ? (string) $submitted_code : '';
+        $stored_code    = is_scalar( $stored_code ) ? (string) $stored_code : '';
+
         if (
-            '' === (string) $submitted_code
-            || '' === (string) $stored_code
-            || ! hash_equals( strtoupper( (string) $stored_code ), strtoupper( (string) $submitted_code ) )
+            '' === $submitted_code
+            || '' === $stored_code
+            || ! \hash_equals( strtoupper( $stored_code ), strtoupper( $submitted_code ) )
         ) {
             return new \WP_Error( 'invalid_captcha', \__( 'Invalid CAPTCHA code. Please try again.', 'admin-kit' ) );
         }

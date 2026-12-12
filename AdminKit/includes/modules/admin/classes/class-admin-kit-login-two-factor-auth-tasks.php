@@ -6,7 +6,7 @@
  * 主类 `Login_TwoFactor` 通过 `use LoginTwoFactorAuthTasks;` 组合。
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -152,10 +152,40 @@ trait LoginTwoFactorAuthTasks {
             ? \sanitize_text_field( \wp_unslash( $_POST['admin_kit_two_factor_code'] ) )
             : '';
 
+        // 验证码错误也计入限流：仅靠密码失败计数无法阻止已窃取密码的攻击者爆破 6 位 TOTP。
+        $attempt_key = 'admin_kit_2fa_attempts_' . md5( $user_id . '|' . $this->get_client_ip_for_2fa() );
+        $attempts    = function_exists( '\get_transient' ) ? (int) \get_transient( $attempt_key ) : 0;
+
+        if ( $attempts >= 5 ) {
+            return new \WP_Error( 'too_many_2fa_attempts', \__( 'Too many invalid authentication codes. Please try again later.', 'admin-kit' ) );
+        }
+
         if ( ! $this->totp->verify( $code, $secret ) ) {
+            if ( function_exists( '\set_transient' ) ) {
+                \set_transient( $attempt_key, $attempts + 1, 900 );
+            }
+
             return new \WP_Error( 'invalid_code', \__( 'Invalid authentication code.', 'admin-kit' ) );
         }
 
+        if ( function_exists( '\delete_transient' ) ) {
+            \delete_transient( $attempt_key );
+        }
+
         return $user;
+    }
+
+    /**
+     * 两步验证限流使用的客户端 IP。
+     *
+     * @return string
+     */
+    private function get_client_ip_for_2fa(): string {
+        if ( function_exists( '\admin_kit_get_client_ip' ) ) {
+            $ip = \admin_kit_get_client_ip();
+            return is_string( $ip ) ? $ip : '';
+        }
+
+        return isset( $_SERVER['REMOTE_ADDR'] ) ? \sanitize_text_field( \wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
     }
 }

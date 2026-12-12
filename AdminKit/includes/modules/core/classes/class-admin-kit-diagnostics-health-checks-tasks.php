@@ -6,7 +6,7 @@
  * 主类通过 `use DiagnosticsHealthChecksTasks;` 组合。
  *
  * @package AdminKit\Modules\Core\Classes
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18

@@ -6,7 +6,7 @@
  * 主类 `Login_Captcha` 通过 `use LoginCaptchaImageTasks;` 组合。
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18
@@ -72,6 +72,8 @@ trait LoginCaptchaImageTasks {
 
         // Output image
         header( 'Content-type: image/png' );
+        header( 'Cache-Control: no-store, no-cache, must-revalidate, max-age=0' );
+        header( 'Pragma: no-cache' );
         imagepng( $image );
         imagedestroy( $image );
         exit;

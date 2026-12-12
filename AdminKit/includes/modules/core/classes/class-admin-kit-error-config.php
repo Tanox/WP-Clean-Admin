@@ -5,7 +5,7 @@
  * 承载错误日志级别的管理与判定，从 Error_Handler 主类抽取。
  *
  * @package AdminKit\Modules\Core\Classes
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @since 1.8.0
  */
@@ -39,7 +39,8 @@ class Error_Config {
         $settings = ( function_exists( 'get_option' ) ? \get_option( 'admin_kit_settings', array() ) : array() );
         if ( isset( $settings['general'] ) && isset( $settings['general']['log_level'] ) ) {
             $log_level = $settings['general']['log_level'];
-            if ( isset( self::$LOG_LEVELS[ $log_level ] ) ) {
+            // 数据库值可能被外部改成数组/空值，非法值直接忽略。
+            if ( is_string( $log_level ) && isset( self::$LOG_LEVELS[ $log_level ] ) ) {
                 $this->log_level = $log_level;
             }
         }

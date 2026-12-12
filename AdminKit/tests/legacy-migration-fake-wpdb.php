@@ -97,6 +97,29 @@ class LegacyMigrationFakeWpdb {
     }
 
     /**
+     * Return matching rows for the last prepared statement.
+     *
+     * @param string $query Query template.
+     * @param string $output Output format.
+     * @return array
+     */
+    public function get_results( $query, $output = ARRAY_A ) {
+        $pattern = isset( $this->last_args[0] ) ? $this->to_regex( (string) $this->last_args[0] ) : '//';
+        $is_meta = strpos( $query, $this->usermeta ) !== false;
+        $rows    = $is_meta ? $this->meta_rows : $this->option_rows;
+        $result  = array();
+
+        foreach ( $rows as $row ) {
+            $column = $is_meta ? 'meta_key' : 'option_name';
+            if ( preg_match( $pattern, (string) $row[ $column ] ) ) {
+                $result[] = $row;
+            }
+        }
+
+        return $result;
+    }
+
+    /**
      * Return a count or row id for the last prepared statement.
      *
      * @param string $query Query template.
@@ -109,9 +132,15 @@ class LegacyMigrationFakeWpdb {
         $key     = $is_meta ? 'meta_key' : 'option_name';
 
         if ( strpos( $query, 'COUNT(*)' ) !== false ) {
-            $count = 0;
+            $count   = 0;
+            $user_id = ( $is_meta && count( $this->last_args ) > 1 ) ? (int) $this->last_args[0] : null;
+            $target  = $user_id !== null ? (string) $this->last_args[1] : $needle;
+
             foreach ( $rows as $row ) {
-                if ( $needle === (string) $row[ $key ] ) {
+                if ( $user_id !== null && (int) $row['user_id'] !== $user_id ) {
+                    continue;
+                }
+                if ( $target === (string) $row[ $key ] ) {
                     ++$count;
                 }
             }
@@ -148,7 +177,12 @@ class LegacyMigrationFakeWpdb {
         if ( strpos( $query, 'UPDATE' ) === 0 ) {
             $new_name    = (string) $this->last_args[0];
             $target      = (string) $this->last_args[1];
-            $where_field = strpos( $query, 'option_id' ) !== false ? 'option_id' : $name;
+            $where_field = 'option_id';
+            if ( $is_meta ) {
+                $where_field = strpos( $query, 'umeta_id' ) !== false ? 'umeta_id' : $name;
+            } elseif ( strpos( $query, 'option_id' ) === false ) {
+                $where_field = $name;
+            }
             foreach ( $rows as &$row ) {
                 if ( $target === (string) $row[ $where_field ] ) {
                     $row[ $name ] = $new_name;
@@ -160,7 +194,12 @@ class LegacyMigrationFakeWpdb {
 
         if ( strpos( $query, 'DELETE' ) === 0 ) {
             $needle = (string) $this->last_args[0];
-            $field  = strpos( $query, 'option_id' ) !== false ? 'option_id' : $name;
+            $field  = $name;
+            if ( $is_meta ) {
+                $field = strpos( $query, 'umeta_id' ) !== false ? 'umeta_id' : $name;
+            } elseif ( strpos( $query, 'option_id' ) !== false ) {
+                $field = 'option_id';
+            }
             foreach ( $rows as $index => $row ) {
                 if ( $needle === (string) $row[ $field ] ) {
                     unset( $rows[ $index ] );

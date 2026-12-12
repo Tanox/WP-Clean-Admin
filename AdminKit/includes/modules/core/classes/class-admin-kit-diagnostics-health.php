@@ -8,7 +8,7 @@
  * `severity_filter` 决定通知中呈现的最低严重级别。
  *
  * @package AdminKit\Modules\Core\Classes
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18
@@ -84,7 +84,7 @@ class Diagnostics_Health {
         $defaults = array(
             'enable_diagnostics'   => 1,
             'auto_run_diagnostics' => 0,
-            'show_warnings'        => 1,
+            'show_warnings'        => 0,
             'severity_filter'      => 'all',
         );
 

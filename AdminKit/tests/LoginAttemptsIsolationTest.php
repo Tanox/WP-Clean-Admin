@@ -118,7 +118,7 @@ class LoginAttemptsIsolationTest extends TestCase {
         $key_alice = $this->invoke_private( $attempts, 'get_key', array( '203.0.113.10', 'alice' ) );
         $key_bob   = $this->invoke_private( $attempts, 'get_key', array( '203.0.113.10', 'bob' ) );
 
-        $this->assertSame( 3, get_transient( $key_alice ) );
+        $this->assertSame( 3, get_transient( $key_alice )['count'] );
         // bob 未受影响：同 IP 下不产生计数
         $this->assertFalse( get_transient( $key_bob ) );
 
@@ -151,15 +151,16 @@ class LoginAttemptsIsolationTest extends TestCase {
         $attempts->log_failed_login( 'alice' );
         $key = $this->invoke_private( $attempts, 'get_key', array( '203.0.113.10', 'alice' ) );
 
-        $first_expiry = get_option( '_transient_timeout_' . $key, 0 );
+        $first_expiry = get_transient( $key )['expires'];
         $this->assertGreaterThan( 0, $first_expiry );
 
         // 后续失败刷新计数，但不得延后到期时间
         $attempts->log_failed_login( 'alice' );
         $attempts->log_failed_login( 'alice' );
 
-        $this->assertSame( 3, get_transient( $key ) );
-        $this->assertSame( $first_expiry, get_option( '_transient_timeout_' . $key, 0 ) );
+        $third = get_transient( $key );
+        $this->assertSame( 3, $third['count'] );
+        $this->assertSame( $first_expiry, $third['expires'] );
     }
 
     /**
@@ -179,6 +180,6 @@ class LoginAttemptsIsolationTest extends TestCase {
         $attempts->clear_login_attempts( 'alice' );
 
         $this->assertFalse( get_transient( $key_alice ) );
-        $this->assertSame( 1, get_transient( $key_bob ) );
+        $this->assertSame( 1, get_transient( $key_bob )['count'] );
     }
 }

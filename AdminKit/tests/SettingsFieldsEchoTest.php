@@ -63,11 +63,11 @@ class SettingsFieldsEchoTest extends TestCase {
     }
 
     /**
-     * 执行 test_echo_falls_back_to_standalone_option。
+     * 默认设置优先于同名的独立 option，避免误读其它插件/历史遗留值。
      *
      * @return void
      */
-    public function test_echo_falls_back_to_standalone_option(): void {
+    public function test_defaults_take_precedence_over_standalone_option(): void {
         $GLOBALS['admin_kit_test_options']['clean_dashboard'] = 1;
 
         $html = $this->render(
@@ -79,7 +79,8 @@ class SettingsFieldsEchoTest extends TestCase {
             )
         );
 
-        $this->assertStringContainsString( 'checked="checked"', $html );
+        // 3.0.1 起行为型功能默认关闭，独立 option 不再作为回退来源。
+        $this->assertStringNotContainsString( 'checked="checked"', $html );
     }
 
     /**

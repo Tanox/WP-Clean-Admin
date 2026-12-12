@@ -7,7 +7,7 @@
  * 用法：php tools/check-coverage.php /tmp/clover.xml 70
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  */
 
 if ( 'cli' !== PHP_SAPI ) {

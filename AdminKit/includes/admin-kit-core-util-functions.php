@@ -5,7 +5,7 @@
  * 承载版本、调试与日志等通用工具，从 admin-kit-core-functions.php 按职责抽取。
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.10
@@ -58,6 +58,39 @@ function admin_kit_get_version() {
  */
 function admin_kit_is_debug() {
     return defined( 'WP_DEBUG' ) && WP_DEBUG;
+}
+
+/**
+ * Resolve the visitor IP address used by login protection features.
+ *
+ * `REMOTE_ADDR` is validated as an IP before use. Sites behind a reverse proxy
+ * or CDN can return the real visitor IP through the `admin_kit_client_ip`
+ * filter; the filtered value is validated again so a forged value cannot
+ * pollute transient keys or bypass lockouts.
+ *
+ * @return string Valid IP address, or an empty string when unavailable.
+ */
+function admin_kit_get_client_ip(): string {
+    if ( empty( $_SERVER['REMOTE_ADDR'] ) || ! is_string( $_SERVER['REMOTE_ADDR'] ) ) {
+        return '';
+    }
+
+    $raw = function_exists( '\wp_unslash' ) ? \wp_unslash( $_SERVER['REMOTE_ADDR'] ) : $_SERVER['REMOTE_ADDR']; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- 已 wp_unslash 并通过 filter_var 校验 IP
+    $ip  = filter_var( $raw, FILTER_VALIDATE_IP );
+
+    if ( false === $ip ) {
+        return '';
+    }
+
+    if ( function_exists( '\apply_filters' ) ) {
+        $filtered = \apply_filters( 'admin_kit_client_ip', $ip );
+
+        if ( is_string( $filtered ) && false !== filter_var( $filtered, FILTER_VALIDATE_IP ) ) {
+            $ip = $filtered;
+        }
+    }
+
+    return (string) $ip;
 }
 
 /**

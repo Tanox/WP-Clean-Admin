@@ -1,86 +1,149 @@
 <?php
 /**
- * Admin Kit uninstall routine
+ * AdminKit Uninstall
  *
- * Removes all plugin data (options, transients, user meta) when the plugin
- * is deleted through the WordPress admin. Triggered by WordPress core only.
+ * 删除插件写入的全部数据：设置、用户 meta、transients、定时任务、缓存与日志目录。
+ * 支持单站点与多站点：多站点会遍历每个子站点清理各自的 options 与上传目录。
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
+ * @author Tanox
+ * @author URI: https://github.com/Tanox
  */
 
-// Exit if not uninstalling from WordPress admin.
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
     exit;
 }
 
-// Known plugin options.
-$admin_kit_options = array(
-    'admin_kit_settings',
-    'admin_kit_database_settings',
-    'admin_kit_performance_settings',
-    'admin_kit_menu_customizer_settings',
-    'admin_kit_menu_items',
-    'admin_kit_disable_rest_api',
-);
+/**
+ * 删除单个站点的插件数据。
+ *
+ * @return void
+ */
+function admin_kit_uninstall_site_data(): void {
+    global $wpdb;
 
-foreach ( $admin_kit_options as $admin_kit_option ) {
-    delete_option( $admin_kit_option );
-}
+    // 先删除插件创建的自定义角色，再删除设置（角色 slug 只存在于设置中）。
+    $stored_settings = \get_option( 'admin_kit_settings', array() );
+    $custom_roles    = ( is_array( $stored_settings ) && isset( $stored_settings['user_roles']['custom_roles'] ) )
+        ? $stored_settings['user_roles']['custom_roles']
+        : array();
 
-// Remove any remaining plugin options, transients and their timeouts.
-global $wpdb;
+    if ( is_array( $custom_roles ) && function_exists( '\remove_role' ) ) {
+        foreach ( array_keys( $custom_roles ) as $role_slug ) {
+            if ( is_string( $role_slug ) && '' !== $role_slug && ! is_numeric( $role_slug ) ) {
+                \remove_role( $role_slug );
+            }
+        }
+    }
 
-$admin_kit_like         = $wpdb->esc_like( 'admin_kit_' ) . '%';
-$admin_kit_legacy_like  = $wpdb->esc_like( 'wpak_' ) . '%';
-$admin_kit_legacy2_like = $wpdb->esc_like( 'wpca_' ) . '%';
+    $options_table = $wpdb->get_blog_prefix() . 'options';
+    $patterns      = array(
+        'admin_kit_%',
+        '_transient_admin_kit_%',
+        '_transient_timeout_admin_kit_%',
+        '_site_transient_admin_kit_%',
+        '_site_transient_timeout_admin_kit_%',
+    );
 
-$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s", $admin_kit_like, $admin_kit_legacy_like, $admin_kit_legacy2_like ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s", '\_transient\_admin\_kit\_%', '\_transient\_timeout\_admin\_kit\_%', '\_transient\_wpak\_%', '\_transient\_timeout\_wpak\_%', '\_transient\_wpca\_%', '\_transient\_timeout\_wpca\_%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+    foreach ( $patterns as $pattern ) {
+        // 表名来自 $wpdb->get_blog_prefix()，不是用户输入；LIKE 值使用 prepare。
+        $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter -- 表名来自 get_blog_prefix()，LIKE 值已 prepare
+            $wpdb->prepare( "DELETE FROM `{$options_table}` WHERE option_name LIKE %s", $pattern ) // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- 表名来自 get_blog_prefix()，值已由 prepare 处理
+        );
+    }
 
-// Remove plugin user meta (2FA secret, enabled flag, captcha prefs, etc.).
-$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->usermeta} WHERE meta_key LIKE %s OR meta_key LIKE %s OR meta_key LIKE %s", $admin_kit_like, $admin_kit_legacy_like, $admin_kit_legacy2_like ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+    if ( function_exists( '\wp_clear_scheduled_hook' ) ) {
+        \wp_clear_scheduled_hook( 'admin_kit_cache_cleanup' );
+    }
 
-// Clear scheduled cleanup events, including the legacy hooks from before the prefix migrations.
-if ( function_exists( 'wp_clear_scheduled_hook' ) ) {
-    wp_clear_scheduled_hook( 'admin_kit_cache_cleanup' );
-    wp_clear_scheduled_hook( 'wpak_cache_cleanup' );
-    wp_clear_scheduled_hook( 'wpca_cache_cleanup' );
-}
+    if ( function_exists( '\wp_upload_dir' ) ) {
+        $upload_dir = \wp_upload_dir();
+        $base_dir   = is_array( $upload_dir ) && ! empty( $upload_dir['basedir'] ) ? $upload_dir['basedir'] : '';
 
-// Remove cache directories created by the file cache backend.
-$admin_kit_uploads        = function_exists( 'wp_upload_dir' ) ? wp_upload_dir() : array();
-$admin_kit_upload_basedir = ( is_array( $admin_kit_uploads ) && ! empty( $admin_kit_uploads['basedir'] ) )
-    ? $admin_kit_uploads['basedir']
-    : WP_CONTENT_DIR . '/uploads';
-
-$admin_kit_cache_dirs = array(
-    $admin_kit_upload_basedir . '/admin-kit-cache',      // 文件缓存的默认位置
-    $admin_kit_upload_basedir . '/admin-kit-logs',       // 错误日志的默认位置
-    rtrim( sys_get_temp_dir(), '/\\' ) . '/admin-kit-cache', // 系统临时目录兜底
-    $admin_kit_upload_basedir . '/wpak-cache',           // 3.0 前缀迁移前的旧目录
-    $admin_kit_upload_basedir . '/wpak-logs',
-    rtrim( sys_get_temp_dir(), '/\\' ) . '/wpak-cache',
-    $admin_kit_upload_basedir . '/wpca-cache',           // 2.0 前缀迁移前的旧目录
-    $admin_kit_upload_basedir . '/wpca-logs',
-    rtrim( sys_get_temp_dir(), '/\\' ) . '/wpca-cache',
-    __DIR__ . '/cache',                        // 旧版本写在插件目录的遗留数据
-    __DIR__ . '/logs',
-);
-
-// 目录内还含 index.php / .htaccess 保护文件，统一交由 WP_Filesystem 递归删除。
-if ( ! function_exists( 'WP_Filesystem' ) ) {
-    require_once ABSPATH . 'wp-admin/includes/file.php';
-}
-
-global $wp_filesystem;
-
-if ( ! $wp_filesystem ) {
-    WP_Filesystem();
-}
-
-if ( $wp_filesystem instanceof WP_Filesystem_Base ) {
-    foreach ( $admin_kit_cache_dirs as $admin_kit_cache_dir ) {
-        $wp_filesystem->delete( $admin_kit_cache_dir, true );
+        if ( '' !== $base_dir ) {
+            admin_kit_uninstall_remove_dir( \rtrim( $base_dir, '/\\' ) . '/admin-kit-cache' );
+            admin_kit_uninstall_remove_dir( \rtrim( $base_dir, '/\\' ) . '/admin-kit-logs' );
+        }
     }
 }
+
+/**
+ * 递归删除目录（通过 WP_Filesystem，兼容不同主机权限模型）。
+ *
+ * @param string $dir 目录绝对路径.
+ * @return void
+ */
+function admin_kit_uninstall_remove_dir( string $dir ): void {
+    if ( '' === $dir || ! \is_dir( $dir ) ) {
+        return;
+    }
+
+    // 卸载阶段不初始化 WP_Filesystem：部分主机会因凭据探测中断卸载，
+    // 直接递归删除 uploads 下的自建目录即可（目录由插件自身创建，权限一致）。
+    try {
+        $iterator = new \RecursiveIteratorIterator(
+            new \RecursiveDirectoryIterator( $dir, \FilesystemIterator::SKIP_DOTS ),
+            \RecursiveIteratorIterator::CHILD_FIRST
+        );
+
+        foreach ( $iterator as $item ) {
+            if ( $item->isDir() ) {
+                @\rmdir( $item->getPathname() ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged,WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- 卸载清理，失败不应中断
+            } else {
+                @\unlink( $item->getPathname() ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged,WordPress.WP.AlternativeFunctions.unlink_unlink -- 卸载清理，失败不应中断
+            }
+        }
+
+        @\rmdir( $dir ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged,WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- 卸载清理，失败不应中断
+    } catch ( \Throwable $e ) {
+        // 目录不可读或权限不足时保留目录，不阻断卸载流程。
+        unset( $e );
+    }
+}
+
+/**
+ * 执行卸载清理。
+ *
+ * @return void
+ */
+function admin_kit_uninstall_cleanup(): void {
+    global $wpdb;
+
+    if ( function_exists( '\is_multisite' ) && \is_multisite() && function_exists( '\get_sites' ) ) {
+        $site_ids = \get_sites(
+            array(
+                'fields' => 'ids',
+                'number' => 0,
+            )
+        );
+
+        foreach ( $site_ids as $site_id ) {
+            \switch_to_blog( (int) $site_id );
+            admin_kit_uninstall_site_data();
+            \restore_current_blog();
+        }
+
+        if ( function_exists( '\delete_site_option' ) ) {
+            \delete_site_option( 'admin_kit_settings' );
+        }
+
+        if ( function_exists( '\delete_site_transient' ) ) {
+            \delete_site_transient( 'admin_kit_health_report' );
+        }
+    } else {
+        admin_kit_uninstall_site_data();
+    }
+
+    // 用户 meta 是全局表，只需清理一次。
+    if ( isset( $wpdb->usermeta ) ) {
+        $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+            $wpdb->prepare( "DELETE FROM `{$wpdb->usermeta}` WHERE meta_key LIKE %s", 'admin_kit_%' )
+        );
+    }
+
+    // 共享临时目录只清理一次。
+    admin_kit_uninstall_remove_dir( \rtrim( \sys_get_temp_dir(), '/\\' ) . '/admin-kit-cache' );
+}
+
+admin_kit_uninstall_cleanup();

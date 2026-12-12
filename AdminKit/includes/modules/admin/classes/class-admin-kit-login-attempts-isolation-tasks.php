@@ -6,7 +6,7 @@
  * 由 Login_Attempts 主类组合使用。
  *
  * @package AdminKit
- * @version  3.0.0
+ * @version  3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  */
@@ -25,32 +25,13 @@ trait LoginAttemptsIsolationTasks {
     /**
      * 获取访问者 IP，缺失时返回空串（CLI / Cron 场景不参与限制）
      *
+     * 统一委托给 `admin_kit_get_client_ip()`，确保失败计数与验证码
+     * 使用同一套 IP 解析与 `admin_kit_client_ip` 过滤器语义。
+     *
      * @return string
      */
     private function get_client_ip(): string {
-        if ( empty( $_SERVER['REMOTE_ADDR'] ) || ! is_string( $_SERVER['REMOTE_ADDR'] ) ) {
-            return '';
-        }
-
-        $raw = function_exists( '\wp_unslash' ) ? \wp_unslash( $_SERVER['REMOTE_ADDR'] ) : $_SERVER['REMOTE_ADDR']; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- 已 wp_unslash 并按类型 sanitize/absint/filter_var 校验
-        $ip  = filter_var( $raw, FILTER_VALIDATE_IP );
-
-        // 非法 IP 不参与计数，避免任意字符串污染 transient 键
-        if ( false === $ip ) {
-            return '';
-        }
-
-        // 站点位于反向代理 / CDN 之后时 REMOTE_ADDR 是代理地址，所有访客会被计入同一 IP；
-        // 由过滤器返回真实访客 IP，返回值仍须通过 IP 校验，防止伪造值绕过锁定。
-        if ( function_exists( '\apply_filters' ) ) {
-            $filtered = \apply_filters( 'admin_kit_client_ip', $ip );
-
-            if ( is_string( $filtered ) && false !== filter_var( $filtered, FILTER_VALIDATE_IP ) ) {
-                $ip = $filtered;
-            }
-        }
-
-        return $ip;
+        return function_exists( '\admin_kit_get_client_ip' ) ? \admin_kit_get_client_ip() : '';
     }
 
     /**
@@ -64,7 +45,7 @@ trait LoginAttemptsIsolationTasks {
      * @return string
      */
     private function get_key( string $user_ip, string $username = '' ): string {
-        $normalized = is_string( $username ) ? strtolower( trim( $username ) ) : '';
+        $normalized = strtolower( trim( $username ) );
 
         return 'admin_kit_login_attempts_' . md5( $user_ip . '|' . $normalized );
     }

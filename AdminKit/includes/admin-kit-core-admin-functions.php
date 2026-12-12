@@ -6,7 +6,7 @@
  * 从 admin-kit-core-functions.php 按职责抽取。
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.10

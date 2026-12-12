@@ -3,7 +3,7 @@
  * AdminKit Helpers Class
  *
  * @package AdminKit
- * @version  3.0.0
+ * @version  3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -133,8 +133,14 @@ class Helpers {
         foreach ( $data as &$value ) {
             if ( is_array( $value ) ) {
                 $value = $this->sanitize_array( $value );
-            } else {
+            } elseif ( is_string( $value ) ) {
                 $value = \sanitize_text_field( $value );
+            } elseif ( is_int( $value ) || is_float( $value ) || is_bool( $value ) ) {
+                // 数值与布尔值保留原始类型，避免设置项被字符串化。
+                $value = $value;
+            } else {
+                // null / 对象等非标量值不参与文本消毒，统一落为空串，避免 PHP 8.1+ 弃用警告。
+                $value = '';
             }
         }
 

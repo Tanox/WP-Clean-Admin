@@ -3,6 +3,29 @@
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `ADMIN_KIT_VERSION` 为派生声明。
 > 变更格式见 `.github/CONTRIBUTING.md` §5；版本更新与同步流程见 `.github/CONTRIBUTING.md` §9 与 [`docs/版本管理规范.md`](docs/版本管理规范.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。历史段落中的旧引用保留原貌。
 
+## [3.0.1] - 2026-12-12
+
+### 修复（Fixes）
+
+- fix(menu): 修复菜单定制器三项可复现缺陷——已隐藏的工具栏节点仍会被 `add_node()` 以空节点重新创建；旧版菜单设置迁移时从错误的层级读取 `menu_items` 等键，导致升级后定制丢失；`get_option()` 返回非数组时补类型守卫。
+- fix(login): 修复登录失败计数的固定窗口在外部对象缓存下被不断续期的问题，改为在 transient 值内保存 `count` 与 `expires`；补空用户名类型守卫，并在登录成功时同时清理用户名、邮箱、原始 `log` 三种计数键。
+- fix(2fa): 新增 TOTP 验证码失败限流（同一 IP + 用户 5 次 / 15 分钟），防止已窃取密码的攻击者爆破 6 位验证码；保留管理员对丢失验证器账号的重置入口，非本人资料页不展示密钥。
+- fix(migration): 修复用户 meta 迁移的跨用户数据丢失——原实现只要全表存在任一 `admin_kit_*` 新键，就删除所有用户的旧键；现按「用户 + 新键」逐条判断并迁移。
+- fix(cache): 缓存默认值改为关闭，与 `performance.cache_enabled` 的默认值一致；缓存关闭时不再保留空转的 `admin_kit_cache_cleanup` 定时任务；缓存与日志文件名加入站点私密盐，避免 Nginx 等不读取 `.htaccess` 的环境直接下载可预测文件名的内容。
+- fix(dashboard): SQLite 环境不再查询不存在的 `information_schema`，避免仪表盘统计触发数据库错误；统计值继续走 `prepare` 与类型转换。
+- fix(login): 登录页 `login_headertext` / `login_headertitle` 过滤器不再声明过窄的 `string` 参数类型，避免第三方传入 `null` 时在登录页触发 TypeError；标题改为纯文本清理，避免二次 HTML 编码；同步移除委托层 `filter_login_header_title()` / `filter_login_header_url()` 的 `string` 返回类型，避免委托层先于实现层抛出 TypeError。
+- fix(migration): 旧过滤器兼容桥改为每次请求注册，避免迁移标记 `admin_kit_legacy_migration_done` 写入后 `wpak_update_settings` / `wpca_update_settings` 回调不再执行。
+- fix(helpers): 递归设置消毒保留布尔、整数与浮点类型，`null` / 对象值不再传入 `sanitize_text_field()` 触发 PHP 8.1+ 弃用警告。
+- docs(wporg): 按用户要求将 `Contributors` 设为 `sutchan`；`profiles.wordpress.org/sutchan` 当前返回 404，已在 `docs/tasks.md` / `docs/插件提交规范.md` 登记为提交前置；readme `Stable tag` 同步 3.0.1。
+- fix(uninstall): 卸载 SQL 的表名来源加 Plugin Check 忽略标注；继续按多站点逐站清理 options、transients、自定义角色与上传目录，并全局清理 `admin_kit_*` user meta。
+- fix(security): 移除已废弃的 `X-XSS-Protection` 响应头；错误处理器与文件日志增加重入保护；日志字段过滤换行控制字符，防止日志注入。
+- fix(menu): 菜单/子菜单/工具栏设置全面增加数组与标量守卫，角色限制与设置页入口增加保护，避免损坏数据导致 `Array to string` 或锁死设置页。
+
+### 测试与验证（Tests/Verification）
+
+- test: 更新 `LoginAttemptsIsolationTest`、`LegacyMigrationTest` 与迁移 wpdb 测试替身，覆盖固定窗口计数、逐用户 meta 迁移与按 `umeta_id` 更新/删除路径。
+- 验证：PHPUnit **122 tests / 460 assertions** 全绿；PHPCS 0 error / 0 warning；PHP lint 通过；真实 WordPress 7.1.5 环境完成激活、设置页渲染与保存、仪表盘 AJAX 冒烟。
+
 ## [3.0.0] - 2026-12-12
 
 ### 破坏性变更（Breaking）

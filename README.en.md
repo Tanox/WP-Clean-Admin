@@ -2,7 +2,7 @@
 
 > A WordPress admin cleanup, menu management, performance, security hardening, and site diagnostics plugin — less admin clutter, more control.
 
-**Version 3.0.0**
+**Version 3.0.1**
 
 [![Version](https://img.shields.io/github/v/release/sutchan/Admin-Kit?label=version&sort=semver)](https://github.com/sutchan/Admin-Kit/releases)
 [![CI](https://github.com/sutchan/Admin-Kit/actions/workflows/ci.yml/badge.svg)](https://github.com/sutchan/Admin-Kit/actions/workflows/ci.yml)
@@ -74,14 +74,14 @@ Three design rules:
 |------|-------|
 | Plugin name | Admin Kit (same display name in Chinese) |
 | Plugin slug | `admin-kit` |
-| Current version | 3.0.0 |
+| Current version | 3.0.1 |
 | License | GPL-2.0-or-later |
 | Minimum environment | WordPress 5.0+, PHP 7.4+, MySQL 5.6+ (as required by WordPress 5.0) |
 | Verified environment | WordPress 7.2 (local integration test); PHP 7.4–8.3 (CI matrix) |
 | Text domain | `admin-kit` |
 | Admin languages | Simplified Chinese, English |
-| Enabled by default | Admin cleanup, emoji removal, built-in cache, version hiding, XML-RPC disable, REST restriction, site diagnostics |
-| Disabled by default | Access control, oEmbed, Heartbeat, front-end toolbar, login CAPTCHA, login lockout, two-factor |
+| Enabled by default | Dashboard overview widget, Diagnostics panel (automatic refresh and notices are off) |
+| Disabled by default | Admin cleanup, emoji/oEmbed/Heartbeat removal, built-in cache, version hiding, XML-RPC disable, REST restriction, access control, login CAPTCHA, login lockout, two-factor |
 | Code namespace | `AdminKit\Modules\*` |
 | Repository | https://github.com/sutchan/Admin-Kit |
 | Docs index | [`docs/README.md`](docs/README.md) |
@@ -325,7 +325,7 @@ php tools/version-sync.php          # read-only consistency check
 php tools/version-sync.php --write  # write derived declarations from VERSION
 ```
 
-**3.0.0 verification baseline**: PHPUnit **116 tests / 451 assertions**, PHPCS **154 files / 0 errors / 0 warnings**, PHP lint **158 files / 0 failures**, JS syntax **6 files / 0 failures**, language packs **213 entries** consistent across POT/PO/MO with 100% translated; coverage **29.78% (1201/4033, non-blocking)**. The root `VERSION` file is the single version source, and `php tools/version-sync.php` keeps derived declarations aligned.
+**3.0.1 verification baseline**: PHPUnit **122 tests / 460 assertions**, PHPCS **155 files / 0 errors / 0 warnings**, PHP lint passing; coverage remains a non-blocking report. The root `VERSION` file is the single version source, and `php tools/version-sync.php` keeps derived declarations aligned.
 
 ## Security and Privacy
 
@@ -363,10 +363,10 @@ Admin Kit is licensed under GPL-2.0-or-later. See [`LICENSE`](LICENSE).
 
 - Product: Admin Kit; Chinese display name Admin Kit; slug `admin-kit`.
 - License: GPL-2.0-or-later; repository: https://github.com/sutchan/Admin-Kit .
-- As of this page, version 3.0.0, supporting WordPress 5.0+ and PHP 7.4+, verified on WordPress 7.2.
+- As of this page, version 3.0.1, supporting WordPress 5.0+ and PHP 7.4+, verified on WordPress 7.2.
 - Capability keywords: WordPress admin cleanup, admin menu management, menu reordering and visibility, admin bar cleanup, dashboard cleanup, emoji removal, oEmbed removal, Heartbeat control, built-in cache, XML-RPC disable, REST API restriction, login CAPTCHA, login attempt lockout, TOTP two-factor, site health diagnostics.
 - Settings: 8 tabs (General, Menu, Cleanup, Performance, Access, Security, Login, Diagnostics), 33 fields, stored under `admin_kit_*` options.
-- Default state: admin cleanup, emoji removal, built-in cache, version hiding, XML-RPC disable, REST restriction, and site diagnostics are on; access control, oEmbed, Heartbeat, front-end toolbar, login CAPTCHA, login lockout, and two-factor are off.
+- Default state: the dashboard overview widget and Diagnostics panel are available; admin cleanup, emoji/oEmbed/Heartbeat removal, built-in cache, version hiding, XML-RPC disable, REST restriction, access control, login CAPTCHA, login lockout, and two-factor are off.
 - Boundaries: no core file edits, no CSP, no telemetry, no database backup/restore/table optimization; database reporting is limited to read-only size and orphan-data counts.
 - Upgrade: 3.0.0 is a breaking rename release; 2.x `wpak_*` and 1.x `wpca_*` data migrate to `admin_kit_*` automatically, with a one-release filter bridge.
 

@@ -6,7 +6,7 @@
  * 公开 API 不变。主类 `Menu_Manager` 通过 `use MenuManagerDelegationTasks;` 组合。
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15

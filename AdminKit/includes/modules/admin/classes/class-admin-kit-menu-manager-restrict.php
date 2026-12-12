@@ -5,7 +5,7 @@
  * 承载后台菜单的移除/清理/角色限制逻辑，从 Menu_Manager 主类抽取。
  *
  * @package AdminKit
- * @version  3.0.0
+ * @version  3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -53,32 +53,51 @@ class Menu_Manager_Restrict {
 
         // Get role-based menu restrictions
         $role_restrictions = isset( $settings['menu']['role_menu_restrictions'] ) ? $settings['menu']['role_menu_restrictions'] : array();
+        if ( ! is_array( $role_restrictions ) ) {
+            return;
+        }
 
         // Menu items to remove for current user
         $menu_items_to_remove = array();
 
         // Check each role restriction
         foreach ( $role_restrictions as $role => $restrictions ) {
-            if ( in_array( $role, $user_roles, true ) && isset( $restrictions['menu_items'] ) ) {
+            if ( ! is_array( $restrictions ) || ! isset( $restrictions['menu_items'] ) || ! is_array( $restrictions['menu_items'] ) ) {
+                continue;
+            }
+
+            if ( in_array( $role, $user_roles, true ) ) {
                 $menu_items_to_remove = array_merge( $menu_items_to_remove, array_keys( array_filter( $restrictions['menu_items'] ) ) );
             }
         }
 
-        // Remove duplicates
-        $menu_items_to_remove = array_unique( $menu_items_to_remove );
+        // 受保护入口不允许通过角色限制移除，避免把自己锁在设置页之外。
+        $menu_items_to_remove = array_diff( array_unique( $menu_items_to_remove ), array( 'options-general.php', 'admin-kit' ) );
+
+        if ( empty( $menu_items_to_remove ) ) {
+            return;
+        }
 
         // Remove top-level menu items
-        foreach ( $menu as $key => $menu_item ) {
-            if ( isset( $menu_item[2] ) && in_array( $menu_item[2], $menu_items_to_remove, true ) ) {
-                unset( $menu[ $key ] );
+        if ( is_array( $menu ) ) {
+            foreach ( $menu as $key => $menu_item ) {
+                if ( is_array( $menu_item ) && isset( $menu_item[2] ) && in_array( $menu_item[2], $menu_items_to_remove, true ) ) {
+                    unset( $menu[ $key ] );
+                }
             }
         }
 
         // Remove submenu items
-        foreach ( $submenu as $parent_slug => $submenu_items ) {
-            foreach ( $submenu_items as $key => $submenu_item ) {
-                if ( isset( $submenu_item[2] ) && in_array( $submenu_item[2], $menu_items_to_remove, true ) ) {
-                    unset( $submenu[ $parent_slug ][ $key ] );
+        if ( is_array( $submenu ) ) {
+            foreach ( $submenu as $parent_slug => $submenu_items ) {
+                if ( ! is_array( $submenu_items ) ) {
+                    continue;
+                }
+
+                foreach ( $submenu_items as $key => $submenu_item ) {
+                    if ( isset( $submenu_item[2] ) && in_array( $submenu_item[2], $menu_items_to_remove, true ) ) {
+                        unset( $submenu[ $parent_slug ][ $key ] );
+                    }
                 }
             }
         }

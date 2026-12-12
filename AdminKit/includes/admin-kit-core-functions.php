@@ -6,7 +6,7 @@
  * 统一在此引入，对外仍是同一组全局函数（公开 API 不变）。
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15

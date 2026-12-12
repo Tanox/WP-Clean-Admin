@@ -7,7 +7,7 @@
  * 与模块实际读取的 `resources.disable_emojis` 不一致）。
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18
@@ -29,24 +29,26 @@ if ( ! function_exists( 'admin_kit_default_settings' ) ) {
     function admin_kit_default_settings(): array {
         return array(
             'general'     => array(
-                'clean_admin_bar'  => 1,
-                'clean_dashboard'  => 1,
-                'remove_wp_logo'   => 1,
+                // 行为型功能默认关闭：启用后可能改变站点外观或前台行为，
+                // 按 WordPress.org 指南由用户显式勾选后再生效。
+                'clean_admin_bar'  => 0,
+                'clean_dashboard'  => 0,
+                'remove_wp_logo'   => 0,
                 'dashboard_widget' => 1,
                 'log_level'        => 'notice',
             ),
             'resources'   => array(
-                'disable_emojis'       => 1,
+                'disable_emojis'       => 0,
                 'disable_embed'        => 0,
                 'disable_heartbeat'    => 0,
                 'remove_admin_toolbar' => 0,
             ),
             'performance' => array(
-                'cache_enabled'    => 1,
+                'cache_enabled'    => 0,
                 'cache_expiration' => 3600,
             ),
             'menu'        => array(
-                'remove_dashboard_widgets' => 1,
+                'remove_dashboard_widgets' => 0,
             ),
             'permissions' => array(
                 'restrict_admin_access'  => 0,
@@ -55,9 +57,9 @@ if ( ! function_exists( 'admin_kit_default_settings' ) ) {
                 'restrict_features'       => 0,
             ),
             'security'    => array(
-                'hide_wp_version'   => 1,
-                'disable_xmlrpc'    => 1,
-                'restrict_rest_api' => 1,
+                'hide_wp_version'   => 0,
+                'disable_xmlrpc'    => 0,
+                'restrict_rest_api' => 0,
                 'two_factor_auth'   => 0,
             ),
             'login'       => array(
@@ -75,7 +77,7 @@ if ( ! function_exists( 'admin_kit_default_settings' ) ) {
             'diagnostics' => array(
                 'enable_diagnostics'   => 1,
                 'auto_run_diagnostics' => 0,
-                'show_warnings'        => 1,
+                'show_warnings'        => 0,
                 'severity_filter'      => 'all',
             ),
         );

@@ -5,7 +5,7 @@
  * 承载后台访问与特定页面的限制/重定向逻辑，从 Permissions 主类抽取。
  *
  * @package AdminKit
- * @version  3.0.0
+ * @version  3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -29,7 +29,11 @@ class Permissions_Restrict {
      */
     public function restrict_admin_access(): void {
         // AJAX / REST / Cron 请求不参与重定向，避免破坏后台异步请求
-        if ( ( defined( 'DOING_AJAX' ) && DOING_AJAX ) || ( defined( 'DOING_CRON' ) && DOING_CRON ) ) {
+        if (
+            ( defined( 'DOING_AJAX' ) && DOING_AJAX )
+            || ( defined( 'DOING_CRON' ) && DOING_CRON )
+            || ( defined( 'REST_REQUEST' ) && REST_REQUEST )
+        ) {
             return;
         }
 

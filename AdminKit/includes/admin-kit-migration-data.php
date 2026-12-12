@@ -6,7 +6,7 @@
  * 由 admin-kit-migration.php 在升级时 require_once，公开函数签名保持不变。
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  */
 
@@ -86,28 +86,41 @@ function admin_kit_migrate_rename_usermeta( $wpdb ) {
     $success = true;
 
     foreach ( array( 'wpak_', 'wpca_' ) as $old_prefix ) {
-        $like      = $wpdb->esc_like( $old_prefix ) . '%';
-        $meta_keys = $wpdb->get_col( $wpdb->prepare( "SELECT meta_key FROM {$wpdb->usermeta} WHERE meta_key LIKE %s", $like ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-        if ( ! is_array( $meta_keys ) ) {
+        $like = $wpdb->esc_like( $old_prefix ) . '%';
+        $rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+            $wpdb->prepare( "SELECT umeta_id, user_id, meta_key FROM {$wpdb->usermeta} WHERE meta_key LIKE %s", $like ),
+            defined( 'ARRAY_A' ) ? ARRAY_A : 'ARRAY_A'
+        );
+        if ( ! is_array( $rows ) ) {
             $success = false;
             continue;
         }
 
-        $seen = array();
+        foreach ( $rows as $row ) {
+            $meta_key = isset( $row['meta_key'] ) ? (string) $row['meta_key'] : '';
+            $user_id  = isset( $row['user_id'] ) ? (int) $row['user_id'] : 0;
+            $umeta_id = isset( $row['umeta_id'] ) ? (int) $row['umeta_id'] : 0;
 
-        foreach ( $meta_keys as $meta_key ) {
-            if ( isset( $seen[ $meta_key ] ) ) {
+            if ( '' === $meta_key || $user_id <= 0 || $umeta_id <= 0 ) {
                 continue;
             }
-            $seen[ $meta_key ] = true;
 
             $new_key = 'admin_kit_' . substr( $meta_key, strlen( $old_prefix ) );
-            $exists  = $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->usermeta} WHERE meta_key = %s", $new_key ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+
+            // 按「用户 + 新键」判断，而不是全表计数：否则任一用户已有新键时，
+            // 会把其他用户唯一的一份旧值一起删除。
+            $exists = $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+                $wpdb->prepare(
+                    "SELECT COUNT(*) FROM {$wpdb->usermeta} WHERE user_id = %d AND meta_key = %s",
+                    $user_id,
+                    $new_key
+                )
+            );
 
             if ( (int) $exists > 0 ) {
-                $result = $wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->usermeta} WHERE meta_key = %s", $meta_key ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+                $result = $wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->usermeta} WHERE umeta_id = %d", $umeta_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
             } else {
-                $result = $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->usermeta} SET meta_key = %s WHERE meta_key = %s", $new_key, $meta_key ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+                $result = $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->usermeta} SET meta_key = %s WHERE umeta_id = %d", $new_key, $umeta_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
             }
 
             if ( false === $result ) {

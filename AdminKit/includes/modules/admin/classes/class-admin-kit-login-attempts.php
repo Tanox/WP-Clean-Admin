@@ -5,7 +5,7 @@
  * 承载登录尝试限制与失败记录逻辑，从 Login 主类抽取。
  *
  * @package AdminKit
- * @version  3.0.0
+ * @version  3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -68,6 +68,11 @@ class Login_Attempts {
      * @return object
      */
     public function check_login_attempts( $user, $username, $password ) {
+        // 空用户名/非标量输入不参与锁定判断，避免类型错误中断认证流程。
+        if ( ! is_scalar( $username ) ) {
+            return $user;
+        }
+
         $user_ip = $this->get_client_ip();
         if ( '' === $user_ip ) {
             return $user;
@@ -80,7 +85,16 @@ class Login_Attempts {
 
         $login_attempts = ( function_exists( '\get_transient' ) ? \get_transient( $this->get_key( $user_ip, $username ) ) : 0 );
 
-        if ( is_numeric( $login_attempts ) && (int) $login_attempts >= $max_attempts ) {
+        // 兼容旧版纯数字计数与新版 {count,expires} 结构。
+        if ( is_array( $login_attempts ) && isset( $login_attempts['count'] ) ) {
+            $attempt_count = (int) $login_attempts['count'];
+        } elseif ( is_numeric( $login_attempts ) ) {
+            $attempt_count = (int) $login_attempts;
+        } else {
+            $attempt_count = 0;
+        }
+
+        if ( $attempt_count >= $max_attempts ) {
             return new \WP_Error( 'too_many_attempts', \__( 'Too many login attempts. Please try again later.', 'admin-kit' ) );
         }
 
@@ -106,28 +120,32 @@ class Login_Attempts {
 
         $key = $this->get_key( $user_ip, $username );
 
-        $login_attempts = ( function_exists( '\get_transient' ) ? \get_transient( $key ) : 0 );
-        $login_attempts = is_numeric( $login_attempts ) ? (int) $login_attempts + 1 : 1;
+        $existing = ( function_exists( '\get_transient' ) ? \get_transient( $key ) : false );
+
+        if ( is_array( $existing ) && isset( $existing['count'], $existing['expires'] ) ) {
+            $count   = (int) $existing['count'] + 1;
+            $expires = (int) $existing['expires'];
+        } elseif ( is_numeric( $existing ) ) {
+            // 旧版纯数字计数没有到期时间，按当前时间补一个固定窗口。
+            $count   = (int) $existing + 1;
+            $expires = \time() + $lockout_duration;
+        } else {
+            $count   = 1;
+            $expires = \time() + $lockout_duration;
+        }
 
         if ( function_exists( '\set_transient' ) ) {
-            // 固定窗口：首次失败时写入锁定窗口，之后不再刷新 TTL。
-            // 旧实现每次失败都刷新 TTL，攻击者可持续续期导致计数永不过期、正常用户被永久锁定。
-            if ( 1 === $login_attempts ) {
-                \set_transient( $key, $login_attempts, $lockout_duration );
-                return;
-            }
+            // 固定窗口：TTL 取首次失败时确定的剩余时间，攻击者无法通过持续失败续期。
+            $remaining = max( 1, $expires - \time() );
 
-            // 续期失败不改变过期时间，但需要刷新值；set_transient 会重置 TTL，
-            // 因此改为仅更新值并恢复原有到期时间。
-            if ( function_exists( '\get_option' ) && function_exists( '\update_option' ) ) {
-                $expiry = (int) \get_option( '_transient_timeout_' . $key, 0 );
-                \set_transient( $key, $login_attempts, $lockout_duration );
-                if ( $expiry > 0 ) {
-                    \update_option( '_transient_timeout_' . $key, $expiry );
-                }
-            } else {
-                \set_transient( $key, $login_attempts, $lockout_duration );
-            }
+            \set_transient(
+                $key,
+                array(
+                    'count'   => $count,
+                    'expires' => $expires,
+                ),
+                $remaining
+            );
         }
     }
 
@@ -145,7 +163,25 @@ class Login_Attempts {
         }
 
         if ( function_exists( '\delete_transient' ) ) {
-            \delete_transient( $this->get_key( $user_ip, $user_login ) );
+            $keys = array( $user_login );
+
+            if ( is_object( $user ) ) {
+                if ( isset( $user->user_login ) ) {
+                    $keys[] = (string) $user->user_login;
+                }
+                if ( isset( $user->user_email ) ) {
+                    $keys[] = (string) $user->user_email;
+                }
+            }
+
+            // 失败尝试可能使用邮箱或大小写不同的登录名，成功登录时一并清理。
+            if ( isset( $_POST['log'] ) && is_scalar( $_POST['log'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- 登录表单已由 WordPress 处理
+                $keys[] = \sanitize_text_field( \wp_unslash( $_POST['log'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+            }
+
+            foreach ( array_unique( array_filter( $keys, 'is_string' ) ) as $key_name ) {
+                \delete_transient( $this->get_key( $user_ip, $key_name ) );
+            }
         }
     }
 

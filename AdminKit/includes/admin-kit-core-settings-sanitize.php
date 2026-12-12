@@ -5,7 +5,7 @@
  * 承载设置数组的递归消毒函数，从核心设置函数文件按职责拆分。
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.10

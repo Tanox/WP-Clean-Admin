@@ -6,7 +6,7 @@
  * 主类 `Dashboard` 通过 `use DashboardDataTasks;` 组合。
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15

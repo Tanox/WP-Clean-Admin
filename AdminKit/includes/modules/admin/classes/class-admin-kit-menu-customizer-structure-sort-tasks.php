@@ -6,7 +6,7 @@
  * 主类 `Menu_Customizer_Render` 通过 `use MenuCustomizerStructureSortTasks;` 组合。
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.11.0
@@ -31,7 +31,20 @@ trait MenuCustomizerStructureSortTasks {
      * @return array
      */
     private function sort_admin_menu_structure( array $structure, array $menu_order ): array {
-        $order_index = array_flip( array_values( $menu_order ) );
+        // 先收敛为标量 slug 列表：AJAX 导入的数据可能包含嵌套数组，
+        // array_flip() 遇到数组会抛 "Illegal offset type" 警告。
+        $slugs = array();
+        foreach ( array_values( $menu_order ) as $slug ) {
+            if ( is_scalar( $slug ) && '' !== (string) $slug ) {
+                $slugs[] = (string) $slug;
+            }
+        }
+
+        if ( empty( $slugs ) ) {
+            return $structure;
+        }
+
+        $order_index = array_flip( $slugs );
         $positions   = array();
 
         foreach ( $structure as $index => $item ) {

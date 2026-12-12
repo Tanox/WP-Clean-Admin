@@ -26,17 +26,17 @@
 
 ## 性能
 
-- 禁用 WordPress 表情符号脚本（`resources.disable_emojis`，默认开启）。
-- 禁用 oEmbed 前端脚本与发现链接（`resources.disable_embed`）。
-- 禁用 Heartbeat API 轮询（`resources.disable_heartbeat`）。
-- 开启内置缓存并设置缓存时长：`performance.cache_enabled`（默认开启）、`performance.cache_expiration`（60–86400 秒，默认 3600）。
+- 禁用 WordPress 表情符号脚本（`resources.disable_emojis`，默认关闭）。
+- 禁用 oEmbed 前端脚本与发现链接（`resources.disable_embed`，默认关闭）。
+- 禁用 Heartbeat API 轮询（`resources.disable_heartbeat`，默认关闭）。
+- 开启内置缓存并设置缓存时长：`performance.cache_enabled`（默认关闭）、`performance.cache_expiration`（60–86400 秒，默认 3600）。
 - 如果站点已有页面缓存或对象缓存，建议关闭内置缓存，避免重复缓存。
 
 ## 安全
 
-- 隐藏 WordPress 版本号（`security.hide_wp_version`，默认开启）。
-- 禁用 XML-RPC（`security.disable_xmlrpc`，默认开启）。
-- 限制匿名 REST API 请求（`security.restrict_rest_api`，默认开启），登录用户不受影响。
+- 隐藏 WordPress 版本号（`security.hide_wp_version`，默认关闭）。
+- 禁用 XML-RPC（`security.disable_xmlrpc`，默认关闭）。
+- 限制匿名 REST API 请求（`security.restrict_rest_api`，默认关闭），登录用户不受影响。
 - 权限项位于 `permissions.*`：`restrict_admin_access`（限制后台访问）、`restrict_specific_pages`（限制指定页面）、`restricted_pages`（每行一个页面 slug，如 `tools.php`）、`restrict_features`（限制特权功能），默认均关闭。
 - 登录验证码、失败尝试锁定、TOTP 两步验证位于 `login.*`；2FA 总开关为 `security.two_factor_auth`。
 - 图形验证码依赖 PHP GD；GD 缺失时 `Login_Captcha::init()` 不注册钩子，不显示也不强制校验，不会拒绝请求。

@@ -1,6 +1,6 @@
 # Admin Kit Installation and Deployment Guide (English)
 
-> **Applies to**: 3.0.0  |  **Last updated**: 2026-12-10  |  **Status**: Current document
+> **Applies to**: 3.0.1  |  **Last updated**: 2026-12-10  |  **Status**: Current document
 > The Chinese display name is 「Admin Kit」; the English brand is Admin Kit. Open the settings at **Settings > Admin Kit / Admin Kit**. Audience: site administrators, operations staff and developers. Read [§1 Environment Requirements](#1-environment-requirements) before installing; feature details live in [`功能模块说明.md`](功能模块说明.md).
 > The Simplified Chinese original is [`安装部署指南.md`](安装部署指南.md); when the two diverge, the Chinese original wins.
 

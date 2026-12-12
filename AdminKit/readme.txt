@@ -1,10 +1,10 @@
 === Admin Kit ===
-Contributors: xepin
+Contributors: sutchan
 Tags: admin, cleanup, performance, security, menu
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.0.0
+Stable tag: 3.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,7 +37,10 @@ https://github.com/sutchan/Admin-Kit
 
 = Does the plugin work on multisite? =
 
-The plugin is designed and tested for single-site installations.
+Yes. Settings are stored per site, and uninstalling removes plugin data for every
+site in the network. Automated integration tests currently focus on single-site
+installations; network activation is supported but should be verified against your
+own staging environment.
 
 = Will cleanup delete content I need? =
 
@@ -46,22 +49,40 @@ it never deletes posts, comments or media. Dashboard statistics are read-only
 (database size, transients, orphaned postmeta/termmeta). Use your own backup and
 database tooling for any cleanup outside the plugin.
 
+= Are the cleanup features enabled by default? =
+
+No. Behavior-changing features are opt-in on new installations. The plugin only
+registers the dashboard overview widget and exposes the Diagnostics panel by
+default; admin cleanup, front-end script removal, caching, access restrictions,
+security hardening and login protection must be enabled explicitly.
+
 == Privacy ==
 
 Admin Kit does not send any data to external servers and does not include
 tracking, analytics or third-party scripts. Everything it records stays on your
 own site:
 
-* Login attempt counters (IP address and username) and CAPTCHA state are stored
-  in WordPress transients with a fixed expiry.
+* Login attempt counters (IP address and username), CAPTCHA state and two-factor
+  throttling counters are stored in WordPress transients with a fixed expiry.
 * Two-factor secrets and per-user preferences are stored in user meta.
-* Optional error logs are written to `wp-content/uploads/admin-kit-logs` and are never
-  transmitted anywhere.
+* Optional error logs are written to `wp-content/uploads/admin-kit-logs` with a
+  site-specific filename suffix and are never transmitted anywhere.
 
-All options, transients, user meta and log/cache directories are removed when the
-plugin is uninstalled.
+All options, transients, user meta, scheduled events and log/cache directories are
+removed when the plugin is uninstalled.
 
 == Changelog ==
+
+= 3.0.1 =
+* Fix: menu customizer hidden admin-bar nodes were re-added as empty nodes; legacy menu settings were migrated from the wrong array level.
+* Fix: login lockout windows no longer slide forward under persistent object caching; username, email and raw login keys are all cleared after a successful login.
+* Fix: added TOTP verification throttling (5 failed codes per IP and user in 15 minutes) and retained an administrator reset path for lost authenticators.
+* Fix: legacy user-meta migration no longer deletes old keys for other users when any user already has the new key.
+* Fix: cache is disabled by default, its cron event is removed when disabled, and cache/log filenames include a site-specific secret suffix to prevent direct download on Nginx.
+* Fix: SQLite no longer triggers an `information_schema` query on the dashboard; settings sanitization preserves scalar types; login header filters tolerate `null` at both the delegation and implementation layers.
+* Fix: the legacy settings-filter bridge stays registered after the migration marker is written, so `wpak_update_settings` / `wpca_update_settings` callbacks keep working.
+* Fix: removed the deprecated `X-XSS-Protection` header and hardened log fields against newline injection.
+* Tested: PHPUnit 122 tests / 460 assertions, PHPCS 0 errors / 0 warnings, WordPress 7.1.5 smoke test.
 
 = 3.0.0 =
 * Changed: plugin renamed to Admin Kit; slug and text domain are now `admin-kit`, and the plugin folder on WordPress.org is `admin-kit`.
@@ -99,6 +120,9 @@ For older releases and the full changelog, see CHANGELOG.md in the plugin reposi
 https://github.com/sutchan/Admin-Kit/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 3.0.1 =
+Security and reliability update: fixes menu migration, login lockout and 2FA throttling, cache defaults, SQLite dashboard queries and log/cache file exposure. No manual migration required.
 
 = 3.0.0 =
 Renamed to Admin Kit with a new slug, text domain and internal prefixes; settings, 2FA bindings, cache and logs are migrated automatically, but bookmarks to the old settings URL must be updated.

@@ -6,7 +6,7 @@
  * 主类 `Login_Captcha` 通过 `use LoginCaptchaStorageTasks;` 组合。
  *
  * @package AdminKit\Modules\Admin\Classes
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.10.7
@@ -60,18 +60,12 @@ trait LoginCaptchaStorageTasks {
      * @return string Visitor key, or empty string when unavailable
      */
     private function get_captcha_user_key(): string {
-        if ( ! isset( $_SERVER['REMOTE_ADDR'] ) || ! is_string( $_SERVER['REMOTE_ADDR'] ) ) {
+        if ( ! function_exists( '\admin_kit_get_client_ip' ) ) {
             return '';
         }
 
-        $raw = function_exists( '\wp_unslash' ) ? \wp_unslash( $_SERVER['REMOTE_ADDR'] ) : $_SERVER['REMOTE_ADDR']; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- 已 wp_unslash 并按类型 sanitize/absint/filter_var 校验
-        $ip  = filter_var( $raw, FILTER_VALIDATE_IP );
+        $ip = \admin_kit_get_client_ip();
 
-        // 非法 IP 不参与存储，避免任意字符串污染 transient 键
-        if ( false === $ip ) {
-            return '';
-        }
-
-        return function_exists( '\sanitize_text_field' ) ? \sanitize_text_field( $ip ) : $ip;
+        return '' !== $ip && function_exists( '\sanitize_text_field' ) ? \sanitize_text_field( $ip ) : $ip;
     }
 }

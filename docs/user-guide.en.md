@@ -1,6 +1,6 @@
 # Admin Kit User Guide (English)
 
-> **Applies to**: 3.0.0  |  **Last updated**: 2026-12-10  |  **Status**: User documentation
+> **Applies to**: 3.0.1  |  **Last updated**: 2026-12-10  |  **Status**: User documentation
 > The Chinese display name is 「Admin Kit」; the English brand is Admin Kit. Open the settings at **Settings > Admin Kit / Admin Kit**. This document is aimed at site administrators and editors. See [`installation-guide.en.md`](installation-guide.en.md) for installation and [`faq-troubleshooting.en.md`](faq-troubleshooting.en.md) for common questions.
 > The Simplified Chinese original is [`user-guide.md`](user-guide.md); when the two diverge, the Chinese original wins.
 

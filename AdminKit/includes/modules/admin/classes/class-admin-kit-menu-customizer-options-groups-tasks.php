@@ -6,7 +6,7 @@
  * 主类 `Menu_Customizer_Options` 通过 `use MenuCustomizerOptionsGroupsTasks;` 组合。
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.10.2

@@ -5,7 +5,7 @@
  * 承载内存缓存后端的读写删清逻辑，从 Cache 主类抽取。
  *
  * @package AdminKit
- * @version  3.0.0
+ * @version  3.0.1
  * @author Tanox
  * @since 1.9.14
  */

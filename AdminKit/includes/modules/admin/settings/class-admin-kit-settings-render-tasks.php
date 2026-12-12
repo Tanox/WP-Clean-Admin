@@ -6,7 +6,7 @@
  * 主类 `Settings` 通过 `use SettingsRenderTasks;` 组合。
  *
  * @package AdminKit\Modules\Admin\Settings
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -107,6 +107,11 @@ trait SettingsRenderTasks {
      * @return void
      */
     public function render_settings_page() {
+        // 菜单注册已带能力校验，这里再次显式校验，防止直接调用渲染入口时越权。
+        if ( ! \current_user_can( 'manage_options' ) ) {
+            \wp_die( \esc_html__( 'You do not have sufficient permissions to access this page.', 'admin-kit' ) );
+        }
+
         $page = new Settings_Page();
         $page->render();
     }

@@ -6,7 +6,7 @@
  * 主类 `Dashboard` 通过 `use DashboardWidgetTasks;` 组合。
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -29,6 +29,11 @@ trait DashboardWidgetTasks {
      * @return void
      */
     public function register_dashboard_widgets() {
+        // 统计数据端点要求 manage_options；无权限用户不注册小部件，避免永久骨架。
+        if ( function_exists( '\current_user_can' ) && ! \current_user_can( 'manage_options' ) ) {
+            return;
+        }
+
         // 用户可在「常规」关闭该小部件；未注册即等于移除，符合 WP.org 指南要求。
         if ( function_exists( '\admin_kit_is_dashboard_widget_enabled' ) && ! \admin_kit_is_dashboard_widget_enabled() ) {
             return;
@@ -85,6 +90,10 @@ trait DashboardWidgetTasks {
     public function enqueue_dashboard_scripts( string $hook ): void {
         // Only enqueue on dashboard page
         if ( $hook !== 'index.php' ) {
+            return;
+        }
+
+        if ( function_exists( '\current_user_can' ) && ! \current_user_can( 'manage_options' ) ) {
             return;
         }
 

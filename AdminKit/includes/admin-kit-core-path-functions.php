@@ -5,7 +5,7 @@
  * 承载插件路径、URL 与模板加载工具，从 admin-kit-core-functions.php 按职责抽取。
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.10
@@ -64,11 +64,39 @@ function admin_kit_get_asset_url( $asset_path = '' ) {
 /**
  * Get template path
  *
+ * 仅允许 `includes/templates/` 下的相对路径，防止调用方传入 `../` 穿越到插件外。
+ *
  * @param string $template_name Template name.
- * @return string Full template path
+ * @return string Full template path, or an empty string when invalid/missing.
  */
 function admin_kit_get_template_path( $template_name ) {
-    return admin_kit_get_plugin_dir( '/includes/templates/' . $template_name );
+    if ( ! is_string( $template_name ) || '' === $template_name ) {
+        return '';
+    }
+
+    $template_name = str_replace( '\\', '/', $template_name );
+
+    // 拒绝绝对路径与任何 `..` 片段
+    if ( '/' === substr( $template_name, 0, 1 ) || preg_match( '#(^|/)\.\.(/|$)#', $template_name ) ) {
+        return '';
+    }
+
+    $base_dir = realpath( admin_kit_get_plugin_dir( 'includes/templates' ) );
+    if ( false === $base_dir ) {
+        return '';
+    }
+
+    $template_path = realpath( admin_kit_get_plugin_dir( 'includes/templates/' . $template_name ) );
+    if ( false === $template_path ) {
+        return '';
+    }
+
+    $base_prefix = rtrim( $base_dir, '/\\' ) . DIRECTORY_SEPARATOR;
+    if ( 0 !== strpos( $template_path, $base_prefix ) ) {
+        return '';
+    }
+
+    return $template_path;
 }
 
 /**
@@ -81,12 +109,15 @@ function admin_kit_get_template_path( $template_name ) {
 function admin_kit_load_template( $template_name, $args = array() ) {
     $template_path = admin_kit_get_template_path( $template_name );
 
-    if ( file_exists( $template_path ) ) {
-        // EXTR_SKIP 避免覆盖已存在的变量（如 $template_name、$template_path），
-        // 同时 $args 必须是数组——非数组直接跳过，防止 extract() 触发警告。
-        if ( is_array( $args ) ) {
-            extract( $args, EXTR_SKIP );
-        }
-        include $template_path;
+    if ( '' === $template_path || ! is_file( $template_path ) ) {
+        return;
     }
+
+    // EXTR_SKIP 避免覆盖已存在的变量（如 $template_name、$template_path），
+    // 同时 $args 必须是数组——非数组直接跳过，防止 extract() 触发警告。
+    if ( is_array( $args ) ) {
+        extract( $args, EXTR_SKIP );
+    }
+
+    include $template_path;
 }

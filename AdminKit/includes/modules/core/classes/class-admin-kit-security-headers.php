@@ -5,7 +5,7 @@
  * 承载安全 HTTP 头发送逻辑，从 Core 主类抽取。
  *
  * @package AdminKit\Modules\Core\Classes
- * @version  3.0.0
+ * @version  3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -37,7 +37,8 @@ class Security_Headers {
 
         // MIME sniffing / referrer 策略对前后台均安全；不发送 CSP，
         // 避免与后台内联脚本、Gravatar 或第三方资源冲突。
-        \header( 'X-XSS-Protection: 1; mode=block' );
+        // 不再发送已废弃的 X-XSS-Protection：现代浏览器忽略该头，
+        // 旧版过滤器反而可能引入侧信道风险（OWASP 建议省略或设为 0）。
         \header( 'X-Content-Type-Options: nosniff' );
         \header( 'Referrer-Policy: strict-origin-when-cross-origin' );
     }

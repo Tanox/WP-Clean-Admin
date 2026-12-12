@@ -5,7 +5,7 @@
  * 承载标准化错误/成功响应构建与全局错误、异常处理器，从 Helpers 主类抽取。
  *
  * @package AdminKit
- * @version  3.0.0
+ * @version  3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.14
@@ -64,8 +64,8 @@ trait HelpersErrorTasks {
     /**
      * Handle exception and create error response
      *
-     * @param Exception $exception Exception to handle.
-     * @param int       $default_error_code Default error code to use.
+     * @param \Exception $exception Exception to handle.
+     * @param int        $default_error_code Default error code to use.
      * @return array Error response array
      */
     public function handle_exception( $exception, $default_error_code = ADMIN_KIT_Errors::ERROR_UNKNOWN ) {
@@ -174,7 +174,7 @@ trait HelpersErrorTasks {
     /**
      * Custom exception handler
      *
-     * @param Throwable $exception Uncaught exception.
+     * @param \Throwable $exception Uncaught exception.
      * @return void
      */
     public function custom_exception_handler( $exception ) {

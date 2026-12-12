@@ -5,7 +5,7 @@
  * 设置字段声明集合（按分组组织），由 Settings_Field_Definitions 主类组合使用。
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  */
@@ -58,7 +58,7 @@ trait SettingsFieldDefinitionsFields {
                 self::field( 'remove_admin_toolbar', \__( 'Hide Admin Toolbar', 'admin-kit' ), 'checkbox', \__( 'Hide the admin toolbar on the front end.', 'admin-kit' ), array( 'tab' => 'cleanup' ) ),
             ),
             'performance' => array(
-                self::field( 'cache_enabled', \__( 'Enable Cache', 'admin-kit' ), 'checkbox', \__( 'Enable the built-in API and file cache layer.', 'admin-kit' ), array( 'value' => 1 ) ),
+                self::field( 'cache_enabled', \__( 'Enable Cache', 'admin-kit' ), 'checkbox', \__( 'Enable the built-in API and file cache layer.', 'admin-kit' ) ),
                 self::field(
                     'cache_expiration',
                     \__( 'Cache Expiration', 'admin-kit' ),
@@ -123,7 +123,7 @@ trait SettingsFieldDefinitionsFields {
             'diagnostics' => array(
                 self::field( 'enable_diagnostics', \__( 'Enable Diagnostics', 'admin-kit' ), 'checkbox', \__( 'Run the built-in site health checks.', 'admin-kit' ), array( 'value' => 1 ) ),
                 self::field( 'auto_run_diagnostics', \__( 'Auto Run Diagnostics', 'admin-kit' ), 'checkbox', \__( 'Refresh the health report automatically on dashboard load (cached for 12 hours).', 'admin-kit' ) ),
-                self::field( 'show_warnings', \__( 'Show Warnings', 'admin-kit' ), 'checkbox', \__( 'Show an admin notice when the health check finds problems.', 'admin-kit' ), array( 'value' => 1 ) ),
+                self::field( 'show_warnings', \__( 'Show Warnings', 'admin-kit' ), 'checkbox', \__( 'Show an admin notice when the health check finds problems.', 'admin-kit' ) ),
                 self::field(
                     'severity_filter',
                     \__( 'Severity Filter', 'admin-kit' ),

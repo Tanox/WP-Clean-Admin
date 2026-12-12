@@ -3,7 +3,7 @@
  * AdminKit Login Class
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -101,16 +101,12 @@ class Login {
      * @return void
      */
     public function init() {
-        // Handle CAPTCHA image request（仅在验证码启用时响应，避免任意访客触发 transient 写入）
-        if ( isset( $_GET['admin_kit_captcha'] ) && is_scalar( $_GET['admin_kit_captcha'] ) && '1' === (string) $_GET['admin_kit_captcha'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.MissingUnslash,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- 该分支为非写操作或上游已校验 nonce 与 capability；写路径在提交处理器中校验
-            $settings = function_exists( '\admin_kit_get_settings' ) ? \admin_kit_get_settings() : array();
-            if ( ! empty( $settings['login']['login_captcha'] ) && $this->captcha->is_available() ) {
-                $this->captcha->generate_captcha_image();
-            }
-        }
-
         // Add login hooks
         if ( function_exists( 'add_action' ) && function_exists( 'add_filter' ) ) {
+            // 验证码图片请求只在 wp-login.php 的 login_init 阶段处理，
+            // 避免任意前台请求携带 ?admin_kit_captcha=1 就触发 transient 写入与图片输出。
+            \add_action( 'login_init', array( $this, 'maybe_render_captcha_image' ), 0 );
+
             // 登录页 Logo/背景/标题/页脚定制（仅当对应设置非空时生效）
             $this->style->customize_login_page();
             \add_filter( 'login_headerurl', array( $this, 'filter_login_header_url' ) );
@@ -124,5 +120,28 @@ class Login {
             $this->captcha->init();
             $this->attempts->init();
         }
+    }
+
+    /**
+     * 处理验证码图片请求（仅登录页，且验证码启用时）
+     *
+     * @return void
+     */
+    public function maybe_render_captcha_image(): void {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- 只读图片请求，不修改用户数据
+        $captcha_request = ( isset( $_GET['admin_kit_captcha'] ) && is_scalar( $_GET['admin_kit_captcha'] ) )
+            ? \sanitize_text_field( \wp_unslash( $_GET['admin_kit_captcha'] ) ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- 只读图片请求，不修改用户数据
+            : '';
+
+        if ( '1' !== $captcha_request ) {
+            return;
+        }
+
+        $settings = function_exists( '\admin_kit_get_settings' ) ? \admin_kit_get_settings() : array();
+        if ( empty( $settings['login']['login_captcha'] ) || ! $this->captcha->is_available() ) {
+            return;
+        }
+
+        $this->captcha->generate_captcha_image();
     }
 }

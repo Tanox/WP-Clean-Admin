@@ -5,7 +5,7 @@
  * 承载菜单定制设置的读写与分组 CRUD，从 Menu_Customizer 主类抽取。
  *
  * @package AdminKit
- * @version  3.0.0
+ * @version  3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -45,6 +45,9 @@ class Menu_Customizer_Options {
         $this->maybe_migrate_legacy();
 
         $settings = ( function_exists( '\get_option' ) ? \get_option( self::OPTION_KEY, array() ) : array() );
+        if ( ! is_array( $settings ) ) {
+            $settings = array();
+        }
 
         $default_settings = array(
             'enabled'         => false,
@@ -125,9 +128,14 @@ class Menu_Customizer_Options {
             return;
         }
 
+        // 兼容两种历史结构：设置位于 menu_customizer 子数组内，或旧版平铺在根上。
+        $source   = is_array( $legacy['menu_customizer'] ) ? $legacy['menu_customizer'] : array();
         $migrated = array( 'enabled' => ! empty( $legacy['menu_customizer'] ) );
+
         foreach ( array( 'menu_items', 'submenu_items', 'submenu_order', 'admin_bar_items', 'menu_order', 'menu_groups' ) as $key ) {
-            if ( array_key_exists( $key, $legacy ) ) {
+            if ( array_key_exists( $key, $source ) ) {
+                $migrated[ $key ] = $source[ $key ];
+            } elseif ( array_key_exists( $key, $legacy ) ) {
                 $migrated[ $key ] = $legacy[ $key ];
             }
         }

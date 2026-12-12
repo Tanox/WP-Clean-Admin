@@ -3,7 +3,7 @@
  * AdminKit Error Handler
  *
  * @package AdminKit\Modules\Core\Classes
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @since 1.8.0
  */
@@ -61,6 +61,27 @@ class Error_Handler {
     private $config;
 
     /**
+     * 插件接管前的错误处理器，用于链式调用，避免覆盖其它插件（如 Sentry）的处理器
+     *
+     * @var callable|null
+     */
+    private $previous_error_handler = null;
+
+    /**
+     * 插件接管前的异常处理器
+     *
+     * @var callable|null
+     */
+    private $previous_exception_handler = null;
+
+    /**
+     * 最近一次已记录错误的指纹，避免 shutdown 阶段重复记录同一条错误
+     *
+     * @var string
+     */
+    private $last_logged_error = '';
+
+    /**
      * Get singleton instance
      *
      * @return Error_Handler
@@ -96,10 +117,10 @@ class Error_Handler {
 
         // Set error handler
         // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_set_error_handler -- 插件诊断模块的核心实现，用于记录分级错误
-        \set_error_handler( array( $this, 'error_handler' ) );
+        $this->previous_error_handler = \set_error_handler( array( $this, 'error_handler' ) );
 
         // Set exception handler
-        \set_exception_handler( array( $this, 'exception_handler' ) );
+        $this->previous_exception_handler = \set_exception_handler( array( $this, 'exception_handler' ) );
 
         // Set shutdown function
         \register_shutdown_function( array( $this, 'shutdown_function' ) );

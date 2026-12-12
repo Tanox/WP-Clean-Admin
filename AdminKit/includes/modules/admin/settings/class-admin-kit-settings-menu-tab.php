@@ -6,7 +6,7 @@
  * 显示/隐藏与受保护菜单提示。数据读写统一走 Menu_Customizer。
  *
  * @package AdminKit\Modules\Admin\Settings
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.10.0
@@ -63,11 +63,15 @@ class Settings_Menu_Tab {
                 <ul class="admin-kit-menu-list" id="admin-kit-menu-list">
                     <?php foreach ( $structure as $index => $item ) : ?>
                         <?php
-                        $slug          = isset( $item['slug'] ) ? (string) $item['slug'] : '';
-                        $title         = isset( $item['title'] ) ? (string) $item['title'] : $slug;
+                        if ( ! is_array( $item ) ) {
+                            continue;
+                        }
+
+                        $slug          = isset( $item['slug'] ) && is_scalar( $item['slug'] ) ? (string) $item['slug'] : '';
+                        $title         = isset( $item['title'] ) && is_scalar( $item['title'] ) ? (string) $item['title'] : $slug;
                         $children      = isset( $item['submenu'] ) && is_array( $item['submenu'] ) ? $item['submenu'] : array();
                         $is_protected  = in_array( $slug, $protected['menu'], true );
-                        $is_hidden     = ! $is_protected && ! empty( $menu_items[ $slug ]['hidden'] );
+                        $is_hidden     = ! $is_protected && isset( $menu_items[ $slug ] ) && is_array( $menu_items[ $slug ] ) && ! empty( $menu_items[ $slug ]['hidden'] );
                         $item_id       = $this->dom_id( 'admin-kit-menu-item', $slug, $index );
                         $sub_id        = $item_id . '-submenu';
                         $display_title = \wp_strip_all_tags( $title );
@@ -112,10 +116,17 @@ class Settings_Menu_Tab {
                                 <ul class="admin-kit-menu-sublist" id="<?php echo \esc_attr( $sub_id ); ?>" hidden>
                                     <?php foreach ( $children as $child_index => $child ) : ?>
                                         <?php
-                                        $child_slug      = isset( $child['slug'] ) ? (string) $child['slug'] : '';
-                                        $child_title     = isset( $child['title'] ) ? (string) $child['title'] : $child_slug;
+                                        if ( ! is_array( $child ) ) {
+                                            continue;
+                                        }
+
+                                        $child_slug      = isset( $child['slug'] ) && is_scalar( $child['slug'] ) ? (string) $child['slug'] : '';
+                                        $child_title     = isset( $child['title'] ) && is_scalar( $child['title'] ) ? (string) $child['title'] : $child_slug;
                                         $child_protected = in_array( $child_slug, $protected['submenu'], true );
-                                        $child_hidden    = ! $child_protected && ! empty( $sub_items[ $slug ][ $child_slug ]['hidden'] );
+                                        $child_hidden    = ! $child_protected
+                                            && isset( $sub_items[ $slug ][ $child_slug ] )
+                                            && is_array( $sub_items[ $slug ][ $child_slug ] )
+                                            && ! empty( $sub_items[ $slug ][ $child_slug ]['hidden'] );
                                         $child_id        = $this->dom_id( $item_id . '-sub', $child_slug, $child_index );
                                         $child_display   = \wp_strip_all_tags( $child_title );
                                         $is_parent_entry = ( $child_slug === $slug ); // 父项自身条目恒定置顶，不提供移动按钮。

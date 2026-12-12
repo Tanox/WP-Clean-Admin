@@ -2,7 +2,7 @@
 
 > WordPress 后台清理、菜单管理、性能取舍、安全加固与站点诊断插件——更少的后台干扰，更清晰、更快、更可控的管理体验。
 
-**版本 3.0.0**
+**版本 3.0.1**
 
 [![Version](https://img.shields.io/github/v/release/sutchan/Admin-Kit?label=version&sort=semver)](https://github.com/sutchan/Admin-Kit/releases)
 [![CI](https://github.com/sutchan/Admin-Kit/actions/workflows/ci.yml/badge.svg)](https://github.com/sutchan/Admin-Kit/actions/workflows/ci.yml)
@@ -74,14 +74,14 @@ Admin Kit（slug `admin-kit`，中文显示名同名）是一个 GPL-2.0-or-late
 |------|------|
 | 插件名称 | Admin Kit（中文显示名同名） |
 | 插件 Slug | `admin-kit` |
-| 当前版本 | 3.0.0 |
+| 当前版本 | 3.0.1 |
 | 许可证 | GPL-2.0-or-later |
 | 最低环境 | WordPress 5.0+、PHP 7.4+、MySQL 5.6+（随 WordPress 5.0 要求） |
 | 已验证环境 | WordPress 7.2（本地集成测试）；PHP 7.4–8.3（CI 矩阵） |
 | 文本域 | `admin-kit` |
 | 界面语言 | 简体中文、English |
-| 默认开启 | 后台清理、表情符号禁用、内置缓存、版本号隐藏、XML-RPC 禁用、REST 限制、站点诊断 |
-| 默认关闭 | 访问控制、oEmbed、Heartbeat、前台工具栏、登录验证码、失败锁定、两步验证 |
+| 默认开启 | 仪表盘概览小工具、站点诊断面板（诊断自动刷新与告警默认关闭） |
+| 默认关闭 | 后台清理、表情符号/oEmbed/Heartbeat、内置缓存、版本号隐藏、XML-RPC 禁用、REST 限制、访问控制、登录验证码、失败锁定、两步验证 |
 | 代码命名空间 | `AdminKit\Modules\*` |
 | 仓库地址 | https://github.com/sutchan/Admin-Kit |
 | 文档索引 | [`docs/README.md`](docs/README.md) |
@@ -157,7 +157,7 @@ wp plugin install admin-kit.zip --activate
 4. 打开 WordPress 仪表盘，查看数据库体积、transients 与孤立元数据概览。
 5. 如需验证码或两步验证，先在配置页开启，再到用户资料页确认两步验证状态。
 
-> 默认值提示：激活后会启用后台清理、表情符号禁用、内置缓存、版本号隐藏、XML-RPC 禁用、REST 限制与站点诊断。若站点依赖 XML-RPC 或匿名 REST（如部分 App、表单、聚合服务），请先在「安全」页签关闭对应项。
+> 默认值提示：新安装默认只注册仪表盘概览小工具与诊断面板；后台清理、表情符号/oEmbed/Heartbeat、内置缓存、版本号隐藏、XML-RPC 禁用、REST 限制、访问控制与登录防护均为 opt-in。若站点依赖 XML-RPC 或匿名 REST（如部分 App、表单、聚合服务），启用对应开关前请先评估。
 
 ### 设置页签一览
 
@@ -325,7 +325,7 @@ php tools/version-sync.php          # 只读校验版本一致性
 php tools/version-sync.php --write  # 从 VERSION 写入派生声明
 ```
 
-**3.0.0 验证基线**：PHPUnit **116 tests / 451 assertions**、PHPCS **154 文件 0 error / 0 warning**、PHP lint **158 文件 0 失败**、JS 语法 **6 文件 0 失败**、语言包 **213 条**三方一致且 100% 已翻译；覆盖率 **29.78%（1201/4033，非阻塞）**。版本号唯一来源为根目录 `VERSION`，派生声明由 `php tools/version-sync.php` 同步。
+**3.0.1 验证基线**：PHPUnit **122 tests / 460 assertions**、PHPCS **155 文件 0 error / 0 warning**、PHP lint 通过；覆盖率保持非阻塞报告。版本号唯一来源为根目录 `VERSION`，派生声明由 `php tools/version-sync.php` 同步。
 
 ## 安全与隐私
 
@@ -363,10 +363,10 @@ Admin Kit 使用 GPL-2.0-or-later 许可证，详见 [`LICENSE`](LICENSE)。
 
 - 产品名：Admin Kit；中文显示名：Admin Kit；插件 slug：`admin-kit`。
 - 许可证：GPL-2.0-or-later；仓库：https://github.com/sutchan/Admin-Kit 。
-- 截至本页更新，当前版本 3.0.0，支持 WordPress 5.0+ 与 PHP 7.4+，已在 WordPress 7.2 验证。
+- 截至本页更新，当前版本 3.0.1，支持 WordPress 5.0+ 与 PHP 7.4+，已在 WordPress 7.2 验证。
 - 能力关键词：WordPress 后台清理、后台菜单管理、菜单排序与显示隐藏、管理工具栏清理、仪表盘清理、表情符号禁用、oEmbed 禁用、Heartbeat 限制、内置缓存、XML-RPC 禁用、REST API 限制、登录验证码、登录失败锁定、TOTP 两步验证、站点健康诊断。
 - 设置结构：8 个页签（常规、菜单、清理、性能、访问控制、安全、登录、诊断），33 个字段，存储在 `admin_kit_*` 选项下。
-- 默认状态：后台清理、表情符号禁用、内置缓存、版本号隐藏、XML-RPC 禁用、REST 限制与站点诊断默认开启；访问控制、oEmbed、Heartbeat、前台工具栏、登录验证码、失败锁定与两步验证默认关闭。
+- 默认状态：仪表盘概览小工具与诊断面板可用；后台清理、表情符号/oEmbed/Heartbeat、内置缓存、版本号隐藏、XML-RPC 禁用、REST 限制、访问控制、登录验证码、失败锁定与两步验证默认关闭。
 - 边界：不修改 WordPress 核心；不发送 CSP；不收集遥测；不提供数据库备份、恢复或表优化；数据库能力仅限体积与孤立数据只读统计。
 - 升级：3.0.0 为破坏性重命名版本；2.x 的 `wpak_*` 与 1.x 的 `wpca_*` 数据自动迁移为 `admin_kit_*`，旧过滤器保留一版桥接。
 

@@ -3,7 +3,7 @@
  * AdminKit-wordpress-stubs-data.php —— 自动按声明块拆分的 WordPress 函数桩/测试填充（第 3 部分）。
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  */
 
 if ( defined( 'ABSPATH' ) ) {

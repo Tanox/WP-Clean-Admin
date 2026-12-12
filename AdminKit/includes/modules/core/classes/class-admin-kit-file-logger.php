@@ -6,7 +6,7 @@
  * 从 Error_Handler 中抽取，保持单一职责。
  *
  * @package AdminKit\Modules\Core\Classes
- * @version  3.0.0
+ * @version  3.0.1
  * @author Tanox
  * @since 1.8.0
  */
@@ -25,12 +25,39 @@ if ( ! defined( 'ABSPATH' ) ) {
 class File_Logger {
 
     /**
+     * 当前是否正在写日志（防止写日志失败触发错误处理器后再次写日志，形成递归）
+     *
+     * @var bool
+     */
+    private static $writing = false;
+
+    /**
      * 写入错误到插件自定义日志文件
      *
      * @param array $error 错误数据（type/level/message/file/line/trace）.
      * @return void
      */
     public function log_to_file( array $error ): void {
+        if ( self::$writing ) {
+            return;
+        }
+
+        self::$writing = true;
+
+        try {
+            $this->write_log_entry( $error );
+        } finally {
+            self::$writing = false;
+        }
+    }
+
+    /**
+     * 执行实际日志写入
+     *
+     * @param array $error 错误数据.
+     * @return void
+     */
+    private function write_log_entry( array $error ): void {
         // 日志只写入 uploads 目录：插件目录在升级时会被删除，WordPress.org 也不允许写入插件目录。
         $upload_dir = function_exists( '\wp_upload_dir' ) ? \wp_upload_dir() : array();
 
@@ -48,14 +75,14 @@ class File_Logger {
         // 日志目录禁止 Web 直接访问，并放置 index.php 防止目录列表。
         $this->protect_log_dir( $log_dir );
 
-        $log_file = $log_dir . '/admin-kit-' . \gmdate( 'Y-m-d' ) . '.log';
+        $log_file = $log_dir . '/admin-kit-' . \gmdate( 'Y-m-d' ) . '-' . $this->get_log_suffix() . '.log';
         $message  = sprintf(
             "[%s] [%s] %s: %s in %s:%d\n",
             \gmdate( 'Y-m-d H:i:s' ),
-            isset( $error['type'] ) ? $error['type'] : 'error',
-            strtoupper( isset( $error['level'] ) ? $error['level'] : 'error' ),
-            isset( $error['message'] ) ? substr( (string) $error['message'], 0, 2000 ) : '',
-            isset( $error['file'] ) ? $error['file'] : '',
+            $this->sanitize_log_value( isset( $error['type'] ) ? $error['type'] : 'error' ),
+            strtoupper( $this->sanitize_log_value( isset( $error['level'] ) ? $error['level'] : 'error' ) ),
+            substr( $this->sanitize_log_value( isset( $error['message'] ) ? $error['message'] : '' ), 0, 2000 ),
+            $this->sanitize_log_value( isset( $error['file'] ) ? $error['file'] : '' ),
             isset( $error['line'] ) ? (int) $error['line'] : 0
         );
 
@@ -80,6 +107,34 @@ class File_Logger {
         }
 
         \file_put_contents( $log_file, $message, FILE_APPEND | LOCK_EX );
+    }
+
+    /**
+     * 日志文件名后缀
+     *
+     * 使用站点私密盐派生，Nginx 等不读取 .htaccess 的环境下，
+     * 即使日志位于 uploads 目录也无法通过可预测的日期文件名直接猜中并下载。
+     *
+     * @return string
+     */
+    private function get_log_suffix(): string {
+        if ( function_exists( '\wp_hash' ) ) {
+            return substr( \wp_hash( 'admin-kit-log' ), 0, 16 );
+        }
+
+        return substr( md5( __FILE__ ), 0, 16 );
+    }
+
+    /**
+     * 清理日志字段中的换行与不可见控制字符，防止伪造日志行
+     *
+     * @param mixed $value 原始值.
+     * @return string
+     */
+    private function sanitize_log_value( $value ): string {
+        $value = is_scalar( $value ) ? (string) $value : '';
+
+        return (string) preg_replace( '/[\r\n\t\0\x0B]+/', ' ', $value );
     }
 
     /**

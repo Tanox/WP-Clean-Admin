@@ -5,7 +5,7 @@
  * 承载数据库（options 表）缓存后端的读写删清逻辑，从 Cache 主类抽取。
  *
  * @package AdminKit
- * @version  3.0.0
+ * @version  3.0.1
  * @author Tanox
  * @since 1.9.14
  */
@@ -103,18 +103,29 @@ trait CacheDatabaseTasks {
             return true;
         }
 
-        $like = $wpdb->esc_like( 'admin_kit_cache_' ) . '%';
+        $like  = $wpdb->esc_like( 'admin_kit_cache_' ) . '%';
+        $guard = 0;
 
         do {
+            ++$guard;
+
             $cache_keys = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- 使用 $wpdb->prepare，缓存由上层生命周期管理
                 $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s LIMIT 500", $like )
             );
             $cache_keys = is_array( $cache_keys ) ? $cache_keys : array();
 
+            $deleted = 0;
             foreach ( $cache_keys as $cache_key ) {
-                \delete_option( $cache_key );
+                if ( \delete_option( $cache_key ) ) {
+                    ++$deleted;
+                }
             }
-        } while ( count( $cache_keys ) === 500 );
+
+            // 删除失败（只读数据库/权限异常）时立即退出，避免 500 条结果无限循环。
+            if ( 0 === $deleted ) {
+                break;
+            }
+        } while ( count( $cache_keys ) === 500 && $guard < 200 );
 
         return true;
     }
@@ -132,8 +143,11 @@ trait CacheDatabaseTasks {
 
         $like    = $wpdb->esc_like( 'admin_kit_cache_' ) . '%';
         $removed = 0;
+        $guard   = 0;
 
         do {
+            ++$guard;
+
             $rows          = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- 使用 $wpdb->prepare，缓存由上层生命周期管理
                 $wpdb->prepare( "SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name LIKE %s LIMIT 500", $like )
             );
@@ -144,17 +158,18 @@ trait CacheDatabaseTasks {
                 $value = function_exists( 'maybe_unserialize' ) ? \maybe_unserialize( $row->option_value ) : $row->option_value;
 
                 if ( is_array( $value ) && isset( $value['expiration'] ) && $value['expiration'] < \time() ) {
-                    \delete_option( $row->option_name );
-                    ++$removed;
-                    ++$batch_removed;
+                    if ( \delete_option( $row->option_name ) ) {
+                        ++$removed;
+                        ++$batch_removed;
+                    }
                 }
             }
 
-            // 没有可删除的过期项时立即结束，避免 LIMIT 500 的未过期页面无限循环。
+            // 没有成功删除任何过期项时立即结束：既处理全部未过期，也避免只读库下无限循环。
             if ( 0 === $batch_removed ) {
                 break;
             }
-        } while ( count( $rows ) === 500 );
+        } while ( count( $rows ) === 500 && $guard < 200 );
 
         return $removed;
     }

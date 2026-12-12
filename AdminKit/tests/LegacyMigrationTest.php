@@ -62,6 +62,7 @@ class LegacyMigrationTest extends TestCase {
         $db->meta_rows   = array(
             array(
                 'umeta_id' => 1,
+                'user_id' => 1,
                 'meta_key' => 'wpak_two_factor_secret', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- 迁移测试数据
                 'meta_value' => 'secret', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- 迁移测试数据
             ),
@@ -108,6 +109,7 @@ class LegacyMigrationTest extends TestCase {
         $db->meta_rows   = array(
             array(
                 'umeta_id' => 1,
+                'user_id' => 1,
                 'meta_key' => 'wpca_two_factor_secret', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- 迁移测试数据
                 'meta_value' => 'secret', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- 迁移测试数据
             ),

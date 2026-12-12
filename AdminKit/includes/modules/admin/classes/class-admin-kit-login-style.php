@@ -5,7 +5,7 @@
  * 承载登录页样式/脚本注入与头部定制逻辑，从 Login 主类抽取。
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15

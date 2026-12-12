@@ -1,6 +1,6 @@
 # Admin Kit 贡献与开发规范
 
-> **状态**：权威（本项目开发规范的唯一来源）　|　**适用基线**：3.0.0　|　**生效日期**：2026-12-10
+> **状态**：权威（本项目开发规范的唯一来源）　|　**适用基线**：3.0.1　|　**生效日期**：2026-12-10
 > **维护者**：Tanox　|　**仓库**：https://github.com/sutchan/Admin-Kit
 
 本文档定义 Admin Kit 的编码风格、命名约定、目录组织、提交信息格式、分支管理、代码审查流程、测试、版本管理与发布流程。**所有贡献者（含 AI 助手）在修改代码或文档前必须阅读本文**。
@@ -41,7 +41,7 @@
 
 | 项 | 值 | 来源 |
 |----|-----|------|
-| 插件版本 | `3.0.0` | 根 `VERSION`（派生到插件头 `Version:` 与 `ADMIN_KIT_VERSION`） |
+| 插件版本 | `3.0.1` | 根 `VERSION`（派生到插件头 `Version:` 与 `ADMIN_KIT_VERSION`） |
 | 最低 PHP | 7.4 | 插件头 `Requires PHP` / `composer.json` |
 | 最低 WordPress | 5.0 | 插件头 `Requires at least` |
 | Text Domain | `admin-kit`（统一通过常量 `ADMIN_KIT_TEXT_DOMAIN` 引用） | 插件头 / 常量 `ADMIN_KIT_TEXT_DOMAIN` |

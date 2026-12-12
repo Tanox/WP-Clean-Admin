@@ -6,7 +6,7 @@
  * 主类 `Resources` 通过 `use ResourcesOptimizationTasks;` 组合，公开 API 不变。
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -124,7 +124,9 @@ trait ResourcesOptimizationTasks {
             || ! empty( $settings['resources']['disable_rest_api'] );
 
         if ( $enabled ) {
-            \add_filter( 'rest_authentication_errors', array( $this, 'disable_rest_api' ), 10, 1 );
+            // 放在较后优先级：先让 WordPress 核心的应用密码、OAuth 等认证方式
+            // 完成身份识别，再决定匿名请求是否拦截，避免误伤 REST 应用密码。
+            \add_filter( 'rest_authentication_errors', array( $this, 'disable_rest_api' ), 99, 1 );
         }
     }
 

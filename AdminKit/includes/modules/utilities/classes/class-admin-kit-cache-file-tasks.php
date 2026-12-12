@@ -6,7 +6,7 @@
  * 过期回收与临时文件清理由 CacheFileCleanupTasks 承担。
  *
  * @package AdminKit
- * @version  3.0.0
+ * @version  3.0.1
  * @author Tanox
  * @since 1.9.14
  */
@@ -77,15 +77,27 @@ trait CacheFileTasks {
             'created_at' => \time(),
         );
 
+        $json = \wp_json_encode( $cache );
+        if ( ! is_string( $json ) || '' === $json ) {
+            return false;
+        }
+
         // 原子写入：先写临时文件再重命名，避免并发读到半截内容
         $temp_file = $cache_file . '.' . \uniqid( 'tmp', true ) . '.part';
 
-        if ( false === \file_put_contents( $temp_file, \wp_json_encode( $cache ) ) ) {
+        if ( false === \file_put_contents( $temp_file, $json ) ) {
+            \wp_delete_file( $temp_file );
             return false;
         }
 
         // WP_Filesystem::move() 需要初始化且非原子，这里保留 rename 以保证替换原子性
         if ( ! \rename( $temp_file, $cache_file ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename
+            // Windows / 部分网络文件系统上，目标文件被占用时 rename 会失败；
+            // 删除旧缓存后再重试一次，避免缓存永久停留在首次写入的值。
+            if ( \file_exists( $cache_file ) && \wp_delete_file( $cache_file ) && \rename( $temp_file, $cache_file ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename
+                return true;
+            }
+
             \wp_delete_file( $temp_file );
             return false;
         }
@@ -149,9 +161,25 @@ trait CacheFileTasks {
      */
     private function get_cache_file_path( string $key ): string {
         $cache_dir = $this->get_cache_directory();
-        $key_hash  = \md5( $key );
+        $key_hash  = \md5( $key . '|' . $this->get_cache_suffix() );
 
         return $cache_dir . '/' . $key_hash . '.cache';
+    }
+
+    /**
+     * 缓存文件名盐值
+     *
+     * Nginx 不读取 .htaccess，若文件名仅由可预测的 key 派生，缓存内容可被直接下载。
+     * 使用站点私密盐参与哈希，使文件名不可枚举。
+     *
+     * @return string
+     */
+    private function get_cache_suffix(): string {
+        if ( function_exists( '\wp_hash' ) ) {
+            return \wp_hash( 'admin-kit-cache' );
+        }
+
+        return md5( __FILE__ );
     }
 
     /**
@@ -189,7 +217,11 @@ trait CacheFileTasks {
 
         $htaccess_file = $cache_dir . '/.htaccess';
         if ( ! \file_exists( $htaccess_file ) ) {
-            \file_put_contents( $htaccess_file, "Deny from all\n" );
+            \file_put_contents(
+                $htaccess_file,
+                "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n"
+                . "<IfModule !mod_authz_core.c>\nOrder deny,allow\nDeny from all\n</IfModule>\n"
+            );
         }
 
         return $cache_dir;

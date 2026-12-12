@@ -3,7 +3,7 @@
  * AdminKit Cache Manager
  *
  * @package AdminKit
- * @version  3.0.0
+ * @version  3.0.1
  * @author Tanox
  * @since 1.8.0
  */
@@ -49,9 +49,12 @@ class Cache {
     /**
      * Cache enabled status
      *
+     * 默认关闭：与 performance.cache_enabled 的默认值保持一致，
+     * 避免旧站点缺少该键时被意外启用文件缓存。
+     *
      * @var bool
      */
-    private $cache_enabled = true;
+    private $cache_enabled = false;
 
     /**
      * Cache expiration time (in seconds)
@@ -100,6 +103,15 @@ class Cache {
      * @return void
      */
     private function register_cache_cleanup_cron(): void {
+        if ( ! $this->cache_enabled ) {
+            // 关闭缓存后不再保留空转的定时任务。
+            if ( function_exists( '\wp_next_scheduled' ) && function_exists( '\wp_clear_scheduled_hook' ) && \wp_next_scheduled( 'admin_kit_cache_cleanup' ) ) {
+                \wp_clear_scheduled_hook( 'admin_kit_cache_cleanup' );
+            }
+
+            return;
+        }
+
         if ( ! function_exists( '\add_action' ) || ! function_exists( '\wp_schedule_event' ) || ! function_exists( '\wp_next_scheduled' ) ) {
             return;
         }
@@ -126,9 +138,11 @@ class Cache {
      * @return void
      */
     private function load_cache_settings() {
-        $settings = ( function_exists( 'get_option' ) ? \get_option( 'admin_kit_settings', array() ) : array() );
+        $settings = function_exists( '\admin_kit_get_settings' )
+            ? \admin_kit_get_settings()
+            : ( function_exists( 'get_option' ) ? \get_option( 'admin_kit_settings', array() ) : array() );
 
-        if ( isset( $settings['performance'] ) ) {
+        if ( is_array( $settings ) && isset( $settings['performance'] ) && is_array( $settings['performance'] ) ) {
             if ( isset( $settings['performance']['cache_enabled'] ) ) {
                 $this->cache_enabled = (bool) $settings['performance']['cache_enabled'];
             }

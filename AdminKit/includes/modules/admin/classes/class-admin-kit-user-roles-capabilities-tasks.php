@@ -6,7 +6,7 @@
  * 主类 `User_Roles` 通过 `use UserRolesCapabilitiesTasks;` 组合。
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -34,11 +34,22 @@ trait UserRolesCapabilitiesTasks {
         $settings = \admin_kit_get_settings();
 
         // Register custom roles based on settings
-        if ( isset( $settings['user_roles'] ) && isset( $settings['user_roles']['custom_roles'] ) ) {
+        if ( isset( $settings['user_roles'] ) && isset( $settings['user_roles']['custom_roles'] ) && is_array( $settings['user_roles']['custom_roles'] ) ) {
             foreach ( $settings['user_roles']['custom_roles'] as $role_slug => $role_data ) {
-                // Register custom role
+                if ( ! is_string( $role_slug ) || '' === $role_slug || ! is_array( $role_data ) ) {
+                    continue;
+                }
+
+                // 已存在的角色不覆盖，避免每次 init 重置管理员手工调整过的能力。
+                if ( function_exists( '\get_role' ) && \get_role( $role_slug ) ) {
+                    continue;
+                }
+
                 if ( function_exists( '\add_role' ) ) {
-                    \add_role( $role_slug, $role_data['name'], $role_data['capabilities'] );
+                    $role_name    = isset( $role_data['name'] ) && is_scalar( $role_data['name'] ) ? (string) $role_data['name'] : $role_slug;
+                    $capabilities = isset( $role_data['capabilities'] ) && is_array( $role_data['capabilities'] ) ? $role_data['capabilities'] : array();
+
+                    \add_role( $role_slug, $role_name, $capabilities );
                 }
             }
         }

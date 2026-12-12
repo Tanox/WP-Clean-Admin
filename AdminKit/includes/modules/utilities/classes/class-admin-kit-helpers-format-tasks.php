@@ -5,7 +5,7 @@
  * 承载格式化与环境信息读取逻辑，从 Helpers 主类抽取。
  *
  * @package AdminKit
- * @version  3.0.0
+ * @version  3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.14

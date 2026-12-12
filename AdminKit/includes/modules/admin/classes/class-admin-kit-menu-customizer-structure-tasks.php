@@ -6,7 +6,7 @@
  * 主类 `Menu_Customizer_Render` 通过 `use MenuCustomizerStructureTasks;` 组合。
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.10.0
@@ -77,16 +77,16 @@ trait MenuCustomizerStructureTasks {
         }
 
         foreach ( $menu as $menu_item ) {
-            if ( empty( $menu_item[0] ) || $menu_item[0] === '-' ) {
+            if ( ! is_array( $menu_item ) || empty( $menu_item[0] ) || $menu_item[0] === '-' ) {
                 continue;
             }
 
-            $menu_slug = isset( $menu_item[2] ) ? $menu_item[2] : '';
+            $menu_slug = ( isset( $menu_item[2] ) && is_scalar( $menu_item[2] ) ) ? (string) $menu_item[2] : '';
             if ( '' === $menu_slug ) {
                 continue;
             }
 
-            $capability = isset( $menu_item[1] ) ? $menu_item[1] : 'read';
+            $capability = ( isset( $menu_item[1] ) && is_string( $menu_item[1] ) ) ? $menu_item[1] : 'read';
             if ( function_exists( '\current_user_can' ) && ! \current_user_can( $capability ) ) {
                 continue;
             }
@@ -95,14 +95,18 @@ trait MenuCustomizerStructureTasks {
 
             if ( isset( $submenu[ $menu_slug ] ) && is_array( $submenu[ $menu_slug ] ) ) {
                 foreach ( $submenu[ $menu_slug ] as $submenu_item ) {
-                    $sub_capability = isset( $submenu_item[1] ) ? $submenu_item[1] : 'read';
+                    if ( ! is_array( $submenu_item ) ) {
+                        continue;
+                    }
+
+                    $sub_capability = ( isset( $submenu_item[1] ) && is_string( $submenu_item[1] ) ) ? $submenu_item[1] : 'read';
                     if ( function_exists( '\current_user_can' ) && ! \current_user_can( $sub_capability ) ) {
                         continue;
                     }
 
                     $sub_items[] = array(
                         'title'      => isset( $submenu_item[0] ) ? $submenu_item[0] : '',
-                        'slug'       => isset( $submenu_item[2] ) ? $submenu_item[2] : '',
+                        'slug'       => ( isset( $submenu_item[2] ) && is_scalar( $submenu_item[2] ) ) ? (string) $submenu_item[2] : '',
                         'capability' => $sub_capability,
                     );
                 }

@@ -3,7 +3,7 @@
  * AdminKit Permissions Class
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -112,11 +112,17 @@ class Permissions {
                 $restricted_caps = array(
                     'edit_theme_options',
                     'install_plugins',
+                    'activate_plugins',
                     'update_plugins',
                     'delete_plugins',
+                    'edit_plugins',
                     'install_themes',
                     'update_themes',
                     'delete_themes',
+                    'edit_themes',
+                    'update_core',
+                    'install_languages',
+                    'update_languages',
                     'import',
                     'export',
                 );

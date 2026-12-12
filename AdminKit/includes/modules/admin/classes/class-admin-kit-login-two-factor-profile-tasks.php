@@ -6,7 +6,7 @@
  * 仅在用户提交有效验证码后启用，避免“有密钥却从未录入验证器”导致登录被锁。
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18
@@ -39,6 +39,40 @@ trait LoginTwoFactorProfileTasks {
         }
 
         $user_id = (int) $user->ID;
+
+        // 密钥与启用/停用操作仅对账号本人开放。
+        // 管理员虽然拥有 edit_user 能力，也不应能读取其他用户的 TOTP 密钥
+        // 或代替其关闭两步验证，否则等于绕过第二因素。
+        if ( function_exists( '\get_current_user_id' ) && \get_current_user_id() !== $user_id ) {
+            $enabled   = function_exists( '\get_user_meta' ) ? (bool) \get_user_meta( $user_id, 'admin_kit_two_factor_enabled', true ) : false;
+            $can_reset = function_exists( '\current_user_can' ) && \current_user_can( 'manage_options' );
+            ?>
+            <table class="form-table" role="presentation">
+                <tr>
+                    <th scope="row"><?php echo \esc_html( \__( 'Two-Factor Authentication', 'admin-kit' ) ); ?></th>
+                    <td>
+                        <p><strong><?php echo $enabled ? \esc_html( \__( 'Enabled', 'admin-kit' ) ) : \esc_html( \__( 'Disabled', 'admin-kit' ) ); ?></strong></p>
+                        <p class="description"><?php echo \esc_html( \__( 'Two-factor authentication can only be managed by the account owner.', 'admin-kit' ) ); ?></p>
+                        <?php if ( $enabled && $can_reset ) : ?>
+                            <p>
+                                <label>
+                                    <input type="checkbox" name="admin_kit_two_factor_reset" value="1" />
+                                    <?php echo \esc_html( \__( 'Reset two-factor authentication for this account (use when the user has lost access to their authenticator).', 'admin-kit' ) ); ?>
+                                </label>
+                            </p>
+                            <?php
+                            if ( function_exists( '\wp_nonce_field' ) ) {
+                                \wp_nonce_field( 'admin_kit_two_factor_profile', 'admin_kit_two_factor_profile_nonce' );
+                            }
+                            ?>
+                        <?php endif; ?>
+                    </td>
+                </tr>
+            </table>
+            <?php
+            return;
+        }
+
         $enabled = function_exists( '\get_user_meta' ) ? (bool) \get_user_meta( $user_id, 'admin_kit_two_factor_enabled', true ) : false;
         $secret  = $this->get_two_factor_secret( $user_id );
         $otpauth = $this->get_otpauth_uri( $user_id );
@@ -102,8 +136,14 @@ trait LoginTwoFactorProfileTasks {
      */
     public function save_profile_settings( $user_id ): void {
         $user_id = (int) $user_id;
+        $is_self = ! function_exists( '\get_current_user_id' ) || \get_current_user_id() === $user_id;
 
         if ( ! function_exists( '\current_user_can' ) || ! \current_user_can( 'edit_user', $user_id ) ) {
+            return;
+        }
+
+        // 非本人只允许具备 manage_options 的管理员执行「重置」，且不读取/展示密钥。
+        if ( ! $is_self && ( ! function_exists( '\current_user_can' ) || ! \current_user_can( 'manage_options' ) ) ) {
             return;
         }
 
@@ -113,6 +153,14 @@ trait LoginTwoFactorProfileTasks {
 
         $nonce = \sanitize_text_field( \wp_unslash( $_POST['admin_kit_two_factor_profile_nonce'] ) );
         if ( ! function_exists( '\wp_verify_nonce' ) || ! \wp_verify_nonce( $nonce, 'admin_kit_two_factor_profile' ) ) {
+            return;
+        }
+
+        if ( ! $is_self ) {
+            if ( isset( $_POST['admin_kit_two_factor_reset'] ) ) {
+                $this->reset_two_factor( $user_id );
+            }
+
             return;
         }
 

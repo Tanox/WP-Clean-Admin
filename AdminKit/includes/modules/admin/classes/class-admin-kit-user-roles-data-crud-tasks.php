@@ -6,7 +6,7 @@
  * 主类 `User_Roles_Data` 通过 `use UserRolesDataCrudTasks;` 组合。
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -34,6 +34,20 @@ trait UserRolesDataCrudTasks {
     }
 
     /**
+     * 规范化角色 slug（小写、仅保留字母数字与下划线/连字符）
+     *
+     * @param string $role_slug 原始角色 slug.
+     * @return string
+     */
+    private function normalize_role_slug( string $role_slug ): string {
+        $role_slug = trim( $role_slug );
+
+        return function_exists( '\sanitize_key' )
+            ? \sanitize_key( $role_slug )
+            : (string) preg_replace( '/[^a-z0-9_\-]/', '', strtolower( $role_slug ) );
+    }
+
+    /**
      * Create new role
      *
      * @param string $role_slug 参数说明.
@@ -46,6 +60,8 @@ trait UserRolesDataCrudTasks {
             'success' => false,
             'message' => \__( 'Failed to create role', 'admin-kit' ),
         );
+
+        $role_slug = $this->normalize_role_slug( $role_slug );
 
         if ( '' === $role_slug || $this->is_builtin_role( $role_slug ) ) {
             $result['message'] = \__( 'Invalid or built-in role name', 'admin-kit' );
@@ -81,8 +97,10 @@ trait UserRolesDataCrudTasks {
             'message' => \__( 'Failed to delete role', 'admin-kit' ),
         );
 
+        $role_slug = $this->normalize_role_slug( (string) $role_slug );
+
         // Check if role exists
-        if ( ! ( function_exists( 'get_role' ) && \get_role( $role_slug ) ) ) {
+        if ( '' === $role_slug || ! ( function_exists( 'get_role' ) && \get_role( $role_slug ) ) ) {
             $result['message'] = \__( 'Role does not exist', 'admin-kit' );
             return $result;
         }
@@ -115,6 +133,9 @@ trait UserRolesDataCrudTasks {
             'message' => \__( 'Failed to duplicate role', 'admin-kit' ),
         );
 
+        $role_slug     = $this->normalize_role_slug( (string) $role_slug );
+        $new_role_slug = $this->normalize_role_slug( (string) $new_role_slug );
+
         // Check if source role exists
         $source_role = ( function_exists( 'get_role' ) ? \get_role( $role_slug ) : false );
         if ( ! $source_role ) {
@@ -128,7 +149,7 @@ trait UserRolesDataCrudTasks {
             return $result;
         }
 
-        if ( '' === (string) $new_role_slug || $this->is_builtin_role( (string) $new_role_slug ) ) {
+        if ( '' === $new_role_slug || $this->is_builtin_role( $new_role_slug ) ) {
             $result['message'] = \__( 'Invalid or built-in role name', 'admin-kit' );
             return $result;
         }

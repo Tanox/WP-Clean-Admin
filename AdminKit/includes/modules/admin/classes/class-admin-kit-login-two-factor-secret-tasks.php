@@ -6,7 +6,7 @@
  * 主类 `Login_TwoFactor` 通过 `use LoginTwoFactorSecretTasks;` 组合。
  *
  * @package AdminKit
- * @version 3.0.0
+ * @version 3.0.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -67,6 +67,20 @@ trait LoginTwoFactorSecretTasks {
         $secret = \get_user_meta( $user_id, 'admin_kit_two_factor_secret', true );
 
         return is_string( $secret ) ? $secret : '';
+    }
+
+    /**
+     * 重置用户的两步验证（删除密钥并关闭），供管理员在用户丢失验证器时恢复账号
+     *
+     * @param int $user_id 用户 ID.
+     * @return void
+     */
+    public function reset_two_factor( int $user_id ): void {
+        if ( function_exists( '\delete_user_meta' ) ) {
+            \delete_user_meta( $user_id, 'admin_kit_two_factor_secret' );
+        }
+
+        $this->set_two_factor_enabled( $user_id, false );
     }
 
     /**
