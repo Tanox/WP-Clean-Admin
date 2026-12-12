@@ -50,11 +50,15 @@ trait LoginTwoFactorRecoveryTasks {
             $hashes[] = $this->hash_recovery_code( $code );
         }
 
+        $stored = false;
         if ( function_exists( '\update_user_meta' ) ) {
-            \update_user_meta( $user_id, 'admin_kit_two_factor_recovery_codes', $hashes );
+            $stored = (bool) \update_user_meta( $user_id, 'admin_kit_two_factor_recovery_codes', $hashes );
         }
 
-        $this->store_recovery_codes_plain( $user_id, $codes );
+        // 只有哈希确实写入后才展示明文，避免数据库写入失败时给出不可用的恢复码。
+        if ( $stored ) {
+            $this->store_recovery_codes_plain( $user_id, $codes );
+        }
 
         return $codes;
     }
