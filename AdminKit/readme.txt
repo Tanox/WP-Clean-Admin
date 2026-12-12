@@ -1,5 +1,5 @@
 === Admin Kit ===
-Contributors: sutchan
+Contributors: xepin
 Tags: admin, cleanup, performance, security, menu
 Requires at least: 5.0
 Tested up to: 7.2
