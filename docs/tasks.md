@@ -16,7 +16,7 @@
 | 代码治理（>200 行拆分） | **已清零**：PHP/JS/CSS 均无超限文件、0 个登记排除项；设置页两份样式为 118 / 47 行 |
 | 文档与规范 | 中文权威 + 8 份英文镜像；`prototype/` 已删除，设置页八 Tab/语义化 ID 已复验 |
 | 状态字段筛选 | 1.10.3 真机批次归档 VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001；2026-12-09 归档 VERIFY-009 / VERIFY-010 与 FIX-I18N-001；当前保留 **6 项**未完成项（含 WPORG-001）；2026-12-12 18:22 复核已完成 0 项、迁移 0 项 |
-| CI / 本地门禁 | 3.0.1 实测：PHPUnit **122 tests / 460 assertions**、PHPCS **155 文件 0 error / 0 warning**、PHP lint **155 文件 0 失败**、JS 语法 **6 文件 0 失败**、版本一致性通过、语言包 POT/PO/MO 三方 **217 条**一致且 100% 已翻译；`git archive` 发布包 **127 文件**、Plugin Check **0 error / 0 warning**；真机 WordPress 7.1.5 冒烟通过（7 Tab / 8 面板）；CI 待本轮推送后复验 |
+| CI / 本地门禁 | 3.0.1 实测：PHPUnit **122 tests / 460 assertions**、PHPCS **155 文件 0 error / 0 warning**、PHP lint **155 文件 0 失败**、JS 语法 **6 文件 0 失败**、版本一致性通过、语言包 POT/PO/MO 三方 **217 条**一致且 100% 已翻译；`git archive` 发布包 **127 文件**、Plugin Check **0 error / 0 warning**；真机 WordPress 7.1.5 冒烟通过（7 Tab / 8 面板）；GitHub Actions run `48963689474` **11 个 job 全绿**（PHP 7.4/8.0/8.1/8.2/8.3、PHPCS、Plugin Check、版本一致性、覆盖率报告） |
 | 客观阻塞 | 本机已具备 PHP / Composer / PHPCS / Xdebug 与 WordPress 7.1.5 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境，覆盖率距 70% 仍差 **1633 statements**；WordPress.org 账号 `sutchan` 当前 404，WPORG-001 受阻；相关项不作虚假完成标记 |
 
 ---
