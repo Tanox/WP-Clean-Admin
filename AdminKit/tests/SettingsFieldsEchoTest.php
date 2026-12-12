@@ -44,10 +44,10 @@ class SettingsFieldsEchoTest extends TestCase {
      * @return void
      */
     public function test_echo_prefers_nested_admin_kit_settings_value(): void {
-        $GLOBALS['admin_kit_test_options']['admin_kit_settings']   = array(
+        $GLOBALS['admin_kit_test_options']['admin_kit_settings'] = array(
             'general' => array( 'clean_admin_bar' => 0 ),
         );
-        $GLOBALS['admin_kit_test_options']['clean_admin_bar'] = 1;
+        $GLOBALS['admin_kit_test_options']['clean_admin_bar']    = 1;
 
         $html = $this->render(
             array(

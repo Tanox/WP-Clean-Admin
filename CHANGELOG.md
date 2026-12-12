@@ -34,6 +34,10 @@
 
 ## [Unreleased]
 
+### 构建与 CI（Build/CI）
+
+- style(ci): 修复 PHPCS 的 14 处 `Generic.Formatting.MultipleStatementAlignment` 对齐告警（7 个文件，纯空白调整、无逻辑变更），PHPCS 由「0 error / 14 warning」变为 **0 违规、退出码 0**，CI 的 `PHP_CodeSniffer` 阻断门禁恢复通过；PHPUnit **116 tests / 451 assertions** 复跑通过。未提升版本
+
 ### 文档（Docs）
 
 - docs(readme): 校正 `README.md` / `README.en.md` 的事实错误——「常规」页签字段数 1 → 2（总数仍 33）、字段前缀统一时间 2.0.0 → 3.0.0、2.0.0 改名对象更正为 Admin Kit Chan（`admin-kit-chan`）、项目速览插件名去重、AI 摘要的破坏性版本指向 3.0.0；新增「默认开启 / 默认关闭」事实行、「不做什么」边界、1.x / 2.x / 3.x 前缀迁移表、从 1.x 直接升级、升级后设置保留说明与直接入口 URL；同步 `llms.txt` 默认状态与入口文案、`docs/SEO-GEO.md` 复核记录与版本表；`AdminKit/readme.txt` 的「opt-in toggles」改为「individual toggles」并提示先复核默认值。纯文档变更不提升插件版本

@@ -25,8 +25,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 function admin_kit_get_settings( $key = '', $default = false ) {
     // 请求级记忆化：避免同一请求内重复读取全量设置
     if ( ! array_key_exists( 'admin_kit_settings_cache', $GLOBALS ) ) {
-        $settings                       = function_exists( 'get_option' ) ? \get_option( 'admin_kit_settings', array() ) : array();
-        $settings                       = function_exists( 'admin_kit_default_settings' ) && function_exists( 'admin_kit_merge_settings' )
+        $settings                            = function_exists( 'get_option' ) ? \get_option( 'admin_kit_settings', array() ) : array();
+        $settings                            = function_exists( 'admin_kit_default_settings' ) && function_exists( 'admin_kit_merge_settings' )
             ? \admin_kit_merge_settings( \admin_kit_default_settings(), is_array( $settings ) ? $settings : array() )
             : ( is_array( $settings ) ? $settings : array() );
         $GLOBALS['admin_kit_settings_cache'] = $settings;

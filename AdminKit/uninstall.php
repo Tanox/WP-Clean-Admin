@@ -31,8 +31,8 @@ foreach ( $admin_kit_options as $admin_kit_option ) {
 // Remove any remaining plugin options, transients and their timeouts.
 global $wpdb;
 
-$admin_kit_like        = $wpdb->esc_like( 'admin_kit_' ) . '%';
-$admin_kit_legacy_like = $wpdb->esc_like( 'wpak_' ) . '%';
+$admin_kit_like         = $wpdb->esc_like( 'admin_kit_' ) . '%';
+$admin_kit_legacy_like  = $wpdb->esc_like( 'wpak_' ) . '%';
 $admin_kit_legacy2_like = $wpdb->esc_like( 'wpca_' ) . '%';
 
 $wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s", $admin_kit_like, $admin_kit_legacy_like, $admin_kit_legacy2_like ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery

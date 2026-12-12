@@ -27,7 +27,7 @@ class DashboardAjaxTest extends TestCase {
      */
     protected function setUp(): void {
         $GLOBALS['admin_kit_test_json'] = null;
-        $_POST                     = array();
+        $_POST                          = array();
     }
 
     /**
@@ -37,7 +37,7 @@ class DashboardAjaxTest extends TestCase {
      */
     protected function tearDown(): void {
         $GLOBALS['admin_kit_test_json'] = null;
-        $_POST                     = array();
+        $_POST                          = array();
     }
 
     /**

@@ -30,8 +30,8 @@ class MenuCustomizerSubmenuOrderTest extends TestCase {
      */
     protected function setUp(): void {
         $GLOBALS['admin_kit_test_options'] = array();
-        $GLOBALS['menu']              = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具
-        $GLOBALS['submenu']           = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具
+        $GLOBALS['menu']                   = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具
+        $GLOBALS['submenu']                = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具
     }
 
     /**
