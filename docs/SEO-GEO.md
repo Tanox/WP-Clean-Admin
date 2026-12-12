@@ -1,6 +1,6 @@
 # GitHub 仓库 SEO/GEO 优化说明
 
-> **适用基线**：3.0.0　|　**更新日期**：2026-12-11　|　**状态**：进行中（Wiki 首页初始化待 GitHub 网页端）
+> **适用基线**：3.0.0　|　**更新日期**：2026-12-12　|　**状态**：进行中（Wiki 首页初始化待 GitHub 网页端）
 
 本文记录 `sutchan/Admin-Kit` 仓库页面的搜索引擎优化（SEO）与生成式引擎优化（GEO）基线、实际改动、验收口径和可重复执行的检查方法。
 > §2–§5、§8 中标注 2026-12-07 的观测值是当时的历史快照，不追溯改写；当前版本以根 `VERSION` 与 `CHANGELOG.md` 为准，开发规范以 [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) 为准。
@@ -53,6 +53,8 @@
 
 > **2026-12-11 复核**：README 重构后仍为 16 个二级章节（目录、项目简介、为什么选择 Admin Kit、项目速览、核心功能、安装、快速上手、使用示例、升级与迁移、兼容性与边界、FAQ、开发者文档、安全与隐私、链接、许可证、AI 摘要）。本次修正登录能力入口归属（验证码与登录页定制在「登录」，失败锁定在「访问控制」，两步验证开关在「安全」），补充设置页签字段表、2.0.0 升级迁移说明与本地校验命令，并把单段 AI 摘要改为结构化事实块；`README_SECTIONS` 与 `README_KEYWORDS` 检查项全部保留。
 
+> **2026-12-12 复核**：修正 README 与代码事实不一致的 5 处——「常规」页签字段数 1 → 2（总数仍为 33）、字段前缀统一时间 2.0.0 → 3.0.0、2.0.0 的改名对象更正为「Admin Kit Chan / `admin-kit-chan`」并补 3.0.0 才改为 `admin-kit`、项目速览插件名去重、AI 摘要的破坏性版本指向 3.0.0。同时新增「默认开启 / 默认关闭」事实行、「不做什么」边界、版本线前缀迁移表、从 1.x 直接升级说明、升级后设置保留说明与直接入口 URL；`llms.txt` 同步默认状态与入口文案。README 与英文镜像仍保持 16 个二级章节。
+
 ## 4. 仓库名称决策
 
 2026-12-10 前，仓库名称为 `WP-Clean-Admin`（旧插件 brand 的遗留），本方案当时选择不改名。插件更名为 Admin Kit（slug `admin-kit`）后，仓库名与品牌、slug、Composer 包名、CI 打包目录不一致的问题必须收口，因此执行了改名：
@@ -86,7 +88,7 @@
 - 别名：`admin-kit`、Admin Kit WordPress plugin、WordPress 后台清理插件
 - 实体类型：WordPress admin cleanup and optimization plugin
 - 仓库：`https://github.com/sutchan/Admin-Kit`
-- 版本：2.0.0
+- 版本：3.0.0
 - 许可证：GPL-2.0-or-later
 - 运行环境：WordPress 5.0+、PHP 7.4+、MySQL 5.6+
 
@@ -121,7 +123,7 @@ GitHub 会剥离 README 中的 `<script>`，因此不在 README 内联 JSON-LD�
   "name": "Admin Kit",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "WordPress 5.0+, PHP 7.4+",
-  "softwareVersion": "2.0.0",
+  "softwareVersion": "3.0.0",
   "license": "https://spdx.org/licenses/GPL-2.0-or-later.html",
   "url": "https://github.com/sutchan/Admin-Kit",
   "description": "WordPress admin cleanup, menu management, performance, security hardening and diagnostics plugin."
@@ -208,3 +210,4 @@ GitHub 没有公开 social preview 上传 API。需打开 `https://github.com/su
 | `docs/SEO-GEO.md` | 1.11.2 | 同步 Admin Kit / admin-kit 与 1.11.2 验证基线；1.10.7 及更早为历史快照 |
 | `docs/SEO-GEO.md` | 1.11.2 | 记录 GitHub 仓库改名 `Admin-Kit`、About/Homepage/Topics 更新与仓库内链接同步 |
 | `README.md` / `README.en.md` | 2.0.0 | 2026-12-11 重构为「问题 → 能力 → 验证」结构：新增「为什么选择」、设置页签字段表、升级与迁移、可复制的本地校验命令与结构化 AI 事实块；修正登录能力入口归属 |
+| `README.md` / `README.en.md` / `llms.txt` | 3.0.0 | 2026-12-12 校正字段数、前缀统一版本、2.0.0 改名对象与破坏性版本指向；补充默认开启/关闭、不做什么、版本线迁移表与升级后数据保留说明 |

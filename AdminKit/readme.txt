@@ -15,7 +15,7 @@ A comprehensive WordPress admin cleanup and optimization plugin.
 Admin Kit helps you keep your WordPress dashboard fast, clean and secure:
 
 * Clean up redundant admin menu items, admin bar nodes and dashboard widgets.
-* Reduce front-end script overhead (emoji, oEmbed, Heartbeat) with opt-in toggles.
+* Reduce front-end script overhead (emoji, oEmbed, Heartbeat) with individual toggles.
 * Harden the backend: login CAPTCHA, failed-attempt lockout, TOTP two-factor, XML-RPC and REST API restrictions.
 * Reorder or hide admin menus, and restrict admin pages and privileged capabilities by role.
 * Read-only dashboard statistics for database size, transients and orphaned metadata.
@@ -31,7 +31,7 @@ https://github.com/sutchan/Admin-Kit
 
 1. Upload the `admin-kit` folder to the `/wp-content/plugins/` directory.
 2. Activate "Admin Kit" through the "Plugins" menu in WordPress.
-3. Open Settings > Admin Kit (Chinese UI: 设置 > Admin Kit) and enable the options you need.
+3. Open Settings > Admin Kit (Chinese UI: 设置 > Admin Kit), review the defaults, and enable the options you need.
 
 == Frequently Asked Questions ==
 

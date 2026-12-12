@@ -13,7 +13,7 @@
 
 ## What it does
 
-Admin Kit reduces WordPress admin clutter and adds opt-in protection controls. It does not modify WordPress core files. Every behavior change is controlled by an explicit setting stored in WordPress options.
+Admin Kit reduces WordPress admin clutter and adds configurable protection controls. It does not modify WordPress core files. Every behavior change is controlled by a setting stored in WordPress options, and each capability can be switched off independently.
 
 ## Core capabilities
 
@@ -32,7 +32,7 @@ Admin Kit reduces WordPress admin clutter and adds opt-in protection controls. I
 1. Download the latest release ZIP from https://github.com/sutchan/Admin-Kit/releases
 2. In WordPress admin, go to Plugins > Add New > Upload Plugin.
 3. Upload the ZIP, install, and activate.
-4. Open Settings > Admin Kit (Admin Kit in the English UI).
+4. Open Settings > Admin Kit (same label in the Chinese and English UI).
 
 WP-CLI:
 
@@ -50,6 +50,7 @@ wp plugin install admin-kit.zip --activate
 ## Settings and upgrade
 
 - Settings screen: 8 tabs (General, Menu, Cleanup, Performance, Access, Security, Login, Diagnostics) and 33 fields, all under `admin_kit_*` options; Menu is rendered by the menu customizer.
+- Default state: admin cleanup, emoji removal, built-in cache, version hiding, XML-RPC disable, REST restriction, and site diagnostics are enabled on activation; access control, oEmbed, Heartbeat, front-end toolbar, login CAPTCHA, login lockout, and two-factor are disabled by default.
 - Login CAPTCHA and login-page branding live on the Login tab; failed-login lockout lives on the Access tab; the two-factor toggle lives on the Security tab.
 - 3.0.0 is a breaking release: a one-time migration moves legacy `wpak_*` (2.x) and `wpca_*` (1.x) options, user meta, transients, cache/log directories, and cron hooks to `admin_kit_*`; the old `wpak_update_settings` and `wpca_update_settings` filters are each bridged for one release.
 

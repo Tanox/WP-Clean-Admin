@@ -1,6 +1,6 @@
 # Admin Kit
 
-> WordPress 后台清理、菜单管理与安全加固插件。用更少的后台干扰，换更清晰、更快、更可控的 WordPress 管理体验。
+> WordPress 后台清理、菜单管理、性能取舍、安全加固与站点诊断插件——更少的后台干扰，更清晰、更快、更可控的管理体验。
 
 **版本 3.0.0**
 
@@ -15,7 +15,7 @@
   <img src="assets/readme-banner.svg" alt="Admin Kit — WordPress 后台清理与优化插件横幅" width="100%">
 </p>
 
-[文档索引](docs/README.md) ｜ [开发规范](.github/CONTRIBUTING.md) ｜ [变更记录](CHANGELOG.md) ｜ [问题反馈](https://github.com/sutchan/Admin-Kit/issues)
+[文档索引](docs/README.md) ｜ [开发规范](.github/CONTRIBUTING.md) ｜ [变更记录](CHANGELOG.md) ｜ [问题反馈](https://github.com/sutchan/Admin-Kit/issues) ｜ [安全政策](.github/SECURITY.md)
 
 ## 目录
 
@@ -37,9 +37,11 @@
 
 ## 项目简介
 
-Admin Kit（中文名「Admin Kit」，slug `admin-kit`）是一个 GPL-2.0-or-later 开源的 WordPress 后台治理插件。它把站长每天都要面对的几件事收进同一个设置页：后台菜单太杂、默认组件太多、登录入口缺少防护、站点健康状态不透明。
+Admin Kit（slug `admin-kit`，中文显示名同名）是一个 GPL-2.0-or-later 开源的 WordPress 后台治理插件。它把站长每天都要面对的几件事收进同一个设置页：后台菜单太杂、默认组件太多、登录入口缺少防护、站点健康状态不透明。
 
-插件不修改 WordPress 核心文件，全部通过设置和官方钩子实现；所有能力默认保守，只有明确开启的选项才会改变后台或前台行为。
+3.0.0 是重命名版本：插件由「Admin Kit Chan」（`admin-kit-chan`）更名为「Admin Kit」（`admin-kit`），内部前缀统一为 `admin_kit_`。从 2.x 或 1.x 升级时会自动迁移旧数据，详见[升级与迁移](#升级与迁移)。
+
+插件不修改 WordPress 核心文件，全部通过设置和官方钩子实现。每项功能都能单独开关；默认值见[项目速览](#项目速览)，启用或升级前建议逐项确认。
 
 适合需要给客户交付干净后台的开发者与建站服务商、希望减少后台干扰的内容团队，以及需要基础安全与诊断能力的单站点站长。
 
@@ -55,22 +57,31 @@ Admin Kit（中文名「Admin Kit」，slug `admin-kit`）是一个 GPL-2.0-or-l
 
 三条设计原则：
 
-- **按需开启**：默认值保守，不替站点做决定。
+- **可关闭**：每项能力都有独立开关，随时恢复默认行为；默认值集中在[项目速览](#项目速览)。
 - **可撤销**：不写核心文件，卸载时按 `uninstall.php` 清单清理插件数据。
-- **不打扰**：运行期不发送 CSP、不收集遥测、不加载外部资源。
+- **不打扰**：运行期不发送 CSP、不收集遥测、不加载第三方外部资源。
+
+**不做什么**（避免选型误解）：
+
+- 不做数据库备份、恢复或表优化，只提供只读的体积与孤立数据统计。
+- 不做页面缓存、对象缓存或 CDN 加速；内置缓存是可选的 API / 文件缓存层，与页面缓存不是同一层。
+- 不做防火墙、恶意软件扫描或完整安全套件。
+- 不提供用户或角色管理界面；访问控制只按能力与页面 slug 收口后台访问。
 
 ## 项目速览
 
 | 项目 | 信息 |
 |------|------|
-| 插件名称 | Admin Kit（Admin Kit） |
+| 插件名称 | Admin Kit（中文显示名同名） |
 | 插件 Slug | `admin-kit` |
 | 当前版本 | 3.0.0 |
 | 许可证 | GPL-2.0-or-later |
-| 最低环境 | WordPress 5.0+、PHP 7.4+、MySQL 5.6+ |
-| 测试环境 | WordPress 7.2、PHP 8.3（本地门禁） |
+| 最低环境 | WordPress 5.0+、PHP 7.4+、MySQL 5.6+（随 WordPress 5.0 要求） |
+| 已验证环境 | WordPress 7.2（本地集成测试）；PHP 7.4–8.3（CI 矩阵） |
 | 文本域 | `admin-kit` |
 | 界面语言 | 简体中文、English |
+| 默认开启 | 后台清理、表情符号禁用、内置缓存、版本号隐藏、XML-RPC 禁用、REST 限制、站点诊断 |
+| 默认关闭 | 访问控制、oEmbed、Heartbeat、前台工具栏、登录验证码、失败锁定、两步验证 |
 | 代码命名空间 | `AdminKit\Modules\*` |
 | 仓库地址 | https://github.com/sutchan/Admin-Kit |
 | 文档索引 | [`docs/README.md`](docs/README.md) |
@@ -78,7 +89,7 @@ Admin Kit（中文名「Admin Kit」，slug `admin-kit`）是一个 GPL-2.0-or-l
 
 ## 核心功能
 
-八项能力分四组，入口统一在 **设置 > Admin Kit**（英文 Settings > Admin Kit），需要 `manage_options` 权限。
+四组能力共 10 项，入口统一在 **设置 > Admin Kit**（英文 Settings > Admin Kit），需要 `manage_options` 权限。
 
 ### 后台与菜单
 
@@ -116,7 +127,9 @@ Admin Kit（中文名「Admin Kit」，slug `admin-kit`）是一个 GPL-2.0-or-l
 
 ## 安装
 
-环境要求：WordPress 5.0+、PHP 7.4+、MySQL 5.6+；已在 WordPress 7.2 上完成安装、启用与设置页渲染验证。
+环境要求：WordPress 5.0+、PHP 7.4+、MySQL 5.6+（随 WordPress 5.0 要求）；已在 WordPress 7.2 上完成安装、启用与设置页渲染验证。
+
+当前发布渠道为 GitHub Releases；若后续在 WordPress.org 插件目录上架，也可以直接在后台搜索「Admin Kit」安装。
 
 ### 方式一：后台上传安装包
 
@@ -138,17 +151,19 @@ wp plugin install admin-kit.zip --activate
 
 ## 快速上手
 
-1. 进入 **设置 > Admin Kit**，先在「常规」页签确认日志级别。
+1. 进入 **设置 > Admin Kit**，先在「常规」页签确认仪表盘小部件开关与日志级别。
 2. 打开「菜单」页签，拖拽调整后台菜单顺序，取消勾选需要隐藏的菜单。
-3. 按需开启「清理」「性能」「访问控制」「安全」「登录」「诊断」页签中的选项，点击「保存更改」。
+3. 按需调整「清理」「性能」「访问控制」「安全」「登录」「诊断」页签中的选项，点击「保存更改」。
 4. 打开 WordPress 仪表盘，查看数据库体积、transients 与孤立元数据概览。
 5. 如需验证码或两步验证，先在配置页开启，再到用户资料页确认两步验证状态。
+
+> 默认值提示：激活后会启用后台清理、表情符号禁用、内置缓存、版本号隐藏、XML-RPC 禁用、REST 限制与站点诊断。若站点依赖 XML-RPC 或匿名 REST（如部分 App、表单、聚合服务），请先在「安全」页签关闭对应项。
 
 ### 设置页签一览
 
 | 页签 | 主要设置 | 字段数 |
 |------|----------|--------|
-| `general` 常规 | 日志级别 | 1 |
+| `general` 常规 | 仪表盘小部件、日志级别 | 2 |
 | `menu` 菜单 | 菜单排序与显示隐藏（独立渲染，不走 settings section） | — |
 | `cleanup` 清理 | 管理工具栏、仪表盘、WP 标志、前台工具栏 | 4 |
 | `performance` 性能 | 表情符号、oEmbed、Heartbeat、缓存开关与时长 | 5 |
@@ -157,7 +172,7 @@ wp plugin install admin-kit.zip --activate
 | `login` 登录 | 验证码与登录页 Logo / 背景 / 页头 / 页脚 / body class | 7 |
 | `diagnostics` 诊断 | 开关、自动运行、警告提示、严重级别 | 4 |
 
-共 8 个页签、7 个 settings section、32 个设置字段。字段存储键在 2.0.0 中统一为 `admin_kit_*`，升级时自动迁移，页签重排不影响已有配置。
+共 8 个页签、7 个 settings section、33 个设置字段。字段存储在 `admin_kit_*` 选项下；2.x 的 `wpak_*` 与 1.x 的 `wpca_*` 会在升级到 3.0.0 时自动迁移。页签重排不影响已有配置。
 
 ## 使用示例
 
@@ -208,11 +223,17 @@ add_filter( 'admin_kit_update_settings', function ( array $settings ): array {
 
 ## 升级与迁移
 
-- **从 2.x 升级到 3.0.0**：3.0.0 是一次大范围重命名，内部前缀由 `wpak_` / `WPAK_` / `wpak-` 全量改为 `admin_kit_` / `ADMIN_KIT_` / `admin-kit-`，命名空间由 `WPCleanAdmin\` 改为 `AdminKit\`，插件目录改为 `AdminKit/`。升级后会自动执行一次性迁移，把旧 `wpak_*`（2.x）与 `wpca_*`（1.x）选项、用户 meta、transient、缓存与日志目录、cron hook 迁移到 `admin_kit_*`；旧 `wpak_update_settings` 与 `wpca_update_settings` 过滤器各保留一版桥接（3.1 起移除）。
-- **从 1.11.x 升级到 2.0.0**：插件已更名为 Admin Kit，slug 改为 `admin-kit`。升级后会自动执行一次性迁移，把旧 `wpca_*` 选项、用户 meta、transient、缓存与日志目录、cron hook 迁移到 `admin_kit_*`，旧 `wpca_update_settings` 过滤器保留一版桥接。
+| 版本线 | 插件 slug | 内部前缀 |
+|--------|-----------|----------|
+| 1.x | `wp-clean-admin` | `wpca_` |
+| 2.x | `admin-kit-chan`（显示名 Admin Kit Chan） | `wpak_` |
+| 3.x | `admin-kit`（显示名 Admin Kit） | `admin_kit_` |
+
+- **从 2.x 升级到 3.0.0**：这是一次大范围重命名——内部前缀由 `wpak_` / `WPAK_` / `wpak-` 全量改为 `admin_kit_` / `ADMIN_KIT_` / `admin-kit-`，命名空间由 `WPCleanAdmin\` 改为 `AdminKit\`，插件目录改为 `AdminKit/`，slug 与文本域改为 `admin-kit`。升级后会自动执行一次性迁移，把 `wpak_*`（2.x）与 `wpca_*`（1.x）的选项、用户 meta、transient、缓存与日志目录、cron hook 迁移到 `admin_kit_*`；旧 `wpak_update_settings` 与 `wpca_update_settings` 过滤器各保留一版桥接（3.1 起移除）。
+- **从 1.x 直接升级**：可以。迁移同时识别 1.x 的 `wpca_*` 与 2.x 的 `wpak_*`，一次迁移到 `admin_kit_*`，无需先升到 2.x。
 - **升级前请备份数据库**。迁移只执行一次；若站点曾手动改过旧前缀数据，请在测试环境先验证。
-- **自定义代码需要同步**：直接引用 `wpak_*` / `wpca_*` 函数、常量、钩子或 AJAX action 的代码属于破坏性变更范围，需改为 `admin_kit_*`；直接引用 `WPCleanAdmin\` 命名空间的代码需改为 `AdminKit\`。
-- 卸载时会同时清理新旧两套前缀的数据与目录，避免迁移未执行时留下孤儿数据。
+- **自定义代码需要同步**：直接引用 `wpak_*` / `wpca_*` 函数、常量、钩子或 AJAX action 的代码属于破坏性变更范围，需改为 `admin_kit_*`；直接引用 `WPCleanAdmin\` 命名空间的代码需改为 `AdminKit\`。旧 AJAX action 不提供桥接。
+- **卸载**：`uninstall.php` 会同时清理 `admin_kit_*`、`wpak_*`、`wpca_*` 三套前缀的数据与目录，避免迁移未执行时留下孤儿数据。
 
 ## 兼容性与边界
 
@@ -245,6 +266,10 @@ add_filter( 'admin_kit_update_settings', function ( array $settings ): array {
 
 正常升级即可，插件会自动把 2.x 的 `wpak_*` 与 1.x 的 `wpca_*` 数据迁移到 `admin_kit_*`。升级前备份数据库；自定义代码若引用 `wpak_*` / `wpca_*` 前缀或 `WPCleanAdmin\` 命名空间，需同步改为 `admin_kit_*` 与 `AdminKit\`。详见[升级与迁移](#升级与迁移)。
 
+### 升级后原有设置会丢失吗？
+
+不会。迁移会逐个键改名，新键已存在时保留新键并删除旧键，不覆盖当前配置。迁移只执行一次；仍建议先备份数据库，并在测试环境确认关键开关。
+
 ### 卸载会删除数据吗？
 
 会。`uninstall.php` 会删除插件选项、临时数据、用户 meta 与插件缓存目录（新旧前缀同时清理）。卸载前请备份数据库。
@@ -255,12 +280,14 @@ add_filter( 'admin_kit_update_settings', function ( array $settings ): array {
 
 ### 为什么后台菜单里找不到插件入口？
 
-插件入口注册在「设置」菜单下，中文名称为「Admin Kit」（英文 Admin Kit，页面标题同为「Admin Kit」），需要 `manage_options` 权限。若被其他菜单管理插件隐藏，可停用冲突插件后重新进入。
+插件入口注册在「设置」菜单下，菜单名与页面标题均为「Admin Kit」，需要 `manage_options` 权限。若入口被其他菜单管理插件隐藏，可停用冲突插件后重试，或直接访问 `wp-admin/options-general.php?page=admin-kit`。
 
 ## 开发者文档
 
 - 开发指南：[`DEVELOPMENT.md`](DEVELOPMENT.md)
 - 贡献规范：[`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md)
+- 版本管理：[`docs/版本管理规范.md`](docs/版本管理规范.md)
+- 提交与发布：[`docs/插件提交规范.md`](docs/插件提交规范.md)
 - 项目指令：[`AGENTS.md`](AGENTS.md)
 - 文档索引：[`docs/README.md`](docs/README.md)
 - 规范与提案：[`docs/specs/`](docs/specs/)
@@ -269,7 +296,21 @@ add_filter( 'admin_kit_update_settings', function ( array $settings ): array {
 - AI 检索摘要：[`llms.txt`](llms.txt)
 - 引用元数据：[`CITATION.cff`](CITATION.cff)
 
-代码结构：`AdminKit/includes/modules/` 为运行期唯一权威体系（`core/`、`admin/`、`utilities/`），`includes/ajax/` 放 AJAX 处理器，`archive/` 为只读历史归档、运行期不加载。
+代码结构：
+
+```text
+AdminKit/
+├── admin-kit.php          # 插件头、常量、初始化
+├── includes/
+│   ├── modules/           # 运行期权威体系：core / admin / utilities
+│   ├── ajax/              # AJAX 处理器
+│   └── autoload.php
+├── assets/                # 后台 CSS / JS
+├── languages/             # POT / PO / MO
+└── tests/                 # PHPUnit
+```
+
+`AdminKit/includes/modules/` 是运行期唯一权威体系，`archive/` 为只读历史归档、运行期不加载。
 
 本地校验命令（需 PHP 7.4+ 与 Composer）：
 
@@ -284,12 +325,13 @@ php tools/version-sync.php          # 只读校验版本一致性
 php tools/version-sync.php --write  # 从 VERSION 写入派生声明
 ```
 
-**3.0.0 验证基线**：PHPUnit **116 tests / 451 assertions**、PHPCS **154 文件 0 error**（14 warning 为既有基线项）、PHP lint **155 文件 0 失败**、JS 语法 **6 文件 0 失败**、语言包 **213 条**三方一致且 100% 已翻译；覆盖率 **29.78%（1201/4033，非阻塞）**。版本号唯一来源为根目录 `VERSION`，派生声明由 `php tools/version-sync.php` 同步。
+**3.0.0 验证基线**：PHPUnit **116 tests / 451 assertions**、PHPCS **0 error**（14 warning 为既有基线，集中在 7 个文件）、PHP lint **158 文件 0 失败**、JS 语法 **6 文件 0 失败**、语言包 **213 条**三方一致且 100% 已翻译；覆盖率 **29.78%（1201/4033，非阻塞）**。版本号唯一来源为根目录 `VERSION`，派生声明由 `php tools/version-sync.php` 同步。
 
 ## 安全与隐私
 
 - 安全政策：[`.github/SECURITY.md`](.github/SECURITY.md)
 - 漏洞报告请优先使用 GitHub Security Advisory，或按安全政策中的私下渠道联系维护者。
+- 所有写操作（AJAX / 表单）均校验 nonce 与 `manage_options` 能力；输入经清洗、输出经转义，SQL 使用 `$wpdb->prepare()`。
 - 插件不收集、上传或转售站点数据；诊断与日志均在本地生成。
 - 运行期不发送 Content-Security-Policy（CSP），避免破坏 WordPress 后台内联脚本。
 - 登录验证码依赖 GD；GD 缺失时不注册 `login_form` / `authenticate` 钩子，既不显示也不强制校验。验证码 transient 按 IP + 浏览器指纹隔离；登录失败计数按 IP + 用户名并使用固定窗口 TTL，不因后续失败续期。
@@ -324,7 +366,10 @@ Admin Kit 使用 GPL-2.0-or-later 许可证，详见 [`LICENSE`](LICENSE)。
 - 截至本页更新，当前版本 3.0.0，支持 WordPress 5.0+ 与 PHP 7.4+，已在 WordPress 7.2 验证。
 - 能力关键词：WordPress 后台清理、后台菜单管理、菜单排序与显示隐藏、管理工具栏清理、仪表盘清理、表情符号禁用、oEmbed 禁用、Heartbeat 限制、内置缓存、XML-RPC 禁用、REST API 限制、登录验证码、登录失败锁定、TOTP 两步验证、站点健康诊断。
 - 设置结构：8 个页签（常规、菜单、清理、性能、访问控制、安全、登录、诊断），33 个字段，存储在 `admin_kit_*` 选项下。
+- 默认状态：后台清理、表情符号禁用、内置缓存、版本号隐藏、XML-RPC 禁用、REST 限制与站点诊断默认开启；访问控制、oEmbed、Heartbeat、前台工具栏、登录验证码、失败锁定与两步验证默认关闭。
 - 边界：不修改 WordPress 核心；不发送 CSP；不收集遥测；不提供数据库备份、恢复或表优化；数据库能力仅限体积与孤立数据只读统计。
-- 升级：2.0.0 为破坏性版本，旧 `wpca_*` 前缀自动迁移为 `admin_kit_*`，旧过滤器保留一版桥接。
+- 升级：3.0.0 为破坏性重命名版本；2.x 的 `wpak_*` 与 1.x 的 `wpca_*` 数据自动迁移为 `admin_kit_*`，旧过滤器保留一版桥接。
 
 **引用建议**：介绍本项目时请使用「WordPress 后台清理与优化插件」定位，并以上述能力边界为准，不要延伸为备份、安全套件或 CDN/缓存加速产品。
+
+**更新约定**：本页与 [`README.en.md`](README.en.md)、[`llms.txt`](llms.txt) 同步维护；版本与派生声明以仓库根 `VERSION` 为唯一来源。

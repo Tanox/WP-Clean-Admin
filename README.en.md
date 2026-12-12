@@ -1,6 +1,6 @@
 # Admin Kit
 
-> A WordPress admin cleanup, menu management, performance and security hardening plugin — less admin clutter, more control.
+> A WordPress admin cleanup, menu management, performance, security hardening, and site diagnostics plugin — less admin clutter, more control.
 
 **Version 3.0.0**
 
@@ -15,7 +15,7 @@
   <img src="assets/readme-banner.svg" alt="Admin Kit — WordPress admin cleanup and optimization plugin banner" width="100%">
 </p>
 
-[Docs index](docs/README.md) ｜ [Contribution rules](.github/CONTRIBUTING.md) ｜ [Changelog](CHANGELOG.md) ｜ [Issues](https://github.com/sutchan/Admin-Kit/issues)
+[Docs index](docs/README.md) ｜ [Contribution rules](.github/CONTRIBUTING.md) ｜ [Changelog](CHANGELOG.md) ｜ [Issues](https://github.com/sutchan/Admin-Kit/issues) ｜ [Security policy](.github/SECURITY.md)
 
 ## Table of Contents
 
@@ -37,9 +37,11 @@
 
 ## Overview
 
-Admin Kit (Chinese display name Admin Kit, slug `admin-kit`) is an open-source WordPress admin governance plugin under GPL-2.0-or-later. It brings the everyday admin chores into one settings screen: cluttered menus, default widgets nobody uses, an unprotected login form, and an opaque site health status.
+Admin Kit (slug `admin-kit`, same display name in Chinese) is an open-source WordPress admin governance plugin under GPL-2.0-or-later. It brings the everyday admin chores into one settings screen: cluttered menus, default widgets nobody uses, an unprotected login form, and an opaque site health status.
 
-The plugin never edits WordPress core files; everything runs through settings and official hooks. Every capability is conservative by default — only options you explicitly enable change admin or front-end behavior.
+3.0.0 is the rename release: the plugin moved from "Admin Kit Chan" (`admin-kit-chan`) to "Admin Kit" (`admin-kit`), and every internal prefix is now `admin_kit_`. Upgrades from 2.x or 1.x migrate legacy data automatically — see [Upgrade and Migration](#upgrade-and-migration).
+
+The plugin never edits WordPress core files; everything runs through settings and official hooks. Every capability has its own switch, and the defaults are listed in [At a Glance](#at-a-glance) — review them before enabling or upgrading.
 
 It fits developers and agencies delivering a clean admin to clients, content teams that want fewer distractions, and single-site owners who need baseline security and diagnostics.
 
@@ -55,23 +57,31 @@ It fits developers and agencies delivering a clean admin to clients, content tea
 
 Three design rules:
 
-- **Opt-in**: conservative defaults; the plugin does not decide for the site.
+- **Switchable**: every capability has its own toggle, and defaults are documented in [At a Glance](#at-a-glance).
 - **Reversible**: no core edits, and `uninstall.php` removes plugin data by an explicit list.
-- **Non-intrusive**: no runtime CSP, no telemetry, no external assets.
+- **Non-intrusive**: no runtime CSP, no telemetry, no third-party external assets.
+
+**What it is not** (to prevent mismatched expectations):
+
+- Not a database backup, restore, or table-optimization tool; database reporting is read-only size and orphan-data counts.
+- Not a page cache, object cache, or CDN; the built-in cache is an optional API/file cache layer, not a page cache.
+- Not a firewall, malware scanner, or complete security suite.
+- Not a user or role management UI; access control works through capabilities and admin page slugs only.
 
 ## At a Glance
 
 | Item | Value |
 |------|-------|
-| Plugin name | Admin Kit |
-| Chinese display name | Admin Kit |
+| Plugin name | Admin Kit (same display name in Chinese) |
 | Plugin slug | `admin-kit` |
 | Current version | 3.0.0 |
 | License | GPL-2.0-or-later |
-| Minimum environment | WordPress 5.0+, PHP 7.4+, MySQL 5.6+ |
-| Tested environment | WordPress 7.2, PHP 8.3 (local gate) |
+| Minimum environment | WordPress 5.0+, PHP 7.4+, MySQL 5.6+ (as required by WordPress 5.0) |
+| Verified environment | WordPress 7.2 (local integration test); PHP 7.4–8.3 (CI matrix) |
 | Text domain | `admin-kit` |
 | Admin languages | Simplified Chinese, English |
+| Enabled by default | Admin cleanup, emoji removal, built-in cache, version hiding, XML-RPC disable, REST restriction, site diagnostics |
+| Disabled by default | Access control, oEmbed, Heartbeat, front-end toolbar, login CAPTCHA, login lockout, two-factor |
 | Code namespace | `AdminKit\Modules\*` |
 | Repository | https://github.com/sutchan/Admin-Kit |
 | Docs index | [`docs/README.md`](docs/README.md) |
@@ -79,7 +89,7 @@ Three design rules:
 
 ## Core Features
 
-Eight capabilities in four groups. Everything lives under **Settings > Admin Kit** (Chinese UI: **设置 > Admin Kit**) and requires `manage_options`.
+Ten capabilities in four groups. Everything lives under **Settings > Admin Kit** (Chinese UI: **设置 > Admin Kit**) and requires `manage_options`.
 
 ### Admin and menus
 
@@ -117,7 +127,9 @@ Eight capabilities in four groups. Everything lives under **Settings > Admin Kit
 
 ## Installation
 
-Requirements: WordPress 5.0+, PHP 7.4+, MySQL 5.6+. Installation, activation, and settings rendering were verified on WordPress 7.2.
+Requirements: WordPress 5.0+, PHP 7.4+, MySQL 5.6+ (as required by WordPress 5.0). Installation, activation, and settings rendering were verified on WordPress 7.2.
+
+The current release channel is GitHub Releases. If the plugin is later listed in the WordPress.org directory, it will also be installable by searching for "Admin Kit" in wp-admin.
 
 ### Option 1: Upload the release ZIP
 
@@ -139,17 +151,19 @@ After activation, the plugin entry is available at **Settings > Admin Kit**. If 
 
 ## Quick Start
 
-1. Go to **Settings > Admin Kit** and review the log level on the General tab.
+1. Go to **Settings > Admin Kit** and review the dashboard widget toggle and log level on the General tab.
 2. Open the Menu tab, drag admin menus into your preferred order, and uncheck items you want to hide.
-3. Enable the Cleanup, Performance, Access, Security, Login, and Diagnostics options you need, then click **Save Changes**.
+3. Adjust the Cleanup, Performance, Access, Security, Login, and Diagnostics options you need, then click **Save Changes**.
 4. Open the WordPress Dashboard to see database size, transients, and orphaned metadata counts.
 5. For CAPTCHA or two-factor authentication, enable the option first, then check the two-factor state on the user profile screen.
+
+> Default note: activation enables admin cleanup, emoji removal, the built-in cache, version hiding, XML-RPC disable, REST restriction, and site diagnostics. If the site relies on XML-RPC or anonymous REST (some apps, forms, and feed services), turn those options off under the Security tab first.
 
 ### Settings tabs
 
 | Tab | Main settings | Fields |
 |-----|---------------|--------|
-| `general` | Log level | 1 |
+| `general` | Dashboard widget, log level | 2 |
 | `menu` | Menu ordering and visibility (rendered by the menu customizer, not a settings section) | — |
 | `cleanup` | Admin bar, dashboard, WP logo, front-end toolbar | 4 |
 | `performance` | Emoji, oEmbed, Heartbeat, cache toggle and lifetime | 5 |
@@ -158,7 +172,7 @@ After activation, the plugin entry is available at **Settings > Admin Kit**. If 
 | `login` | CAPTCHA and login logo / background / header / footer / body class | 7 |
 | `diagnostics` | Toggle, auto-run, warnings, severity | 4 |
 
-Eight tabs, seven settings sections, 33 fields in total. Option keys are namespaced `admin_kit_*` since 2.0.0 and are migrated automatically on upgrade; reordering tabs does not affect stored settings.
+Eight tabs, seven settings sections, 33 fields in total. Settings are stored under `admin_kit_*` options; 2.x `wpak_*` and 1.x `wpca_*` keys are migrated automatically when upgrading to 3.0.0. Reordering tabs does not affect stored settings.
 
 ## Usage Examples
 
@@ -209,11 +223,17 @@ See [`examples/sample-extension.php`](examples/sample-extension.php) for a compl
 
 ## Upgrade and Migration
 
-- **From 2.x to 3.0.0**: 3.0.0 is a large-scale rename — internal prefixes changed from `wpak_` / `WPAK_` / `wpak-` to `admin_kit_` / `ADMIN_KIT_` / `admin-kit-`, the namespace changed from `WPCleanAdmin\` to `AdminKit\`, and the plugin directory is now `AdminKit/`. A one-time migration moves legacy `wpak_*` (2.x) and `wpca_*` (1.x) options, user meta, transients, cache/log directories, and cron hooks to `admin_kit_*`; the old `wpak_update_settings` and `wpca_update_settings` filters each stay bridged for one release (removed in 3.1).
-- **From 1.11.x to 2.0.0**: the plugin is now Admin Kit with the `admin-kit` slug. A one-time migration moves legacy `wpca_*` options, user meta, transients, cache/log directories, and cron hooks to `admin_kit_*`; the old `wpca_update_settings` filter remains bridged for one release.
+| Line | Plugin slug | Internal prefix |
+|------|-------------|-----------------|
+| 1.x | `wp-clean-admin` | `wpca_` |
+| 2.x | `admin-kit-chan` (display name Admin Kit Chan) | `wpak_` |
+| 3.x | `admin-kit` (display name Admin Kit) | `admin_kit_` |
+
+- **From 2.x to 3.0.0**: a large-scale rename — internal prefixes changed from `wpak_` / `WPAK_` / `wpak-` to `admin_kit_` / `ADMIN_KIT_` / `admin-kit-`, the namespace changed from `WPCleanAdmin\` to `AdminKit\`, the plugin directory is now `AdminKit/`, and the slug and text domain are `admin-kit`. A one-time migration moves `wpak_*` (2.x) and `wpca_*` (1.x) options, user meta, transients, cache/log directories, and cron hooks to `admin_kit_*`; the old `wpak_update_settings` and `wpca_update_settings` filters each stay bridged for one release (removed in 3.1).
+- **From 1.x directly**: supported. The migration detects both 1.x `wpca_*` and 2.x `wpak_*` and moves them to `admin_kit_*` in one pass — no intermediate 2.x upgrade needed.
 - **Back up the database before upgrading.** The migration runs once; if the site previously modified legacy-prefixed data by hand, validate on staging first.
-- **Custom code must follow**: any code referencing `wpak_*` / `wpca_*` functions, constants, hooks, or AJAX actions is affected by the breaking change and must switch to `admin_kit_*`; code referencing the `WPCleanAdmin\` namespace must switch to `AdminKit\`.
-- Uninstalling removes both legacy and current prefixed data and directories, so no orphan data is left behind when the migration did not run.
+- **Custom code must follow**: any code referencing `wpak_*` / `wpca_*` functions, constants, hooks, or AJAX actions is affected by the breaking change and must switch to `admin_kit_*`; code referencing the `WPCleanAdmin\` namespace must switch to `AdminKit\`. Legacy AJAX actions are not bridged.
+- **Uninstall**: `uninstall.php` removes `admin_kit_*`, `wpak_*`, and `wpca_*` options, meta, and directories, so no orphan data is left behind when the migration did not run.
 
 ## Compatibility and Boundaries
 
@@ -246,6 +266,10 @@ Multisite network activation is not officially tested. Single-site installs are 
 
 Upgrade normally; the plugin automatically migrates 2.x `wpak_*` and 1.x `wpca_*` data to `admin_kit_*`. Back up the database first, and update custom code that references `wpak_*` / `wpca_*` prefixes or the `WPCleanAdmin\` namespace to `admin_kit_*` and `AdminKit\`. See [Upgrade and Migration](#upgrade-and-migration).
 
+### Will existing settings be lost after the upgrade?
+
+No. The migration renames keys one by one; when a new key already exists, the new key is kept and the old one is removed, so current configuration is never overwritten. The migration runs once — still back up the database and spot-check critical switches on staging.
+
 ### Does uninstalling delete data?
 
 Yes. `uninstall.php` removes plugin options, transients, user meta, and cache directories for both legacy and current prefixes. Back up the database before uninstalling.
@@ -256,12 +280,14 @@ No. The plugin does not send site data to external services; logs and diagnostic
 
 ### Why can't I find the plugin menu?
 
-The entry is registered under Settings as **Admin Kit** (Chinese UI: **Admin Kit**; page title Admin Kit) and requires `manage_options`. If another menu plugin hides it, deactivate the conflicting plugin and reload wp-admin.
+The entry is registered under Settings, with both the menu label and page title "Admin Kit", and requires `manage_options`. If another menu plugin hides it, deactivate the conflicting plugin and reload wp-admin, or open `wp-admin/options-general.php?page=admin-kit` directly.
 
 ## Developer Docs
 
 - Development guide: [`DEVELOPMENT.md`](DEVELOPMENT.md)
 - Contribution rules: [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md)
+- Version management: [`docs/版本管理规范.md`](docs/版本管理规范.md)
+- Submission and release: [`docs/插件提交规范.md`](docs/插件提交规范.md)
 - Project instructions: [`AGENTS.md`](AGENTS.md)
 - Docs index: [`docs/README.md`](docs/README.md)
 - Specs and proposals: [`docs/specs/`](docs/specs/)
@@ -270,7 +296,21 @@ The entry is registered under Settings as **Admin Kit** (Chinese UI: **Admin Kit
 - AI-readable summary: [`llms.txt`](llms.txt)
 - Citation metadata: [`CITATION.cff`](CITATION.cff)
 
-Code layout: `AdminKit/includes/modules/` is the only runtime authority (`core/`, `admin/`, `utilities/`), AJAX handlers live in `includes/ajax/`, and `archive/` is a read-only historical archive that is never loaded at runtime.
+Code layout:
+
+```text
+AdminKit/
+├── admin-kit.php          # plugin header, constants, bootstrap
+├── includes/
+│   ├── modules/           # runtime authority: core / admin / utilities
+│   ├── ajax/              # AJAX handlers
+│   └── autoload.php
+├── assets/                # admin CSS / JS
+├── languages/             # POT / PO / MO
+└── tests/                 # PHPUnit
+```
+
+`AdminKit/includes/modules/` is the only runtime authority; `archive/` is a read-only historical archive that is never loaded at runtime.
 
 Local checks (PHP 7.4+ and Composer required):
 
@@ -285,12 +325,13 @@ php tools/version-sync.php          # read-only consistency check
 php tools/version-sync.php --write  # write derived declarations from VERSION
 ```
 
-**3.0.0 verification baseline**: PHPUnit **116 tests / 451 assertions**, PHPCS **154 files / 0 errors** (14 warnings are pre-existing baseline items), PHP lint **155 files / 0 failures**, JS syntax **6 files / 0 failures**, language packs **213 entries** consistent across POT/PO/MO with 100% translated; coverage **29.78% (1201/4033, non-blocking)**. The root `VERSION` file is the single version source, and `php tools/version-sync.php` keeps derived declarations aligned.
+**3.0.0 verification baseline**: PHPUnit **116 tests / 451 assertions**, PHPCS **0 errors** (14 warnings are pre-existing baseline items in 7 files), PHP lint **158 files / 0 failures**, JS syntax **6 files / 0 failures**, language packs **213 entries** consistent across POT/PO/MO with 100% translated; coverage **29.78% (1201/4033, non-blocking)**. The root `VERSION` file is the single version source, and `php tools/version-sync.php` keeps derived declarations aligned.
 
 ## Security and Privacy
 
 - Security policy: [`.github/SECURITY.md`](.github/SECURITY.md)
 - Report vulnerabilities through GitHub Security Advisory or the private channel described in the security policy.
+- Every write path (AJAX or form) verifies a nonce and the `manage_options` capability; input is sanitized, output is escaped, and SQL uses `$wpdb->prepare()`.
 - The plugin does not collect, upload, or sell site data; diagnostics and logs are generated locally.
 - Runtime sends no Content-Security-Policy (CSP), avoiding broken inline scripts in wp-admin.
 - Login CAPTCHA depends on GD; when GD is missing, the `login_form` / `authenticate` hooks are not registered, so no CAPTCHA is displayed or enforced. CAPTCHA transients are keyed by IP plus browser fingerprint; failed-login counters are keyed by IP plus username with a fixed TTL window and are not extended by later failures.
@@ -325,7 +366,10 @@ Admin Kit is licensed under GPL-2.0-or-later. See [`LICENSE`](LICENSE).
 - As of this page, version 3.0.0, supporting WordPress 5.0+ and PHP 7.4+, verified on WordPress 7.2.
 - Capability keywords: WordPress admin cleanup, admin menu management, menu reordering and visibility, admin bar cleanup, dashboard cleanup, emoji removal, oEmbed removal, Heartbeat control, built-in cache, XML-RPC disable, REST API restriction, login CAPTCHA, login attempt lockout, TOTP two-factor, site health diagnostics.
 - Settings: 8 tabs (General, Menu, Cleanup, Performance, Access, Security, Login, Diagnostics), 33 fields, stored under `admin_kit_*` options.
+- Default state: admin cleanup, emoji removal, built-in cache, version hiding, XML-RPC disable, REST restriction, and site diagnostics are on; access control, oEmbed, Heartbeat, front-end toolbar, login CAPTCHA, login lockout, and two-factor are off.
 - Boundaries: no core file edits, no CSP, no telemetry, no database backup/restore/table optimization; database reporting is limited to read-only size and orphan-data counts.
-- Upgrade: 2.0.0 is a breaking release; legacy `wpca_*` prefixes migrate to `admin_kit_*` automatically, with a one-release filter bridge.
+- Upgrade: 3.0.0 is a breaking rename release; 2.x `wpak_*` and 1.x `wpca_*` data migrate to `admin_kit_*` automatically, with a one-release filter bridge.
 
 **Citation guidance**: describe the project as a "WordPress admin cleanup and optimization plugin" and stay within the boundaries above; do not extend it into a backup tool, a full security suite, or a CDN/caching product.
+
+**Maintenance note**: this page is maintained together with [`README.md`](README.md) and [`llms.txt`](llms.txt); version and derived declarations come from the root `VERSION` file.

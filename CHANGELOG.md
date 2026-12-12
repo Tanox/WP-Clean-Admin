@@ -36,6 +36,8 @@
 
 ### 文档（Docs）
 
+- docs(readme): 校正 `README.md` / `README.en.md` 的事实错误——「常规」页签字段数 1 → 2（总数仍 33）、字段前缀统一时间 2.0.0 → 3.0.0、2.0.0 改名对象更正为 Admin Kit Chan（`admin-kit-chan`）、项目速览插件名去重、AI 摘要的破坏性版本指向 3.0.0；新增「默认开启 / 默认关闭」事实行、「不做什么」边界、1.x / 2.x / 3.x 前缀迁移表、从 1.x 直接升级、升级后设置保留说明与直接入口 URL；同步 `llms.txt` 默认状态与入口文案、`docs/SEO-GEO.md` 复核记录与版本表；`AdminKit/readme.txt` 的「opt-in toggles」改为「individual toggles」并提示先复核默认值。纯文档变更不提升插件版本
+
 - docs(wporg): 用户提供 WordPress.org 账号 `https://profiles.wordpress.org/xepin/`，实测 `profiles.wordpress.org/xepin` 与 `wordpress.org/support/users/xepin` 均返回 200；`readme.txt` 的 `Contributors` 由 `sutchan`（404）改为 `xepin`，解除 WPORG-001 的账号阻塞；官方 Readme Validator 复跑 **0 error / 0 warning / 2 notes**（账号 warning 清零）；`插件提交规范.md` §3/§6/§6.1/版本表与 `docs/tasks.md` WPORG-001 同步更新。账号变更不影响版本号
 - docs(wporg): 按官方 Readme Validator 复核并修正 `readme.txt`——删除未提供界面的「用户角色管理」表述（改为按角色限制后台页面与特权能力）、拆分性能与安全描述、安装步骤改为实际入口 `Settings > Clean Admin`；补记实测结论（0 error / 1 warning：`Contributors: tanox` 无账号 / 2 notes：无截图与捐赠链接），干净包 Plugin Check 复跑 0 ERROR / 0 WARNING；纯文档变更不提升插件版本
 - docs(readme): 重构 `README.md` / `README.en.md` 为「问题 → 能力 → 验证」结构——新增「为什么选择」对照表、8 页签字段数速览、升级与迁移说明、可复制的本地校验命令，并把末尾 AI 摘要改为结构化事实块；修正登录能力入口（验证码与登录页定制在「登录」，失败锁定在「访问控制」，两步验证开关在「安全」），徽章补 WordPress 5.0–7.2 与 Stars；同步 `llms.txt` 的设置页签与 2.0.0 迁移事实、`docs/SEO-GEO.md` 的 README 章节清单与准确性说明；纯文档变更不提升插件版本
