@@ -1,7 +1,34 @@
 # Changelog
 
-> 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `WPAK_VERSION` 为派生声明。
+> 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `ADMIN_KIT_VERSION` 为派生声明。
 > 变更格式见 `.github/CONTRIBUTING.md` §5；版本更新与同步流程见 `.github/CONTRIBUTING.md` §9 与 [`docs/版本管理规范.md`](docs/版本管理规范.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。历史段落中的旧引用保留原貌。
+
+## [3.0.0] - 2026-12-12
+
+### 破坏性变更（Breaking）
+
+- refactor(rename)!: 插件更名为 **Admin Kit**——显示名由「Admin Kit Chan」改为「Admin Kit」，简体中文显示名由「后台优化」改为「Admin Kit」，英文菜单入口由 `Clean Admin` 改为 `Admin Kit`
+- refactor(rename)!: slug 与文本域由 `admin-kit-chan` 改为 `admin-kit`；设置页 slug、8 个 section id、`register_setting` 组名、WP.org slug 与发布 zip 名（`admin-kit-v{version}.zip`）同步
+- refactor(rename)!: 插件目录 `AdminKitChan/` 改为 `AdminKit/`，引导主文件 `admin-kit-chan.php` 改为 `admin-kit.php`，语言包文件改为 `admin-kit{,.po,.mo}` 形式
+- refactor(rename)!: 命名空间 `WPCleanAdmin\` 改为 `AdminKit\`；`WPCleanAdmin\AJAX` 改为 `AdminKit\AJAX`
+- refactor(rename)!: 内部前缀全量改名——函数与 option/transient 前缀 `wpak_` → `admin_kit_`，常量 `WPAK_` → `ADMIN_KIT_`，CSS/DOM/文件名前缀 `wpak-` → `admin-kit-`，文件前缀 `class-wpak-` → `class-admin-kit-`
+- refactor(rename)!: 公开 filter `wpak_update_settings` → `admin_kit_update_settings`；`wpak_client_ip` → `admin_kit_client_ip`
+- refactor(rename)!: 5 个 AJAX action 改名——`wpak_save_menu_customizer` → `admin_kit_save_menu_customizer`、`wpak_reset_menu_customizer` → `admin_kit_reset_menu_customizer`、`wpak_export_menu_customizer` → `admin_kit_export_menu_customizer`、`wpak_import_menu_customizer` → `admin_kit_import_menu_customizer`、`wpak_dashboard_stats` → `admin_kit_dashboard_stats`；nonce action `wpak_ajax_nonce` → `admin_kit_ajax_nonce`
+- refactor(rename)!: cron hook `wpak_cache_cleanup` → `admin_kit_cache_cleanup`；缓存与日志目录 `wpak-cache` / `wpak-logs` → `admin-kit-cache` / `admin-kit-logs`
+- refactor(rename)!: 错误码类 `WPAK_Errors` → `ADMIN_KIT_Errors`
+- chore(repo): GitHub 仓库由 `sutchan/Admin-Kit-Chan` 改名为 `sutchan/Admin-Kit`，旧地址依赖 GitHub 301 重定向继续可用
+
+### 兼容与迁移（Compatibility）
+
+- feat(migration): 升级时自动迁移既有数据——option、transient 与 user meta 的 `wpak_*`（2.x）与 `wpca_*`（1.x）前缀统一改名为 `admin_kit_*`；新键已存在时保留新键并删除旧键，避免覆盖当前配置
+- feat(migration): 缓存与日志目录 `wpak-cache` / `wpak-logs` / `wpca-cache` / `wpca-logs` 自动改名到 `admin-kit-cache` / `admin-kit-logs`；旧 cron hook `wpak_cache_cleanup` / `wpca_cache_cleanup` 自动清理
+- feat(compat): 公开 filter `wpak_update_settings` 与 `wpca_update_settings` 均桥接至 `admin_kit_update_settings`，保留一个版本；`wpak_client_ip` 桥接至 `admin_kit_client_ip`
+- fix(uninstall): 卸载脚本同时清理 `admin_kit_` / `wpak_` / `wpca_` 三套前缀的 option、transient、user meta、cron hook 与目录，避免残留
+
+### 测试（Tests）
+
+- test(migration): `LegacyMigrationTest` 覆盖 2.x 与 1.x 两条迁移路径及「新键已存在时删除旧键」场景
+- 验证：PHPUnit **116 tests / 451 assertions** 全绿；PHPCS **152 文件 0 error**；PHP lint **0 失败**；`php tools/version-sync.php` 通过（160 文件同步至 3.0.0）；语言包 POT / PO / MO 三方 **213 条**一致、100% 已翻译、0 obsolete
 
 ## [Unreleased]
 

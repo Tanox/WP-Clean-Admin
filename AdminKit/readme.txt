@@ -48,7 +48,7 @@ database tooling for any cleanup outside the plugin.
 
 == Privacy ==
 
-Admin Kit Chan does not send any data to external servers and does not include
+Admin Kit does not send any data to external servers and does not include
 tracking, analytics or third-party scripts. Everything it records stays on your
 own site:
 
