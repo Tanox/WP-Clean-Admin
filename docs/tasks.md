@@ -16,7 +16,7 @@
 | 代码治理（>200 行拆分） | 本轮新增 2FA 文件均 <200 行；全仓仍有 **3 个既有源文件 + 1 个测试桩**超过 200 行，已登记为技术债，不计入本轮新增 |
 | 文档与规范 | 中文权威 + 8 份英文镜像；`prototype/` 已删除，设置页八 Tab/语义化 ID 已复验 |
 | 状态字段筛选 | 1.10.3 真机批次归档 VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001；2026-12-09 归档 VERIFY-009 / VERIFY-010 与 FIX-I18N-001；3.1.0 归档 2FA 恢复码（SEC-2FA-RECOVERY-001）；当前保留 **6 项**未完成项（含 WPORG-001） |
-| CI / 本地门禁 | 3.1.0 实测：PHPUnit **127 tests / 486 assertions**、PHPCS **160 文件 0 error / 0 warning**、PHP lint **161 文件 0 失败**、JS 语法 **4 文件 0 失败**、版本一致性通过、语言包 POT/PO/MO 三方 **221 条**一致且 100% 已翻译；真机 WordPress 7.1.5 冒烟通过（7 Tab / 8 面板）与 2FA 恢复码真机链路通过；GitHub Actions 3.0.1 基线 run `48963689474` 曾 11 job 全绿，3.1.0 待推送后复验 |
+| CI / 本地门禁 | 3.1.0 实测：PHPUnit **127 tests / 486 assertions**、PHPCS **160 文件 0 error / 0 warning**、PHP lint **161 文件 0 失败**、JS 语法 **4 文件 0 失败**、版本一致性通过、语言包 POT/PO/MO 三方 **221 条**一致且 100% 已翻译；`git archive` 发布包 **130 文件**、Plugin Check **0 error / 0 warning**；真机 WordPress 7.1.5 冒烟通过（7 Tab / 8 面板）与 2FA 恢复码真机链路通过；GitHub Actions run `48968206776` **11 个 job 全绿**，Release run `48968381096` 成功并生成 `v3.1.0` |
 | 客观阻塞 | 本机已具备 PHP / Composer / PHPCS / Xdebug 与 WordPress 7.1.5 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境，覆盖率距 70% 仍差约 1600 statements；WordPress.org 账号 `sutchan` 当前 404，WPORG-001 受阻；相关项不作虚假完成标记 |
 
 ---
@@ -40,7 +40,7 @@
 ### 2.1 当前口径说明（2026-12-12 19:20，3.1.0 基线复核）
 
 - **状态来源**：当前验证数字以 `CHANGELOG.md` 的 `3.1.0` 段与本表为准；归档文档 `docs/tasks-done.md` 的进度日志中的数字均为**历史**口径，不代表当前状态。
-- **3.1.0 验证基线**（本轮实测）：PHPUnit **127 tests / 486 assertions**、PHPCS **160 文件 0 error / 0 warning**、PHP lint **161 文件 0 失败**、JS 语法 **4 文件 0 失败**、版本一致性通过、语言包 **221 条**三方一致且 100% 已翻译；真机 WordPress 7.1.5 冒烟通过（7 Tab / 8 面板 / 设置保存与恢复 / cron），2FA 恢复码真机链路（生成 8 个、一次性消费、计数递减、reset 清理）通过；覆盖率约 31%，低于 70% 的非阻断基线。
+- **3.1.0 验证基线**（本轮实测）：PHPUnit **127 tests / 486 assertions**、PHPCS **160 文件 0 error / 0 warning**、PHP lint **161 文件 0 失败**、JS 语法 **4 文件 0 失败**、版本一致性通过、语言包 **221 条**三方一致且 100% 已翻译；`git archive` 发布包 **130 文件**、Plugin Check **0 error / 0 warning**；真机 WordPress 7.1.5 冒烟通过（7 Tab / 8 面板 / 设置保存与恢复 / cron），2FA 恢复码真机链路（生成 8 个、一次性消费、计数递减、reset 清理）通过；GitHub Actions run `48968206776` 11 job 全绿；覆盖率约 31%，低于 70% 的非阻断基线。
 - **已完成归档**：VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001 已移入 `tasks-done.md §十六`；VERIFY-009 / VERIFY-010 与 FIX-I18N-001 已移入 `tasks-done.md §十七`；SEC-2FA-RECOVERY-001 见 `tasks-done.md §二十一`；WPORG-001 为发布阻塞项。
 - **未完成项**：共 **7 项**（VERIFY-005、TASK-DOC-012A、WPORG-001、VERIFY-006、VERIFY-008、B-T015、REFACTOR-020）；覆盖率不足与外部审核/环境约束继续保持未完成，不作虚假完成标记。
 - **环境边界**：本机已具备 WordPress 7.1.5 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境；覆盖率距 70% 阈值仍差约 1600 statements。
@@ -62,7 +62,7 @@
 ## 四、统计摘要（2026-12-12 19:20，3.1.0 基线）
 
 - 当前未完成 **7 项**（P0×0 / P1×3 / P2×4）：VERIFY-005、TASK-DOC-012A、WPORG-001、VERIFY-006、VERIFY-008、B-T015、REFACTOR-020。
-- 3.1.0 验证基线（本轮实测）：PHPUnit **127 tests / 486 assertions**、PHPCS **160 文件 0 error / 0 warning**、PHP lint **161 文件 0 失败**、JS 语法 **4 文件 0 失败**、版本一致性通过、语言包 **221 条**三方一致且 100% 已翻译；覆盖率约 31% 非阻断；真机 WordPress 冒烟通过（设置页 200 / 7 Tab / 8 面板 / 33 字段 / 设置保存与恢复 / cron），2FA 恢复码真机链路通过。
+- 3.1.0 验证基线（本轮实测）：PHPUnit **127 tests / 486 assertions**、PHPCS **160 文件 0 error / 0 warning**、PHP lint **161 文件 0 失败**、JS 语法 **4 文件 0 失败**、版本一致性通过、语言包 **221 条**三方一致且 100% 已翻译；覆盖率约 31% 非阻断；真机 WordPress 冒烟通过（设置页 200 / 7 Tab / 8 面板 / 33 字段 / 设置保存与恢复 / cron），2FA 恢复码真机链路通过；`git archive` 发布包 **130 文件**、Plugin Check **0 error / 0 warning**；GitHub Actions run `48968206776` 11 job 全绿。
 - 未达标项：覆盖率报告仍为非阻断基线；多站点与大表压测项仍未完成；`Contributors: sutchan` 对应 WordPress.org 账号当前 404。
 - 环境边界：本机已具备 PHP / Composer / PHPCS / Xdebug 与 WordPress 7.1.5 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境。
 - `>200` 行源文件：**4 个**（3 个源文件 + 1 个测试桩），已登记 REFACTOR-020；本轮新增文件均 <200 行。
