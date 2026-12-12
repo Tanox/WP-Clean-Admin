@@ -325,7 +325,7 @@ php tools/version-sync.php          # read-only consistency check
 php tools/version-sync.php --write  # write derived declarations from VERSION
 ```
 
-**3.0.0 verification baseline**: PHPUnit **116 tests / 451 assertions**, PHPCS **0 errors** (14 warnings are pre-existing baseline items in 7 files), PHP lint **158 files / 0 failures**, JS syntax **6 files / 0 failures**, language packs **213 entries** consistent across POT/PO/MO with 100% translated; coverage **29.78% (1201/4033, non-blocking)**. The root `VERSION` file is the single version source, and `php tools/version-sync.php` keeps derived declarations aligned.
+**3.0.0 verification baseline**: PHPUnit **116 tests / 451 assertions**, PHPCS **154 files / 0 errors / 0 warnings**, PHP lint **158 files / 0 failures**, JS syntax **6 files / 0 failures**, language packs **213 entries** consistent across POT/PO/MO with 100% translated; coverage **29.78% (1201/4033, non-blocking)**. The root `VERSION` file is the single version source, and `php tools/version-sync.php` keeps derived declarations aligned.
 
 ## Security and Privacy
 

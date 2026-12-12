@@ -325,7 +325,7 @@ php tools/version-sync.php          # 只读校验版本一致性
 php tools/version-sync.php --write  # 从 VERSION 写入派生声明
 ```
 
-**3.0.0 验证基线**：PHPUnit **116 tests / 451 assertions**、PHPCS **0 error**（14 warning 为既有基线，集中在 7 个文件）、PHP lint **158 文件 0 失败**、JS 语法 **6 文件 0 失败**、语言包 **213 条**三方一致且 100% 已翻译；覆盖率 **29.78%（1201/4033，非阻塞）**。版本号唯一来源为根目录 `VERSION`，派生声明由 `php tools/version-sync.php` 同步。
+**3.0.0 验证基线**：PHPUnit **116 tests / 451 assertions**、PHPCS **154 文件 0 error / 0 warning**、PHP lint **158 文件 0 失败**、JS 语法 **6 文件 0 失败**、语言包 **213 条**三方一致且 100% 已翻译；覆盖率 **29.78%（1201/4033，非阻塞）**。版本号唯一来源为根目录 `VERSION`，派生声明由 `php tools/version-sync.php` 同步。
 
 ## 安全与隐私
 
