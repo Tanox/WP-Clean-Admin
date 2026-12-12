@@ -1,6 +1,6 @@
 # Admin Kit 用户操作指南
 
-> **适用基线**：3.0.1　|　**更新日期**：2026-12-10　|　**状态**：用户文档
+> **适用基线**：3.1.0　|　**更新日期**：2026-12-10　|　**状态**：用户文档
 > 中文显示名为「Admin Kit」，英文品牌为 Admin Kit；设置入口为 **设置 > Admin Kit / Admin Kit**。本文面向站点管理员与编辑用户。安装部署见 [`安装部署指南.md`](安装部署指南.md)；常见问题见 [`FAQ与故障排除.md`](FAQ与故障排除.md)；功能背景见 [`功能模块说明.md`](功能模块说明.md)。
 
 ## 目录
@@ -142,7 +142,7 @@ sequenceDiagram
 |------|----------|------|
 | 图形验证码 | 登录页输入图片字符 | 需先在 Security 勾选 `login.login_captcha`；依赖 PHP GD。GD 缺失时 `Login_Captcha::init()` 不注册 `login_form` 与 `authenticate`，验证码**不显示也不强制校验**，不会拒绝请求；诊断项 `captcha_gd_missing` 仅提示 |
 | 失败锁定 | 连续失败达到阈值后暂时锁定 | 勾选 `login.restrict_login_attempts` 后生效；计数键按 **IP + 用户名** 派生，使用固定窗口 TTL；阈值 `max_login_attempts`（1–20，默认 5）、`lockout_duration`（60–86400 秒，默认 300）；登录成功清除该 IP + 用户名的计数 |
-| TOTP 2FA | 管理员勾选 `security.two_factor_auth` → 用户在个人资料页保存资料生成密钥 → 录入当前 6 位动态码完成启用 → 登录时输入密码与动态码 | 表单 nonce 字段为 `admin_kit_nonce`；user meta 为 `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret`；启用与停用都要当前有效验证码；当前版本不提供恢复码，丢失绑定需清理对应 user meta |
+| TOTP 2FA | 管理员勾选 `security.two_factor_auth` → 用户在个人资料页保存资料生成密钥 → 录入当前 6 位动态码完成启用 → 登录时输入密码与动态码/恢复码 | 启用后生成 8 个一次性恢复码（只展示一次）；user meta 为 `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret` / `admin_kit_two_factor_recovery_codes`；启用、停用与重新生成恢复码都要当前有效验证码或未使用恢复码 |
 | 登录页定制 | 设置 LOGO/背景/标题 | 由 `login.*` 字段与 `Login_Style*` 组件注入 |
 
 ### 6.3 REST 限制与 CSP 边界

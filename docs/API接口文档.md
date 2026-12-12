@@ -1,6 +1,6 @@
 # Admin Kit API 接口文档
 
-> **适用基线**：3.0.1　|　**更新日期**：2026-12-10　|　**状态**：现行文档
+> **适用基线**：3.1.0　|　**更新日期**：2026-12-10　|　**状态**：现行文档
 > 机器可读契约：[`openapi.yaml`](openapi.yaml)（OpenAPI 3.1）。本文只登记**当前代码真实存在**的接口；规范阶段能力见文末与 [`优化建议.md`](优化建议.md)。开发规范以 [`../.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) 为唯一权威来源。
 
 ## 目录
@@ -180,7 +180,7 @@ AdminKit\AJAX\Settings::sanitize_settings( $value ); // 委托 Helpers::getInsta
 | `admin_kit_two_factor` / `admin_kit_user_id` | REQUEST | 2FA 表单渲染判定 | `class-admin-kit-login-two-factor-auth-tasks.php` |
 | `admin_kit_two_factor_code` / `admin_kit_user_id` / `admin_kit_nonce` | POST | TOTP 校验 + nonce；失败返回 `WP_Error` | 同文件 |
 
-2FA user meta 为 `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret`；登录失败计数按 IP + 用户名并使用固定窗口 TTL；验证码 transient 按 IP + 浏览器指纹派生。这些入口挂在 `authenticate` / `wp_authenticate_user` 钩子上，返回 `WP_Error`，**不是 JSON 接口**。
+2FA user meta 为 `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret` / `admin_kit_two_factor_recovery_codes`；登录失败计数按 IP + 用户名并使用固定窗口 TTL；验证码 transient 按 IP + 浏览器指纹派生。这些入口挂在 `authenticate` / `wp_authenticate_user` 钩子上，返回 `WP_Error`，**不是 JSON 接口**。
 
 ## 9. 契约差异与已知边界
 

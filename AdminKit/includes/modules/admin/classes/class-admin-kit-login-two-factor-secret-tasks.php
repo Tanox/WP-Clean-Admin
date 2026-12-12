@@ -6,7 +6,7 @@
  * 主类 `Login_TwoFactor` 通过 `use LoginTwoFactorSecretTasks;` 组合。
  *
  * @package AdminKit
- * @version 3.0.1
+ * @version 3.1.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -78,6 +78,10 @@ trait LoginTwoFactorSecretTasks {
     public function reset_two_factor( int $user_id ): void {
         if ( function_exists( '\delete_user_meta' ) ) {
             \delete_user_meta( $user_id, 'admin_kit_two_factor_secret' );
+        }
+
+        if ( method_exists( $this, 'delete_recovery_codes' ) ) {
+            $this->delete_recovery_codes( $user_id );
         }
 
         $this->set_two_factor_enabled( $user_id, false );

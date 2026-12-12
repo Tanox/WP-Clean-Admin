@@ -2,7 +2,7 @@
 
 > WordPress 后台清理、菜单管理、性能取舍、安全加固与站点诊断插件——更少的后台干扰，更清晰、更快、更可控的管理体验。
 
-**版本 3.0.1**
+**版本 3.1.0**
 
 [![Version](https://img.shields.io/github/v/release/sutchan/Admin-Kit?label=version&sort=semver)](https://github.com/sutchan/Admin-Kit/releases)
 [![CI](https://github.com/sutchan/Admin-Kit/actions/workflows/ci.yml/badge.svg)](https://github.com/sutchan/Admin-Kit/actions/workflows/ci.yml)
@@ -74,7 +74,7 @@ Admin Kit（slug `admin-kit`，中文显示名同名）是一个 GPL-2.0-or-late
 |------|------|
 | 插件名称 | Admin Kit（中文显示名同名） |
 | 插件 Slug | `admin-kit` |
-| 当前版本 | 3.0.1 |
+| 当前版本 | 3.1.0 |
 | 许可证 | GPL-2.0-or-later |
 | 最低环境 | WordPress 5.0+、PHP 7.4+、MySQL 5.6+（随 WordPress 5.0 要求） |
 | 已验证环境 | WordPress 7.2（本地集成测试）；PHP 7.4–8.3（CI 矩阵） |
@@ -155,7 +155,7 @@ wp plugin install admin-kit.zip --activate
 2. 打开「菜单」页签，拖拽调整后台菜单顺序，取消勾选需要隐藏的菜单。
 3. 按需调整「清理」「性能」「访问控制」「安全」「登录」「诊断」页签中的选项，点击「保存更改」。
 4. 打开 WordPress 仪表盘，查看数据库体积、transients 与孤立元数据概览。
-5. 如需验证码或两步验证，先在配置页开启，再到用户资料页确认两步验证状态。
+5. 如需验证码或两步验证，先在配置页开启，再到用户资料页完成 TOTP 绑定并保存一次性恢复码。
 
 > 默认值提示：新安装默认只注册仪表盘概览小工具与诊断面板；后台清理、表情符号/oEmbed/Heartbeat、内置缓存、版本号隐藏、XML-RPC 禁用、REST 限制、访问控制与登录防护均为 opt-in。若站点依赖 XML-RPC 或匿名 REST（如部分 App、表单、聚合服务），启用对应开关前请先评估。
 
@@ -335,7 +335,7 @@ php tools/version-sync.php --write  # 从 VERSION 写入派生声明
 - 插件不收集、上传或转售站点数据；诊断与日志均在本地生成。
 - 运行期不发送 Content-Security-Policy（CSP），避免破坏 WordPress 后台内联脚本。
 - 登录验证码依赖 GD；GD 缺失时不注册 `login_form` / `authenticate` 钩子，既不显示也不强制校验。验证码 transient 按 IP + 浏览器指纹隔离；登录失败计数按 IP + 用户名并使用固定窗口 TTL，不因后续失败续期。
-- 两步验证用户 meta 为 `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret`，密钥只保存在本地，不拼入任何外部二维码 URL。
+- 两步验证用户 meta 为 `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret` / `admin_kit_two_factor_recovery_codes`；密钥与恢复码哈希只保存在本地，不拼入任何外部二维码 URL。启用时生成 8 个一次性恢复码，只展示一次。
 
 ## 相关链接
 
@@ -363,7 +363,7 @@ Admin Kit 使用 GPL-2.0-or-later 许可证，详见 [`LICENSE`](LICENSE)。
 
 - 产品名：Admin Kit；中文显示名：Admin Kit；插件 slug：`admin-kit`。
 - 许可证：GPL-2.0-or-later；仓库：https://github.com/sutchan/Admin-Kit 。
-- 截至本页更新，当前版本 3.0.1，支持 WordPress 5.0+ 与 PHP 7.4+，已在 WordPress 7.2 验证。
+- 截至本页更新，当前版本 3.1.0，支持 WordPress 5.0+ 与 PHP 7.4+，已在 WordPress 7.2 验证。
 - 能力关键词：WordPress 后台清理、后台菜单管理、菜单排序与显示隐藏、管理工具栏清理、仪表盘清理、表情符号禁用、oEmbed 禁用、Heartbeat 限制、内置缓存、XML-RPC 禁用、REST API 限制、登录验证码、登录失败锁定、TOTP 两步验证、站点健康诊断。
 - 设置结构：8 个页签（常规、菜单、清理、性能、访问控制、安全、登录、诊断），33 个字段，存储在 `admin_kit_*` 选项下。
 - 默认状态：仪表盘概览小工具与诊断面板可用；后台清理、表情符号/oEmbed/Heartbeat、内置缓存、版本号隐藏、XML-RPC 禁用、REST 限制、访问控制、登录验证码、失败锁定与两步验证默认关闭。

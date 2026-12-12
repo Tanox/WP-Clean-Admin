@@ -1,6 +1,6 @@
 # Admin Kit FAQ and Troubleshooting Guide (English)
 
-> **Applies to**: 3.0.1  |  **Last updated**: 2026-12-09  |  **Status**: User documentation
+> **Applies to**: 3.1.0  |  **Last updated**: 2026-12-09  |  **Status**: User documentation
 > The Chinese display name is 「Admin Kit」 and the settings entry is **Settings > Admin Kit / Admin Kit**. Read first: [`installation-guide.en.md`](installation-guide.en.md), [`user-guide.en.md`](user-guide.en.md). This document lists **known behaviours of the current version**; defect tracking lives in [`优化建议.md`](优化建议.md) and [`tasks.md`](tasks.md).
 > The Simplified Chinese original is [`FAQ与故障排除.md`](FAQ与故障排除.md); when the two diverge, the Chinese original wins.
 
@@ -30,7 +30,7 @@ Settings are written to `admin_kit_settings` and read on the next request throug
 Check whether `login.login_captcha` is ticked under Security (off by default; no captcha appears on the login page when it is off). If it is on, check PHP GD: **when GD is unavailable `Login_Captcha::init()` registers neither `login_form` nor `authenticate`**, so the captcha is neither displayed nor enforced and login requests are **not rejected**. The diagnostic `captcha_gd_missing` is informational only, preventing users from being locked out. Install GD, restart the web server and retry (see `modules/admin/classes/class-admin-kit-login-captcha.php`).
 
 **Q5: I enabled 2FA and can no longer log in.**
-Use the 6-digit rotating code from your authenticator app; the form nonce field is `admin_kit_nonce`. If the binding is lost, clear that user's `admin_kit_two_factor_enabled` and `admin_kit_two_factor_secret` user meta through the database (back up first) or ask an administrator to help restore access. **Recovery codes are not provided in the current release**.
+Use the 6-digit rotating code from your authenticator app, or one unused recovery code; the form nonce field is `admin_kit_nonce`. Enabling 2FA generates eight one-time recovery codes, shown only once — save them immediately. If the authenticator is lost, sign in with a recovery code or regenerate codes from the profile page with a current code. An administrator can also reset 2FA for the account from its profile page.
 
 **Q6: The file cache misbehaves or serves stale content.**
 The file cache directory is `wp-content/uploads/admin-kit-cache/` (with `index.php` and `.htaccess` protection), writes use a temporary file plus an atomic `rename()`, and cleanup is handled by the hourly cron job. Delete the `.cache` files in that directory to flush it; corrupted or legacy serialized files are discarded automatically on read. If problems persist, switch off `performance.cache_enabled` or change the cache backend. The old `AdminKit/cache/` directory can be removed manually.
@@ -81,7 +81,7 @@ No. The runtime does not emit Content-Security-Policy. Do not treat CSP as an im
 1. **WordPress debugging**: set `WP_DEBUG=true` in `wp-config.php` (do not leave it on in production). Plugin errors are written to the PHP error log by `Error_Handler` and `admin_kit_log()`.
 2. **Plugin diagnostics page**: the Diagnostics tab lists six checks (`php_version`, `wp_version`, `debug_display`, `rest_api_open`, `captcha_gd_missing`, `xmlrpc_open`); the report is cached for 12 hours, and `diagnostics.show_warnings` / `severity_filter` control display.
 3. **Browser developer tools**: check console errors, the `admin-ajax.php` requests and responses in Network, and the settings page semantic IDs (`admin-kit-settings-tabs` and so on).
-4. **Database verification**: query `admin_kit_%` in `wp_options`; the cache entry prefix is `admin_kit_cache_%`; user meta uses the `admin_kit_` prefix; 2FA uses `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret`.
+4. **Database verification**: query `admin_kit_%` in `wp_options`; the cache entry prefix is `admin_kit_cache_%`; user meta uses the `admin_kit_` prefix; 2FA uses `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret` / `admin_kit_two_factor_recovery_codes`.
 5. **Autoload smoke test**: `tests/PluginAutoloadSmokeTest.php` verifies that the classes load (requires a PHP environment; executed by CI).
 6. **Version verification**: the root `VERSION` file is the single source of truth; `Version:` and `ADMIN_KIT_VERSION` in `AdminKit/admin-kit.php` are synchronized by `tools/version-sync.php --write`. Run `php tools/version-sync.php` to verify consistency. Version history lives in `CHANGELOG.md`.
 
@@ -91,7 +91,7 @@ No. The runtime does not emit Content-Security-Policy. Do not treat CSP as an im
 |----------|-------|
 | The plugin makes the admin unusable | Rename the `wp-content/plugins/admin-kit` directory (for example to `admin-kit.disabled`); WordPress deactivates it automatically. Then investigate |
 | Unexpected database writes | Restore the `admin_kit_%` rows in `wp_options` from a site backup, or run `DELETE FROM wp_options WHERE option_name LIKE 'admin_kit_%'` (**back up with operations tools first**). The plugin does not provide database backup/restore |
-| Locked out by 2FA | Clear that user's `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret` through the database (back up first), or restore a site backup |
+| Locked out by 2FA | Use an unused recovery code first; if that is unavailable, ask an administrator to reset 2FA from the user profile, or clear `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret` / `admin_kit_two_factor_recovery_codes` through the database (back up first) |
 | All AJAX calls fail | Check that `admin-ajax.php` is reachable, that the nonce field name is `_wpnonce`, the action string is `admin_kit_ajax_nonce`, and that you are using an administrator account |
 | Something broke after an upgrade | Roll back the plugin directory and site database backup per [`installation-guide.en.md`](installation-guide.en.md) §7 |
 

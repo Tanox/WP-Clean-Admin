@@ -6,7 +6,7 @@
  * 由 admin-kit-migration.php 在升级时 require_once，公开函数签名保持不变。
  *
  * @package AdminKit
- * @version 3.0.1
+ * @version 3.1.0
  * @author Tanox
  */
 

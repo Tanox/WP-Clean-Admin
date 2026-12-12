@@ -3,7 +3,7 @@
  * AdminKit Stub Loader
  *
  * @package AdminKit
- * @version 3.0.1
+ * @version 3.1.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.17

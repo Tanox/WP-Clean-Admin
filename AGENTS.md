@@ -1,6 +1,6 @@
 # Admin Kit AI 助手指令
 
-> **适用基线**：3.0.1　|　**更新日期**：2026-12-11
+> **适用基线**：3.1.0　|　**更新日期**：2026-12-11
 > 本文档为 AI 助手提供工作指南与目录边界。**编码风格、命名约定、提交格式、分支管理、代码审查、测试与版本管理的完整规范以 [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) 为唯一权威来源**；本文不重复其条文。
 
 ## 1. 何时参考本文件
@@ -37,7 +37,7 @@
 
 ## 3. 项目概述
 
-Admin Kit 是 WordPress 后台清理与优化插件，当前版本 **3.0.1**，最低 PHP 7.4 / WordPress 5.0，Text Domain `admin-kit`。中文显示名为「Admin Kit」，英文品牌仍为 Admin Kit；设置入口为「设置 > Admin Kit」（英文界面 Settings > Admin Kit）。
+Admin Kit 是 WordPress 后台清理与优化插件，当前版本 **3.1.0**，最低 PHP 7.4 / WordPress 5.0，Text Domain `admin-kit`。中文显示名为「Admin Kit」，英文品牌仍为 Admin Kit；设置入口为「设置 > Admin Kit」（英文界面 Settings > Admin Kit）。
 
 - **运行期唯一权威体系**：`AdminKit\Modules\*`（`admin/` / `core/` / `utilities/`）
 - **入口**：`admin-kit.php` → `plugins_loaded` → `AdminKit\Modules\Core\Classes\Core::init`；Core 直接实例化并注册 `Security_Headers`、`Security_Hardening`、`Diagnostics_Health`，另实例化 `Module_Loader` 加载 `includes/modules/`

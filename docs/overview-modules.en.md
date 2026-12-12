@@ -1,6 +1,6 @@
 # Admin Kit — Functional Module Reference
 
-> **Applies to baseline**: 3.0.1 | **Updated**: 2026-12-10 | **Status**: current
+> **Applies to baseline**: 3.1.0 | **Updated**: 2026-12-10 | **Status**: current
 > Authoritative implementation: `AdminKit/includes/modules/**` (legacy root classes are archived under `archive/`, read-only and not an implementation reference). Terminology: `.github/CONTRIBUTING.md` §10. Optimizations: [`optimizations.en.md`](optimizations.en.md). The Chinese display name is 「Admin Kit」 and the English brand is Admin Kit; the version comes solely from the root `VERSION` (currently 2.0.0) and documentation-only changes go to `CHANGELOG.md [Unreleased]` without a version bump.
 
 ## Contents
@@ -77,7 +77,7 @@
 - `Login::init()` detects CAPTCHA image requests, registers login hooks and initializes four sub-components.
 - CAPTCHA: requires GD; when GD is unavailable `Login_Captcha::is_available()` returns false, `init()` registers no hooks and login is not forced through CAPTCHA (diagnostic check `captcha_gd_missing`). CAPTCHA transients use a composite "IP + browser fingerprint" key to avoid cross-user overwrite on a shared IP.
 - Failed-login counting uses a composite "IP + username" key with a fixed window (the first failure opens the lockout window, later failures only increment the counter without refreshing the TTL).
-- TOTP: `Login_TOTP::verify()/generate_otp()/base32_decode()`; the secret is stored in user meta `admin_kit_two_factor_secret` and the enable flag in `admin_kit_two_factor_enabled`. Generating a secret does not enable 2FA; the user must enter a current 6-digit code on the profile page to enable/disable it.
+- TOTP: `Login_TOTP::verify()/generate_otp()/base32_decode()`; the secret is stored in user meta `admin_kit_two_factor_secret`, the enable flag in `admin_kit_two_factor_enabled`, and recovery-code hashes in `admin_kit_two_factor_recovery_codes`. Generating a secret does not enable 2FA; the user must enter a current 6-digit code on the profile page. Enabling generates eight one-time recovery codes that can replace the rotating code at login.
 - Security headers: `Security_Headers::send_security_headers()` emits X-Frame-Options, X-XSS-Protection, X-Content-Type-Options and Referrer-Policy; **no Content-Security-Policy is sent** (it would break admin inline scripts). `Core::init()` directly instantiates and registers `Security_Headers`, `Security_Hardening` and `Diagnostics_Health`, then `Module_Loader` loads `modules/`.
 - Error handling: `Error_Handler` is the single global registration point for `set_error_handler` / `set_exception_handler` / shutdown.
 

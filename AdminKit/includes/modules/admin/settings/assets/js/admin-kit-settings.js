@@ -4,7 +4,7 @@
  * 保存提示与 AJAX 见 admin-kit-settings-save.js。
  *
  * @package AdminKit\Modules\Admin\Settings
- * @version 3.0.1
+ * @version 3.1.0
  * @author Tanox
  * @since 1.8.0
  */

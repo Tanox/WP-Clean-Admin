@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Admin Kit 3.0.1\n"
+"Project-Id-Version: Admin Kit 3.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/sutchan/Admin-Kit\n"
 "POT-Creation-Date: 2026-12-07 22:00+0800\n"
 "PO-Revision-Date: 2026-12-12T12:00:00+08:00\n"
@@ -158,19 +158,11 @@ msgstr "验证码错误，请重试。"
 
 #: includes/modules/admin/classes/class-admin-kit-login-two-factor-auth-tasks.php:47
 #: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:52
-#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:82
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:86
 msgid "Two-Factor Authentication"
 msgstr "双重身份验证"
 
-#: includes/modules/admin/classes/class-admin-kit-login-two-factor-auth-tasks.php:48
-msgid ""
-"Please enter the 6-digit code from your authenticator app, together with "
-"your username and password."
-msgstr "请输入身份验证器应用中的 6 位验证码，以及用户名和密码。"
-
-#: includes/modules/admin/classes/class-admin-kit-login-two-factor-auth-tasks.php:50
-#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:87
-#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:103
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:124
 msgid "Authentication Code"
 msgstr "验证码"
 
@@ -194,31 +186,27 @@ msgstr "安全令牌无效。"
 msgid "Invalid username or password."
 msgstr "用户名或密码无效。"
 
-#: includes/modules/admin/classes/class-admin-kit-login-two-factor-auth-tasks.php:168
-msgid "Invalid authentication code."
-msgstr "验证码无效。"
-
 #: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:54
-#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:85
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:89
 msgid "Enabled"
 msgstr "已启用"
 
-#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:92
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:96
 msgid ""
 "Disable two-factor authentication for this account (current code required)."
 msgstr "为此账户禁用双重身份验证（需要当前验证码）。"
 
-#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:97
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:118
 msgid "Enable two-factor authentication for this account."
 msgstr "为此账户启用双重身份验证。"
 
-#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:100
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:121
 msgid ""
 "First save the profile to generate your secret, then add it to your "
 "authenticator app and enter the current 6-digit code to finish enabling."
 msgstr "请先保存个人资料以生成密钥，再将其添加到身份验证器应用，并输入当前的 6 位验证码完成启用。"
 
-#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:110
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:138
 msgid "Secret:"
 msgstr "密钥："
 
@@ -967,3 +955,35 @@ msgstr "重置此账户的双重身份验证（用户无法访问验证器时使
 #: includes/modules/admin/settings/class-admin-kit-settings-render-tasks.php:112
 msgid "You do not have sufficient permissions to access this page."
 msgstr "你没有足够的权限访问此页面。"
+
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-auth-tasks.php:48
+msgid ""
+"Please enter the 6-digit code from your authenticator app, or one unused "
+"recovery code, together with your username and password."
+msgstr "请同时输入用户名、密码，以及验证器 App 的 6 位动态码或一个未使用的恢复码。"
+
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-auth-tasks.php:50
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:91
+msgid "Authentication Code or Recovery Code"
+msgstr "动态码或恢复码"
+
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-auth-tasks.php:168
+msgid "Invalid authentication code or recovery code."
+msgstr "动态码或恢复码无效。"
+
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:101
+msgid ""
+"Generate new recovery codes (current code required; old codes stop working)."
+msgstr "重新生成恢复码（需要当前动态码或恢复码；旧恢复码将失效）。"
+
+#. translators: %d: number of unused recovery codes.
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:109
+#, php-format
+msgid "Unused recovery codes: %d"
+msgstr "未使用的恢复码：%d"
+
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:131
+msgid ""
+"Save these recovery codes now. Each code works once and will not be shown "
+"again."
+msgstr "请立即保存这些恢复码。每个恢复码只能使用一次，关闭页面后不再显示。"

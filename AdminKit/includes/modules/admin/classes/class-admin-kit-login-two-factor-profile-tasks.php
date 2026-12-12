@@ -6,7 +6,7 @@
  * 仅在用户提交有效验证码后启用，避免“有密钥却从未录入验证器”导致登录被锁。
  *
  * @package AdminKit
- * @version 3.0.1
+ * @version 3.1.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18
@@ -76,6 +76,16 @@ trait LoginTwoFactorProfileTasks {
         $enabled = function_exists( '\get_user_meta' ) ? (bool) \get_user_meta( $user_id, 'admin_kit_two_factor_enabled', true ) : false;
         $secret  = $this->get_two_factor_secret( $user_id );
         $otpauth = $this->get_otpauth_uri( $user_id );
+
+        $recovery_codes = array();
+        $recovery_count = 0;
+
+        // 恢复码明文仅在本人资料页读取一次；管理员查看他人资料时不读取、不展示。
+        $is_self = ! function_exists( '\get_current_user_id' ) || \get_current_user_id() === $user_id;
+        if ( $is_self ) {
+            $recovery_codes = $this->pull_recovery_codes_plain( $user_id );
+            $recovery_count = $this->get_recovery_code_count( $user_id );
+        }
         ?>
         <table class="form-table" role="presentation">
             <tr>
@@ -84,13 +94,30 @@ trait LoginTwoFactorProfileTasks {
                     <?php if ( $enabled ) : ?>
                         <p><strong><?php echo \esc_html( \__( 'Enabled', 'admin-kit' ) ); ?></strong></p>
                         <p>
-                            <label for="admin_kit_two_factor_code"><?php echo \esc_html( \__( 'Authentication Code', 'admin-kit' ) ); ?></label><br />
-                            <input type="text" class="small-text" id="admin_kit_two_factor_code" name="admin_kit_two_factor_code" maxlength="6" autocomplete="off" inputmode="numeric" value="" />
+                            <label for="admin_kit_two_factor_code"><?php echo \esc_html( \__( 'Authentication Code or Recovery Code', 'admin-kit' ) ); ?></label><br />
+                            <input type="text" class="regular-text" id="admin_kit_two_factor_code" name="admin_kit_two_factor_code" maxlength="14" autocomplete="off" inputmode="text" value="" placeholder="123456 / XXXX-XXXX" />
                         </p>
                         <label>
                             <input type="checkbox" name="admin_kit_two_factor_disable" value="1" />
                             <?php echo \esc_html( \__( 'Disable two-factor authentication for this account (current code required).', 'admin-kit' ) ); ?>
                         </label>
+                        <p>
+                            <label>
+                                <input type="checkbox" name="admin_kit_two_factor_regenerate" value="1" />
+                                <?php echo \esc_html( \__( 'Generate new recovery codes (current code required; old codes stop working).', 'admin-kit' ) ); ?>
+                            </label>
+                        </p>
+                        <p class="description">
+                            <?php
+                            echo \esc_html(
+                                sprintf(
+                                    /* translators: %d: number of unused recovery codes. */
+                                    \__( 'Unused recovery codes: %d', 'admin-kit' ),
+                                    $recovery_count
+                                )
+                            );
+                            ?>
+                        </p>
                     <?php else : ?>
                         <label>
                             <input type="checkbox" name="admin_kit_two_factor_enable" value="1" />
@@ -105,7 +132,14 @@ trait LoginTwoFactorProfileTasks {
                         </p>
                     <?php endif; ?>
 
-                    <?php if ( '' !== $secret ) : ?>
+                    <?php if ( ! empty( $recovery_codes ) ) : ?>
+                        <div class="notice notice-warning inline">
+                            <p><strong><?php echo \esc_html( \__( 'Save these recovery codes now. Each code works once and will not be shown again.', 'admin-kit' ) ); ?></strong></p>
+                            <p><code><?php echo \esc_html( implode( '  ', $recovery_codes ) ); ?></code></p>
+                        </div>
+                    <?php endif; ?>
+
+                    <?php if ( '' !== $secret && ! $enabled ) : ?>
                         <p>
                             <?php echo \esc_html( \__( 'Secret:', 'admin-kit' ) ); ?>
                             <code><?php echo \esc_html( $secret ); ?></code>
@@ -126,72 +160,5 @@ trait LoginTwoFactorProfileTasks {
             </tr>
         </table>
         <?php
-    }
-
-    /**
-     * 保存个人资料页的两步验证设置
-     *
-     * @param int $user_id 用户 ID.
-     * @return void
-     */
-    public function save_profile_settings( $user_id ): void {
-        $user_id = (int) $user_id;
-        $is_self = ! function_exists( '\get_current_user_id' ) || \get_current_user_id() === $user_id;
-
-        if ( ! function_exists( '\current_user_can' ) || ! \current_user_can( 'edit_user', $user_id ) ) {
-            return;
-        }
-
-        // 非本人只允许具备 manage_options 的管理员执行「重置」，且不读取/展示密钥。
-        if ( ! $is_self && ( ! function_exists( '\current_user_can' ) || ! \current_user_can( 'manage_options' ) ) ) {
-            return;
-        }
-
-        if ( ! isset( $_POST['admin_kit_two_factor_profile_nonce'] ) ) {
-            return;
-        }
-
-        $nonce = \sanitize_text_field( \wp_unslash( $_POST['admin_kit_two_factor_profile_nonce'] ) );
-        if ( ! function_exists( '\wp_verify_nonce' ) || ! \wp_verify_nonce( $nonce, 'admin_kit_two_factor_profile' ) ) {
-            return;
-        }
-
-        if ( ! $is_self ) {
-            if ( isset( $_POST['admin_kit_two_factor_reset'] ) ) {
-                $this->reset_two_factor( $user_id );
-            }
-
-            return;
-        }
-
-        $code = ( isset( $_POST['admin_kit_two_factor_code'] ) && is_scalar( $_POST['admin_kit_two_factor_code'] ) )
-            ? \sanitize_text_field( \wp_unslash( $_POST['admin_kit_two_factor_code'] ) )
-            : '';
-
-        // 停用同样要求当前有效验证码：避免会话被劫持后直接关闭二步验证。
-        if ( isset( $_POST['admin_kit_two_factor_disable'] ) ) {
-            if ( $this->totp->verify( $code, $this->get_two_factor_secret( $user_id ) ) ) {
-                $this->set_two_factor_enabled( $user_id, false );
-            }
-
-            return;
-        }
-
-        if ( ! isset( $_POST['admin_kit_two_factor_enable'] ) ) {
-            return;
-        }
-
-        // 尚未生成密钥时先生成；如果同时提交了验证码，则直接用新密钥校验并启用。
-        if ( '' === $this->get_two_factor_secret( $user_id ) ) {
-            $this->generate_two_factor_secret( $user_id );
-        }
-
-        if ( '' === $code ) {
-            return;
-        }
-
-        if ( $this->totp->verify( $code, $this->get_two_factor_secret( $user_id ) ) ) {
-            $this->set_two_factor_enabled( $user_id, true );
-        }
     }
 }

@@ -6,7 +6,7 @@
  * 支持单站点与多站点：多站点会遍历每个子站点清理各自的 options 与上传目录。
  *
  * @package AdminKit
- * @version 3.0.1
+ * @version 3.1.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  */

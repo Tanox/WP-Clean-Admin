@@ -4,7 +4,7 @@ Tags: admin, cleanup, performance, security, menu
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.0.1
+Stable tag: 3.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,7 +64,8 @@ own site:
 
 * Login attempt counters (IP address and username), CAPTCHA state and two-factor
   throttling counters are stored in WordPress transients with a fixed expiry.
-* Two-factor secrets and per-user preferences are stored in user meta.
+* Two-factor secrets, recovery-code hashes and per-user preferences are stored in
+  user meta.
 * Optional error logs are written to `wp-content/uploads/admin-kit-logs` with a
   site-specific filename suffix and are never transmitted anywhere.
 
@@ -72,6 +73,11 @@ All options, transients, user meta, scheduled events and log/cache directories a
 removed when the plugin is uninstalled.
 
 == Changelog ==
+
+= 3.1.0 =
+* Feature: two-factor authentication now generates eight one-time recovery codes. Codes are shown once, stored only as password hashes, and can replace the 6-digit code at login.
+* Feature: recovery codes can be regenerated from the profile page with a current code; disabling or admin-resetting 2FA clears all codes. The TOTP secret is no longer shown again after activation.
+* Security: recovery-code attempts share the existing 5-attempt / 15-minute throttle, and disabling 2FA requires a valid current code or unused recovery code.
 
 = 3.0.1 =
 * Fix: menu customizer hidden admin-bar nodes were re-added as empty nodes; legacy menu settings were migrated from the wrong array level.
@@ -120,6 +126,9 @@ For older releases and the full changelog, see CHANGELOG.md in the plugin reposi
 https://github.com/sutchan/Admin-Kit/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 3.1.0 =
+Two-factor authentication now includes one-time recovery codes. Existing 2FA users can generate codes from their profile page with a current authenticator code. No manual migration required.
 
 = 3.0.1 =
 Security and reliability update: fixes menu migration, login lockout and 2FA throttling, cache defaults, SQLite dashboard queries and log/cache file exposure. No manual migration required.

@@ -15,5 +15,19 @@
         <include>
             <directory suffix=".php">includes</directory>
         </include>
+        <exclude>
+            <file>includes/admin-kit-wordpress-stubs.php</file>
+            <file>includes/admin-kit-wordpress-stubs-content.php</file>
+            <file>includes/admin-kit-wordpress-stubs-content-part2.php</file>
+            <file>includes/admin-kit-wordpress-stubs-core.php</file>
+            <file>includes/admin-kit-wordpress-stubs-core-part2.php</file>
+            <file>includes/admin-kit-wordpress-stubs-data.php</file>
+            <file>includes/admin-kit-wordpress-stubs-data-part2.php</file>
+            <file>includes/admin-kit-wordpress-stubs-data-part3.php</file>
+            <file>includes/admin-kit-wordpress-stubs-i18n.php</file>
+            <file>includes/admin-kit-wordpress-stubs-i18n-part2.php</file>
+            <file>includes/admin-kit-wordpress-stubs-misc.php</file>
+            <file>includes/admin-kit-wordpress-stubs-misc-part2.php</file>
+        </exclude>
     </coverage>
 </phpunit>

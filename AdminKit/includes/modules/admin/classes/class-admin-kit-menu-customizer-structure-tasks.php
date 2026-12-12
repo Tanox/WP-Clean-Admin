@@ -6,7 +6,7 @@
  * 主类 `Menu_Customizer_Render` 通过 `use MenuCustomizerStructureTasks;` 组合。
  *
  * @package AdminKit
- * @version 3.0.1
+ * @version 3.1.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.10.0

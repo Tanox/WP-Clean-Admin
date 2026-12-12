@@ -6,7 +6,7 @@
  * 设置未开启时不注册任何钩子，保持 WordPress 默认行为。
  *
  * @package AdminKit\Modules\Core\Classes
- * @version 3.0.1
+ * @version 3.1.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18

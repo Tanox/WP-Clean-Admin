@@ -8,7 +8,7 @@
  * `severity_filter` 决定通知中呈现的最低严重级别。
  *
  * @package AdminKit\Modules\Core\Classes
- * @version 3.0.1
+ * @version 3.1.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18

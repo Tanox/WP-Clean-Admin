@@ -4,7 +4,7 @@
  * 收集表单状态并通过 AJAX 保存/重置；界面交互见 admin-kit-menu-manager-ui.js。
  *
  * @package AdminKit
- * @version 3.0.1
+ * @version 3.1.0
  * @author Tanox
  * @since 1.10.0
  */

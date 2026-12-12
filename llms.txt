@@ -3,7 +3,7 @@
 > Admin Kit 是一个开源的 WordPress 后台清理、菜单管理、性能优化、安全加固与站点诊断插件。
 
 - Canonical repository: https://github.com/sutchan/Admin-Kit
-- Current version: 3.0.1
+- Current version: 3.1.0
 - License: GPL-2.0-or-later
 - Minimum requirements: WordPress 5.0+, PHP 7.4+, MySQL 5.6+
 - Plugin slug: `admin-kit`
@@ -21,7 +21,7 @@ Admin Kit reduces WordPress admin clutter and adds configurable protection contr
 - Admin cleanup: admin bar node cleanup, default dashboard widgets and welcome panel removal, WordPress logo hiding, front-end admin toolbar hiding.
 - Performance options: disable WordPress emoji scripts, disable front-end oEmbed scripts and discovery links, deregister Heartbeat API polling, built-in API/file cache layer with configurable lifetime.
 - Security hardening: hide WordPress generator version, disable XML-RPC authentication, restrict anonymous REST API requests, restrict wp-admin access by capability, restrict specific admin page slugs.
-- Login protection: image CAPTCHA, failed login attempt lockout, TOTP two-factor authentication, login logo/background/header/footer/body class customization. Runtime sends no CSP; when GD is missing, CAPTCHA hooks are not registered, so no CAPTCHA is displayed or enforced. Two-factor user meta: `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret`.
+- Login protection: image CAPTCHA, failed login attempt lockout, TOTP two-factor authentication with eight one-time recovery codes, login logo/background/header/footer/body class customization. Runtime sends no CSP; when GD is missing, CAPTCHA hooks are not registered, so no CAPTCHA is displayed or enforced. Two-factor user meta: `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret` / `admin_kit_two_factor_recovery_codes`.
 - Diagnostics: six health rules (`php_version`, `wp_version`, `debug_display`, `rest_api_open`, `captcha_gd_missing`, `xmlrpc_open`), severity filter, admin notices; report cached in `admin_kit_health_report` transient for 12 hours.
 - Dashboard overview: database size, transient count, orphaned post meta count, orphaned term meta count.
 - Internationalization: Simplified Chinese and English language packs.

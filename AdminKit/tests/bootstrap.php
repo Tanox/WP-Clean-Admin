@@ -32,6 +32,9 @@ require_once __DIR__ . '/bootstrap-polyfill.php';
 // 翻译函数 polyfill 单独成文件，避免 bootstrap-polyfill.php 超过 200 行
 require_once __DIR__ . '/bootstrap-polyfill-i18n.php';
 
+// 用户 meta / 密码哈希 polyfill，供两步验证恢复码测试使用
+require_once __DIR__ . '/wp-polyfill-user-meta.php';
+
 // 加载 PSR-4 autoloader（ABSPATH 已定义，不会加载空白 IDE stub）
 require_once dirname( __DIR__ ) . '/includes/autoload.php';
 

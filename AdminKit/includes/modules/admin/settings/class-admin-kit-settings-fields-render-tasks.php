@@ -5,7 +5,7 @@
  * 承载 Settings_Fields 对各字段类型渲染器的代理方法，从主类抽取。
  *
  * @package AdminKit\Modules\Admin\Settings
- * @version 3.0.1
+ * @version 3.1.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18

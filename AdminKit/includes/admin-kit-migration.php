@@ -6,7 +6,7 @@
  * 避免升级后设置归零、2FA 绑定丢失或旧缓存/日志成为孤儿。
  *
  * @package AdminKit
- * @version 3.0.1
+ * @version 3.1.0
  * @author Tanox
  */
 

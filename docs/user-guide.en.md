@@ -1,6 +1,6 @@
 # Admin Kit User Guide (English)
 
-> **Applies to**: 3.0.1  |  **Last updated**: 2026-12-10  |  **Status**: User documentation
+> **Applies to**: 3.1.0  |  **Last updated**: 2026-12-10  |  **Status**: User documentation
 > The Chinese display name is 「Admin Kit」; the English brand is Admin Kit. Open the settings at **Settings > Admin Kit / Admin Kit**. This document is aimed at site administrators and editors. See [`installation-guide.en.md`](installation-guide.en.md) for installation and [`faq-troubleshooting.en.md`](faq-troubleshooting.en.md) for common questions.
 > The Simplified Chinese original is [`user-guide.md`](user-guide.md); when the two diverge, the Chinese original wins.
 
@@ -144,7 +144,7 @@ These statistics never modify the database. Use site operations tools or a datab
 |---------|-------------------|-------|
 | Image captcha | Types the characters shown on the login page | Tick `login.login_captcha` under Security first; requires PHP GD. When GD is unavailable, `Login_Captcha::init()` registers neither `login_form` nor `authenticate`: the captcha is **neither displayed nor enforced**, and requests are not rejected. Diagnostic `captcha_gd_missing` is informational only |
 | Failed-attempt lockout | Temporarily locked after reaching the failure threshold | Enabled by `login.restrict_login_attempts`. The counter key is derived from **IP + username** with a fixed-window TTL. Threshold `login.max_login_attempts` (1–20, default 5) and `login.lockout_duration` (60–86400 seconds, default 300); a successful login clears that IP + username counter |
-| TOTP 2FA | Administrator ticks `security.two_factor_auth` → the user saves the profile to generate a secret → enters the current 6-digit code to enable → enters password plus code at login | Form nonce field `admin_kit_nonce`; user meta keys are `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret`; enabling and disabling require a valid code. No recovery codes are provided in this release; clear the user meta if the binding is lost |
+| TOTP 2FA | Administrator ticks `security.two_factor_auth` → the user saves the profile to generate a secret → enters the current 6-digit code to enable → enters password plus a 6-digit code or recovery code at login | Enabling generates eight one-time recovery codes (shown once); user meta keys are `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret` / `admin_kit_two_factor_recovery_codes`; enabling, disabling and regenerating codes all require a valid current code or unused recovery code |
 | Login page customization | Sets the logo, background and title | Injected from `login.*` fields by the `Login_Style*` components |
 
 ### 6.3 REST restriction and CSP boundary

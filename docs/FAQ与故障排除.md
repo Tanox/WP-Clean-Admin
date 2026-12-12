@@ -1,6 +1,6 @@
 # Admin Kit FAQ 与故障排除指南
 
-> **适用基线**：3.0.1　|　**更新日期**：2026-12-10　|　**状态**：用户文档
+> **适用基线**：3.1.0　|　**更新日期**：2026-12-10　|　**状态**：用户文档
 > 中文显示名为「Admin Kit」，设置入口为 **设置 > Admin Kit / Admin Kit**。前置阅读：[`安装部署指南.md`](安装部署指南.md)、[`user-guide.md`](user-guide.md)。本文列出**当前版本已知现象**；缺陷跟踪见 [`优化建议.md`](优化建议.md) 与 [`tasks.md`](tasks.md)。
 
 ## 目录
@@ -29,7 +29,7 @@
 先确认 Security 选项卡已勾选 `login.login_captcha`（默认关闭，未开启时登录页不出现验证码）。已开启仍不显示，则检查 PHP GD 扩展：**GD 不可用时 `Login_Captcha::init()` 不注册 `login_form` 与 `authenticate` 钩子**，验证码既不会显示也不会强制校验，**不会拒绝登录请求**；诊断项 `captcha_gd_missing` 仅作提示，避免把用户锁在登录页外。安装 GD 后重启 Web 服务并重试（见 `modules/admin/classes/class-admin-kit-login-captcha.php`）。
 
 **Q5：开启 2FA 后无法登录怎么办？**
-先确认该用户已在个人资料页完成绑定（保存资料生成密钥 → 录入当前 6 位动态码启用）。登录时输入密码后按提示填入验证器 App 的 6 位动态码；表单 nonce 字段为 `admin_kit_nonce`。若丢失绑定，通过数据库清除该用户的 `admin_kit_two_factor_enabled` 与 `admin_kit_two_factor_secret` user meta（先备份），或由管理员协助恢复。**当前版本不提供恢复码**。
+先确认该用户已在个人资料页完成绑定（保存资料生成密钥 → 录入当前 6 位动态码启用）。登录时输入密码后按提示填入验证器 App 的 6 位动态码，或使用一个未使用的恢复码；表单 nonce 字段为 `admin_kit_nonce`。启用 2FA 后会自动生成 8 个一次性恢复码，只展示一次，请立即保存；若丢失验证器，可用恢复码登录，或在个人资料页凭当前动态码/恢复码重新生成。管理员也可在用户资料页重置该账号的 2FA。
 
 **Q6：文件缓存异常或内容陈旧？**
 文件缓存目录为 `wp-content/uploads/admin-kit-cache/`（含 `index.php` 与 `.htaccess` 防护），写入采用临时文件 + `rename()` 原子替换，清理交由 hourly cron 承担。删除该目录下的 `.cache` 文件即可清空；读取时损坏或旧序列化文件会被自动丢弃。频繁异常时把 `performance.cache_enabled` 关掉，或改用其他缓存后端。旧目录 `AdminKit/cache/` 可手动删除。
@@ -80,7 +80,7 @@
 1. **WordPress 调试**：在 `wp-config.php` 设置 `WP_DEBUG=true`（生产环境请勿长期开启），插件错误经 `Error_Handler` 与 `admin_kit_log()` 写入 PHP 错误日志。
 2. **插件诊断页**：Diagnostics 选项卡列出 6 项检查（`php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open`）；报告缓存 12 小时，`diagnostics.show_warnings` 与 `severity_filter` 控制展示。
 3. **浏览器开发者工具**：检查控制台错误、Network 中 `admin-ajax.php` 请求与响应、设置页语义 ID（`admin-kit-settings-tabs` 等）。
-4. **数据库核对**：`wp_options` 中查询 `admin_kit_%`；缓存项前缀 `admin_kit_cache_%`；用户元数据前缀 `admin_kit_`；2FA 使用 `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret`。
+4. **数据库核对**：`wp_options` 中查询 `admin_kit_%`；缓存项前缀 `admin_kit_cache_%`；用户元数据前缀 `admin_kit_`；2FA 使用 `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret` / `admin_kit_two_factor_recovery_codes`。
 5. **自动加载冒烟测试**：`tests/PluginAutoloadSmokeTest.php` 检查类可加载（需 PHP 环境，由 CI 执行）。
 6. **版本核对**：根目录 `VERSION` 是唯一版本源，`AdminKit/admin-kit.php` 的 `Version:` 与 `ADMIN_KIT_VERSION` 由 `tools/version-sync.php --write` 同步；运行 `php tools/version-sync.php` 校验一致性。版本历史见 `CHANGELOG.md`。
 
@@ -90,7 +90,7 @@
 |------|------|
 | 插件导致后台不可用 | 将 `wp-content/plugins/admin-kit` 目录改名（如 `admin-kit.disabled`），WordPress 会自动停用；随后排查 |
 | 数据库异常写入 | 从站点备份恢复 `wp_options` 中 `admin_kit_%` 记录；或执行 `DELETE FROM wp_options WHERE option_name LIKE 'admin_kit_%'`（**先由运维工具备份**）。插件本身不提供数据库备份/恢复 |
-| 登录被 2FA 锁定 | 通过数据库清除对应用户的 `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret`（先备份），或恢复站点备份 |
+| 登录被 2FA 锁定 | 优先使用未使用的恢复码登录；仍无法登录时由管理员在用户资料页重置 2FA，或通过数据库清除对应 user 的 `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret` / `admin_kit_two_factor_recovery_codes`（先备份） |
 | AJAX 全面失败 | 检查 `admin-ajax.php` 是否可访问、nonce 字段名是否为 `_wpnonce`、动作串是否为 `admin_kit_ajax_nonce`、是否使用管理员账号 |
 | 升级后异常 | 按 [`安装部署指南.md`](安装部署指南.md) §7 回滚插件目录与站点数据库备份 |
 
@@ -106,6 +106,7 @@
 
 | 文档版本 | 适用插件版本 | 日期 | 维护人 | 变更摘要 |
 |----------|--------------|------|--------|----------|
+| 1.9 | 3.1.0 | 2026-12-12 | Tanox | 新增 2FA 一次性恢复码：启用时生成 8 个、登录可替代动态码、资料页可重新生成、停用/重置时清除；更新紧急恢复路径 |
 | 1.8 | 2.0.1 | 2026-12-11 | Tanox | 同步 2.0.1：设置字段 33 个（常规新增「显示仪表盘小部件」开关），登录锁定 IP 支持 `admin_kit_client_ip` 过滤器（纯文档变更） |
 | 1.7 | 1.11.2 | 2026-12-10 | Tanox | 同步 1.11.2 现行基线（Admin Kit / admin-kit、108/431、147/0、151/0、Plugin Check 0 发现），修正过期事实（纯文档变更，不 bump 插件版本） |
 | 1.6 | 1.10.7 | 2026-12-09 | Tanox | 修正 GD 缺失行为、CSP 边界、2FA meta、卸载清理、多站点、只读数据库统计与 5 个 AJAX action 口径 |

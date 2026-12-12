@@ -30,8 +30,8 @@
 ## 2FA 无法登录
 
 - 确认服务器时间同步，TOTP 对时间敏感。
-- 输入验证器 App 当前的 6 位动态码。
-- 如丢失验证器，可通过数据库删除对应用户的 `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret` user meta 后重新登录。当前版本不提供恢复码。
+- 输入验证器 App 当前的 6 位动态码，或一个未使用的恢复码。
+- 启用 2FA 时生成的 8 个恢复码只展示一次；如丢失验证器，优先用恢复码登录，或由管理员在用户资料页重置该账号的 2FA。数据库兜底时同时清除 `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret` / `admin_kit_two_factor_recovery_codes`。
 
 ## 匿名 REST API 返回 403
 

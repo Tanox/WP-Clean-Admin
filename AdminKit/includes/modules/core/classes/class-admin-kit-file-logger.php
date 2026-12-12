@@ -6,7 +6,7 @@
  * 从 Error_Handler 中抽取，保持单一职责。
  *
  * @package AdminKit\Modules\Core\Classes
- * @version  3.0.1
+ * @version  3.1.0
  * @author Tanox
  * @since 1.8.0
  */

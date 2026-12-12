@@ -2,7 +2,7 @@
 
 > A WordPress admin cleanup, menu management, performance, security hardening, and site diagnostics plugin — less admin clutter, more control.
 
-**Version 3.0.1**
+**Version 3.1.0**
 
 [![Version](https://img.shields.io/github/v/release/sutchan/Admin-Kit?label=version&sort=semver)](https://github.com/sutchan/Admin-Kit/releases)
 [![CI](https://github.com/sutchan/Admin-Kit/actions/workflows/ci.yml/badge.svg)](https://github.com/sutchan/Admin-Kit/actions/workflows/ci.yml)
@@ -74,7 +74,7 @@ Three design rules:
 |------|-------|
 | Plugin name | Admin Kit (same display name in Chinese) |
 | Plugin slug | `admin-kit` |
-| Current version | 3.0.1 |
+| Current version | 3.1.0 |
 | License | GPL-2.0-or-later |
 | Minimum environment | WordPress 5.0+, PHP 7.4+, MySQL 5.6+ (as required by WordPress 5.0) |
 | Verified environment | WordPress 7.2 (local integration test); PHP 7.4–8.3 (CI matrix) |
@@ -155,7 +155,7 @@ After activation, the plugin entry is available at **Settings > Admin Kit**. If 
 2. Open the Menu tab, drag admin menus into your preferred order, and uncheck items you want to hide.
 3. Adjust the Cleanup, Performance, Access, Security, Login, and Diagnostics options you need, then click **Save Changes**.
 4. Open the WordPress Dashboard to see database size, transients, and orphaned metadata counts.
-5. For CAPTCHA or two-factor authentication, enable the option first, then check the two-factor state on the user profile screen.
+5. For CAPTCHA or two-factor authentication, enable the option first, then complete TOTP enrollment on the user profile screen and save the one-time recovery codes.
 
 > Default note: activation enables admin cleanup, emoji removal, the built-in cache, version hiding, XML-RPC disable, REST restriction, and site diagnostics. If the site relies on XML-RPC or anonymous REST (some apps, forms, and feed services), turn those options off under the Security tab first.
 
@@ -335,7 +335,7 @@ php tools/version-sync.php --write  # write derived declarations from VERSION
 - The plugin does not collect, upload, or sell site data; diagnostics and logs are generated locally.
 - Runtime sends no Content-Security-Policy (CSP), avoiding broken inline scripts in wp-admin.
 - Login CAPTCHA depends on GD; when GD is missing, the `login_form` / `authenticate` hooks are not registered, so no CAPTCHA is displayed or enforced. CAPTCHA transients are keyed by IP plus browser fingerprint; failed-login counters are keyed by IP plus username with a fixed TTL window and are not extended by later failures.
-- Two-factor user meta keys are `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret`; secrets stay local and are never embedded in an external QR URL.
+- Two-factor user meta keys are `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret` / `admin_kit_two_factor_recovery_codes`; secrets and recovery-code hashes stay local and are never embedded in an external QR URL. Eight one-time recovery codes are generated on activation and shown once.
 
 ## Links
 
@@ -363,7 +363,7 @@ Admin Kit is licensed under GPL-2.0-or-later. See [`LICENSE`](LICENSE).
 
 - Product: Admin Kit; Chinese display name Admin Kit; slug `admin-kit`.
 - License: GPL-2.0-or-later; repository: https://github.com/sutchan/Admin-Kit .
-- As of this page, version 3.0.1, supporting WordPress 5.0+ and PHP 7.4+, verified on WordPress 7.2.
+- As of this page, version 3.1.0, supporting WordPress 5.0+ and PHP 7.4+, verified on WordPress 7.2.
 - Capability keywords: WordPress admin cleanup, admin menu management, menu reordering and visibility, admin bar cleanup, dashboard cleanup, emoji removal, oEmbed removal, Heartbeat control, built-in cache, XML-RPC disable, REST API restriction, login CAPTCHA, login attempt lockout, TOTP two-factor, site health diagnostics.
 - Settings: 8 tabs (General, Menu, Cleanup, Performance, Access, Security, Login, Diagnostics), 33 fields, stored under `admin_kit_*` options.
 - Default state: the dashboard overview widget and Diagnostics panel are available; admin cleanup, emoji/oEmbed/Heartbeat removal, built-in cache, version hiding, XML-RPC disable, REST restriction, access control, login CAPTCHA, login lockout, and two-factor are off.

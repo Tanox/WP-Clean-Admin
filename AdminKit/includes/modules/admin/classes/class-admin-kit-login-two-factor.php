@@ -5,7 +5,7 @@
  * 承载双因素认证的逻辑（密钥生成、OTP、QR、校验与表单），从 Login 主类抽取。
  *
  * @package AdminKit
- * @version 3.0.1
+ * @version 3.1.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -19,8 +19,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once __DIR__ . '/class-admin-kit-login-totp.php';
 require_once __DIR__ . '/class-admin-kit-login-two-factor-secret-tasks.php';
+require_once __DIR__ . '/class-admin-kit-login-two-factor-recovery-tasks.php';
 require_once __DIR__ . '/class-admin-kit-login-two-factor-auth-tasks.php';
 require_once __DIR__ . '/class-admin-kit-login-two-factor-profile-tasks.php';
+require_once __DIR__ . '/class-admin-kit-login-two-factor-profile-save-tasks.php';
 
 /**
  * 双因素认证类
@@ -28,8 +30,10 @@ require_once __DIR__ . '/class-admin-kit-login-two-factor-profile-tasks.php';
 class Login_TwoFactor {
 
     use LoginTwoFactorSecretTasks;
+    use LoginTwoFactorRecoveryTasks;
     use LoginTwoFactorAuthTasks;
     use LoginTwoFactorProfileTasks;
+    use LoginTwoFactorProfileSaveTasks;
 
     /**
      * TOTP 工具实例

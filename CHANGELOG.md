@@ -3,6 +3,22 @@
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `ADMIN_KIT_VERSION` 为派生声明。
 > 变更格式见 `.github/CONTRIBUTING.md` §5；版本更新与同步流程见 `.github/CONTRIBUTING.md` §9 与 [`docs/版本管理规范.md`](docs/版本管理规范.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。历史段落中的旧引用保留原貌。
 
+## [3.1.0] - 2026-12-12
+
+### 新增（Added）
+
+- feat(2fa): 两步验证新增 8 个一次性恢复码。启用时生成并以 `XXXX-XXXX` 形式展示一次，数据库只保存 `wp_hash_password()` 哈希；登录时可用恢复码替代 6 位动态码，使用后立即失效；个人资料页可凭当前动态码或未使用恢复码重新生成，管理员重置或用户停用 2FA 时一并清除。
+- feat(2fa): 已启用 2FA 后不再在资料页重复展示 TOTP 密钥；新增「未使用恢复码」数量提示，恢复码明文只在生成后的下一次资料页请求展示一次（10 分钟 transient）。
+- test(2fa): 新增 `TwoFactorRecoveryTest`，覆盖恢复码格式与哈希存储、一次性消费、非法值拒绝、一次性展示与重置清理；新增用户 meta / 密码哈希测试 polyfill。
+
+### 安全（Security）
+
+- security(2fa): 恢复码与 TOTP 共用 5 次 / 15 分钟失败限流；停用 2FA 与重新生成恢复码都要求当前动态码或未使用恢复码，避免会话被劫持后直接关闭第二因素。
+
+### 验证（Verification）
+
+- test: PHPUnit **127 tests / 486 assertions** 全绿；PHPCS **160 文件 0 error / 0 warning**；PHP lint **161 文件 0 失败**；版本一致性通过；语言包 POT/PO/MO **221 条**一致且 100% 已翻译；真实 WordPress 7.1.5 冒烟与 2FA 恢复码链路通过。
+
 ## [3.0.1] - 2026-12-12
 
 ### 修复（Fixes）

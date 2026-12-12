@@ -6,7 +6,7 @@
  * 主类 `Login_TwoFactor` 通过 `use LoginTwoFactorAuthTasks;` 组合。
  *
  * @package AdminKit
- * @version 3.0.1
+ * @version 3.1.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -45,10 +45,10 @@ trait LoginTwoFactorAuthTasks {
         ?>
         <div class="admin-kit-two-factor-form">
             <h2><?php echo \esc_html( \__( 'Two-Factor Authentication', 'admin-kit' ) ); ?></h2>
-            <p><?php echo \esc_html( \__( 'Please enter the 6-digit code from your authenticator app, together with your username and password.', 'admin-kit' ) ); ?></p>
+            <p><?php echo \esc_html( \__( 'Please enter the 6-digit code from your authenticator app, or one unused recovery code, together with your username and password.', 'admin-kit' ) ); ?></p>
 
-            <label for="admin_kit_two_factor_code"><?php echo \esc_html( \__( 'Authentication Code', 'admin-kit' ) ); ?></label>
-            <input type="text" name="admin_kit_two_factor_code" id="admin_kit_two_factor_code" class="input" value="" size="20" maxlength="6" autocomplete="off" inputmode="numeric" placeholder="123456" />
+            <label for="admin_kit_two_factor_code"><?php echo \esc_html( \__( 'Authentication Code or Recovery Code', 'admin-kit' ) ); ?></label>
+            <input type="text" name="admin_kit_two_factor_code" id="admin_kit_two_factor_code" class="input" value="" size="20" maxlength="14" autocomplete="off" inputmode="text" placeholder="123456 / XXXX-XXXX" />
 
             <input type="hidden" name="admin_kit_user_id" value="<?php echo \esc_attr( (string) $user_id ); ?>" />
             <input type="hidden" name="admin_kit_nonce" value="<?php echo \esc_attr( \wp_create_nonce( 'admin_kit_two_factor' ) ); ?>" />
@@ -160,12 +160,12 @@ trait LoginTwoFactorAuthTasks {
             return new \WP_Error( 'too_many_2fa_attempts', \__( 'Too many invalid authentication codes. Please try again later.', 'admin-kit' ) );
         }
 
-        if ( ! $this->totp->verify( $code, $secret ) ) {
+        if ( ! $this->totp->verify( $code, $secret ) && ! $this->verify_recovery_code( $user_id, $code ) ) {
             if ( function_exists( '\set_transient' ) ) {
                 \set_transient( $attempt_key, $attempts + 1, 900 );
             }
 
-            return new \WP_Error( 'invalid_code', \__( 'Invalid authentication code.', 'admin-kit' ) );
+            return new \WP_Error( 'invalid_code', \__( 'Invalid authentication code or recovery code.', 'admin-kit' ) );
         }
 
         if ( function_exists( '\delete_transient' ) ) {

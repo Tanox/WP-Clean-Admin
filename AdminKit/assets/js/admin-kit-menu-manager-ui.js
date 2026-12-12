@@ -4,7 +4,7 @@
  * 拖拽排序、上下移动、子菜单展开、显示状态与设置表单联动。
  *
  * @package AdminKit
- * @version 3.0.1
+ * @version 3.1.0
  * @author Tanox
  * @since 1.10.0
  */

@@ -5,7 +5,7 @@
  * 本文件仅提供跨页面统一的 AJAX 失败提示，避免各模块重复 alert。
  *
  * @package Admin Kit
- * @version 3.0.1
+ * @version 3.1.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
