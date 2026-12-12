@@ -37,6 +37,7 @@
 ### 构建与 CI（Build/CI）
 
 - style(ci): 修复 PHPCS 的 14 处 `Generic.Formatting.MultipleStatementAlignment` 对齐告警（7 个文件，纯空白调整、无逻辑变更），PHPCS 由「0 error / 14 warning」变为 **0 违规、退出码 0**，CI 的 `PHP_CodeSniffer` 阻断门禁恢复通过；PHPUnit **116 tests / 451 assertions** 复跑通过。未提升版本
+- ci: 覆盖率 job 由 `Coverage Gate (>= 70%)` 改为 `Coverage Report (target 70%)`——低于阈值时输出 `::warning::` 并退出 0，与「非阻塞基线」的文档口径一致，避免 Actions 页面出现红色失败 job；70% 目标与 TASK-DOC-012A 不变
 
 ### 文档（Docs）
 

@@ -28,7 +28,7 @@
 | 编号 | 类型 | 任务 / 待验证细节 | 优先级 | 状态 | 责任人 | 计划完成时间 |
 |------|------|-------------------|--------|------|--------|--------------|
 | VERIFY-005 | 验证 | 工具链实跑：2.0.0 基线 JS 语法 **6 文件 0 失败**、PHP lint **155 文件 0 失败**、PHPUnit **109 tests / 435 assertions**、PHPCS **151 文件 0 违规**均已实证通过；**剩余仅覆盖率**：29.78%（1201/4033 statements）低于 70% 阈值、为非阻塞基线，须补测并重新出具覆盖率报告后转阻塞门禁（重评：原 P0 降为 P1，工具链部分已闭环，与 TASK-DOC-012A 同源；本次重评 2026-12-10 13:31：缺口 **1623 statements**，P1 维持） | P1 | 进行中（仅余覆盖率；待补测 1623 statements） | Tanox / CI | 2026-12-28 |
-| TASK-DOC-012A | 优化 | 覆盖率门禁转阻塞：本地 Xdebug 实证 **29.78%（1201/4033 statements）**，阈值 70%；须新增测试覆盖后再移除 `continue-on-error`（重评：覆盖率较 1.10.7 基线 22.79% 提升 6.74 个百分点；本次重评 2026-12-10 13:31：距阈值仍缺 **1623 statements**，P1 维持） | P1 | 阻塞（覆盖率不足；缺口 1623 statements） | Tanox / CI | 2026-12-21 |
+| TASK-DOC-012A | 优化 | 覆盖率门禁转阻塞：本地 Xdebug 实证 **29.78%（1201/4033 statements）**、CI pcov 实测 **29.96%（1222/4079 statements）**，阈值 70%；CI 已改为 **warning 报告、不阻断**，须新增测试覆盖后再把报告步骤改回阻断（重评：覆盖率较 1.10.7 基线 22.79% 提升 6.74 个百分点；本次重评 2026-12-10 13:31：距阈值仍缺 **1623 statements**，P1 维持） | P1 | 阻塞（覆盖率不足；缺口 1623 statements） | Tanox / CI | 2026-12-21 |
 | WPORG-001 | 发布 | WordPress.org 首次提交与审核：Plugin Check 已于 2026-12-12 在 3.0.0 干净包（127 文件）复验 **0 ERROR / 0 WARNING**，插件已定名 `Admin Kit` / `admin-kit`（见 [`插件提交规范.md`](插件提交规范.md) §4 / §5.2）；**账号前置已解除**：用户提供 `https://profiles.wordpress.org/xepin/`，实测 `profiles.wordpress.org/xepin` 与 `wordpress.org/support/users/xepin` 均 200，`Contributors` 已由 `sutchan`（404）改为 `xepin`；**剩余前置**：准备 banner/icon/screenshot 素材、提交 zip 并通过审核；审核通过后配置 secrets `SVN_USERNAME` / `SVN_PASSWORD` 与仓库变量 `WPORG_ENABLED=true`（当前 API 未收录、SVN 404）（2026-12-12 官方 Readme Validator 复跑 **0 error / 0 warning / 2 notes**，账号 warning 已清零；历史 warning 成因为当时 `Contributors: tanox` 无账号） | P1 | 阻塞（待素材/官方审核） | Tanox | 2026-12-31 |
 | VERIFY-006 | 验证 | 多站点逐站配置与卸载残留复核；需 WordPress 多站点环境（本次重评 2026-12-10 13:31：环境仍不具备，维持 P2） | P2 | 阻塞（缺 WP 多站点） | Tanox | 2027-01-15 |
 | VERIFY-008 | 验证 | 大表站点压测：缓存清理耗时、仪表盘首屏时间实测基线；需大表 WordPress 环境（本次重评 2026-12-10 13:31：环境仍不具备，维持 P2） | P2 | 阻塞（缺 WP 大表环境） | Tanox | 2027-01-15 |
@@ -62,7 +62,7 @@
 
 - 当前未完成 **6 项**（P0×0 / P1×3 / P2×3）：VERIFY-005、TASK-DOC-012A、WPORG-001、VERIFY-006、VERIFY-008、B-T015；VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001 的归档记录见 `tasks-done.md §十六`，VERIFY-009 / VERIFY-010 与 FIX-I18N-001 见 `§十七`。
 - 3.0.0 验证基线（重命名后实测）：PHPUnit **116 tests / 451 assertions**、PHPCS **154 文件 0 error / 0 warning**、PHP lint **155 文件 0 失败**、JS 语法 **6 文件 0 失败**、版本一致性通过、语言包 **213 条**三方一致且 100% 已翻译；覆盖率沿用 29.78%（1201/4033）非阻塞基线；真机 WordPress 冒烟已复验通过（设置页 200 / 8 Tab / 33 字段 / AJAX success:true / 旧 action 400 / 旧数据迁移成功），Plugin Check 干净包复验待下推。
-- 未通过项：`Coverage Gate (>= 70%)` 为 **29.78%（1201/4033 statements）**，仍为非阻塞基线；多站点与大表压测项仍未完成；Plugin Check 干净包 0 error / 0 warning（job 为阻断门禁）。
+- 未达标项：覆盖率报告（CI job `Coverage Report (target 70%)`）实测 **29.96%（1222/4079 statements，pcov）**，以 warning 呈现、不阻断 CI；多站点与大表压测项仍未完成；Plugin Check 干净包 0 error / 0 warning（job 为阻断门禁）。
 - 环境边界：本机已具备 PHP / Composer / PHPCS / Xdebug 与 WordPress 7.1.5 / 7.2 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境；本轮不声称完成任何需要上述环境实跑的任务。
 - `>200` 行源文件：**0 个**，登记排除项 **0**。
 - 英文镜像：**8 份已交付**，全部登记于 `docs/README.md`。
