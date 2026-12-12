@@ -22,7 +22,7 @@ Admin Kit（中文显示名「Admin Kit」，slug / 文本域 `admin-kit`）是�
 - 采用 WordPress 编码规范（WPCS 3.x，`phpcs.xml.dist`）
 - 类名 PascalCase 且**禁止下划线**（下划线会被 autoload 转成双连字符而加载失败）
 - 函数 / 变量 / 参数 snake_case，全局函数以 `admin_kit_` 为前缀
-- 常量全大写下划线，以 `WPAK_` 为前缀
+- 常量全大写下划线，以 `ADMIN_KIT_` 为前缀
 - 方法名沿用所在类既有风格，同类内保持一致
 - 缩进 4 个空格；文件编码 **UTF-8 无 BOM**；行尾 Unix LF
 - PHP 7.4+ 兼容，禁止 PHP 8.0+ 专有语法
@@ -293,7 +293,7 @@ docs/
 ### 代码规范
 - 遵循 WordPress 编码规范（WPCS 3.x）；PHP 7.4+ 兼容
 - 类名 PascalCase 且禁止下划线；函数/变量 snake_case（全局函数 `admin_kit_` 前缀）
-- 常量 `WPAK_` 全大写；文件编码 UTF-8 无 BOM、行尾 LF
+- 常量 `ADMIN_KIT_` 全大写；文件编码 UTF-8 无 BOM、行尾 LF
 
 ### 命名空间
 - 根 `AdminKit`；AJAX 处理器 `AdminKit\AJAX`

@@ -51,7 +51,7 @@ wp plugin install admin-kit.zip --activate
 
 - Settings screen: 8 tabs (General, Menu, Cleanup, Performance, Access, Security, Login, Diagnostics) and 33 fields, all under `admin_kit_*` options; Menu is rendered by the menu customizer.
 - Login CAPTCHA and login-page branding live on the Login tab; failed-login lockout lives on the Access tab; the two-factor toggle lives on the Security tab.
-- 2.0.0 is a breaking release: a one-time migration moves legacy `wpca_*` options, user meta, transients, cache/log directories, and cron hooks to `admin_kit_*`; the old `wpca_update_settings` filter is bridged for one release.
+- 3.0.0 is a breaking release: a one-time migration moves legacy `wpak_*` (2.x) and `wpca_*` (1.x) options, user meta, transients, cache/log directories, and cron hooks to `admin_kit_*`; the old `wpak_update_settings` and `wpca_update_settings` filters are each bridged for one release.
 
 ## Boundaries
 

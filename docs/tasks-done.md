@@ -499,12 +499,29 @@
 - **重评结论**：P1×3 / P2×3 不变；覆盖率缺口 1623 statements（当前 1201/4033，70% 阈值需 2824），其余四项受账号/素材/审核、多站点、大表与录制资源阻塞。
 - **状态变更**：无；本次为纯文档状态复核，不提升插件版本。
 
+## 十九之二、3.0.0 全量重命名批次（RENAME-001，已完成）
+
+- **编号**：RENAME-001　|　**类型**：重构　|　**优先级**：P0　|　**责任人**：Tanox　|　**完成时间**：2026-12-12
+- **背景**：插件此前名为「Admin Kit Chan」，内部前缀、命名空间、目录与文件名前缀沿用 2.x 时代的 `wpak_` / `WPAK_` / `WPCleanAdmin\` / `AdminKitChan/` 口径，与品牌、slug、文本域不一致，且公开 API 与旧版残留易造成升级断链。
+- **处理**（破坏性，随 3.0.0 发布）：
+  - 目录与文件：插件目录 `AdminKitChan/` → `AdminKit/`；引导主文件 `admin-kit-chan.php` → `admin-kit.php`；`includes/wpak-*.php` → `includes/admin-kit-*.php`（21 个）；`includes/modules/**/class-wpak-*.php` → `class-admin-kit-*.php`（91 个）；assets CSS/JS 与设置页 JS 共 12 个文件改为 `admin-kit-*`；语言包改为 `admin-kit.pot` / `admin-kit-{zh_CN,en_US}.{po,mo}`；工作区文件 `AdminKit.code-workspace` 更名。
+  - 标识符：命名空间 `WPCleanAdmin\` → `AdminKit\`；常量 `WPAK_VERSION` / `WPAK_PLUGIN_DIR` / `WPAK_PLUGIN_URL` / `WPAK_TEXT_DOMAIN` → `ADMIN_KIT_*`；错误码类 `WPAK_Errors` → `ADMIN_KIT_Errors`；函数与 option/transient 前缀 `wpak_` → `admin_kit_`；CSS/DOM/文件名前缀 `wpak-` → `admin-kit-`；JS 全局 `wpakSettingsLocalize` / `wpakMenuManager` → `adminKitSettingsLocalize` / `adminKitMenuManager`；文本域与设置页 slug 改 `admin-kit`（8 个 section id 同步）；5 个 AJAX action → `admin_kit_*`；nonce action → `admin_kit_ajax_nonce`；cron hook → `admin_kit_cache_cleanup`；缓存与日志目录 → `admin-kit-cache` / `admin-kit-logs`；公开 filter `wpak_update_settings` → `admin_kit_update_settings`、`wpak_client_ip` → `admin_kit_client_ip`。
+  - 迁移层：`includes/admin-kit-migration.php`（编排）与 `includes/admin-kit-migration-data.php`（数据改名）重写，覆盖 `wpak_*`（2.x）与 `wpca_*`（1.x）双层前缀与三套目录；`uninstall.php` 清理三套前缀与三套目录；`tests/LegacyMigrationTest.php` 重写为 2.x / 1.x 两条路径。
+  - 语言包：重建 POT（213 条，域 `admin-kit`）并更新中英文 PO（补齐 15 条新译文）、重新编译 MO；自建校验确认 POT/PO/MO 三方 213 条一致、100% 已翻译、0 obsolete、0 空译文。
+  - 版本：根 `VERSION` 升至 **3.0.0**（破坏性变更按 MAJOR），`php tools/version-sync.php --write` 同步 160 个受管声明。
+  - 仓库：GitHub 仓库由 `sutchan/Admin-Kit-Chan` 改名为 `sutchan/Admin-Kit`（REST API `PATCH` 实测 200，旧地址 301 重定向），origin、徽章、CITATION、workflow、文档内 URL 全部同步。
+- **行数治理**：拆分两个超限源文件——`class-admin-kit-login-attempts.php`（209 → 166 行）+ 新增 `class-admin-kit-login-attempts-isolation-tasks.php`（71 行）；`class-admin-kit-settings-field-definitions.php`（201 → 84 行）+ 新增 `class-admin-kit-settings-field-definitions-fields-tasks.php`（145 行）。拆分后仓库内 **0 个超 200 行源文件、0 个登记排除项**。
+- **验证**：PHPUnit **116 tests / 451 assertions** 全绿；PHPCS **154 文件 0 error**（14 warning 为既有基线项，与改前同量）；PHP lint **155 文件 0 失败**；JS 语法 **6 文件 0 失败**；`php tools/version-sync.php` 只读校验通过；composer validate 通过。
+- **真机复验**：WordPress 7.1.5 / 7.2 + SQLite 实测——插件目录 slug `admin-kit`、显示名 `Admin Kit`、文本域 `admin-kit`、版本 3.0.0；设置页 HTTP 200、`<h1>Admin Kit</h1>`、8 个 Tab（general/menu/cleanup/performance/access/security/login/diagnostics）、33 个字段、`id="admin-kit-settings-form"`、页面内旧标识符 0 次；AJAX `admin_kit_dashboard_stats` 返回 `success:true`、旧 action 返回 400；设置保存落库 `admin_kit_settings` 回读正确；注入 `wpak_settings` / `wpak_two_factor_secret` 后迁移，旧键无残留、2FA meta 迁至 `admin_kit_two_factor_secret`、迁移标记 `3.0.0`、迁移后设置页与 AJAX 仍正常。
+- **状态变更**：从 `docs/tasks.md` 移出并归档；`docs/tasks.md` 未完成项维持 **6 项**（VERIFY-005、TASK-DOC-012A、WPORG-001、VERIFY-006、VERIFY-008、B-T015），Plugin Check 干净包复验待下推。
+
 ## 二十、进度更新日志（自 `docs/tasks.md` 移入）
 
 > 本节原为主清单「五、进度更新日志」，2026-12-10 按「当前清单只保留未完成项」约定完整迁入；条目、顺序与字段保持不变，均为历史口径。
 
 | 时间 | 版本 | 内容 |
 |------|------|------|
+| 2026-12-12 03:20 +0800 | 3.0.0 | 插件全量重命名（RENAME-001，见 §十九之二）：品牌定名 **Admin Kit**，目录 `AdminKit/`，命名空间 `AdminKit\`，内部前缀 `admin_kit_` / `ADMIN_KIT_` / `admin-kit-`，slug 与文本域 `admin-kit`；全量重命名 265 个文件并替换 4187 处标识符，迁移层重写以支持 `wpak_*`（2.x）与 `wpca_*`（1.x）双层前缀迁移，语言包重建 213 条三方一致，根 `VERSION` 升至 3.0.0（160 个受管声明同步）；GitHub 仓库改名 `sutchan/Admin-Kit`（旧地址 301 重定向）。拆分 2 个超 200 行源文件后仓库 **0 个超限文件**。验证：PHPUnit **116/451**、PHPCS **154 文件 0 error**、PHP lint **155/0**、JS **6/0**、版本一致性通过；真机 WordPress 7.1.5 / 7.2 + SQLite 复验通过（设置页 200 / 8 Tab / 33 字段 / AJAX success:true / 旧 action 400 / 旧数据迁移成功）；未完成项维持 **6 项** |
 | 2026-12-11 17:40 +0800 | 2.0.1 | WordPress.org 审核口径收尾：后台小部件新增「显示仪表盘小部件」开关（`general.dashboard_widget`，默认开启，关闭后不再注册，字段总数 32 → **33**，general 2）；登录锁定 IP 改为只接受 `FILTER_VALIDATE_IP` 结果并新增 `wpak_client_ip` 过滤器供反代/CDN 取真实 IP；`Contributors` 由 `tanox` 改为 `sutchan`（profiles / support 仍 404，账号未注册前校验器警告不会消失）。新增 `DashboardWidgetAndClientIpTest`（6 项），PHPUnit **115 tests / 447 assertions**、PHPCS **153 文件 0 违规**、PHP lint 121 文件 0 失败、JS 4 文件 0 失败；WP 7.1.5 + SQLite 实测开关切换生效、zh_CN 文案命中；干净包（125 文件 / 592,329 字节）Plugin Check **0 ERROR / 0 WARNING**；中英文档与语言包、`CHANGELOG`、`readme.txt` 同步至 2.0.1 |
 | 2026-12-11 09:32 +0800 | 2.0.0 | README 重构：`README.md` / `README.en.md` 改为「问题 → 能力 → 验证」结构，新增「为什么选择」对照表、8 页签字段数速览、升级与迁移、本地校验命令与结构化 AI 事实块；修正登录能力入口归属（验证码/登录页定制 → 登录，失败锁定 → 访问控制，两步验证开关 → 安全），徽章补 WordPress 5.0–7.2 与 Stars；`llms.txt` 补设置页签与 2.0.0 迁移事实，`docs/SEO-GEO.md` 同步 README 章节清单与准确性说明；`php tools/version-sync.php` 只读校验通过，纯文档变更不提升插件版本，未完成项维持 **6 项** |
 | 2026-12-10 13:40 +0800 | 2.0.0 | WordPress.org 合规复检与修复：2.0.0 干净包实测 **1 ERROR / 1 WARNING**（迁移层 `rename()` 丢失就地忽略、`wpca_update_settings` 兼容桥缺忽略注释），补回带理由的 `phpcs:ignore` 后 `wp plugin check` 回到 **0 ERROR / 0 WARNING**（125 文件 / 884 KB 包，WP 7.1.5 + Plugin Check 2.2.0）；`Tested up to` 由 7.1 升至 **7.2**（新建 WP 7.2 + SQLite 站点实测安装、启用、设置读取 8 组与设置页渲染 10.9 KB，无插件自身告警）；同步 `docs/插件提交规范.md` §3/§5.1/§5.2/§5.3 与 `.github/workflows/ci.yml` 注释；`Contributors` 仍为无账号的 `tanox`，继续挂在 WPORG-001 前置；未完成项维持 **6 项** |

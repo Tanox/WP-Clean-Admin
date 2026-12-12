@@ -209,9 +209,10 @@ See [`examples/sample-extension.php`](examples/sample-extension.php) for a compl
 
 ## Upgrade and Migration
 
+- **From 2.x to 3.0.0**: 3.0.0 is a large-scale rename — internal prefixes changed from `wpak_` / `WPAK_` / `wpak-` to `admin_kit_` / `ADMIN_KIT_` / `admin-kit-`, the namespace changed from `WPCleanAdmin\` to `AdminKit\`, and the plugin directory is now `AdminKit/`. A one-time migration moves legacy `wpak_*` (2.x) and `wpca_*` (1.x) options, user meta, transients, cache/log directories, and cron hooks to `admin_kit_*`; the old `wpak_update_settings` and `wpca_update_settings` filters each stay bridged for one release (removed in 3.1).
 - **From 1.11.x to 2.0.0**: the plugin is now Admin Kit with the `admin-kit` slug. A one-time migration moves legacy `wpca_*` options, user meta, transients, cache/log directories, and cron hooks to `admin_kit_*`; the old `wpca_update_settings` filter remains bridged for one release.
 - **Back up the database before upgrading.** The migration runs once; if the site previously modified legacy-prefixed data by hand, validate on staging first.
-- **Custom code must follow**: any code referencing `wpca_*` functions, constants, hooks, or AJAX actions is affected by the 2.0.0 breaking change and must switch to `admin_kit_*`.
+- **Custom code must follow**: any code referencing `wpak_*` / `wpca_*` functions, constants, hooks, or AJAX actions is affected by the breaking change and must switch to `admin_kit_*`; code referencing the `WPCleanAdmin\` namespace must switch to `AdminKit\`.
 - Uninstalling removes both legacy and current prefixed data and directories, so no orphan data is left behind when the migration did not run.
 
 ## Compatibility and Boundaries
@@ -241,9 +242,9 @@ Go to **Settings > Admin Kit > Menu**, re-check the hidden item, and save. Setti
 
 Multisite network activation is not officially tested. Single-site installs are supported; test menu, permission, and login behavior on a staging network before network activation.
 
-### What is required to upgrade to 2.0.0?
+### What is required to upgrade to 3.0.0?
 
-Upgrade normally; legacy prefixed data is migrated automatically. Back up the database first, and update custom code that references `wpca_*` to `admin_kit_*`. See [Upgrade and Migration](#upgrade-and-migration).
+Upgrade normally; the plugin automatically migrates 2.x `wpak_*` and 1.x `wpca_*` data to `admin_kit_*`. Back up the database first, and update custom code that references `wpak_*` / `wpca_*` prefixes or the `WPCleanAdmin\` namespace to `admin_kit_*` and `AdminKit\`. See [Upgrade and Migration](#upgrade-and-migration).
 
 ### Does uninstalling delete data?
 
@@ -284,7 +285,7 @@ php tools/version-sync.php          # read-only consistency check
 php tools/version-sync.php --write  # write derived declarations from VERSION
 ```
 
-**2.0.0 verification baseline**: PHPUnit **109 tests / 435 assertions**, PHPCS **151 files / 0 violations**, PHP lint **155 files / 0 failures**, JS syntax **6 files / 0 failures**, Plugin Check **0 findings**; coverage **29.78% (1201/4033, non-blocking)**. The root `VERSION` file is the single version source, and `php tools/version-sync.php` keeps derived declarations aligned.
+**3.0.0 verification baseline**: PHPUnit **116 tests / 451 assertions**, PHPCS **154 files / 0 errors** (14 warnings are pre-existing baseline items), PHP lint **155 files / 0 failures**, JS syntax **6 files / 0 failures**, language packs **213 entries** consistent across POT/PO/MO with 100% translated; coverage **29.78% (1201/4033, non-blocking)**. The root `VERSION` file is the single version source, and `php tools/version-sync.php` keeps derived declarations aligned.
 
 ## Security and Privacy
 

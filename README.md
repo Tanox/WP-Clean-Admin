@@ -208,9 +208,10 @@ add_filter( 'admin_kit_update_settings', function ( array $settings ): array {
 
 ## 升级与迁移
 
+- **从 2.x 升级到 3.0.0**：3.0.0 是一次大范围重命名，内部前缀由 `wpak_` / `WPAK_` / `wpak-` 全量改为 `admin_kit_` / `ADMIN_KIT_` / `admin-kit-`，命名空间由 `WPCleanAdmin\` 改为 `AdminKit\`，插件目录改为 `AdminKit/`。升级后会自动执行一次性迁移，把旧 `wpak_*`（2.x）与 `wpca_*`（1.x）选项、用户 meta、transient、缓存与日志目录、cron hook 迁移到 `admin_kit_*`；旧 `wpak_update_settings` 与 `wpca_update_settings` 过滤器各保留一版桥接（3.1 起移除）。
 - **从 1.11.x 升级到 2.0.0**：插件已更名为 Admin Kit，slug 改为 `admin-kit`。升级后会自动执行一次性迁移，把旧 `wpca_*` 选项、用户 meta、transient、缓存与日志目录、cron hook 迁移到 `admin_kit_*`，旧 `wpca_update_settings` 过滤器保留一版桥接。
 - **升级前请备份数据库**。迁移只执行一次；若站点曾手动改过旧前缀数据，请在测试环境先验证。
-- **自定义代码需要同步**：直接引用 `wpca_*` 函数、常量、钩子或 AJAX action 的代码属于 2.0.0 的破坏性变更范围，需改为 `admin_kit_*`。
+- **自定义代码需要同步**：直接引用 `wpak_*` / `wpca_*` 函数、常量、钩子或 AJAX action 的代码属于破坏性变更范围，需改为 `admin_kit_*`；直接引用 `WPCleanAdmin\` 命名空间的代码需改为 `AdminKit\`。
 - 卸载时会同时清理新旧两套前缀的数据与目录，避免迁移未执行时留下孤儿数据。
 
 ## 兼容性与边界
@@ -240,9 +241,9 @@ add_filter( 'admin_kit_update_settings', function ( array $settings ): array {
 
 当前未将多站点网络列为官方测试矩阵。单站点可正常使用；网络启用前请在测试环境验证菜单、权限与登录相关功能。
 
-### 升级到 2.0.0 需要做什么？
+### 升级到 3.0.0 需要做什么？
 
-正常升级即可，插件会自动迁移旧前缀数据。升级前备份数据库；自定义代码若引用 `wpca_*` 前缀需同步改为 `admin_kit_*`。详见[升级与迁移](#升级与迁移)。
+正常升级即可，插件会自动把 2.x 的 `wpak_*` 与 1.x 的 `wpca_*` 数据迁移到 `admin_kit_*`。升级前备份数据库；自定义代码若引用 `wpak_*` / `wpca_*` 前缀或 `WPCleanAdmin\` 命名空间，需同步改为 `admin_kit_*` 与 `AdminKit\`。详见[升级与迁移](#升级与迁移)。
 
 ### 卸载会删除数据吗？
 
@@ -283,7 +284,7 @@ php tools/version-sync.php          # 只读校验版本一致性
 php tools/version-sync.php --write  # 从 VERSION 写入派生声明
 ```
 
-**2.0.0 验证基线**：PHPUnit **109 tests / 435 assertions**、PHPCS **151 文件 0 违规**、PHP lint **155 文件 0 失败**、JS 语法 **6 文件 0 失败**、Plugin Check **0 发现**；覆盖率 **29.78%（1201/4033，非阻塞）**。版本号唯一来源为根目录 `VERSION`，派生声明由 `php tools/version-sync.php` 同步。
+**3.0.0 验证基线**：PHPUnit **116 tests / 451 assertions**、PHPCS **154 文件 0 error**（14 warning 为既有基线项）、PHP lint **155 文件 0 失败**、JS 语法 **6 文件 0 失败**、语言包 **213 条**三方一致且 100% 已翻译；覆盖率 **29.78%（1201/4033，非阻塞）**。版本号唯一来源为根目录 `VERSION`，派生声明由 `php tools/version-sync.php` 同步。
 
 ## 安全与隐私
 

@@ -28,7 +28,9 @@
 ### 测试（Tests）
 
 - test(migration): `LegacyMigrationTest` 覆盖 2.x 与 1.x 两条迁移路径及「新键已存在时删除旧键」场景
-- 验证：PHPUnit **116 tests / 451 assertions** 全绿；PHPCS **152 文件 0 error**；PHP lint **0 失败**；`php tools/version-sync.php` 通过（160 文件同步至 3.0.0）；语言包 POT / PO / MO 三方 **213 条**一致、100% 已翻译、0 obsolete
+- test(split): 拆分超 200 行源文件——`class-admin-kit-login-attempts.php`（209 → 166 行）+ 新增 `class-admin-kit-login-attempts-isolation-tasks.php`（71 行）；`class-admin-kit-settings-field-definitions.php`（201 → 84 行）+ 新增 `class-admin-kit-settings-field-definitions-fields-tasks.php`（145 行）；公开 API 与字段声明保持不变
+- 验证：PHPUnit **116 tests / 451 assertions** 全绿；PHPCS **154 文件 0 error**（14 warning 为既有基线项）；PHP lint **155 文件 0 失败**；JS 语法 **6 文件 0 失败**；`php tools/version-sync.php` 通过（160 文件同步至 3.0.0）；语言包 POT / PO / MO 三方 **213 条**一致、100% 已翻译、0 obsolete
+- 验证：真实 WordPress 7.1.5 / 7.2 + SQLite 复验通过——插件目录 slug `admin-kit`、显示名 `Admin Kit`、文本域 `admin-kit`、版本 3.0.0；设置页 `options-general.php?page=admin-kit` 返回 HTTP 200、`<h1>Admin Kit</h1>`、8 个 Tab、33 个字段、`id="admin-kit-settings-form"`、页面内旧标识符 0 次；AJAX `admin_kit_dashboard_stats` 返回 `success:true`，旧 action `wpak_dashboard_stats` 返回 400（无处理器）；设置保存落库 `admin_kit_settings` 正确回读；注入 `wpak_settings` / `wpak_two_factor_secret` 后执行迁移，旧键无残留、2FA meta 迁至 `admin_kit_two_factor_secret`、迁移标记 `3.0.0`、迁移后设置页与 AJAX 仍正常
 
 ## [Unreleased]
 
